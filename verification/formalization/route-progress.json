@@ -380,15 +380,38 @@
         "HotSpots/Foundations/FormNonnegativeGround.lean"
       ],
       "evidence": "The actual weighted absolute-value graph map has nonnegative scalar representative and preserves its squared L2 norm. The proved vanishing of the original gradient on the zero level gives equality of gradient norms a.e., hence exact weighted energy preservation. For the actual Neumann and cylinder mixed compact spectra, a constructed lowest form vector attains the global Rayleigh bound. Its absolute value belongs to the same actual form space, and eigenfunction_of_equal_energy_norm proves the full weak eigenidentity by the quadratic-form variational argument. exists_nonnegative_ground and exists_nonnegative_mixed_ground supply nonzero a.e. nonnegative ground eigenfunctions for both cases. Strict positivity and simplicity are not asserted."
+    },
+    "lem:heat-l1-explicit": {
+      "files": [
+        "HotSpots/Foundations/OrderL2L1.lean",
+        "HotSpots/Foundations/HeatL1.lean"
+      ],
+      "evidence": "absoluteL2 constructs the actual absolute-value L2 datum and proves its a.e. representative formula. A positive linear L2 operator is order preserving, so norm_le_image_absolute proves |Tf| <= T|f| a.e. On a finite measure space every term is integrable. For a symmetric operator with T1 <= 1, the inner product with one and positivity give integral_norm_le. neumannHeat_integral_norm_le and mixedHeat_integral_norm_le instantiate this with the constructed spectra, proved heat positivity and symmetry, and the actual bounds on the L2 constant input. The mixed argument uses only T1 <= 1 and never assumes that the constant lies in its form domain. These are exactly the L1 norm bounds for every L2 input; no abstract L1 extension or heat kernel is assumed."
+    },
+    "lem:heat-energy-derivative": {
+      "files": [
+        "HotSpots/Foundations/ExponentialDecaySeries.lean",
+        "HotSpots/Foundations/HeatSquaredSeries.lean",
+        "HotSpots/Foundations/HeatEnergyDerivative.lean"
+      ],
+      "evidence": "The scalar inequality q exp(-2 q delta) <= (2 e delta)^(-1) gives a uniform derivative bound on (delta,infinity). For nonnegative summable coefficients and nonnegative q, exponential_series_summable and exponential_weighted_series_summable establish convergence. hasDerivAt_exponential_series applies the open-set series differentiation theorem with that summable derivative bound. Parseval proves the exact heat squared-norm series, including every exponential shift. The actual heatLift scalar identity and form energy series identify the weighted sum with exp(-2 eta t) times the original form-lift energy plus eta times the heat squared norm. heat_energy_derivative proves the full shifted derivative for eta >= 0 at every positive time, with the unique constructed form lift in its conclusion. heat_norm_sq_derivative and heat_shifted_norm_sq_differentiableOn give the unshifted and positive-time differentiability conclusions. The real-time function uses toNNReal only for total definition; local equality at positive times is proved. All hypotheses of this generic form theorem are already supplied by the constructed Neumann and mixed cylinder realizations."
+    },
+    "lem:nash-scalar-decay": {
+      "files": [
+        "HotSpots/Foundations/NashScalarDecay.lean"
+      ],
+      "evidence": "For a nonnegative differentiable function on positive times satisfying y-prime <= -c y^(1+alpha), the mean-value theorem first gives antitonicity. If y(t) is positive, it stays positive on every earlier compact interval [s,t]. inverse_power_derivative_lower proves the exact lower derivative bound alpha*c for y^(-alpha), using the derivative of the positive real power and cancellation of its two exponents. The mean-value inequality gives alpha*c*(t-s) <= y(t)^(-alpha)-y(s)^(-alpha). Nonnegativity of the latter earlier power and the right-hand limit s -> 0 give alpha*c*t <= y(t)^(-alpha). Taking the decreasing power -1/alpha yields the exact displayed bound. The zero case is handled separately. No value, derivative, or continuity at time zero is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:heat-l1-explicit",
-    "lem:heat-energy-derivative",
-    "lem:smooth-multiplier-explicit",
-    "lem:log-energy-explicit",
-    "prop:ground-positive-ae"
+    "lem:convex-local-volume",
+    "lem:convex-voronoi-cells",
+    "prop:convex-averaging-nash",
+    "thm:convex-nash-explicit",
+    "prop:heat-one-two-explicit",
+    "prop:heat-two-infinity-explicit",
+    "lem:smooth-multiplier-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

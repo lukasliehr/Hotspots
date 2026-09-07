@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **36 of 204 selected proof units (17.6%)**.
+The current checked coverage is **39 of 204 selected proof units (19.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -248,6 +248,17 @@ The support library contains actual proofs of:
   and mixed cylinder forms. Strict positivity and simplicity remain separate
   obligations.
 
+- The actual Neumann and mixed cylinder heat operators contract the L1 norm
+  of every L2 input. Positivity gives absolute-value domination, and symmetry
+  with the proved bound on the image of one gives the integral estimate.
+- The exact positive-time derivative of exp(-2 eta t) times the heat squared
+  norm is proved for every eta >= 0. A summable uniform derivative bound
+  justifies differentiation of the eigenbasis series. Parseval and the actual
+  form-lift energy identify both sums; differentiability is on (0,infinity).
+- The scalar Nash differential inequality yields the exact power decay bound
+  without assuming any value at time zero. Antitonicity, the inverse-power
+  derivative, the mean-value theorem and a one-sided limit supply the proof.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -261,7 +272,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2289** public and private
+The current support axiom audit passed for all **2317** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -300,10 +311,13 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove heat L1 contraction and the positive-time energy derivative from
-   the actual spectral flow. Develop the smooth multiplier and local logarithmic
-   energy estimates needed for strict ground-state positivity and simplicity.
-2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
+1. Prove convex local-volume bounds and construct the finite Voronoi cells
+   with controlled diameter and positive cell mass. Use actual cell averaging
+   to prove the Nash inequality, then apply the checked heat and scalar-decay
+   estimates to obtain smoothing bounds.
+2. Develop the smooth multiplier and local logarithmic energy estimates needed
+   for strict ground-state positivity and simplicity.
+3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
