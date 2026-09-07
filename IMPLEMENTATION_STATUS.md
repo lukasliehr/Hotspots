@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **21 of 204 selected proof units (10.3%)**.
+The current checked coverage is **22 of 204 selected proof units (10.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -66,7 +66,7 @@ The support library contains actual proofs of:
   directions of the eigenfunction correspondence. For a closed subspace
   containing all compact test pairs, scalar density is proved without assuming
   H¹ density. The general subspace resolvent construction applies to these
-  proved weighted data. Concrete mixed trace spaces must still be constructed.
+  proved weighted data. The interval mixed trace space is constructed below; other mixed domains remain.
 - The convex inner-buffer lemma: the homothety preimage is bounded, open and
   convex and contains the closure plus a uniform closed ball of the exact
   radius `(1-t)r/(2t)`.
@@ -100,8 +100,8 @@ The support library contains actual proofs of:
   original `IsFirstNeumannEigenfunction` predicate.
 - The generic compact spectrum construction for complete form subspaces,
   with concrete compactness and zero-exclusion lemmas for weighted graphs.
-  Later mixed-boundary trace constructions must still supply their actual
-  closed subspaces and prove containment of compact tests.
+  The actual interval mixed subspace and compact-test containment are supplied
+  below; other mixed geometries remain.
 - The actual spectral heat operators, defined by bounded Hilbert-basis
   multipliers: their convergent series, contraction, self-adjointness,
   semigroup law, strong continuity, and action on every form eigenvector.
@@ -122,6 +122,14 @@ The support library contains actual proofs of:
   exact integral formula in real coordinates. Compactness is instantiated
   from the already proved general convex inclusion theorem.
 
+- Actual weighted interval weak eigenfunctions have C² representatives and
+  C¹ weighted flux, satisfying the classical equation and the Neumann or
+  mixed endpoint conditions. Conversely, the classical problems imply the
+  exact weak identities for every admissible H¹ test. Compact-interval linear
+  ODE uniqueness proves proportionality; a.e. representatives and scalar
+  injectivity transfer it to the actual graph eigenspaces, whose dimensions
+  are at most one.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -135,7 +143,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1140** public and private
+The current support axiom audit passed for all **1250** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -174,10 +182,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish interval weak-to-classical regularity, simplicity, and the
-   positive mixed ground state. The representative, endpoint traces, and
-   closed mixed form space are now constructed. Defer the core/wings and
-   barrel limits until the remaining interval spectral assertions compile.
+1. Establish positivity and monotonicity of the mixed ground eigenfunction,
+   then instantiate the interval spectral and heat interfaces. Regularity,
+   simplicity, endpoint traces, and the closed mixed form space are proved.
+   Defer the core/wings and barrel limits until the remaining interval
+   spectral assertions compile.
 2. Prove pointwise heat positivity and domain/boundary regularity separately;
    neither follows from the current spectral identities alone.
 

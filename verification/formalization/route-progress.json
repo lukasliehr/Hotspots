@@ -181,12 +181,29 @@
         "HotSpots/Foundations/ConvexCompactInclusion.lean"
       ],
       "evidence": "continuousWeight constructs the actual bounded density from any strictly positive continuous function on the closed interval; continuousWeight_integral identifies its measure with the required weighted real integral. The Euclidean interval is proved bounded, open, convex and nonempty. weighted_inclusion_compact instantiates the already checked general convex compact inclusion theorem, an alternative to the written Arzela-Ascoli argument. mixedSpace is the kernel of the constructed weighted left trace and is proved closed and complete. testPair_mem_mixedSpace covers every actual compact test; mixedSpace_no_nonzero_constant excludes nonzero constant pairs. The mixed scalar inclusion is proved compact and dense, and mixed_energy_zero_excluded supplies the actual ground-positivity premise. No interval eigenfunction regularity or simplicity is assumed or claimed."
+    },
+    "lem:interval-regularity": {
+      "files": [
+        "HotSpots/Foundations/IntervalClassical.lean",
+        "HotSpots/Foundations/IntervalFluxRegularity.lean",
+        "HotSpots/Foundations/IntervalGreen.lean",
+        "HotSpots/Foundations/IntervalWeakEquation.lean",
+        "HotSpots/Foundations/IntervalMixedEquation.lean",
+        "HotSpots/Foundations/IntervalMixedForm.lean",
+        "HotSpots/Foundations/IntervalODEUniqueness.lean",
+        "HotSpots/Foundations/IntervalFluxUniqueness.lean",
+        "HotSpots/Foundations/IntervalClassicalConverse.lean",
+        "HotSpots/Foundations/IntervalSimplicity.lean",
+        "HotSpots/Foundations/IntervalEigenspaceDimension.lean",
+        "HotSpots/Foundations/FormEigenspaces.lean"
+      ],
+      "evidence": "The actual scalar and weighted-flux weak pairs yield continuous representatives, then C1 flux and C2 value on the closed interval. classical_equation identifies the flux derivative with the derivative of w times the within derivative. Affine weak tests prove both Neumann endpoint conditions and the mixed right condition; the constructed trace enforces the mixed left value. The real/original full weak identities and the actual closed mixed variational identity are proved equivalent. Classical converse theorems use absolute-continuous integration by parts for every H1 test. Compact-interval linear ODE uniqueness proves proportionality of solutions with the same boundary type; a.e. compatibility and injective scalar inclusion transfer it to the actual form graphs. Both actual form eigenspaces have finrank at most one; their finite-dimensionality was already proved from compactness. No regularity, uniqueness, or spectral-realization witness is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:interval-regularity",
     "prop:interval-spectral-realization",
+    "prop:interval-uniform",
     "cor:interval-spectral-discharge"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

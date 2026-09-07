@@ -20,3 +20,4 @@ import HotSpots.Foundations.ConvexCompactInclusion
 import HotSpots.Foundations.CompactSubspaceSpectrum
 import HotSpots.Foundations.FormHeat
 import HotSpots.Foundations.IntervalWeight
+import HotSpots.Foundations.IntervalEigenspaceDimension

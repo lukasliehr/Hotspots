@@ -57,4 +57,27 @@ theorem formEigenspace_finiteDimensional (J : V →L[ℝ] H) (hc : IsCompactOper
     exact ContinuousLinearMap.finite_dimensional_eigenspace (hc.clm_comp (lift J))
       ((1 + μ)⁻¹) (inv_ne_zero hμ)
 
+theorem formEigenspace_finrank_le_one (J : V →L[ℝ] H) (hi : Function.Injective J) (μ : ℝ)
+    (hs : ∀ u v : V, IsEigenfunction J μ u → IsEigenfunction J μ v → ∃ r : ℝ, v = r • u) :
+    Module.finrank ℝ (formEigenspace J μ) ≤ 1 := by
+  classical
+  have heigen (u : formEigenspace J μ) (hu : u ≠ 0) : IsEigenfunction J μ u.val := by
+    refine ⟨?_, (mem_formEigenspace J μ u.val).mp u.property⟩
+    intro hz
+    apply hu
+    apply Subtype.ext
+    exact hi (hz.trans (map_zero J).symm)
+  by_cases hne : ∃ u : formEigenspace J μ, u ≠ 0
+  · obtain ⟨u, hu⟩ := hne
+    apply finrank_le_one u
+    intro v
+    by_cases hv : v = 0
+    · exact ⟨0, by rw [zero_smul, hv]⟩
+    · obtain ⟨r, hr⟩ := hs u.val v.val (heigen u hu) (heigen v hv)
+      exact ⟨r, Subtype.ext hr.symm⟩
+  · apply finrank_le_one (0 : formEigenspace J μ)
+    intro v
+    have hv : v = 0 := not_not.mp (fun hn => hne ⟨v, hn⟩)
+    exact ⟨0, by rw [zero_smul, hv]⟩
+
 end HotSpots.Variational

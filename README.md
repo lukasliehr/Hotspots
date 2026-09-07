@@ -5,8 +5,8 @@ under the original definitions and pinned Lean/Mathlib versions.
 The theorem is still unfinished. The unweighted and weighted Sobolev graphs,
 variational resolvents, smooth density, Poincaré estimates, compact inclusion,
 ordered Neumann spectra, and spectral heat flow have been implemented in the
-`HotSpots` support library. Current checked coverage is 21 of 204 selected
-proof units (10.3%).
+`HotSpots` support library. Current checked coverage is 22 of 204 selected
+proof units (10.8%).
 
 Read [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the current
 implemented scope, verification commands, and next dependency checkpoints.
