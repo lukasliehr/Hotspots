@@ -40,3 +40,4 @@ import HotSpots.Foundations.HeatL1
 import HotSpots.Foundations.HeatEnergyDerivative
 import HotSpots.Foundations.NashScalarDecay
 import HotSpots.Foundations.ConvexVoronoiCells
+import HotSpots.Foundations.ConvexNash

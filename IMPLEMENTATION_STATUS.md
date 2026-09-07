@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **41 of 204 selected proof units (20.1%)**.
+The current checked coverage is **43 of 204 selected proof units (21.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual weighted finite averages have an exact squared-norm decomposition.
+  Weighted cell Poincare gives the sharp density ratio, and the positive cell
+  mass gives the L1-to-L2 average bound. The constructed Voronoi averages
+  therefore satisfy both estimates with the written constants. Optimizing
+  the scale proves the explicit inhomogeneous Nash inequality on every actual
+  graph element, with its positive constant and both small- and large-scale
+  cases. It applies directly to the mixed subspaces as well.
 
 - Explicit uniform local volume bounds at every point of a convex domain’s
   closure, including the normalized weighted lower bound. Finite separated
@@ -279,7 +287,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2363** public and private
+The current support axiom audit passed for all **2407** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -318,9 +326,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Apply the constructed finite Voronoi cells to actual weighted cell
-   averaging and prove the Nash inequality. Then apply the checked heat
-   and scalar-decay estimates to obtain smoothing bounds.
+1. Combine the checked Nash inequality, heat L1 contraction, energy
+   derivative and scalar decay to prove the explicit L1-to-L2 heat estimate.
+   Use self-adjointness to obtain the essential L2-to-L-infinity bound.
 2. Develop the smooth multiplier and local logarithmic energy estimates needed
    for strict ground-state positivity and simplicity.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains

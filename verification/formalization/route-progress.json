@@ -415,12 +415,26 @@
         "HotSpots/Foundations/ConvexVoronoiCells.lean"
       ],
       "evidence": "A finite half-scale cover bounds the packing number, so Mathlib maximalSeparatedSet constructs finite centers with mutual distances strictly greater than epsilon and a closed epsilon-cover. These give the same required cell diameter bound. The actual strict nearest-center cells are open convex halfspace intersections and pairwise disjoint. The epsilon/2 ball intersection is contained in each cell. normalized_local_volume_lower and half_radius_mass_constant give the exact b*epsilon^d lower bound, and positivity implies nonemptiness. Each distance tie is identified with a proper affine subspace and has zero Euclidean volume. A finite minimum then proves a.e. coverage, both for restricted volume and for the actual normalized weight. exists_convex_voronoi_cells supplies the constructed finite witness with all required conclusions."
+    },
+    "prop:convex-averaging-nash": {
+      "files": [
+        "HotSpots/Foundations/FiniteAveragingNash.lean",
+        "HotSpots/Foundations/WeightRestriction.lean",
+        "HotSpots/Foundations/WeightedCellPoincare.lean",
+        "HotSpots/Foundations/ConvexAveragingNash.lean"
+      ],
+      "evidence": "FiniteMean.mean_minimizes proves the exact weighted mean minimizes squared error, including zero mass. mean_variance_decomposition and the actual finite averaging formulas give norm_sq_decomposition without loss of a factor. The actual bounded density restricts to every cell with the same upper and lower bounds; integral_norm_sq_upper/lower compare the genuine weighted gradient integrals. weighted_cell_poincare and weighted_subcell_poincare give the exact M/m times 2^d/2 times diameter squared constant. Summation over the constructed Voronoi cells proves averaging_error_bound with A=2^(d+1)*M/m and actual graph energy. The norm of a cell integral is bounded by its L1 integral; positive cell mass gives mean_l1_bound. Summing squares of nonnegative cell L1 integrals gives norm_averaging_l1_bound with inverse cell mass. The actual probability normalization preserves M/m. exists_averaging_nash selects the proved finite Voronoi witness and its constructed cell-average continuous linear map, then proves both operator estimates and the exact combined squared-norm bound for every element of the original weighted Sobolev graph. No uniform mass bound on cut grid cells is assumed."
+    },
+    "thm:convex-nash-explicit": {
+      "files": [
+        "HotSpots/Foundations/NashOptimization.lean",
+        "HotSpots/Foundations/ConvexNash.lean"
+      ],
+      "evidence": "optimize_averaging constructs epsilon=(2*B*Y/X)^(1/d), proves its exact d-th power, the balanced averaging term X/2, and the squared-scale identity. For epsilon at most s, the actual averaging estimate gives the energy bound; for epsilon greater than s, comparison of the squared scales gives the inhomogeneous norm term. Both cases give exactly (2*B)^(2/d)*max(2*A,s^(-2)). integral_norm_pos proves a nonzero L2 class has strictly positive L1 norm using the actual finite-measure integral and its a.e.-zero characterization. nash_squared applies the constructed averaging operator at every positive scale to the actual normalized weighted graph and handles its zero scalar class separately. Real-power identities yield nash_inequality with the original norm exponents 2+4/d and 4/d. nashConstant_pos proves the displayed explicit constant is positive. Every mixed form space is an actual subspace of this graph, so the same inequality applies to each of its elements without a new analytic premise."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:convex-averaging-nash",
-    "thm:convex-nash-explicit",
     "prop:heat-one-two-explicit",
     "prop:heat-two-infinity-explicit",
     "lem:smooth-multiplier-explicit"
