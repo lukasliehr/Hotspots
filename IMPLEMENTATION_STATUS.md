@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **47 of 204 selected proof units (23.0%)**.
+The current checked coverage is **48 of 204 selected proof units (23.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Explicit globally C1 reciprocal and logarithm extensions have bounded
+  derivatives and the required values on nonnegative inputs. Their weak chain
+  rules and the actual smooth multiplier construct the localized reciprocal
+  test. Testing the stated local weak eigenidentity proves the weighted
+  logarithmic energy estimate with factor four. Restriction to any region
+  where the cutoff is one gives the uniform unweighted bound `4*M/m`, with
+  actual logarithmic H1 membership and no dependence on epsilon in the bound.
 
 - Every actual Neumann or mixed cylinder eigenfunction satisfies the explicit
   essential bound `(exp(1)*C_N*(nu+1))^(d/4)` times its L2 norm. The proof
@@ -306,7 +314,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2483** public and private
+The current support axiom audit passed for all **2511** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -345,10 +353,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Use the checked smooth multiplier and bounded C1 chain rules to construct
-   the localized reciprocal test and prove its logarithmic energy estimate.
-2. Prove strict ground-state positivity almost everywhere and lowest-eigenvalue
-   simplicity from the local estimate and the constructed nonnegative ground.
+1. Combine the checked local logarithmic energy estimate with cell Poincare
+   to prove that each interior ball has either zero or strictly positive
+   values almost everywhere. Propagate this dichotomy by connectedness.
+2. Instantiate strict positivity for the actual nonnegative ground states and
+   prove lowest-eigenvalue simplicity.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

@@ -463,11 +463,19 @@
         "HotSpots/Foundations/CylinderTraceMultiplier.lean"
       ],
       "evidence": "HasH1Gradient.smooth_mul proves the exact distributional product rule on arbitrary domains from an ambient smooth multiplier with a.e. bounded value and gradient. Both proposed weak components are L2 by actual bounded-product estimates. The test eta*phi is smooth, compactly supported in the original test support, and the derivative product rule plus justified integral splitting gives every weak identity. smooth_mul_compact_support proves compact support and containment for the actual product representative. The equivalent weighted rule and smoothMultiply construct an actual weighted graph element, with both a.e. component formulas. traceValue_mul_ae identifies the continuous product on almost every actual interval section and evaluates the proved representative at either endpoint. weightedTrace_mul and weightedTrace_smoothMultiply give the endpoint multiplier formula for the constructed trace maps. weightedTrace_smoothMultiply_zero proves that an interior supported multiplier has zero endpoint traces without assuming continuity of the original weak function."
+    },
+    "lem:log-energy-explicit": {
+      "files": [
+        "HotSpots/Foundations/PositiveRegularization.lean",
+        "HotSpots/Foundations/PositiveWeakChain.lean",
+        "HotSpots/Foundations/LogEnergyInequality.lean",
+        "HotSpots/Foundations/LocalLogEnergy.lean"
+      ],
+      "evidence": "The reciprocal and logarithm extensions are constructed as primitives of the continuous clipped coefficient (max(s,0)+epsilon)^(-1) and its negative square. The fundamental theorem of calculus proves global C1 regularity, exact derivatives, uniform derivative bounds, and agreement with the required reciprocal and logarithm on nonnegative inputs. This is an explicit alternative construction of the same C1 extensions described in the written proof. log_nonneg and reciprocal_nonneg apply the established bounded C1 weak chain rule and a.e. congruence to the actual nonnegative weak pair. Two applications of the proved multiplier rule construct the compactly supported localized reciprocal test with its exact gradient. integrable_inner_of_memLp and integral_energy_bound justify all integral splitting and the Young inequality with coefficient four. localized_scaled_norm_bound tests the stated local weak eigenidentity with the constructed test, uses the nonnegative eigenvalue and input, and proves the weighted estimate. localized_log_energy_bound gives precisely the displayed quotient integrand. logarithm_local_bound restricts the actual logarithmic weak pair to any measurable subregion on which the cutoff equals one. Integral monotonicity and the actual weight upper and lower bounds give the uniform unweighted gradient estimate with constant 4*M/m. It applies in particular to every interior ball in the unit. The local weak eigenidentity remains the explicit hypothesis of this lemma, as in the blueprint; strict positivity is a subsequent obligation."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:log-energy-explicit",
     "prop:ground-positive-ae",
     "thm:lowest-simple-explicit"
   ],
