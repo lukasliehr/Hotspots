@@ -472,11 +472,20 @@
         "HotSpots/Foundations/LocalLogEnergy.lean"
       ],
       "evidence": "The reciprocal and logarithm extensions are constructed as primitives of the continuous clipped coefficient (max(s,0)+epsilon)^(-1) and its negative square. The fundamental theorem of calculus proves global C1 regularity, exact derivatives, uniform derivative bounds, and agreement with the required reciprocal and logarithm on nonnegative inputs. This is an explicit alternative construction of the same C1 extensions described in the written proof. log_nonneg and reciprocal_nonneg apply the established bounded C1 weak chain rule and a.e. congruence to the actual nonnegative weak pair. Two applications of the proved multiplier rule construct the compactly supported localized reciprocal test with its exact gradient. integrable_inner_of_memLp and integral_energy_bound justify all integral splitting and the Young inequality with coefficient four. localized_scaled_norm_bound tests the stated local weak eigenidentity with the constructed test, uses the nonnegative eigenvalue and input, and proves the weighted estimate. localized_log_energy_bound gives precisely the displayed quotient integrand. logarithm_local_bound restricts the actual logarithmic weak pair to any measurable subregion on which the cutoff equals one. Integral monotonicity and the actual weight upper and lower bounds give the uniform unweighted gradient estimate with constant 4*M/m. It applies in particular to every interior ball in the unit. The local weak eigenidentity remains the explicit hypothesis of this lemma, as in the blueprint; strict positivity is a subsequent obligation."
+    },
+    "prop:ground-positive-ae": {
+      "files": [
+        "HotSpots/Foundations/SeparatedVariance.lean",
+        "HotSpots/Foundations/LogVarianceDichotomy.lean",
+        "HotSpots/Foundations/LocalAEDichotomy.lean",
+        "HotSpots/Foundations/InteriorLogDichotomy.lean",
+        "HotSpots/Foundations/InteriorPositiveAE.lean"
+      ],
+      "evidence": "separated_sets_variance uses one cross rectangle in the exact double-integral variance identity. Null-measurable sets suffice, so the original arbitrary a.e. measurable representatives are retained. Positive zero-set mass and positive level-set mass would force arbitrarily large logarithmic variance: positive_level_pos extracts an explicit positive level by a countable union; log_exp_parameter chooses epsilon=delta*exp(-L), and exists_large_square gives a finite contradiction to any uniform variance bound. This proves zero_or_positive_of_log_variance. zero_or_positive_inner_ball constructs the actual smooth bump with inner radius r and outer radius 2r, applies the checked local log-energy estimate and cell Poincare, and obtains the dichotomy on the inner ball. LocalAE.region_isOpen and regions_disjoint use positivity of measure on nonempty open intersections. ae_of_subset_region explicitly extracts a countable subcover in the second-countable space and combines its a.e. assertions; no uncountable union of exceptional null sets is used. Connectedness gives the global alternative. zero_or_positive_ae supplies the hypotheses at every domain point using a closed ball inside the open domain. positive_ae_of_integral_sq_pos excludes the globally zero alternative using the original positive unweighted square integral; the weighted-integral and a.e.-nonzero versions are also proved. The conclusion is strict positivity a.e., with no pointwise continuity or boundary positivity assertion."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:ground-positive-ae",
     "thm:lowest-simple-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

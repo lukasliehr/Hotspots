@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **48 of 204 selected proof units (23.5%)**.
+The current checked coverage is **49 of 204 selected proof units (24.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- A nonnegative nonzero local weak eigenfunction is strictly positive almost
+  everywhere. A separated-set variance estimate and the explicit choice
+  `epsilon=delta*exp(-L)` exclude simultaneous positive masses of zero and
+  positive values in an interior ball. Actual bump cutoffs and Poincare supply
+  the uniform variance bound. Connectedness propagates the local alternatives,
+  and an explicit countable subcover controls the exceptional null sets.
 
 - Explicit globally C1 reciprocal and logarithm extensions have bounded
   derivatives and the required values on nonnegative inputs. Their weak chain
@@ -314,7 +321,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2511** public and private
+The current support axiom audit passed for all **2538** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -353,11 +360,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Combine the checked local logarithmic energy estimate with cell Poincare
-   to prove that each interior ball has either zero or strictly positive
-   values almost everywhere. Propagate this dichotomy by connectedness.
-2. Instantiate strict positivity for the actual nonnegative ground states and
-   prove lowest-eigenvalue simplicity.
+1. Prove that every compactly supported weak cylinder function has zero
+   endpoint traces, and hence belongs to the actual mixed trace kernel.
+2. Instantiate the checked strict positivity theorem for the actual nonnegative
+   ground states and prove lowest-eigenvalue simplicity using truncations.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

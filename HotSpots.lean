@@ -45,3 +45,4 @@ import HotSpots.Foundations.HeatTwoInfinity
 import HotSpots.Foundations.CylinderEigenBound
 import HotSpots.Foundations.CylinderTraceMultiplier
 import HotSpots.Foundations.LocalLogEnergy
+import HotSpots.Foundations.InteriorPositiveAE
