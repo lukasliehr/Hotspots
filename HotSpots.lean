@@ -30,3 +30,4 @@ import HotSpots.Foundations.IntervalNeumannGap
 import HotSpots.Foundations.IntervalUniform
 import HotSpots.Foundations.WeakGradientLevelSet
 import HotSpots.Foundations.WeightedTruncation
+import HotSpots.Foundations.NeumannStepBounds

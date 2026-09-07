@@ -198,6 +198,12 @@ The support library contains actual proofs of:
   norm, including equivalent weighted graphs. The discontinuity of the sign
   at zero is handled by the proved vanishing of the limiting gradient there.
   This completes the truncation proof unit.
+- For every positive step, Lax–Milgram constructs the actual variational
+  resolvent, with uniqueness, L2 contraction, self-adjointness and its exact
+  eigenvalue action. Negative-part testing proves positivity for the full
+  weighted Neumann resolvent. Linearity gives order preservation; constants
+  are fixed, so every constant interval is preserved and the essential
+  supremum contracts. The mixed-cylinder version remains to be constructed.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -212,7 +218,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1917** public and private
+The current support axiom audit passed for all **1975** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -251,9 +257,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct resolvents for every positive time step and use the proved
-   truncation tests to establish order preservation and essential supremum
-   contraction. Then pass those order bounds to the spectral heat semigroup.
+1. Pass the proved positive-step Neumann resolvent order and essential
+   supremum bounds to the spectral heat semigroup by its Euler approximation.
 2. Construct the cylinder trace and mixed domain, then continue the core,
    wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.

@@ -312,7 +312,18 @@
       "evidence": "dominated_limit proves L2 membership and squared-error convergence of a.e. limits under an L2 bound. The smooth scalar regularization delta*arctan((s-c)/delta) is uniformly small; its derivative is delta^2/((s-c)^2+delta^2), lies in [0,1], and converges to the indicator of the level c. HasH1Gradient.zero_on_level applies the proved chain rule and dominated convergence to both actual components. Their limit is a gradient of zero, so weak-gradient uniqueness proves that G vanishes a.e. on {f=c}. The weighted version uses the exact measure equivalence. No differentiability of an arbitrary weak representative or measurability of its literal level set is assumed. Smooth square-root regularizations of absolute value have derivative x/sqrt(x^2+delta^2), bounded by one and converging to the real sign x/abs(x), with sign zero at zero. Dominated limits in both actual components prove HasH1Gradient.abs and its weighted counterpart. The level-set theorem gives equality of gradient norms a.e. Positive parts are half the sum of absolute value and the original function; the same level-set vanishing gives their exact positive-indicator gradient. Negative and shifted positive parts follow by negation and subtracting a constant, with all weak tests preserved. For graph-norm continuity, bounded_multiplier_product_tendsto only requires convergence of the multiplier times the limiting vector. The sign product converges away from zero by continuity and at zero because the limiting gradient vanishes. Every index subsequence admits an a.e. convergent further subsequence from scalar L2 convergence. The resulting gradient and scalar L2 estimates imply full graph-norm convergence. Actual absolute/positivePart/negativePart maps are constructed on both ordinary and weighted graphs with their scalar and gradient formulas; positivePart_tendsto and negativePart_tendsto hold for arbitrary filters. Weighted continuity uses the canonical continuous graph equivalence, with representative compatibility proved."
     }
   },
-  "partial": {},
+  "partial": {
+    "prop:resolvent-order-explicit": {
+      "files": [
+        "HotSpots/Foundations/StepResolvent.lean",
+        "HotSpots/Foundations/TruncationTests.lean",
+        "HotSpots/Foundations/NeumannStepOrder.lean",
+        "HotSpots/Foundations/NeumannStepBounds.lean"
+      ],
+      "evidence": "For every positive step, the explicit coercive bilinear form on the actual complete graph supplies its Lax-Milgram solution map, unique variational equation, L2 contraction, self-adjointness and exact eigenvalue action. The constructed weighted graph negative part is an admissible Neumann test; its scalar and energy identities force positivity. Linearity proves order preservation. The actual constant graph eigenvector proves constant preservation. Constant barriers prove all a.e. interval and norm bounds, including essential-L-infinity contraction and membership for every bounded L2 input.",
+      "remaining": "Construct the cylinder mixed trace domain and prove its stability under the required truncations; instantiate the same resolvent and order estimates for that actual mixed domain. The full selected proof unit is not yet counted."
+    }
+  },
   "next_dependencies": [
     "prop:resolvent-order-explicit",
     "cor:heat-order-explicit",
