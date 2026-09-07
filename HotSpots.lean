@@ -21,3 +21,4 @@ import HotSpots.Foundations.CompactSubspaceSpectrum
 import HotSpots.Foundations.FormHeat
 import HotSpots.Foundations.IntervalWeight
 import HotSpots.Foundations.IntervalEigenspaceDimension
+import HotSpots.Foundations.IntervalSpectralSimplicity

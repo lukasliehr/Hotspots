@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **22 of 204 selected proof units (10.8%)**.
+The current checked coverage is **23 of 204 selected proof units (11.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -130,6 +130,20 @@ The support library contains actual proofs of:
   injectivity transfer it to the actual graph eigenspaces, whose dimensions
   are at most one.
 
+- Actual full and mixed interval compact spectra, with the mixed min–max,
+  exact energy series, form-domain characterization, and constructed L² heat
+  operators. Every spectral eigenspace for a positive C¹ weight has dimension
+  exactly one. The mixed ground eigenvalue is positive; the Neumann zero mode
+  and next positive eigenvalue are identified.
+- Taking the absolute value of a classical interval representative produces
+  an actual zero-trace graph element with unchanged norm and energy. The
+  Rayleigh minimum implies the full weak eigenfunction identity by a proved
+  quadratic-form argument. ODE uniqueness from any initial point and the
+  integrated flux equation then prove strict ground-state positivity and
+  strict derivative positivity. The normalized mixed ground representative
+  is constructed with value one at the right endpoint and retains the C²,
+  boundary, differential-equation and all-H¹ weak-test conclusions.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -143,7 +157,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1250** public and private
+The current support axiom audit passed for all **1394** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -182,11 +196,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish positivity and monotonicity of the mixed ground eigenfunction,
-   then instantiate the interval spectral and heat interfaces. Regularity,
-   simplicity, endpoint traces, and the closed mixed form space are proved.
-   Defer the core/wings and barrel limits until the remaining interval
-   spectral assertions compile.
+1. Prove variational weight comparison, the explicit interval baseline, and
+   the uniform perturbation and smoothing estimates. The actual interval
+   spectra, simple eigenspaces and positive normalized mixed ground state
+   are now constructed. Defer the core/wings and barrel limits until these
+   quantitative interval estimates compile.
 2. Prove pointwise heat positivity and domain/boundary regularity separately;
    neither follows from the current spectral identities alone.
 

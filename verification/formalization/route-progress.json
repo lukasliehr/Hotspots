@@ -198,11 +198,28 @@
         "HotSpots/Foundations/FormEigenspaces.lean"
       ],
       "evidence": "The actual scalar and weighted-flux weak pairs yield continuous representatives, then C1 flux and C2 value on the closed interval. classical_equation identifies the flux derivative with the derivative of w times the within derivative. Affine weak tests prove both Neumann endpoint conditions and the mixed right condition; the constructed trace enforces the mixed left value. The real/original full weak identities and the actual closed mixed variational identity are proved equivalent. Classical converse theorems use absolute-continuous integration by parts for every H1 test. Compact-interval linear ODE uniqueness proves proportionality of solutions with the same boundary type; a.e. compatibility and injective scalar inclusion transfer it to the actual form graphs. Both actual form eigenspaces have finrank at most one; their finite-dimensionality was already proved from compactness. No regularity, uniqueness, or spectral-realization witness is assumed."
+    },
+    "prop:interval-spectral-realization": {
+      "files": [
+        "HotSpots/Foundations/IntervalSpectrum.lean",
+        "HotSpots/Foundations/IntervalSpectralRealization.lean",
+        "HotSpots/Foundations/IntervalSpectralSimplicity.lean",
+        "HotSpots/Foundations/FormGroundState.lean",
+        "HotSpots/Foundations/FormSimpleEigenspace.lean",
+        "HotSpots/Foundations/IntervalAbsoluteValue.lean",
+        "HotSpots/Foundations/IntervalODETwoSided.lean",
+        "HotSpots/Foundations/IntervalPositiveSolution.lean",
+        "HotSpots/Foundations/IntervalRealPair.lean",
+        "HotSpots/Foundations/IntervalAbsoluteForm.lean",
+        "HotSpots/Foundations/IntervalMixedGround.lean",
+        "HotSpots/Foundations/IntervalNormalization.lean"
+      ],
+      "evidence": "mixedSpectrum and neumannSpectrum construct the actual compact ordered bases from the proved inclusions and infinite-dimensional L2 spaces. Concrete mixed minmax, energy-series and form-domain iff theorems identify the form, and mixedHeat/neumannHeat instantiate the proved spectral heat construction. Both actual spectral eigenspaces have dimension exactly one. The mixed ground eigenvalue is strictly positive; the Neumann zero and first-positive values are identified. Absolute values of C1 interval functions are proved absolutely continuous with unchanged squared derivative a.e.; exists_absolute_mixed_pair builds their actual zero-trace graph element with the same norm and energy. The nonnegative-quadratic discriminant argument proves the Rayleigh-minimizer eigenfunction identity. ODE uniqueness from arbitrary interior or endpoint initial data, followed by the integrated flux identity, proves strict positivity and positive derivative. exists_positive_mixed_ground constructs this witness for the actual ground eigenvalue. normalizedMixedGround constructs a C2 real representative normalized to one at A, with both boundary conditions, the differential equation, strict positivity on (0,A], strict derivative positivity on [0,A), and the all-H1 mixed weak identity. All witness premises are discharged; no spectral or principal-eigenfunction result is postulated."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:interval-spectral-realization",
+    "lem:weight-minmax",
     "prop:interval-uniform",
     "cor:interval-spectral-discharge"
   ],
