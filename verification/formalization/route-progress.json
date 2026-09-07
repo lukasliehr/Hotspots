@@ -107,11 +107,19 @@
         "HotSpots/Foundations/SobolevConvergence.lean"
       ],
       "evidence": "Sobolev.exists_smooth_graph_approximation and exists_smooth_approximation construct ambient smooth compact functions approximating any weak pair on a nonempty bounded open convex set. The proof combines actual contraction sequences with buffered mollification and closure. WeightedSobolev.exists_smooth_graph_approximation transports this same approximation through the proved graph equivalence and identifies the exact weighted representatives. Supports are not required to lie in the domain."
+    },
+    "lem:convex-cell-poincare": {
+      "files": [
+        "HotSpots/Foundations/SegmentEnergy.lean",
+        "HotSpots/Foundations/ConvexSegmentAveraging.lean",
+        "HotSpots/Foundations/FiniteMean.lean",
+        "HotSpots/Foundations/ConvexCellPoincare.lean"
+      ],
+      "evidence": "cell_poincare proves the inequality for every original weak pair on a nonempty bounded open convex cell. The constant is written 2^d/2 times L^2, equal to 2^(d-1) times L^2. The proof checks the segment energy estimate, bounded inverse Jacobians by switching endpoints, product and triple integrability and Fubini, the exact finite-measure variance identity, and passage through smooth approximation via continuous L2 centering. cell_volume_pos and finite measure establish positive finite volume; L1 membership follows from the given L2 data."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:convex-cell-poincare",
     "thm:convex-compact-inclusion"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

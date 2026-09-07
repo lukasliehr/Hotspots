@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **14 of 204 selected proof units (6.9%)**.
+The current checked coverage is **15 of 204 selected proof units (7.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -77,6 +77,11 @@ The support library contains actual proofs of:
   bounded open convex domain, in the actual graph norm and in both component
   L² norms. The same approximation converges in every bounded positive weighted
   graph. The smooth supports need not be contained in the domain.
+- The cell Poincaré estimate for every original weak pair on a bounded open
+  convex cell, with explicit constant `2^d / 2 * L^2`. The proof includes
+  line-segment calculus, both nonsingular changes of variables, Fubini, the
+  exact variance identity, and passage from smooth functions through the
+  continuous L² centering operator.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -89,7 +94,7 @@ preservation of pointwise nonnegativity by heat or resolvents.
 
 ## Remote verification
 
-The current support axiom audit passed for all **600** public and private
+The current support axiom audit passed for all **652** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -128,9 +133,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish the cell Poincaré estimate and compact inclusion. The geometric
-   buffer, affine pullback, and smooth density prerequisites are proved. Only
-   then apply compact spectral theory to actual convex domains.
+1. Establish compact inclusion by constructing finite cell averages with
+   the stated mesh error bound. The Poincaré estimate and its approximation
+   prerequisites are proved. Only then apply compact spectral theory to
+   actual convex domains.
 2. Develop the ordered spectral basis, energy identities and min–max theorem,
    then interval traces and mixed forms, following the selected route. Defer
    heat regularity, weighted core/wings, and barrel limits until these

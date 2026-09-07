@@ -15,3 +15,4 @@ import HotSpots.Foundations.ZeroGradient
 import HotSpots.Foundations.WeightedEigenfunctionIdentities
 import HotSpots.Foundations.DomainMollification
 import HotSpots.Foundations.ConvexSmoothDensity
+import HotSpots.Foundations.ConvexCellPoincare
