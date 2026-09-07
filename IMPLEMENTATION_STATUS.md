@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **8 of 204 selected proof units (3.9%)**.
+The current checked coverage is **10 of 204 selected proof units (4.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -37,8 +37,18 @@ The support library contains actual proofs of:
   eigenfunctions, first positive eigenfunctions, and a.e. simple first
   eigenfunctions. These retain all original H¹ tests and ambient representatives.
 - Nonnegativity of weak eigenvalues, zero mean at a nonzero eigenvalue on
-  finite-volume sets, and orthogonality at distinct eigenvalues, currently
-  unweighted. Weighted form eigenvalue nonnegativity is also proved.
+  finite-volume sets, and orthogonality at distinct eigenvalues, including
+  bounded positive weights. A nonzero-eigenvalue representative takes both
+  positive and negative values in the domain; this does not require continuity.
+- Zero weak gradient implies an a.e. constant on every preconnected open set.
+  For the weighted graph at finite volume, zero energy is equivalent to a
+  constant scalar representative. The weighted zero eigenspace is characterized
+  exactly, with the eigenfunction predicate excluding the zero function.
+- Local scalar mollifications are smooth, and their directional derivatives
+  equal the mollified weak gradients when their translated supports lie inside
+  the domain. A normalized shrinking bump family converges a.e. The local
+  constancy theorem uses these results; L² convergence remains a separate
+  obligation.
 - The sharper component bound for test functionals, linearity in the direction,
   and equivalence of all-direction tests with tests in any basis.
 - Bounded positive changes of measure, identical null sets and Lp membership,
@@ -69,7 +79,7 @@ preservation of pointwise nonnegativity by heat or resolvents.
 
 ## Remote verification
 
-The current support axiom audit passed for all **418** public and private
+The current support axiom audit passed for all **449** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -108,8 +118,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove local mollification and zero-gradient constancy on connected open
-   domains, then finish the weighted eigenfunction identities and sign claims.
+1. Finish the local L² mollification unit: uniform translation continuity,
+   L² convergence of the indicated general mollifiers and vector components,
+   and compact support after zero-extending from a bounded domain. The existing
+   a.e. convergence result does not discharge these L² obligations.
 2. Establish affine L² continuity, weak affine pullback, convex smooth density,
    the cell Poincaré estimate, and compact inclusion. The uniform geometric
    buffer is already proved. Only then apply compact spectral theory to

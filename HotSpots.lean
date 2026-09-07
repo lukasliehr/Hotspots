@@ -10,3 +10,6 @@ import HotSpots.Foundations.TestFunctionals
 import HotSpots.Foundations.MixedResolvent
 import HotSpots.Foundations.WeightedEigenfunctionBridge
 import HotSpots.Foundations.ConvexInnerBuffer
+import HotSpots.Foundations.LocalMollification
+import HotSpots.Foundations.ZeroGradient
+import HotSpots.Foundations.WeightedEigenfunctionIdentities

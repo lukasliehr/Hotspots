@@ -1,6 +1,6 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [8723/8727] Built HotSpots.Foundations.WeightedEigenfunctionBridge (5.7s)
-✔ [8724/8727] Built HotSpots (2.0s)
-⚠ [8726/8727] Built Showcase (3.4s)
+✔ [8726/8730] Built HotSpots.Foundations.WeightedEigenfunctionIdentities (3.2s)
+✔ [8727/8730] Built HotSpots (2.6s)
+⚠ [8729/8730] Built Showcase (2.9s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (8727 jobs).
+Build completed successfully (8730 jobs).

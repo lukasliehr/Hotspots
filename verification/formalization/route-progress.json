@@ -3,46 +3,95 @@
   "route": "blueprint/proofs/ready-route.json",
   "completed": {
     "lem:weak-test-functionals": {
-      "files": ["HotSpots/Foundations/DomainSobolev.lean", "HotSpots/Foundations/TestFunctionals.lean"],
+      "files": [
+        "HotSpots/Foundations/DomainSobolev.lean",
+        "HotSpots/Foundations/TestFunctionals.lean"
+      ],
       "evidence": "Test.functional, functional_apply, functional_component_bound, functional_basis_iff. The basis reduction is proved for every basis, hence for an orthonormal basis."
     },
     "lem:weak-gradient-unique": {
-      "files": ["HotSpots/Foundations/WeakGradient.lean"],
+      "files": [
+        "HotSpots/Foundations/WeakGradient.lean"
+      ],
       "evidence": "HasH1Gradient.congr and HasH1Gradient.unique, for arbitrary open sets."
     },
     "prop:weak-gradient-hilbert": {
-      "files": ["HotSpots/Foundations/DomainSobolev.lean"],
+      "files": [
+        "HotSpots/Foundations/DomainSobolev.lean"
+      ],
       "evidence": "graph as the closed intersection of compact-test kernels, mem_graph_iff, graph_completeSpace, graph_inner, coordinate norm bounds, and scalarMap_injective."
     },
     "lem:weak-gradient-weighted": {
-      "files": ["HotSpots/Foundations/WeightedMeasure.lean", "HotSpots/Foundations/WeightNormalization.lean", "HotSpots/Foundations/WeightedSobolev.lean", "HotSpots/Foundations/WeightedEigenfunction.lean"],
+      "files": [
+        "HotSpots/Foundations/WeightedMeasure.lean",
+        "HotSpots/Foundations/WeightNormalization.lean",
+        "HotSpots/Foundations/WeightedSobolev.lean",
+        "HotSpots/Foundations/WeightedEigenfunction.lean"
+      ],
       "evidence": "Equivalent measures and Lp classes, actual weighted graph and completeness, two-sided squared-norm comparison, unchanged distributional gradient, coordinate contractions and injectivity, continuous symmetric nonnegative energy, and normalization invariance of weak eigenvalues."
     },
     "lem:smooth-weak-gradient": {
-      "files": ["HotSpots/Foundations/SmoothGradient.lean", "HotSpots/Foundations/WeightedSobolev.lean"],
+      "files": [
+        "HotSpots/Foundations/SmoothGradient.lean",
+        "HotSpots/Foundations/WeightedSobolev.lean"
+      ],
       "evidence": "C1 functions with L2 data, smooth compact tests, and constants at finite volume, including equivalent weighted norms."
     },
     "prop:neumann-resolvent": {
-      "files": ["HotSpots/Foundations/VariationalResolvent.lean", "HotSpots/Foundations/NeumannResolvent.lean", "HotSpots/Foundations/WeightedResolvent.lean", "HotSpots/Foundations/MixedResolvent.lean", "HotSpots/Foundations/WeightedEigenfunctionBridge.lean"],
+      "files": [
+        "HotSpots/Foundations/VariationalResolvent.lean",
+        "HotSpots/Foundations/NeumannResolvent.lean",
+        "HotSpots/Foundations/WeightedResolvent.lean",
+        "HotSpots/Foundations/MixedResolvent.lean",
+        "HotSpots/Foundations/WeightedEigenfunctionBridge.lean"
+      ],
       "evidence": "The actual adjoint lift and JJ* are constructed. Variational.exists_subspace_resolvent proves the general closed-subspace result; WeightedSobolev.eq_zero_of_test_inner and scalarMap_norm_le_one prove its hypotheses for weighted domains. subspace_variational_energy identifies the form. Both eigenvector directions, eigenvalue bounds, density, injectivity, positivity, and conditional compactness are proved.",
       "limits": "The proposition itself assumes closedness for mixed subspaces and makes compactness conditional on compact inclusion. Neither domain-specific mixed traces nor compact inclusion is counted as completed here."
     },
     "prop:weak-eigen-bridge": {
-      "files": ["HotSpots/Foundations/EigenfunctionBridge.lean"],
+      "files": [
+        "HotSpots/Foundations/EigenfunctionBridge.lean"
+      ],
       "evidence": "Exact iff statements for the original eigenfunction, first positive eigenfunction, and a.e. simple first eigenfunction predicates, retaining every original H1 test."
     },
     "lem:convex-inner-buffer": {
-      "files": ["HotSpots/Foundations/ConvexInnerBuffer.lean"],
+      "files": [
+        "HotSpots/Foundations/ConvexInnerBuffer.lean"
+      ],
       "evidence": "Homothety preimages are bounded, open and convex; the contraction preserves the domain; bufferRadius_pos and closure_add_closedBall_subset establish the stated uniform closed buffer with radius (1-t)r/(2t)."
+    },
+    "lem:zero-gradient-constant": {
+      "files": [
+        "HotSpots/Foundations/LocalMollification.lean",
+        "HotSpots/Foundations/ZeroGradient.lean"
+      ],
+      "evidence": "HasH1Gradient.eq_const_of_zero on every preconnected open set; WeightedSobolev.energy_eq_zero_iff_constant for the actual weighted graph at finite volume. The proof uses the checked interior derivative transfer and Mathlib a.e. normalized-mollifier convergence. The limit selection is locally constant everywhere on the domain, so connectedness produces a single constant without an additional exceptional-set gluing argument."
+    },
+    "lem:weak-eigen-identities": {
+      "files": [
+        "HotSpots/Foundations/EigenfunctionIdentities.lean",
+        "HotSpots/Foundations/WeightedEigenfunctionIdentities.lean",
+        "HotSpots/Foundations/ZeroGradient.lean"
+      ],
+      "evidence": "Weighted nonnegativity, zero mean at a nonzero eigenvalue, orthogonality at distinct eigenvalues, zero_iff_constant on connected open domains, and exists_pos_neg. The sign theorem is stronger than the required continuous-representative statement; it holds for every representative. The zero-energy iff also admits the zero constant, as required for the full zero eigenspace."
     }
   },
   "partial": {
-    "lem:weak-eigen-identities": {
-      "files": ["HotSpots/Foundations/EigenfunctionIdentities.lean", "HotSpots/Foundations/WeightedEigenfunctionBridge.lean"],
-      "covered": "Unweighted nonnegativity, zero mean, and orthogonality; weighted form eigenvalue nonnegativity.",
-      "remaining": "Weighted mean and orthogonality, zero eigenspace equals constants on connected domains, and both signs of positive-eigenvalue representatives."
+    "lem:local-l2-mollification": {
+      "files": [
+        "HotSpots/Foundations/LocalMollification.lean"
+      ],
+      "covered": "Scalar zero-extension integrability, smoothness of mollifications, exact interior directional-gradient transfer, support control, and a.e. convergence of a fixed normalized shrinking bump family.",
+      "remaining": "Uniform translation continuity in L2, L2 convergence for the general indicated mollifiers and vector-valued components, and the compact-support conclusion for a bounded zero extension. A.e. convergence is not being counted as L2 convergence."
     }
   },
-  "next_dependencies": ["lem:zero-gradient-constant", "lem:local-l2-mollification", "lem:affine-l2-continuity", "lem:weak-affine-pullback", "thm:convex-smooth-density", "lem:convex-cell-poincare", "thm:convex-compact-inclusion"],
+  "next_dependencies": [
+    "lem:local-l2-mollification",
+    "lem:affine-l2-continuity",
+    "lem:weak-affine-pullback",
+    "thm:convex-smooth-density",
+    "lem:convex-cell-poincare",
+    "thm:convex-compact-inclusion"
+  ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
