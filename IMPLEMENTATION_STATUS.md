@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **18 of 204 selected proof units (8.8%)**.
+The current checked coverage is **19 of 204 selected proof units (9.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -102,6 +102,12 @@ The support library contains actual proofs of:
   with concrete compactness and zero-exclusion lemmas for weighted graphs.
   Later mixed-boundary trace constructions must still supply their actual
   closed subspaces and prove containment of compact tests.
+- The actual spectral heat operators, defined by bounded Hilbert-basis
+  multipliers: their convergent series, contraction, self-adjointness,
+  semigroup law, strong continuity, and action on every form eigenvector.
+  For positive time the form-domain characterization supplies a unique lift,
+  whose energy is bounded by the sharp constant `1/(2*exp(1)*t)` times the
+  initial scalar squared norm.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -109,13 +115,14 @@ names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 
 Most of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
-convex domains, and the ordered spectrum is constructed. The spectral heat
-semigroup, pointwise heat positivity, and boundary regularity remain unproved.
-Quadratic-form positivity alone does not establish pointwise positivity.
+convex domains, and the ordered spectrum and spectral heat semigroup are
+constructed. Pointwise heat positivity and boundary regularity remain
+unproved. Quadratic-form positivity alone does not establish pointwise
+positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **946** public and private
+The current support axiom audit passed for all **1019** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -154,13 +161,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the spectral heat semigroup from the checked ordered basis,
-   including strong continuity, the form-domain smoothing estimate, and
-   its action on every eigenvector.
-2. Establish interval continuous representatives, traces, regularity and mixed
+1. Establish interval continuous representatives, traces, regularity and mixed
    forms, following the selected route. Defer the core/wings and barrel limits
    until these spectral prerequisites compile.
-3. Prove pointwise heat positivity and domain/boundary regularity separately;
+2. Prove pointwise heat positivity and domain/boundary regularity separately;
    neither follows from the current spectral identities alone.
 
 Compile and audit each completed dependency slice. A desired spectral or heat

@@ -153,13 +153,22 @@
         "HotSpots/Foundations/DomainInfiniteDimension.lean"
       ],
       "evidence": "convexSpectrum instantiates the construction for the actual weighted and unweighted graph on every bounded nonempty open convex domain in positive dimension, using the proved compact inclusion, density, and infinite dimension. Its ordered Hilbert basis has actual weak eigenfunction representatives, zero is simple, and the first positive eigenvalue is attained and least among all positive weak eigenvalues. In the unweighted case convexSpectrum_first_neumann proves the exact original IsFirstNeumannEigenfunction predicate. Both concrete minmax formulas are checked, and the generic norm/energy series and converse apply to these constructed spectra. No boundary continuity or simplicity of the first positive eigenvalue is claimed."
+    },
+    "lem:spectral-heat-explicit": {
+      "files": [
+        "HotSpots/Foundations/BoundedDiagonal.lean",
+        "HotSpots/Foundations/SpectralHeatSemigroup.lean",
+        "HotSpots/Foundations/HeatEnergyBounds.lean",
+        "HotSpots/Foundations/FormHeat.lean"
+      ],
+      "evidence": "Bounded real coefficient multipliers are constructed as continuous linear operators on lp and transported through the checked Hilbert basis. heatOperator_hasSum gives the stated actual series; the operators are contractions and self-adjoint, compose by time addition, and equal the identity at zero. heat_continuous proves strong continuity at every nonnegative time by Parseval and dominated convergence of the squared coefficient differences. The sharp multiplier estimate uses x*exp(-x)<=exp(-1). heat_mem_range and heatLift construct the unique actual form lift for positive time, and heatLift_energy_le proves the constant 1/(2*exp(1)*t). heatOperator_eigenvector proves the exponential action on every actual form eigenvector, including multiple eigenspaces. Nonnegative time is represented by NNReal. Pointwise positivity, heat kernels, and boundary regularity are not asserted."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:spectral-heat-explicit",
     "lem:interval-ac",
-    "lem:interval-regularity"
+    "lem:interval-regularity",
+    "lem:interval-compactness-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

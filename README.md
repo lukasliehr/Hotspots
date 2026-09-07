@@ -4,9 +4,9 @@ The goal is to prove both conclusions of `HotSpots.main` in `Showcase.lean`,
 under the original definitions and pinned Lean/Mathlib versions.
 The theorem is still unfinished. The unweighted and weighted Sobolev graphs,
 variational resolvents, smooth density, Poincaré estimates, compact inclusion,
-and ordered Neumann spectra on convex domains have been implemented in the
-`HotSpots` support library. Current checked coverage is 18 of 204 selected
-proof units (8.8%).
+ordered Neumann spectra, and spectral heat flow have been implemented in the
+`HotSpots` support library. Current checked coverage is 19 of 204 selected
+proof units (9.3%).
 
 Read [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the current
 implemented scope, verification commands, and next dependency checkpoints.
