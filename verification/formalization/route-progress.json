@@ -310,6 +310,20 @@
         "HotSpots/Foundations/WeightedTruncation.lean"
       ],
       "evidence": "dominated_limit proves L2 membership and squared-error convergence of a.e. limits under an L2 bound. The smooth scalar regularization delta*arctan((s-c)/delta) is uniformly small; its derivative is delta^2/((s-c)^2+delta^2), lies in [0,1], and converges to the indicator of the level c. HasH1Gradient.zero_on_level applies the proved chain rule and dominated convergence to both actual components. Their limit is a gradient of zero, so weak-gradient uniqueness proves that G vanishes a.e. on {f=c}. The weighted version uses the exact measure equivalence. No differentiability of an arbitrary weak representative or measurability of its literal level set is assumed. Smooth square-root regularizations of absolute value have derivative x/sqrt(x^2+delta^2), bounded by one and converging to the real sign x/abs(x), with sign zero at zero. Dominated limits in both actual components prove HasH1Gradient.abs and its weighted counterpart. The level-set theorem gives equality of gradient norms a.e. Positive parts are half the sum of absolute value and the original function; the same level-set vanishing gives their exact positive-indicator gradient. Negative and shifted positive parts follow by negation and subtracting a constant, with all weak tests preserved. For graph-norm continuity, bounded_multiplier_product_tendsto only requires convergence of the multiplier times the limiting vector. The sign product converges away from zero by continuity and at zero because the limiting gradient vanishes. Every index subsequence admits an a.e. convergent further subsequence from scalar L2 convergence. The resulting gradient and scalar L2 estimates imply full graph-norm convergence. Actual absolute/positivePart/negativePart maps are constructed on both ordinary and weighted graphs with their scalar and gradient formulas; positivePart_tendsto and negativePart_tendsto hold for arbitrary filters. Weighted continuity uses the canonical continuous graph equivalence, with representative compatibility proved."
+    },
+    "lem:cylinder-slices-explicit": {
+      "files": [
+        "HotSpots/Foundations/NonnegativeL1Limit.lean",
+        "HotSpots/Foundations/L2Sections.lean",
+        "HotSpots/Foundations/RealWeakDerivativeLimit.lean",
+        "HotSpots/Foundations/CylinderCoordinates.lean",
+        "HotSpots/Foundations/CylinderGeometry.lean",
+        "HotSpots/Foundations/CylinderAxialDerivative.lean",
+        "HotSpots/Foundations/CylinderSlices.lean",
+        "HotSpots/Foundations/SobolevNormFormula.lean",
+        "HotSpots/Foundations/CylinderSliceGraph.lean"
+      ],
+      "evidence": "The original Euclidean space is split into an axial real coordinate and transverse Euclidean coordinates by a constructed continuous linear equivalence. Its exact sum-of-squared-norms identity and product-volume preservation, including restricted product measures, are proved. The cylinder is bounded, open, nonempty and convex under the stated hypotheses. Nonnegative L1 integral errors tending to zero have an a.e. convergent subsequence. Fubini supplies actual L2 section membership and section-error integrability; two subsequence extractions give a common subsequence for both components. The real weak-derivative graph is closed by the exact original Euclidean weak-gradient graph. Smooth cylinder sections have their classical derivative equal to the axial component of the original gradient. weak_pair_sections instantiates the proved convex smooth approximation, transports both L2 components through the actual product measure and controls the axial error by the full gradient error. Therefore almost every actual fiber has a genuine weak pair, without an uncountable intersection over tests. sliceGraph constructs its actual interval graph element, with zero only on inadmissible exceptional fibers. Its unique AC representative equals the original scalar a.e. and has the original axial derivative a.e.; uniqueness holds on the whole closed interval. sliceGraph_norm_sq_integrable and integral_sliceGraph_norm_sq prove the precise integrated section graph norm identity. integral_sliceGraph_norm_sq_le bounds it by the original cylinder graph norm. Endpoint trace measurability and bounded linear maps are not assumed and remain the next proof unit."
     }
   },
   "partial": {
@@ -337,7 +351,6 @@
     }
   },
   "next_dependencies": [
-    "lem:cylinder-slices-explicit",
     "prop:cylinder-endpoint-trace",
     "cor:cylinder-mixed-realization",
     "prop:resolvent-order-explicit",

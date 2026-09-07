@@ -32,3 +32,4 @@ import HotSpots.Foundations.WeakGradientLevelSet
 import HotSpots.Foundations.WeightedTruncation
 import HotSpots.Foundations.NeumannStepBounds
 import HotSpots.Foundations.NeumannHeatMass
+import HotSpots.Foundations.CylinderSliceGraph
