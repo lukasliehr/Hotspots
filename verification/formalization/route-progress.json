@@ -339,18 +339,27 @@
         "HotSpots/Foundations/CylinderWeightedTrace.lean"
       ],
       "evidence": "The actual AC section endpoints equal explicit integral formulas, proving a.e. strong measurability by Fubini without any assumed measurable choice of representatives. The interval endpoint estimate gives the exact 2/A and 2A squared component bound after integration. traceL2 is independent of scalar representatives, additive and homogeneous; trace constructs the bounded linear map on the original cylinder graph. Continuous representatives on the closed cylinder agree at both endpoints, including all smooth representatives. Continuous scalar composition commutes with the trace whenever the actual weak pairs exist. The proved positive, negative and shifted positive weak-gradient rules instantiate this for the actual graph operations. trace_green proves the displayed fiber integration-by-parts identity for every absolutely continuous test, in particular every C1 test. weightedTrace composes with the canonical bounded weighted-to-base graph map. Its representative, composition, truncation and boundary formulas and explicit density-lower-bound norm estimate are proved. Compact interior tests have zero trace. No endpoint values or trace boundedness are assumed as premises."
-    }
-  },
-  "partial": {
+    },
+    "cor:cylinder-mixed-realization": {
+      "files": [
+        "HotSpots/Foundations/CylinderMixedSpace.lean",
+        "HotSpots/Foundations/CylinderMixedTruncation.lean",
+        "HotSpots/Foundations/CylinderMixedSpectrum.lean"
+      ],
+      "evidence": "mixedSpace is the actual kernel of the constructed weighted left endpoint trace. Its closedness and completeness are proved. Compact interior tests lie in the kernel. A constant scalar representative has constant trace; positive transverse volume forces the constant to vanish, and scalar injectivity then gives the zero graph element. The actual inclusion is injective, dense and compact, with norm at most one. mixedSpectrum instantiates the compact self-adjoint spectral construction using the proved infinite dimension of the actual cylinder L2 space. mixedVector_eigen and mixedVector_scalar give actual attained eigenvectors and the complete ordered Hilbert basis; mixedValue_monotone, mixedValue_tendsto_atTop and mixed_eigenvalue_index identify the full ordered eigenvalue list. Zero exclusion gives a strictly positive ground value. The exact minmax, energy series and form-domain characterization are instantiated. Continuous compositions fixing zero preserve the actual trace kernel whenever their genuine graph elements exist; the proved absolute, positive, negative and shifted positive (c >= 0) graph operations provide those elements. No simplicity or strict positivity is inferred from compactness."
+    },
     "prop:resolvent-order-explicit": {
       "files": [
         "HotSpots/Foundations/StepResolvent.lean",
         "HotSpots/Foundations/TruncationTests.lean",
         "HotSpots/Foundations/NeumannStepOrder.lean",
-        "HotSpots/Foundations/NeumannStepBounds.lean"
+        "HotSpots/Foundations/NeumannStepBounds.lean",
+        "HotSpots/Foundations/SubspaceStep.lean",
+        "HotSpots/Foundations/ShiftedTruncationTests.lean",
+        "HotSpots/Foundations/CylinderMixedStep.lean",
+        "HotSpots/Foundations/CylinderMixedStepBounds.lean"
       ],
-      "evidence": "For every positive step, the explicit coercive bilinear form on the actual complete graph supplies its Lax-Milgram solution map, unique variational equation, L2 contraction, self-adjointness and exact eigenvalue action. The constructed weighted graph negative part is an admissible Neumann test; its scalar and energy identities force positivity. Linearity proves order preservation. The actual constant graph eigenvector proves constant preservation. Constant barriers prove all a.e. interval and norm bounds, including essential-L-infinity contraction and membership for every bounded L2 input.",
-      "remaining": "Construct the cylinder mixed trace domain and prove its stability under the required truncations; instantiate the same resolvent and order estimates for that actual mixed domain. The full selected proof unit is not yet counted."
+      "evidence": "For every positive step, the explicit coercive bilinear form on the actual complete graph supplies its Lax-Milgram solution map, unique variational equation, L2 contraction, self-adjointness and exact eigenvalue action. The constructed weighted graph negative part is an admissible Neumann test; its scalar and energy identities force positivity. Linearity proves order preservation. The actual constant graph eigenvector proves constant preservation. Constant barriers prove all a.e. interval and norm bounds, including essential-L-infinity contraction and membership for every bounded L2 input. The actual mixed cylinder inclusion and its norm bound instantiate the same positive-step construction. subspace_step_variational and subspace_step_unique translate the general form identity to the original weighted gradient energy. mixedStep_basis gives the exact eigenbasis multiplier. The actual mixed negative part is an admissible test and forces nonnegativity. The shifted positive part for c >= 0 is also an actual mixed test: its energy equals its self-energy and its scalar pairing after subtracting the L2 constant equals its scalar norm squared. The tested equation forces this truncation to vanish whenever the input is at most c. Negation supplies nonpositive lower barriers. mixedStep_unit_interval and mixedStep_eLpNorm_top_le prove the full interval and essential-supremum conclusions. No nonzero constant is used as a mixed form test."
     },
     "cor:heat-order-explicit": {
       "files": [
@@ -359,16 +368,27 @@
         "HotSpots/Foundations/FormEulerLimit.lean",
         "HotSpots/Foundations/LpClosedOrder.lean",
         "HotSpots/Foundations/NeumannHeatOrder.lean",
-        "HotSpots/Foundations/NeumannHeatMass.lean"
+        "HotSpots/Foundations/NeumannHeatMass.lean",
+        "HotSpots/Foundations/CylinderMixedSpectrum.lean",
+        "HotSpots/Foundations/CylinderMixedHeatOrder.lean"
       ],
-      "evidence": "The actual positive-step variational resolvent has the exact basis coefficient and every iterate has the corresponding power. eulerFactor_tendsto proves convergence to the exponential multiplier with positive step count n+1. multiplier_tendsto uses Parseval and domination by four times the summable squared input coefficients to obtain strong convergence. eulerApprox_tendsto identifies the limit as the previously constructed spectral heat operator. Almost-everywhere closed constraints pass to Lp limits using convergence in measure and an a.e. convergent subsequence. neumannHeat is instantiated with the actual compact spectrum on the weighted bounded open convex domain. Its iterates preserve nonnegativity and bounded intervals; the strong limit gives positivity, order, [0,1], essential supremum contraction and L-infinity membership. The actual constant zero eigenvector is fixed, and self-adjointness proves the weighted integral identity for every L2 input.",
-      "remaining": "Prove truncation stability and resolvent order for the actual mixed cylinder trace domain, then use the same proved Euler limit to obtain the mixed heat conclusions. No heat kernel, diffusion identification or continuous boundary representative is asserted."
+      "evidence": "The actual positive-step variational resolvent has the exact basis coefficient and every iterate has the corresponding power. eulerFactor_tendsto proves convergence to the exponential multiplier with positive step count n+1. multiplier_tendsto uses Parseval and domination by four times the summable squared input coefficients to obtain strong convergence. eulerApprox_tendsto identifies the limit as the previously constructed spectral heat operator. Almost-everywhere closed constraints pass to Lp limits using convergence in measure and an a.e. convergent subsequence. neumannHeat is instantiated with the actual compact spectrum on the weighted bounded open convex domain. Its iterates preserve nonnegativity and bounded intervals; the strong limit gives positivity, order, [0,1], essential supremum contraction and L-infinity membership. The actual constant zero eigenvector is fixed, and self-adjointness proves the weighted integral identity for every L2 input. The actual cylinder mixedSpectrum and mixedInclusion now instantiate the general strong Euler limit. Every mixed resolvent iterate preserves nonnegativity, [0,1] and every symmetric bounded interval, so the closed-order limit lemmas prove mixed heat positivity, order, essential-supremum contraction and L-infinity membership. mixedHeat_one_bounds proves 0 <= S_t 1 <= 1 for the L2 constant input, including t = 0. The Neumann constant and integral preservation were proved separately. Both cases now satisfy all conclusions of the selected unit."
+    },
+    "lem:form-ground-nonnegative": {
+      "files": [
+        "HotSpots/Foundations/AbsoluteGraphEnergy.lean",
+        "HotSpots/Foundations/FormNonnegativeGround.lean"
+      ],
+      "evidence": "The actual weighted absolute-value graph map has nonnegative scalar representative and preserves its squared L2 norm. The proved vanishing of the original gradient on the zero level gives equality of gradient norms a.e., hence exact weighted energy preservation. For the actual Neumann and cylinder mixed compact spectra, a constructed lowest form vector attains the global Rayleigh bound. Its absolute value belongs to the same actual form space, and eigenfunction_of_equal_energy_norm proves the full weak eigenidentity by the quadratic-form variational argument. exists_nonnegative_ground and exists_nonnegative_mixed_ground supply nonzero a.e. nonnegative ground eigenfunctions for both cases. Strict positivity and simplicity are not asserted."
     }
   },
+  "partial": {},
   "next_dependencies": [
-    "cor:cylinder-mixed-realization",
-    "prop:resolvent-order-explicit",
-    "cor:heat-order-explicit"
+    "lem:heat-l1-explicit",
+    "lem:heat-energy-derivative",
+    "lem:smooth-multiplier-explicit",
+    "lem:log-energy-explicit",
+    "prop:ground-positive-ae"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

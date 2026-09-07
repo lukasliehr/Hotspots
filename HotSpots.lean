@@ -34,3 +34,5 @@ import HotSpots.Foundations.NeumannStepBounds
 import HotSpots.Foundations.NeumannHeatMass
 import HotSpots.Foundations.CylinderSliceGraph
 import HotSpots.Foundations.CylinderWeightedTrace
+import HotSpots.Foundations.CylinderMixedHeatOrder
+import HotSpots.Foundations.FormNonnegativeGround

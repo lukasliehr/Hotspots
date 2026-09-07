@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **32 of 204 selected proof units (15.7%)**.
+The current checked coverage is **36 of 204 selected proof units (17.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -66,7 +66,7 @@ The support library contains actual proofs of:
   directions of the eigenfunction correspondence. For a closed subspace
   containing all compact test pairs, scalar density is proved without assuming
   H¹ density. The general subspace resolvent construction applies to these
-  proved weighted data. The interval mixed trace space is constructed below; other mixed domains remain.
+  proved weighted data. The interval and cylinder mixed trace spaces are constructed below; other mixed domains remain.
 - The convex inner-buffer lemma: the homothety preimage is bounded, open and
   convex and contains the closure plus a uniform closed ball of the exact
   radius `(1-t)r/(2t)`.
@@ -100,8 +100,8 @@ The support library contains actual proofs of:
   original `IsFirstNeumannEigenfunction` predicate.
 - The generic compact spectrum construction for complete form subspaces,
   with concrete compactness and zero-exclusion lemmas for weighted graphs.
-  The actual interval mixed subspace and compact-test containment are supplied
-  below; other mixed geometries remain.
+  The actual interval and cylinder mixed subspaces and compact-test containment
+  are supplied below; other mixed geometries remain.
 - The actual spectral heat operators, defined by bounded Hilbert-basis
   multipliers: their convergent series, contraction, self-adjointness,
   semigroup law, strong continuity, and action on every form eigenvector.
@@ -203,15 +203,20 @@ The support library contains actual proofs of:
   eigenvalue action. Negative-part testing proves positivity for the full
   weighted Neumann resolvent. Linearity gives order preservation; constants
   are fixed, so every constant interval is preserved and the essential
-  supremum contracts. The mixed-cylinder version remains to be constructed.
+  supremum contracts. The actual mixed-cylinder version is now constructed as well: negative-part
+  testing proves positivity, and shifted positive-part testing proves upper
+  barriers without using a nonzero constant as a mixed form test. Negation
+  gives lower barriers and essential-supremum contraction.
 - Backward Euler iterations of the actual positive-step resolvent converge
   strongly to the spectral heat operator. The scalar exponential limit and
   Parseval's identity give a summable coefficient bound. Almost-everywhere
   closed constraints pass to Lp limits through a convergent subsequence.
   Thus the actual weighted convex Neumann heat flow preserves nonnegativity,
   order and [0,1], contracts the essential supremum, fixes constants, and
-  preserves the weighted integral of every L2 input. The mixed-cylinder heat
-  statement still depends on its trace construction.
+  preserves the weighted integral of every L2 input. The same Euler limit is
+  instantiated for the actual mixed cylinder spectrum. It proves positivity,
+  order, preservation of [0,1], essential-supremum contraction and bounds
+  between zero and one for the heat evolution of the L2 constant input.
 - The original Euclidean cylinder has a constructed linear coordinate
   equivalence with the axial/transverse product and exact product volume,
   including restricted measures. Its boundedness, openness and convexity
@@ -231,6 +236,17 @@ The support library contains actual proofs of:
   every absolutely continuous scalar test. The equivalent weighted graph has
   the same traces, with an explicit bound from the density lower bound.
   Compact interior tests have zero trace.
+- The actual mixed cylinder form space is the zero-left-trace kernel. It is
+  closed and complete, contains the compact tests, excludes nonzero constants,
+  and has injective dense compact scalar inclusion. Its constructed ordered
+  spectrum has a positive attained first value, the full min–max formula,
+  energy series and form-domain characterization. Actual absolute, positive,
+  negative and nonnegatively shifted positive parts preserve this space.
+- Absolute value preserves the scalar norm and weighted gradient energy.
+  Applied to an actual lowest eigenvector and the global Rayleigh bound, it
+  gives a nonzero nonnegative ground eigenfunction for both the full Neumann
+  and mixed cylinder forms. Strict positivity and simplicity remain separate
+  obligations.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -239,13 +255,13 @@ names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 Most of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
 convex domains, and the ordered spectrum and spectral heat semigroup are
-constructed. Neumann heat positivity is now proved almost everywhere;
-mixed-cylinder heat positivity and general boundary regularity remain
-unproved. Continuous boundary representatives require further arguments.
+constructed. Neumann and mixed-cylinder heat positivity are now proved
+almost everywhere. General boundary regularity and continuous boundary
+representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2179** public and private
+The current support axiom audit passed for all **2289** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -284,8 +300,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the actual mixed cylinder domain as the zero-left-trace kernel. Prove truncation stability and extend the resolvent and heat order
-   bounds to that domain using the proved general Euler limit.
+1. Prove heat L1 contraction and the positive-time energy derivative from
+   the actual spectral flow. Develop the smooth multiplier and local logarithmic
+   energy estimates needed for strict ground-state positivity and simplicity.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
