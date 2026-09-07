@@ -323,7 +323,22 @@
         "HotSpots/Foundations/SobolevNormFormula.lean",
         "HotSpots/Foundations/CylinderSliceGraph.lean"
       ],
-      "evidence": "The original Euclidean space is split into an axial real coordinate and transverse Euclidean coordinates by a constructed continuous linear equivalence. Its exact sum-of-squared-norms identity and product-volume preservation, including restricted product measures, are proved. The cylinder is bounded, open, nonempty and convex under the stated hypotheses. Nonnegative L1 integral errors tending to zero have an a.e. convergent subsequence. Fubini supplies actual L2 section membership and section-error integrability; two subsequence extractions give a common subsequence for both components. The real weak-derivative graph is closed by the exact original Euclidean weak-gradient graph. Smooth cylinder sections have their classical derivative equal to the axial component of the original gradient. weak_pair_sections instantiates the proved convex smooth approximation, transports both L2 components through the actual product measure and controls the axial error by the full gradient error. Therefore almost every actual fiber has a genuine weak pair, without an uncountable intersection over tests. sliceGraph constructs its actual interval graph element, with zero only on inadmissible exceptional fibers. Its unique AC representative equals the original scalar a.e. and has the original axial derivative a.e.; uniqueness holds on the whole closed interval. sliceGraph_norm_sq_integrable and integral_sliceGraph_norm_sq prove the precise integrated section graph norm identity. integral_sliceGraph_norm_sq_le bounds it by the original cylinder graph norm. Endpoint trace measurability and bounded linear maps are not assumed and remain the next proof unit."
+      "evidence": "The original Euclidean space is split into an axial real coordinate and transverse Euclidean coordinates by a constructed continuous linear equivalence. Its exact sum-of-squared-norms identity and product-volume preservation, including restricted product measures, are proved. The cylinder is bounded, open, nonempty and convex under the stated hypotheses. Nonnegative L1 integral errors tending to zero have an a.e. convergent subsequence. Fubini supplies actual L2 section membership and section-error integrability; two subsequence extractions give a common subsequence for both components. The real weak-derivative graph is closed by the exact original Euclidean weak-gradient graph. Smooth cylinder sections have their classical derivative equal to the axial component of the original gradient. weak_pair_sections instantiates the proved convex smooth approximation, transports both L2 components through the actual product measure and controls the axial error by the full gradient error. Therefore almost every actual fiber has a genuine weak pair, without an uncountable intersection over tests. sliceGraph constructs its actual interval graph element, with zero only on inadmissible exceptional fibers. Its unique AC representative equals the original scalar a.e. and has the original axial derivative a.e.; uniqueness holds on the whole closed interval. sliceGraph_norm_sq_integrable and integral_sliceGraph_norm_sq prove the precise integrated section graph norm identity. integral_sliceGraph_norm_sq_le bounds it by the original cylinder graph norm. Endpoint trace measurability and bounded linear maps are supplied separately by the next proof unit."
+    },
+    "prop:cylinder-endpoint-trace": {
+      "files": [
+        "HotSpots/Foundations/IntervalEndpointFormula.lean",
+        "HotSpots/Foundations/CylinderTraceValues.lean",
+        "HotSpots/Foundations/CylinderTraceLinearity.lean",
+        "HotSpots/Foundations/CylinderTraceBound.lean",
+        "HotSpots/Foundations/CylinderTraceMap.lean",
+        "HotSpots/Foundations/ShiftedGraphTruncation.lean",
+        "HotSpots/Foundations/CylinderTraceComposition.lean",
+        "HotSpots/Foundations/CylinderTraceBoundary.lean",
+        "HotSpots/Foundations/CylinderTraceGreen.lean",
+        "HotSpots/Foundations/CylinderWeightedTrace.lean"
+      ],
+      "evidence": "The actual AC section endpoints equal explicit integral formulas, proving a.e. strong measurability by Fubini without any assumed measurable choice of representatives. The interval endpoint estimate gives the exact 2/A and 2A squared component bound after integration. traceL2 is independent of scalar representatives, additive and homogeneous; trace constructs the bounded linear map on the original cylinder graph. Continuous representatives on the closed cylinder agree at both endpoints, including all smooth representatives. Continuous scalar composition commutes with the trace whenever the actual weak pairs exist. The proved positive, negative and shifted positive weak-gradient rules instantiate this for the actual graph operations. trace_green proves the displayed fiber integration-by-parts identity for every absolutely continuous test, in particular every C1 test. weightedTrace composes with the canonical bounded weighted-to-base graph map. Its representative, composition, truncation and boundary formulas and explicit density-lower-bound norm estimate are proved. Compact interior tests have zero trace. No endpoint values or trace boundedness are assumed as premises."
     }
   },
   "partial": {
@@ -351,7 +366,6 @@
     }
   },
   "next_dependencies": [
-    "prop:cylinder-endpoint-trace",
     "cor:cylinder-mixed-realization",
     "prop:resolvent-order-explicit",
     "cor:heat-order-explicit"

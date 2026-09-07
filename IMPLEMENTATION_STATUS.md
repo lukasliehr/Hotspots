@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **31 of 204 selected proof units (15.2%)**.
+The current checked coverage is **32 of 204 selected proof units (15.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -222,7 +222,15 @@ The support library contains actual proofs of:
   representatives have the original axial derivative a.e. Their integrated
   squared graph norm equals the scalar plus axial-gradient squared integrals
   and is bounded by the full cylinder graph norm. This completes the cylinder
-  slices unit; bounded endpoint trace maps remain to be constructed.
+  slices unit.
+- Both actual cylinder endpoint traces are constructed as bounded linear maps
+  to transverse L², with the exact 2/A and 2A component estimate. Explicit
+  endpoint integral formulas prove measurability. The maps agree with every
+  continuous closed-cylinder representative and commute with positive,
+  negative and shifted positive parts. Fiber integration by parts holds for
+  every absolutely continuous scalar test. The equivalent weighted graph has
+  the same traces, with an explicit bound from the density lower bound.
+  Compact interior tests have zero trace.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -237,7 +245,7 @@ unproved. Continuous boundary representatives require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2094** public and private
+The current support axiom audit passed for all **2179** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -276,8 +284,7 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the cylinder endpoint trace maps and the actual mixed
-   domain. Prove truncation stability and extend the resolvent and heat order
+1. Construct the actual mixed cylinder domain as the zero-left-trace kernel. Prove truncation stability and extend the resolvent and heat order
    bounds to that domain using the proved general Euler limit.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
