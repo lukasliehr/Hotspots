@@ -17,3 +17,4 @@ import HotSpots.Foundations.DomainMollification
 import HotSpots.Foundations.ConvexSmoothDensity
 import HotSpots.Foundations.ConvexCellPoincare
 import HotSpots.Foundations.ConvexCompactInclusion
+import HotSpots.Foundations.CompactSubspaceSpectrum

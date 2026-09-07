@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **16 of 204 selected proof units (7.8%)**.
+The current checked coverage is **18 of 204 selected proof units (8.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -89,6 +89,19 @@ The support library contains actual proofs of:
   constant, and operator-norm convergence proves compact scalar inclusion
   for both unweighted and weighted graphs. Their Neumann resolvents are
   consequently compact on bounded open convex domains.
+- A complete ordered spectral basis constructed from Mathlib's compact
+  self-adjoint theorem, with finite multiplicities and eigenvalues tending to
+  infinity after the resolvent transformation. The actual form lifts and
+  their normalized Hilbert basis prove the norm and energy series, the
+  unique-lift converse, and the full min–max formula. Every weak eigenvalue
+  occurs in the list. The concrete domain L² spaces are proved infinite
+  dimensional; the constant zero mode is simple and the next Neumann
+  eigenvalue is positive and attained. The unweighted realization uses the
+  original `IsFirstNeumannEigenfunction` predicate.
+- The generic compact spectrum construction for complete form subspaces,
+  with concrete compactness and zero-exclusion lemmas for weighted graphs.
+  Later mixed-boundary trace constructions must still supply their actual
+  closed subspaces and prove containment of compact tests.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -96,13 +109,13 @@ names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 
 Most of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
-convex domains. The ordered spectral basis, energy-series characterization,
-and min–max formula remain to be constructed. Quadratic-form positivity
-does not assert preservation of pointwise nonnegativity by heat or resolvents.
+convex domains, and the ordered spectrum is constructed. The spectral heat
+semigroup, pointwise heat positivity, and boundary regularity remain unproved.
+Quadratic-form positivity alone does not establish pointwise positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **735** public and private
+The current support axiom audit passed for all **946** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -141,17 +154,14 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the ordered compact-form spectral basis, energy-series
-   identities, converse form-domain characterization, and min–max formula.
-   Compact inclusion and compactness of the actual convex Neumann resolvents
-   are now proved.
-2. Combine the spectrum with the existing zero-gradient and eigenfunction
-   bridges to prove convex Neumann realization; then construct its spectral
-   heat semigroup. This does not yet give pointwise heat positivity or boundary
-   regularity.
-3. Establish interval continuous representatives, traces, regularity and mixed
+1. Construct the spectral heat semigroup from the checked ordered basis,
+   including strong continuity, the form-domain smoothing estimate, and
+   its action on every eigenvector.
+2. Establish interval continuous representatives, traces, regularity and mixed
    forms, following the selected route. Defer the core/wings and barrel limits
    until these spectral prerequisites compile.
+3. Prove pointwise heat positivity and domain/boundary regularity separately;
+   neither follows from the current spectral identities alone.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical

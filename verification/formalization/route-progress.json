@@ -126,12 +126,37 @@
         "HotSpots/Foundations/ConvexCompactInclusion.lean"
       ],
       "evidence": "The actual Euclidean open grid cells are convex and disjoint, have diameter at most sqrt(d)*ell, and cover a.e.; only finitely many cells meet a bounded domain. FiniteAveraging constructs the bounded linear cell-average operator with its exact representative and error formula, norm at most one, image in the checked finite-dimensional indicator span, and compactness. Grid.averaging_error_bound proves the specified 2^d/2*d*ell^2 gradient bound. The resulting operators converge to the original scalar inclusion in operator norm. Both unweighted and weighted scalarMap_isCompactOperator and their actual resolvent_isCompactOperator corollaries are proved."
+    },
+    "thm:compact-form-spectrum": {
+      "files": [
+        "HotSpots/Foundations/CompactEigenbasis.lean",
+        "HotSpots/Foundations/CompactSpectralLevels.lean",
+        "HotSpots/Foundations/PositiveSpectrumSort.lean",
+        "HotSpots/Foundations/OrderedCompactSpectrum.lean",
+        "HotSpots/Foundations/FormEigenbasis.lean",
+        "HotSpots/Foundations/FormDomainSeries.lean",
+        "HotSpots/Foundations/CompactFormSpectrum.lean",
+        "HotSpots/Foundations/FormMinMaxBounds.lean",
+        "HotSpots/Foundations/FormMinMax.lean",
+        "HotSpots/Foundations/FormSpectralClassification.lean",
+        "HotSpots/Foundations/FormEigenspaces.lean",
+        "HotSpots/Foundations/DomainInfiniteDimension.lean",
+        "HotSpots/Foundations/ConstantMode.lean",
+        "HotSpots/Foundations/CompactSubspaceSpectrum.lean"
+      ],
+      "evidence": "The compact self-adjoint primitive is used to construct the complete eigenbasis from finite eigenspace bases. Compactness proves finite positive level sets; a proved bijective greedy enumeration orders the eigenvalues and proves convergence to zero. Actual form lifts and a complete normalized form basis yield all three HasSum identities and the unique-lift converse. The full infimum-of-suprema minmax formula includes finite-dimensional supremum boundedness and both dimension-counting bounds. Every form eigenvalue occurs in the list, level multiplicities are finite, and the actual form eigenspaces are proved finite-dimensional. The actual domain L2 spaces are infinite-dimensional by positive-measure disjoint open sets. ConstantMode identifies the simple zero eigenspace; FormSpectralClassification and CompactSubspaceSpectrum prove the first positive gap and strict ground positivity when nonzero constant pairs are excluded. Closed subspaces containing compact tests receive a constructed compact spectrum."
+    },
+    "cor:convex-neumann-realization": {
+      "files": [
+        "HotSpots/Foundations/ConvexNeumannSpectrum.lean",
+        "HotSpots/Foundations/ConstantMode.lean",
+        "HotSpots/Foundations/DomainInfiniteDimension.lean"
+      ],
+      "evidence": "convexSpectrum instantiates the construction for the actual weighted and unweighted graph on every bounded nonempty open convex domain in positive dimension, using the proved compact inclusion, density, and infinite dimension. Its ordered Hilbert basis has actual weak eigenfunction representatives, zero is simple, and the first positive eigenvalue is attained and least among all positive weak eigenvalues. In the unweighted case convexSpectrum_first_neumann proves the exact original IsFirstNeumannEigenfunction predicate. Both concrete minmax formulas are checked, and the generic norm/energy series and converse apply to these constructed spectra. No boundary continuity or simplicity of the first positive eigenvalue is claimed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "thm:compact-form-spectrum",
-    "cor:convex-neumann-realization",
     "lem:spectral-heat-explicit",
     "lem:interval-ac",
     "lem:interval-regularity"
