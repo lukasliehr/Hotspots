@@ -1,0 +1,110 @@
+TemperedDistribution.MemSobolev.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E] [NormedAddCommGroup F]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [NormedSpace ℂ F] [CompleteSpace F]
+  (s : ℝ) (p : ENNReal) [hp : Fact (1 ≤ p)] (f : TemperedDistribution E F) : Prop
+TemperedDistribution.MemSobolev.lineDerivOp.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [InnerProductSpace ℂ F] [CompleteSpace F] {s : ℝ} {f : TemperedDistribution E F}
+  (hf : TemperedDistribution.MemSobolev s 2 f) {m : E} :
+  TemperedDistribution.MemSobolev (s - 1) 2 (LineDeriv.lineDerivOp m f)
+TemperedDistribution.MemSobolev.laplacian.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedAddCommGroup F] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+  [InnerProductSpace ℂ F] [CompleteSpace F] {s : ℝ} {f : TemperedDistribution E F}
+  (hf : TemperedDistribution.MemSobolev s 2 f) : TemperedDistribution.MemSobolev (s - 2) 2 (Laplacian.laplacian f)
+MeasureTheory.eLpNorm_le_eLpNorm_fderiv_of_eq.{u_3, u_4} {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {E : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
+  (μ : MeasureTheory.Measure E) [μ.IsAddHaarMeasure] [FiniteDimensional ℝ F] {u : E → F} (hu : ContDiff ℝ 1 u)
+  (h2u : HasCompactSupport u) {p p' : NNReal} (hp : 1 ≤ p) (hn : 0 < Module.finrank ℝ E)
+  (hp' : (↑p')⁻¹ = ↑p⁻¹ - (↑(Module.finrank ℝ E))⁻¹) :
+  MeasureTheory.eLpNorm u (↑p') μ ≤
+    ↑(MeasureTheory.SNormLESNormFDerivOfEqConst F μ ↑p) * MeasureTheory.eLpNorm (fderiv ℝ u) (↑p) μ
+InnerProductSpace.laplacian_eq_iteratedFDeriv_orthonormalBasis.{u_2, u_3, u_5} {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace ℝ F] (f : E → F)
+  {ι : Type u_5} [Fintype ι] (v : OrthonormalBasis ι ℝ E) :
+  Laplacian.laplacian f = fun x => ∑ i, (iteratedFDeriv ℝ 2 f x) ![v i, v i]
+ContinuousLinearMap.rayleighQuotient.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (T : E →L[𝕜] E) (x : E) : ℝ
+IsSelfAdjoint.hasEigenvector_of_isMinOn.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] [CompleteSpace E] {T : E →L[𝕜] E} (hT : IsSelfAdjoint T) {x₀ : E} (hx₀ : x₀ ≠ 0)
+  (hextr : IsMinOn T.reApplyInnerSelf (Metric.sphere 0 ‖x₀‖) x₀) :
+  Module.End.HasEigenvector (↑T) (↑(⨅ x, T.rayleighQuotient ↑x)) x₀
+LinearMap.IsSymmetric.eigenvectorBasis.{u_3, u_4} {𝕜 : Type u_3} [RCLike 𝕜] {E : Type u_4} [NormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] {T : E →ₗ[𝕜] E} [FiniteDimensional 𝕜 E] {n : ℕ} (hT : T.IsSymmetric)
+  (hn : Module.finrank 𝕜 E = n) : OrthonormalBasis (Fin n) 𝕜 E
+ContinuousLinearMap.orthogonalComplement_iSup_eigenspaces_eq_bot.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] {T : E →L[𝕜] E} (hT : IsCompactOperator ⇑T)
+  (hT' : (↑T).IsSymmetric) : (⨆ μ, Module.End.eigenspace (↑T) μ)ᗮ = ⊥
+ContinuousLinearMap.finite_dimensional_eigenspace.{u_1, u_2} {𝕜 : Type u_1} [RCLike 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] {T : E →L[𝕜] E} (hT : IsCompactOperator ⇑T) (μ : 𝕜)
+  (hμ : μ ≠ 0) : FiniteDimensional 𝕜 ↥(Module.End.eigenspace (↑T) μ)
+ProbabilityTheory.gaussianReal (μ : ℝ) (v : NNReal) : MeasureTheory.Measure ℝ
+ProbabilityTheory.IsBrownianReal.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} (X : NNReal → Ω → ℝ)
+  (P : MeasureTheory.Measure Ω := by volume_tac) : Prop
+ProbabilityTheory.IsPreBrownianReal.indepFun_shift.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω} {B : NNReal → Ω → ℝ}
+  {P : MeasureTheory.Measure Ω} (hB : ProbabilityTheory.IsPreBrownianReal B P) (t₀ : NNReal) :
+  ProbabilityTheory.IndepFun (fun ω t => B (t₀ + t) ω - B t₀ ω) (fun ω t => B (↑t) ω) P
+ProbabilityTheory.measure_ge_le_exp_mul_mgf.{u_1} {Ω : Type u_1} {m : MeasurableSpace Ω} {X : Ω → ℝ}
+  {μ : MeasureTheory.Measure Ω} {t : ℝ} [MeasureTheory.IsFiniteMeasure μ] (ε : ℝ) (ht : 0 ≤ t)
+  (h_int : MeasureTheory.Integrable (fun ω => Real.exp (t * X ω)) μ) :
+  μ.real {ω | ε ≤ X ω} ≤ Real.exp (-t * ε) * ProbabilityTheory.mgf X μ t
+ProbabilityTheory.iIndepFun.mgf_sum.{u_1, u_2} {Ω : Type u_1} {ι : Type u_2} {m : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {t : ℝ} {X : ι → Ω → ℝ} (h_indep : ProbabilityTheory.iIndepFun X μ)
+  (h_meas : ∀ (i : ι), Measurable (X i)) (s : Finset ι) :
+  ProbabilityTheory.mgf (∑ i ∈ s, X i) μ t = ∏ i ∈ s, ProbabilityTheory.mgf (X i) μ t
+ProbabilityTheory.HasSubgaussianMGF.measure_ge_le.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ} {c : NNReal} (h : ProbabilityTheory.HasSubgaussianMGF X c μ) {ε : ℝ}
+  (hε : 0 ≤ ε) : μ.real {ω | ε ≤ X ω} ≤ Real.exp (-ε ^ 2 / (2 * ↑c))
+ProbabilityTheory.HasSubgaussianMGF.sum_of_iIndepFun.{u_1, u_2} {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {ι : Type u_2} {X : ι → Ω → ℝ} (h_indep : ProbabilityTheory.iIndepFun X μ)
+  {c : ι → NNReal} {s : Finset ι} (h_subG : ∀ i ∈ s, ProbabilityTheory.HasSubgaussianMGF (X i) (c i) μ) :
+  ProbabilityTheory.HasSubgaussianMGF (fun ω => ∑ i ∈ s, X i ω) (∑ i ∈ s, c i) μ
+ProbabilityTheory.hasSubgaussianMGF_of_mem_Icc.{u_1} {Ω : Type u_1} {mΩ : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {X : Ω → ℝ} [MeasureTheory.IsProbabilityMeasure μ] {a b : ℝ} (hm : AEMeasurable X μ)
+  (hb : ∀ᵐ (ω : Ω) ∂μ, X ω ∈ Set.Icc a b) :
+  ProbabilityTheory.HasSubgaussianMGF (fun ω => X ω - ∫ (x : Ω), X x ∂μ) ((‖b - a‖₊ / 2) ^ 2) μ
+MeasureTheory.maximal_ineq.{u_1} {Ω : Type u_1} {m0 : MeasurableSpace Ω} {μ : MeasureTheory.Measure Ω}
+  {𝒢 : MeasureTheory.Filtration ℕ m0} {f : ℕ → Ω → ℝ} [MeasureTheory.IsFiniteMeasure μ]
+  (hsub : MeasureTheory.Submartingale f 𝒢 μ) (hnonneg : 0 ≤ f) {ε : NNReal} (n : ℕ) :
+  ↑ε * μ {ω | ↑ε ≤ (Finset.range (n + 1)).sup' ⋯ fun k => f k ω} ≤
+    ENNReal.ofReal (∫ (ω : Ω) in {ω | ↑ε ≤ (Finset.range (n + 1)).sup' ⋯ fun k => f k ω}, f n ω ∂μ)
+MeasureTheory.Submartingale.expected_stoppedValue_mono.{u_1, u_2} {Ω : Type u_1} {m0 : MeasurableSpace Ω}
+  {μ : MeasureTheory.Measure Ω} {𝒢 : MeasureTheory.Filtration ℕ m0} {τ π : Ω → ℕ∞} {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [CompleteSpace E] [PartialOrder E] [IsOrderedAddMonoid E] [IsOrderedModule ℝ E]
+  [ClosedIciTopology E] [MeasureTheory.SigmaFiniteFiltration μ 𝒢] {f : ℕ → Ω → E}
+  (hf : MeasureTheory.Submartingale f 𝒢 μ) (hτ : MeasureTheory.IsStoppingTime 𝒢 τ)
+  (hπ : MeasureTheory.IsStoppingTime 𝒢 π) (hle : τ ≤ π) {N : ℕ} (hbdd : ∀ (ω : Ω), π ω ≤ ↑N) :
+  ∫ (x : Ω), MeasureTheory.stoppedValue f τ x ∂μ ≤ ∫ (x : Ω), MeasureTheory.stoppedValue f π x ∂μ
+IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [CompleteSpace E] {f : ℝ → E → E} {tmin tmax : ℝ} {t₀ : ↑(Set.Icc tmin tmax)} {x₀ x : E} {a r L K : NNReal}
+  (hf : IsPicardLindelof f t₀ x₀ a r L K) (hx : x ∈ Metric.closedBall x₀ ↑r) :
+  ∃ α, α ↑t₀ = x ∧ ∀ t ∈ Set.Icc tmin tmax, HasDerivWithinAt α (f t (α t)) (Set.Icc tmin tmax) t
+ODE_solution_unique.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {v : ℝ → E → E} {K : NNReal}
+  {f g : ℝ → E} {a b : ℝ} (hv : ∀ (t : ℝ), LipschitzWith K (v t)) (hf : ContinuousOn f (Set.Icc a b))
+  (hf' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt f (v t (f t)) (Set.Ici t) t) (hg : ContinuousOn g (Set.Icc a b))
+  (hg' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt g (v t (g t)) (Set.Ici t) t) (ha : f a = g a) : Set.EqOn f g (Set.Icc a b)
+norm_le_gronwallBound_of_norm_deriv_right_le.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {f f' : ℝ → E} {δ K ε a b : ℝ} (hf : ContinuousOn f (Set.Icc a b))
+  (hf' : ∀ x ∈ Set.Ico a b, HasDerivWithinAt f (f' x) (Set.Ici x) x) (ha : ‖f a‖ ≤ δ)
+  (bound : ∀ x ∈ Set.Ico a b, ‖f' x‖ ≤ K * ‖f x‖ + ε) (x : ℝ) : x ∈ Set.Icc a b → ‖f x‖ ≤ gronwallBound δ K ε (x - a)
+MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable.{u} {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {n : ℕ} (a b : Fin (n + 1) → ℝ) (hle : a ≤ b) (f : (Fin (n + 1) → ℝ) → Fin (n + 1) → E)
+  (f' : (Fin (n + 1) → ℝ) → (Fin (n + 1) → ℝ) →L[ℝ] Fin (n + 1) → E) (s : Set (Fin (n + 1) → ℝ)) (hs : s.Countable)
+  (Hc : ContinuousOn f (Set.Icc a b))
+  (Hd : ∀ x ∈ (Set.univ.pi fun i => Set.Ioo (a i) (b i)) \ s, HasFDerivAt f (f' x) x)
+  (Hi : MeasureTheory.IntegrableOn (fun x => ∑ i, (f' x) (Pi.single i 1) i) (Set.Icc a b) MeasureTheory.volume) :
+  ∫ (x : Fin (n + 1) → ℝ) in Set.Icc a b, ∑ i, (f' x) (Pi.single i 1) i =
+    ∑ i,
+      ((∫ (x : Fin n → ℝ) in Set.Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f (i.insertNth (b i) x) i) -
+        ∫ (x : Fin n → ℝ) in Set.Icc (a ∘ i.succAbove) (b ∘ i.succAbove), f (i.insertNth (a i) x) i)
+UniformContinuous.exists_contDiff_dist_le.{u_1, u_2} {E : Type u_1} {F : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {f : E → F}
+  {ε : ℝ} (hf : UniformContinuous f) (hε : 0 < ε) : ∃ g, ContDiff ℝ (↑⊤) g ∧ ∀ (a : E), dist (g a) (f a) < ε
+convexOn_of_deriv2_nonneg {D : Set ℝ} (hD : Convex ℝ D) {f : ℝ → ℝ} (hf : ContinuousOn f D)
+  (hf' : DifferentiableOn ℝ f (interior D)) (hf'' : DifferentiableOn ℝ (deriv f) (interior D))
+  (hf''_nonneg : ∀ x ∈ interior D, 0 ≤ deriv^[2] f x) : ConvexOn ℝ D f
+IsCompact.exists_isMaxOn.{u_2, u_3} {α : Type u_2} {β : Type u_3} [LinearOrder α] [TopologicalSpace α]
+  [TopologicalSpace β] [ClosedIciTopology α] {s : Set β} (hs : IsCompact s) (ne_s : s.Nonempty) {f : β → α}
+  (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x
+Convex.isConnected.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (h : Convex ℝ s) (hne : s.Nonempty) : IsConnected s
+
+Lean exit code: 0

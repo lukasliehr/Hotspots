@@ -1,0 +1,850 @@
+SOURCE Analysis/InnerProductSpace/ProdL2.lean
+35:  norm_sq_eq_re_inner x := by
+36:    simp [prod_norm_sq_eq_of_L2]
+37:  conj_inner_symm x y := by
+38:    simp
+39:  add_left x y z := by
+40:    simp only [add_fst, add_snd, inner_add_left]
+41:    ring
+42:  smul_left x y r := by
+43:    simp only [smul_fst, inner_smul_left, smul_snd]
+44:    ring
+45:
+46:@[simp]
+47:theorem prod_inner_apply (x y : WithLp 2 (E × F)) :
+48:    ⟪x, y⟫_𝕜 = ⟪(ofLp x).fst, (ofLp y).fst⟫_𝕜 + ⟪(ofLp x).snd, (ofLp y).snd⟫_𝕜 := rfl
+49:
+50:end WithLp
+51:
+52:noncomputable section
+53:namespace OrthonormalBasis
+54:
+55:variable [Fintype ι₁] [Fintype ι₂]
+56:
+57:/-- The product of two orthonormal bases is a basis for the L2-product. -/
+58:def prod (v : OrthonormalBasis ι₁ 𝕜 E) (w : OrthonormalBasis ι₂ 𝕜 F) :
+59:    OrthonormalBasis (ι₁ ⊕ ι₂) 𝕜 (WithLp 2 (E × F)) :=
+60:  ((v.toBasis.prod w.toBasis).map (WithLp.linearEquiv 2 𝕜 (E × F)).symm).toOrthonormalBasis
+61:  (by
+62:    constructor
+63:    · simp
+64:    · unfold Pairwise
+65:      simp only [ne_eq, Basis.map_apply, Basis.prod_apply, LinearMap.coe_inl,
+66:        OrthonormalBasis.coe_toBasis, LinearMap.coe_inr, WithLp.coe_symm_linearEquiv,
+67:        WithLp.prod_inner_apply, Sum.forall, Sum.elim_inl, Function.comp_apply, inner_zero_right,
+68:        add_zero, Sum.elim_inr, zero_add, Sum.inl.injEq, reduceCtorEq, not_false_eq_true,
+69:        inner_zero_left, imp_self, implies_true, and_true, Sum.inr.injEq, true_and]
+70:      exact ⟨v.orthonormal.2, w.orthonormal.2⟩)
+71:
+72:@[simp] theorem prod_apply (v : OrthonormalBasis ι₁ 𝕜 E) (w : OrthonormalBasis ι₂ 𝕜 F) :
+73:    ∀ i : ι₁ ⊕ ι₂, v.prod w i =
+74:      Sum.elim ((WithLp.toLp 2) ∘ (LinearMap.inl 𝕜 E F) ∘ v)
+75:        ((WithLp.toLp 2) ∘ (LinearMap.inr 𝕜 E F) ∘ w) i := by
+76:  rw [Sum.forall]
+77:  unfold OrthonormalBasis.prod
+78:  aesop
+79:
+80:end OrthonormalBasis
+81:
+82:namespace Submodule
+83:
+84:variable (K : Submodule 𝕜 E) [K.HasOrthogonalProjection] (x : E)
+85:
+86:/-- If a subspace `K` of an inner product space `E` admits an orthogonal projection, then `E` is
+87:isometrically isomorphic to the `L²` product of `K` and `Kᗮ`. -/
+88:@[simps! symm_apply]
+89:def orthogonalDecomposition : E ≃ₗᵢ[𝕜] WithLp 2 (K × Kᗮ) where
+90:  __ := (K.prodEquivOfIsCompl Kᗮ K.isCompl_orthogonal).symm
+SOURCE MeasureTheory/Function/L2Space.lean
+118:      ‖⟪f x, g x⟫‖ ≤ ‖f x‖ * ‖g x‖ := norm_inner_le_norm _ _
+119:      _ ≤ 2 * ‖f x‖ * ‖g x‖ := by
+120:        gcongr
+121:        exact le_mul_of_one_le_left (norm_nonneg _) one_le_two
+122:      -- TODO(kmill): the type ascription is getting around an elaboration error
+123:      _ ≤ ‖(‖f x‖ ^ 2 + ‖g x‖ ^ 2 : ℝ)‖ := (two_mul_le_add_sq _ _).trans (le_abs_self _)
+124:  refine (eLpNorm_mono_ae (ae_of_all _ h)).trans_lt ((eLpNorm_add_le ?_ ?_ le_rfl).trans_lt ?_)
+125:  · exact ((Lp.aestronglyMeasurable f).norm.aemeasurable.pow_const _).aestronglyMeasurable
+126:  · exact ((Lp.aestronglyMeasurable g).norm.aemeasurable.pow_const _).aestronglyMeasurable
+127:  rw [ENNReal.add_lt_top]
+128:  exact ⟨eLpNorm_rpow_two_norm_lt_top f, eLpNorm_rpow_two_norm_lt_top g⟩
+129:
+130:section InnerProductSpace
+131:
+132:open scoped ComplexConjugate
+133:
+134:instance : Inner 𝕜 (α →₂[μ] E) :=
+135:  ⟨fun f g => ∫ a, ⟪f a, g a⟫ ∂μ⟩
+136:
+137:theorem inner_def (f g : α →₂[μ] E) : ⟪f, g⟫ = ∫ a : α, ⟪f a, g a⟫ ∂μ :=
+138:  rfl
+139:
+140:theorem integral_inner_eq_sq_eLpNorm (f : α →₂[μ] E) :
+141:    ∫ a, ⟪f a, f a⟫ ∂μ = ENNReal.toReal (∫⁻ a, (‖f a‖₊ : ℝ≥0∞) ^ (2 : ℝ) ∂μ) := by
+142:  simp_rw [inner_self_eq_norm_sq_to_K]
+143:  norm_cast
+144:  rw [integral_eq_lintegral_of_nonneg_ae]
+145:  rotate_left
+146:  · exact Filter.Eventually.of_forall fun x => sq_nonneg _
+147:  · exact ((Lp.aestronglyMeasurable f).norm.aemeasurable.pow_const _).aestronglyMeasurable
+148:  congr
+149:  ext1 x
+150:  have h_two : (2 : ℝ) = ((2 : ℕ) : ℝ) := by simp
+151:  rw [← Real.rpow_natCast _ 2, ← h_two, ←
+152:    ENNReal.ofReal_rpow_of_nonneg (norm_nonneg _) zero_le_two, ofReal_norm]
+153:  norm_cast
+154:
+155:private theorem norm_sq_eq_re_inner (f : α →₂[μ] E) : ‖f‖ ^ 2 = RCLike.re ⟪f, f⟫ := by
+156:  have h_two : (2 : ℝ≥0∞).toReal = 2 := by simp
+157:  rw [inner_def, integral_inner_eq_sq_eLpNorm, norm_def, ← ENNReal.toReal_pow, RCLike.ofReal_re,
+158:    ENNReal.toReal_eq_toReal_iff' (ENNReal.pow_ne_top (Lp.eLpNorm_ne_top f)) _]
+159:  · rw [← ENNReal.rpow_natCast, eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top, eLpNorm', ←
+160:      ENNReal.rpow_mul, one_div, h_two]
+161:    simp [enorm_eq_nnnorm]
+162:  · refine (lintegral_rpow_enorm_lt_top_of_eLpNorm'_lt_top zero_lt_two (ε := E) ?_).ne
+163:    rw [← h_two, ← eLpNorm_eq_eLpNorm' two_ne_zero ENNReal.ofNat_ne_top]
+164:    finiteness
+165:
+166:theorem mem_L1_inner (f g : α →₂[μ] E) :
+167:    AEEqFun.mk (fun x => ⟪f x, g x⟫)
+168:        ((Lp.aestronglyMeasurable f).inner (Lp.aestronglyMeasurable g)) ∈
+169:      Lp 𝕜 1 μ := by
+170:  simp_rw [mem_Lp_iff_eLpNorm_lt_top, eLpNorm_aeeqFun]; exact eLpNorm_inner_lt_top f g
+171:
+172:theorem integrable_inner (f g : α →₂[μ] E) : Integrable (fun x : α => ⟪f x, g x⟫) μ :=
+173:  (integrable_congr
+174:        (AEEqFun.coeFn_mk (fun x => ⟪f x, g x⟫)
+175:          ((Lp.aestronglyMeasurable f).inner (Lp.aestronglyMeasurable g)))).mp
+176:    (AEEqFun.integrable_iff_mem_L1.mpr (mem_L1_inner f g))
+177:
+178:private theorem add_left' (f f' g : α →₂[μ] E) : ⟪f + f', g⟫ = ⟪f, g⟫ + ⟪f', g⟫ := by
+179:  simp_rw [inner_def, ← integral_add (integrable_inner (𝕜 := 𝕜) f g) (integrable_inner f' g),
+180:    ← inner_add_left]
+181:  refine integral_congr_ae ((coeFn_add f f').mono fun x hx => ?_)
+182:  simp only [hx, Pi.add_apply]
+183:
+184:private theorem smul_left' (f g : α →₂[μ] E) (r : 𝕜) : ⟪r • f, g⟫ = conj r * ⟪f, g⟫ := by
+185:  rw [inner_def, inner_def, ← smul_eq_mul, ← integral_smul]
+186:  refine integral_congr_ae ((coeFn_smul r f).mono fun x hx => ?_)
+187:  simp only
+188:  rw [smul_eq_mul, ← inner_smul_left, hx, Pi.smul_apply]
+189:
+190:instance innerProductSpace : InnerProductSpace 𝕜 (α →₂[μ] E) where
+191:  norm_sq_eq_re_inner := private norm_sq_eq_re_inner
+192:  conj_inner_symm _ _ := by simp_rw [inner_def, ← integral_conj, inner_conj_symm]
+193:  add_left := private add_left'
+194:  smul_left := private smul_left'
+195:
+196:end InnerProductSpace
+197:
+198:section IndicatorConstLp
+199:
+200:variable (𝕜) {s t : Set α}
+SOURCE Analysis/InnerProductSpace/Dual.lean
+120:  exact congr_arg conj (h i)
+121:
+122:theorem ext_inner_right_basis {ι : Type*} {x y : E} (b : Basis ι 𝕜 E)
+123:    (h : ∀ i : ι, ⟪x, b i⟫ = ⟪y, b i⟫) : x = y := by
+124:  refine ext_inner_left_basis b fun i => ?_
+125:  rw [← inner_conj_symm]
+126:  conv_rhs => rw [← inner_conj_symm]
+127:  exact congr_arg conj (h i)
+128:
+129:variable (𝕜) (E)
+130:variable [CompleteSpace E]
+131:
+132:/-- **Fréchet-Riesz representation**: any `ℓ` in the dual of a Hilbert space `E` is of the form
+133:`fun u => ⟪y, u⟫` for some `y : E`, i.e. `toDualMap` is surjective.
+134:-/
+135:def toDual : E ≃ₗᵢ⋆[𝕜] StrongDual 𝕜 E :=
+136:  LinearIsometryEquiv.ofSurjective (toDualMap 𝕜 E)
+137:    (by
+138:      intro ℓ
+139:      set Y := ℓ.ker
+140:      by_cases htriv : Y = ⊤
+141:      · have hℓ : ℓ = 0 := by
+142:          have h' := LinearMap.ker_eq_top.mp htriv
+143:          norm_cast at h'
+144:        exact ⟨0, by simp [hℓ]⟩
+145:      · rw [← Submodule.orthogonal_eq_bot_iff] at htriv
+146:        change Yᗮ ≠ ⊥ at htriv
+147:        rw [Submodule.ne_bot_iff] at htriv
+148:        obtain ⟨z : E, hz : z ∈ Yᗮ, z_ne_0 : z ≠ 0⟩ := htriv
+149:        refine ⟨(starRingEnd (R := 𝕜) (ℓ z) / ⟪z, z⟫) • z, ?_⟩
+150:        apply ContinuousLinearMap.ext
+151:        intro x
+152:        have h₁ : ℓ z • x - ℓ x • z ∈ Y := by
+153:          rw [LinearMap.mem_ker, map_sub, map_smul, map_smul, smul_eq_mul,
+154:            smul_eq_mul, mul_comm]
+155:          exact sub_self (ℓ x * ℓ z)
+156:        have h₂ : ℓ z * ⟪z, x⟫ = ℓ x * ⟪z, z⟫ :=
+157:          haveI h₃ :=
+158:            calc
+159:              0 = ⟪z, ℓ z • x - ℓ x • z⟫ := by
+160:                rw [(Y.mem_orthogonal' z).mp hz]
+161:                exact h₁
+162:              _ = ⟪z, ℓ z • x⟫ - ⟪z, ℓ x • z⟫ := by rw [inner_sub_right]
+163:              _ = ℓ z * ⟪z, x⟫ - ℓ x * ⟪z, z⟫ := by simp [inner_smul_right]
+164:          sub_eq_zero.mp h₃.symm
+165:        calc
+166:          ⟪(ℓ z† / ⟪z, z⟫) • z, x⟫ = ℓ z / ⟪z, z⟫ * ⟪z, x⟫ := by simp [inner_smul_left]
+167:          _ = ℓ z * ⟪z, x⟫ / ⟪z, z⟫ := by rw [← div_mul_eq_mul_div]
+168:          _ = ℓ x * ⟪z, z⟫ / ⟪z, z⟫ := by rw [h₂]
+169:          _ = ℓ x := by have : ⟪z, z⟫ ≠ 0 := inner_self_ne_zero.mpr z_ne_0; field)
+170:
+171:variable {𝕜} {E}
+172:
+173:@[simp]
+174:theorem toDual_apply_apply {x y : E} : toDual 𝕜 E x y = ⟪x, y⟫ := rfl
+175:
+176:@[simp]
+177:theorem toDual_symm_apply {x : E} {y : StrongDual 𝕜 E} : ⟪(toDual 𝕜 E).symm y, x⟫ = y x := by
+178:  rw [← toDual_apply_apply]
+179:  simp only [LinearIsometryEquiv.apply_symm_apply]
+180:
+181:@[simp]
+182:lemma toLinearIsometry_toDual :
+183:    (toDual 𝕜 E).toLinearIsometry = toDualMap 𝕜 E := rfl
+184:
+185:lemma toDual_apply_eq_toDualMap_apply (x : E) :
+186:    toDual 𝕜 E x = toDualMap 𝕜 E x := rfl
+SOURCE Analysis/InnerProductSpace/Spectrum.lean
+427:end Nonneg
+428:
+429:namespace ContinuousLinearMap
+430:
+431:variable [CompleteSpace E] {T : E →L[𝕜] E}
+432:
+433:theorem eq_zero_of_forall_hasEigenvalue_eq_zero (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
+434:    (∀ μ, HasEigenvalue (T : End 𝕜 E) μ → μ = 0) ↔ T = 0 := by
+435:  rw [← nnnorm_eq_zero, ← ENNReal.coe_eq_zero, ← T.spectralRadius_eq_nnnorm hT'.isSelfAdjoint,
+436:    spectralRadius, ← not_iff_not, ENNReal.iSup_eq_zero]
+437:  push Not
+438:  apply exists_congr
+439:  simp +contextual [hT.hasEigenvalue_iff_mem_spectrum]
+440:
+441:/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+442:self-adjoint operator have trivial orthogonal complement. -/
+443:theorem orthogonalComplement_iSup_eigenspaces_eq_bot
+444:    (hT : IsCompactOperator T) (hT' : T.IsSymmetric) :
+445:    (⨆ μ, eigenspace (T : Module.End 𝕜 E) μ)ᗮ = ⊥ := by
+446:  let S : (⨆ μ, eigenspace T μ : Submodule 𝕜 E)ᗮ →L[𝕜] (⨆ μ, eigenspace T μ : Submodule 𝕜 E)ᗮ :=
+447:    T.restrict hT'.orthogonalComplement_iSup_eigenspaces_invariant
+448:  have hS_compact : IsCompactOperator S :=
+449:    hT.restrict' hT'.orthogonalComplement_iSup_eigenspaces_invariant
+450:  have hS_symm : S.IsSymmetric :=
+451:    hT'.restrict_invariant (hT'.orthogonalComplement_iSup_eigenspaces_invariant)
+452:  have hS μ : eigenspace (S : Module.End 𝕜 (⨆ μ, eigenspace T μ : Submodule 𝕜 E)ᗮ) μ = ⊥ :=
+453:    hT'.orthogonalComplement_iSup_eigenspaces _
+454:  have h μ : HasEigenvalue (S : End 𝕜 (⨆ μ, eigenspace T μ : Submodule 𝕜 E)ᗮ) μ → μ = 0 := by
+455:    simp_all [hasEigenvalue_iff]
+456:  rw [eq_zero_of_forall_hasEigenvalue_eq_zero hS_compact hS_symm] at h
+457:  rw [← Submodule.subsingleton_iff_eq_bot]
+458:  by_contra! hV
+459:  simpa [h] using hS 0
+460:
+461:/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact
+462:self-adjoint operator are finite-dimensional. -/
+463:theorem finite_dimensional_eigenspace (hT : IsCompactOperator T) (μ : 𝕜) (hμ : μ ≠ 0) :
+464:    FiniteDimensional 𝕜 (eigenspace T.toLinearMap μ) := by
+465:  replace hT := hT.restrict'
+466:    ((mem_invtSubmodule_iff_forall_mem_of_mem _).mp (eigenspace_mem_invtSubmodule T.toLinearMap μ))
+467:  rw [restrict_eigenspace, LinearMap.coe_smul, IsCompactOperator.smul_iff₀ hμ] at hT
+468:  rwa [← isCompactOperator_id_iff_finiteDimensional]
+469:
+470:end ContinuousLinearMap
+SOURCE Analysis/Distribution/AEEqOfIntegralContDiff.lean
+1:/-
+2:Copyright (c) 2023 Sébastien Gouëzel. All rights reserved.
+3:Released under Apache 2.0 license as described in the file LICENSE.
+4:Authors: Sébastien Gouëzel
+5:-/
+6:module
+7:
+8:public import Mathlib.Geometry.Manifold.PartitionOfUnity
+9:public import Mathlib.MeasureTheory.Function.AEEqOfIntegral
+10:
+11:/-!
+12:# Functions which vanish as distributions vanish as functions
+13:
+14:In a finite-dimensional normed real vector space endowed with a Borel measure, consider a locally
+15:integrable function whose integral against all compactly supported smooth functions vanishes. Then
+16:the function is almost everywhere zero.
+17:This is proved in `ae_eq_zero_of_integral_contDiff_smul_eq_zero`.
+18:
+19:A version for two functions having the same integral when multiplied by smooth compactly supported
+20:functions is also given in `ae_eq_of_integral_contDiff_smul_eq`.
+21:
+22:These are deduced from the same results on finite-dimensional real manifolds, given respectively
+23:as `ae_eq_zero_of_integral_contMDiff_smul_eq_zero` and `ae_eq_of_integral_contMDiff_smul_eq`.
+24:-/
+25:
+26:public section
+27:
+28:open MeasureTheory Filter Metric Function Set TopologicalSpace
+29:
+30:open scoped Topology Manifold ContDiff
+31:
+32:variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+33:  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+34:
+35:section Manifold
+36:
+37:variable {H : Type*} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+38:  {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
+39:  [MeasurableSpace M] [BorelSpace M] [T2Space M]
+40:  {f f' : M → F} {μ : Measure M}
+41:
+42:/-- If a locally integrable function `f` on a finite-dimensional real manifold has zero integral
+43:when multiplied by any smooth compactly supported function, then `f` vanishes almost everywhere. -/
+44:theorem ae_eq_zero_of_integral_contMDiff_smul_eq_zero [SigmaCompactSpace M]
+45:    (hf : LocallyIntegrable f μ)
+46:    (h : ∀ g : M → ℝ, CMDiff ∞ g → HasCompactSupport g → ∫ x, g x • f x ∂μ = 0) :
+47:    ∀ᵐ x ∂μ, f x = 0 := by
+48:  -- record topological properties of `M`
+49:  have := I.locallyCompactSpace
+50:  have := ChartedSpace.locallyCompactSpace H M
+51:  have := I.secondCountableTopology
+52:  have := ChartedSpace.secondCountable_of_sigmaCompact H M
+53:  let _ : MetricSpace M := TopologicalSpace.metrizableSpaceMetric M
+54:  -- it suffices to show that the integral of the function vanishes on any compact set `s`
+55:  apply ae_eq_zero_of_forall_setIntegral_isCompact_eq_zero' hf (fun s hs ↦ Eq.symm ?_)
+56:  obtain ⟨δ, δpos, hδ⟩ : ∃ δ, 0 < δ ∧ IsCompact (cthickening δ s) := hs.exists_isCompact_cthickening
+57:  -- choose a sequence of smooth functions `gₙ` equal to `1` on `s` and vanishing outside of the
+58:  -- `uₙ`-neighborhood of `s`, where `uₙ` tends to zero. Then each integral `∫ gₙ f` vanishes,
+59:  -- and by dominated convergence these integrals converge to `∫ x in s, f`.
+60:  obtain ⟨u, -, u_pos, u_lim⟩ : ∃ u, StrictAnti u ∧ (∀ (n : ℕ), u n ∈ Ioo 0 δ)
+61:    ∧ Tendsto u atTop (𝓝 0) := exists_seq_strictAnti_tendsto' δpos
+62:  let v : ℕ → Set M := fun n ↦ thickening (u n) s
+63:  obtain ⟨K, K_compact, vK⟩ : ∃ K, IsCompact K ∧ ∀ n, v n ⊆ K :=
+64:    ⟨_, hδ, fun n ↦ thickening_subset_cthickening_of_le (u_pos n).2.le _⟩
+65:  have : ∀ n, ∃ (g : M → ℝ), support g = v n ∧ CMDiff ∞ g ∧ Set.range g ⊆ Set.Icc 0 1
+SOURCE Analysis/Distribution/Sobolev.lean
+1:/-
+2:Copyright (c) 2026 Moritz Doll. All rights reserved.
+3:Released under Apache 2.0 license as described in the file LICENSE.
+4:Authors: Moritz Doll
+5:-/
+6:module
+7:
+8:public import Mathlib.Analysis.Distribution.FourierMultiplier
+9:public import Mathlib.Analysis.Fourier.LpSpace
+10:
+11:/-! # Sobolev spaces (Bessel potential spaces)
+12:
+13:In this file we define Sobolev spaces on normed vector spaces via the Fourier transform.
+14:These spaces are also known as Bessel potential spaces. The Bessel potential operator
+15:`besselPotential` is the Fourier multiplier with the symbol `x ↦ (1 + ‖x‖ ^ 2) ^ (s / 2)` and a
+16:tempered distribution `u` belongs to the Sobolev space `H ^ {s, p}` if
+17:`besselPotential E F s u` can be represented by a `Lp` function, informally this is written as
+18:`𝓕⁻ (fun x ↦ (1 + ‖x‖ ^ 2) ^ (s / 2)) 𝓕 u ∈ Lp`.
+19:
+20:Note that the Bessel potential is the operator `(1 - (2 * π) ^ (-2) • Δ) ^ (s / 2)` and not
+21:`(1 - Δ) ^ (s / 2)` due to the convention of the Fourier transform. This obviously does not impact
+22:the definition of the Sobolev spaces.
+23:
+24:## Main definitions
+25:
+26:* `TemperedDistribution.besselPotential`: The Bessel potential operator is the Fourier multiplier
+27:  with the function `(1 + ‖x‖ ^ 2) ^ (s / 2)`.
+28:* `TemperedDistribution.memSobolev`: A tempered distribution lies in the Sobolev space of order `s`
+29:  and `p` if `besselPotential E F s u ∈ Lp`.
+30:
+31:## Main statements
+32:
+33:* `SchwartzMap.memSobolev`: Each Schwartz function belongs to every Sobolev space
+34:* `TemperedDistribution.memSobolev_two_iff_fourier`: The characterization of `p = 2` Sobolev
+35:  functions
+36:* `TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_bounded`: If `u` is a Sobolev
+37:  function, then `g • u` is a Sobolev function of the same order provided `g` is bounded.
+38:* `TemperedDistribution.MemSobolev.lineDerivOp`: If `u` is a Sobolev function of order `s`, then
+39:  `∂_{m} u` is a Sobolev function of order `s - 1`.
+40:* `TemperedDistribution.MemSobolev.laplacian`: If `u` is a Sobolev function of order `s`, then
+41:  `Δ u` is a Sobolev function of order `s - 2`.
+42:
+43:
+44:## References
+45:* [M. Taylor, *Partial Differential Equations 1*][taylorPDE1]
+46:* [W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*][mclean2000]
+47:
+48:-/
+49:
+50:@[expose] public noncomputable section
+51:
+52:variable {E F : Type*}
+53:  [NormedAddCommGroup E] [NormedAddCommGroup F]
+54:  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+55:
+56:open FourierTransform TemperedDistribution ENNReal MeasureTheory
+57:open scoped SchwartzMap
+58:
+59:namespace TemperedDistribution
+60:
+61:section normed
+62:
+63:variable [NormedSpace ℂ F]
+64:
+65:variable (E F) in
+66:/-- The Bessel potential operator is the Fourier multiplier with the function
+67:`(1 + ‖x‖ ^ 2) ^ (s / 2)`.
+68:
+69:Note that due to the convention of the Fourier transform, this is the operator
+70:`(1 - (2 * π) ^ (-2) • Δ) ^ (s / 2)` not `(1 - Δ) ^ (s / 2)`. -/
+71:def besselPotential (s : ℝ) : 𝓢'(E, F) →L[ℂ] 𝓢'(E, F) :=
+72:  fourierMultiplierCLM F (fun x ↦ ((1 + ‖x‖ ^ 2) ^ (s / 2) : ℝ))
+73:
+74:variable (E F) in
+75:@[simp]
+76:theorem besselPotential_zero : besselPotential E F 0 = ContinuousLinearMap.id ℂ _ := by
+77:  ext f
+78:  simp [besselPotential]
+79:
+80:@[simp]
+81:theorem besselPotential_besselPotential_apply (s s' : ℝ) (f : 𝓢'(E, F)) :
+82:    besselPotential E F s' (besselPotential E F s f) = besselPotential E F (s + s') f := by
+83:  simp only [besselPotential]
+84:  rw [fourierMultiplierCLM_fourierMultiplierCLM_apply (by fun_prop) (by fun_prop)]
+85:  congr
+86:  ext x
+87:  simp only [Pi.mul_apply]
+88:  norm_cast
+89:  calc
+90:    _ = (1 + ‖x‖ ^ 2) ^ (s / 2 + s' / 2) := by
+91:      rw [← Real.rpow_add (by positivity)]
+92:    _ = _ := by congr; ring
+93:
+94:theorem besselPotential_compL_besselPotential (s s' : ℝ) :
+95:    besselPotential E F s' ∘L besselPotential E F s = besselPotential E F (s + s') := by
+96:  ext f : 1
+97:  exact besselPotential_besselPotential_apply s s' f
+98:
+99:theorem besselPotential_neg_apply_eq_iff (s : ℝ) (f g : 𝓢'(E, F)) :
+100:    besselPotential E F (-s) f = g ↔ besselPotential E F s g = f := by
+101:  constructor <;>
+102:  intro h <;> simp [← h]
+103:
+104:open scoped Real Laplacian LineDeriv
+105:
+106:theorem besselPotential_neg_one_lineDerivOp_eq {m : E} (f : 𝓢'(E, F)) :
+107:    (besselPotential E F (-1)) (∂_{m} f) =
+108:      (2 * π * Complex.I) • fourierMultiplierCLM F (fun x ↦ Complex.ofReal <|
+109:      inner ℝ x m * (1 + ‖x‖ ^ 2) ^ (-1 / 2 : ℝ)) f := by
+110:  rw [lineDeriv_eq_fourierMultiplierCLM, besselPotential,
+111:    ContinuousLinearMap.map_smul_of_tower,
+112:    fourierMultiplierCLM_fourierMultiplierCLM_apply (by fun_prop) (by fun_prop)]
+113:  congr
+114:  ext x
+115:  simp
+116:
+117:theorem besselPotential_neg_two_laplacian_eq (f : 𝓢'(E, F)) :
+118:    (besselPotential E F (-2)) (Δ f) = -(2 * π) ^ 2 •
+119:      fourierMultiplierCLM F (fun x ↦ Complex.ofReal <| ‖x‖ ^ 2 * (1 + ‖x‖ ^ 2) ^ (-1 : ℝ)) f := by
+120:  rw [laplacian_eq_fourierMultiplierCLM, besselPotential,
+121:    ContinuousLinearMap.map_smul_of_tower,
+122:    fourierMultiplierCLM_fourierMultiplierCLM_apply (by fun_prop) (by fun_prop)]
+123:  congr
+124:  ext x
+125:  simp
+126:
+127:end normed
+128:
+129:section inner
+130:
+SOURCE Analysis/InnerProductSpace/ProdL2.lean
+15:$$
+16:\langle x, y\rangle = \langle x_1, y_1 \rangle + \langle x_2, y_2 \rangle.
+17:$$
+18:This is recorded in this file as an inner product space instance on `WithLp 2 (E × F)`.
+19:-/
+20:
+21:@[expose] public section
+22:
+23:open Module
+24:open scoped InnerProductSpace
+25:
+26:variable {𝕜 ι₁ ι₂ E F : Type*}
+27:variable [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [NormedAddCommGroup F]
+28:  [InnerProductSpace 𝕜 F]
+29:
+30:namespace WithLp
+31:
+32:noncomputable instance instProdInnerProductSpace :
+33:    InnerProductSpace 𝕜 (WithLp 2 (E × F)) where
+34:  inner x y := ⟪x.fst, y.fst⟫_𝕜 + ⟪x.snd, y.snd⟫_𝕜
+35:  norm_sq_eq_re_inner x := by
+SOURCE MeasureTheory/Function/L2Space.lean
+25:* `L2.innerProductSpace` : `Lp E 2 μ` is an inner product space.
+26:-/
+27:
+28:@[expose] public section
+29:
+30:noncomputable section
+31:
+32:open TopologicalSpace MeasureTheory MeasureTheory.Lp Filter
+33:
+34:open scoped NNReal ENNReal MeasureTheory InnerProductSpace
+35:
+36:namespace MeasureTheory
+37:
+38:section
+39:
+40:variable {α F : Type*} {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup F]
+41:
+42:theorem MemLp.integrable_sq {f : α → ℝ} (h : MemLp f 2 μ) : Integrable (fun x => f x ^ 2) μ := by
+43:  simpa [← memLp_one_iff_integrable] using h.norm_rpow two_ne_zero ENNReal.ofNat_ne_top
+44:
+45:theorem memLp_two_iff_integrable_sq_norm {f : α → F} (hf : AEStronglyMeasurable f μ) :
+46:    MemLp f 2 μ ↔ Integrable (fun x => ‖f x‖ ^ 2) μ := by
+47:  rw [← memLp_one_iff_integrable]
+48:  convert! (memLp_norm_rpow_iff hf two_ne_zero ENNReal.ofNat_ne_top).symm
+49:  · simp
+50:  · rw [div_eq_mul_inv, ENNReal.mul_inv_cancel two_ne_zero ENNReal.ofNat_ne_top]
+51:
+52:theorem memLp_two_iff_integrable_sq {f : α → ℝ} (hf : AEStronglyMeasurable f μ) :
+53:    MemLp f 2 μ ↔ Integrable (fun x => f x ^ 2) μ := by
+54:  convert! memLp_two_iff_integrable_sq_norm hf using 3
+55:  simp
+56:
+57:end
+58:
+59:section InnerProductSpace
+60:
+61:variable {α : Type*} {m : MeasurableSpace α} {p : ℝ≥0∞} {μ : Measure α}
+97:
+98:end InnerProductSpace
+99:
+100:namespace L2
+101:
+102:variable {α E F 𝕜 : Type*} [RCLike 𝕜] {m : MeasurableSpace α} {μ : Measure α} [NormedAddCommGroup E]
+103:  [InnerProductSpace 𝕜 E] [NormedAddCommGroup F]
+104:
+105:local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
+106:
+107:theorem eLpNorm_rpow_two_norm_lt_top (f : Lp F 2 μ) :
+108:    eLpNorm (fun x => ‖f x‖ ^ (2 : ℝ)) 1 μ < ∞ := by
+109:  have h_two : ENNReal.ofReal (2 : ℝ) = 2 := by simp
+110:  rw [eLpNorm_norm_rpow f zero_lt_two, one_mul, h_two]
+111:  exact ENNReal.rpow_lt_top_of_nonneg zero_le_two (Lp.eLpNorm_ne_top f)
+112:
+SOURCE Analysis/Distribution/AEEqOfIntegralContDiff.lean
+168:    apply ae_eq_zero_of_integral_contMDiff_smul_eq_zero I (hf.sub hf')
+169:    intro g g_diff g_supp
+170:    simp only [Pi.sub_apply, smul_sub]
+171:    rw [integral_sub, sub_eq_zero]
+172:    · exact h g g_diff g_supp
+173:    · exact hf.integrable_smul_left_of_hasCompactSupport g_diff.continuous g_supp
+174:    · exact hf'.integrable_smul_left_of_hasCompactSupport g_diff.continuous g_supp
+175:  filter_upwards [this] with x hx
+176:  simpa [sub_eq_zero] using hx
+177:
+178:end Manifold
+179:
+180:section VectorSpace
+181:
+182:variable [MeasurableSpace E] [BorelSpace E] {f f' : E → F} {μ : Measure E}
+183:
+184:/-- If a locally integrable function `f` on a finite-dimensional real vector space has zero integral
+185:when multiplied by any smooth compactly supported function, then `f` vanishes almost everywhere. -/
+186:theorem ae_eq_zero_of_integral_contDiff_smul_eq_zero (hf : LocallyIntegrable f μ)
+187:    (h : ∀ (g : E → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g → ∫ x, g x • f x ∂μ = 0) :
+188:    ∀ᵐ x ∂μ, f x = 0 :=
+189:  ae_eq_zero_of_integral_contMDiff_smul_eq_zero 𝓘(ℝ, E) hf
+190:    (fun g g_diff g_supp ↦ h g g_diff.contDiff g_supp)
+191:
+192:/-- If two locally integrable functions on a finite-dimensional real vector space have the same
+193:integral when multiplied by any smooth compactly supported function, then they coincide almost
+194:everywhere. -/
+195:theorem ae_eq_of_integral_contDiff_smul_eq
+196:    (hf : LocallyIntegrable f μ) (hf' : LocallyIntegrable f' μ) (h : ∀ (g : E → ℝ),
+197:      ContDiff ℝ ∞ g → HasCompactSupport g → ∫ x, g x • f x ∂μ = ∫ x, g x • f' x ∂μ) :
+198:    ∀ᵐ x ∂μ, f x = f' x :=
+199:  ae_eq_of_integral_contMDiff_smul_eq 𝓘(ℝ, E) hf hf'
+200:    (fun g g_diff g_supp ↦ h g g_diff.contDiff g_supp)
+201:
+202:/-- If a function `f` locally integrable on an open subset `U` of a finite-dimensional real
+203:  vector space has zero integral when multiplied by any smooth function compactly supported
+204:  in `U`, then `f` vanishes almost everywhere in `U`. -/
+205:theorem IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero {U : Set E} (hU : IsOpen U)
+206:    (hf : LocallyIntegrableOn f U μ)
+207:    (h : ∀ (g : E → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g → tsupport g ⊆ U →
+208:        ∫ x, g x • f x ∂μ = 0) :
+209:    ∀ᵐ x ∂μ, x ∈ U → f x = 0 :=
+210:  hU.ae_eq_zero_of_integral_contMDiff_smul_eq_zero 𝓘(ℝ, E) hf
+211:    (fun g g_diff g_supp ↦ h g g_diff.contDiff g_supp)
+212:
+213:end VectorSpace
+SOURCE Analysis/InnerProductSpace/Adjoint.lean
+65:
+66:open InnerProductSpace
+67:
+68:namespace ContinuousLinearMap
+69:
+70:variable [CompleteSpace E] [CompleteSpace G]
+71:
+72:/-- The adjoint, as a continuous conjugate-linear map. This is only meant as an auxiliary
+73:definition for the main definition `adjoint`, where this is bundled as a conjugate-linear isometric
+74:equivalence. -/
+75:def adjointAux : (E →L[𝕜] F) →L⋆[𝕜] F →L[𝕜] E :=
+76:  (ContinuousLinearMap.compSL _ _ _ _ _ ((toDual 𝕜 E).symm : StrongDual 𝕜 E →L⋆[𝕜] E)).comp
+77:    (toSesqForm : (E →L[𝕜] F) →L[𝕜] F →L⋆[𝕜] StrongDual 𝕜 E)
+78:
+79:@[simp]
+80:theorem adjointAux_apply (A : E →L[𝕜] F) (x : F) :
+81:    adjointAux A x = ((toDual 𝕜 E).symm : StrongDual 𝕜 E → E) ((toSesqForm A) x) :=
+82:  rfl
+83:
+84:theorem adjointAux_inner_left (A : E →L[𝕜] F) (x : E) (y : F) : ⟪adjointAux A y, x⟫ = ⟪y, A x⟫ := by
+85:  simp
+86:
+87:theorem adjointAux_inner_right (A : E →L[𝕜] F) (x : E) (y : F) :
+88:    ⟪x, adjointAux A y⟫ = ⟪A x, y⟫ := by
+89:  rw [← inner_conj_symm, adjointAux_inner_left, inner_conj_symm]
+90:
+91:variable [CompleteSpace F]
+92:
+93:theorem adjointAux_adjointAux (A : E →L[𝕜] F) : adjointAux (adjointAux A) = A := by
+94:  ext v
+95:  refine ext_inner_left 𝕜 fun w => ?_
+96:  rw [adjointAux_inner_right, adjointAux_inner_left]
+97:
+98:@[simp]
+99:theorem adjointAux_norm (A : E →L[𝕜] F) : ‖adjointAux A‖ = ‖A‖ := by
+100:  refine le_antisymm ?_ ?_
+101:  · refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun x => ?_
+102:    rw [adjointAux_apply, LinearIsometryEquiv.norm_map]
+103:    exact toSesqForm_apply_norm_le
+104:  · nth_rw 1 [← adjointAux_adjointAux A]
+105:    refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) fun x => ?_
+106:    rw [adjointAux_apply, LinearIsometryEquiv.norm_map]
+107:    exact toSesqForm_apply_norm_le
+108:
+109:public section
+110:
+111:/-- The adjoint of a bounded operator `A` from a Hilbert space `E` to another Hilbert space `F`,
+112:  denoted as `A†`. -/
+113:@[wikidata Q1509647]
+114:def adjoint : (E →L[𝕜] F) ≃ₗᵢ⋆[𝕜] F →L[𝕜] E :=
+115:  LinearIsometryEquiv.ofSurjective { adjointAux with norm_map' := adjointAux_norm } fun A =>
+116:    ⟨adjointAux A, adjointAux_adjointAux A⟩
+SOURCE Topology/ContinuousMap/Compact.lean
+1:/-
+2:Copyright (c) 2021 Kim Morrison. All rights reserved.
+3:Released under Apache 2.0 license as described in the file LICENSE.
+4:Authors: Kim Morrison
+5:-/
+6:module
+7:
+8:public import Mathlib.Topology.ContinuousMap.Bounded.Star
+9:public import Mathlib.Topology.ContinuousMap.Star
+10:public import Mathlib.Topology.UniformSpace.Compact
+11:public import Mathlib.Topology.CompactOpen
+12:public import Mathlib.Topology.Sets.Compacts
+13:public import Mathlib.Analysis.Normed.Group.InfiniteSum
+14:
+15:/-!
+16:# Continuous functions on a compact space
+17:
+18:Continuous functions `C(α, β)` from a compact space `α` to a metric space `β`
+19:are automatically bounded, and so acquire various structures inherited from `α →ᵇ β`.
+20:
+21:This file transfers these structures, and restates some lemmas
+22:characterising these structures.
+23:
+24:If you need a lemma which is proved about `α →ᵇ β` but not for `C(α, β)` when `α` is compact,
+25:you should restate it here. You can also use
+26:`ContinuousMap.equivBoundedOfCompact` to move functions back and forth.
+27:-/
+28:
+29:@[expose] public section
+30:
+31:noncomputable section
+32:
+33:open NNReal BoundedContinuousFunction Set Metric
+34:
+35:namespace ContinuousMap
+36:
+37:variable {α β E : Type*}
+38:variable [TopologicalSpace α] [CompactSpace α] [PseudoMetricSpace β] [SeminormedAddCommGroup E]
+39:
+40:section
+41:
+42:variable (α β)
+43:
+44:/-- When `α` is compact, the bounded continuous maps `α →ᵇ β` are
+45:equivalent to `C(α, β)`.
+FOCUSED ARZELA-ASCOLI DECLARATIONS
+Topology/ContinuousMap/Bounded/ArzelaAscoli.lean:30:theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : IsClosed A)
+Topology/ContinuousMap/Bounded/ArzelaAscoli.lean:90:theorem arzela_ascoli₂ (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β)) (closed : IsClosed A)
+Topology/ContinuousMap/Bounded/ArzelaAscoli.lean:109:theorem arzela_ascoli [T2Space β] (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β))
+Topology/UniformSpace/Ascoli.lean:50:* In Bourbaki, the usual Arzela-Ascoli compactness theorem follows from a similar total boundedness
+Topology/UniformSpace/Ascoli.lean:420:theorem ArzelaAscoli.compactSpace_of_closed_inducing' [TopologicalSpace ι] {𝔖 : Set (Set X)}
+Topology/UniformSpace/Ascoli.lean:455:theorem ArzelaAscoli.compactSpace_of_isClosedEmbedding [TopologicalSpace ι] {𝔖 : Set (Set X)}
+Topology/UniformSpace/Ascoli.lean:473:theorem ArzelaAscoli.isCompact_closure_of_isClosedEmbedding [TopologicalSpace ι] [T2Space α]
+Topology/UniformSpace/Ascoli.lean:498:theorem ArzelaAscoli.isCompact_of_equicontinuous
+SOURCE Topology/ContinuousMap/Bounded/ArzelaAscoli.lean
+17:-/
+18:
+19:public section
+20:
+21:open Set Metric
+22:
+23:universe u v
+24:
+25:namespace BoundedContinuousFunction
+26:
+27:variable {α : Type u} {β : Type v} [TopologicalSpace α] [CompactSpace α] [PseudoMetricSpace β]
+28:
+29:/-- First version, with pointwise equicontinuity and range in a compact space. -/
+30:theorem arzela_ascoli₁ [CompactSpace β] (A : Set (α →ᵇ β)) (closed : IsClosed A)
+31:    (H : Equicontinuous ((↑) : A → α → β)) : IsCompact A := by
+32:  simp_rw [Equicontinuous, Metric.equicontinuousAt_iff_pair] at H
+33:  refine TotallyBounded.isCompact_of_isClosed ?_ closed
+34:  refine totallyBounded_of_finite_discretization fun ε ε0 => ?_
+35:  rcases exists_between ε0 with ⟨ε₁, ε₁0, εε₁⟩
+36:  let ε₂ := ε₁ / 2 / 2
+37:  /- We have to find a finite discretization of `u`, i.e., finite information
+38:    that is sufficient to reconstruct `u` up to `ε`. This information will be
+39:    provided by the values of `u` on a sufficiently dense set `tα`,
+40:    slightly translated to fit in a finite `ε₂`-dense set `tβ` in the image. Such
+41:    sets exist by compactness of the source and range. Then, to check that these
+42:    data determine the function up to `ε`, one uses the control on the modulus of
+43:    continuity to extend the closeness on tα to closeness everywhere. -/
+44:  have ε₂0 : ε₂ > 0 := half_pos (half_pos ε₁0)
+45:  have : ∀ x : α, ∃ U, x ∈ U ∧ IsOpen U ∧
+46:      ∀ y ∈ U, ∀ z ∈ U, ∀ {f : α →ᵇ β}, f ∈ A → dist (f y) (f z) < ε₂ := fun x =>
+47:    let ⟨U, nhdsU, hU⟩ := H x _ ε₂0
+48:    let ⟨V, VU, openV, xV⟩ := _root_.mem_nhds_iff.1 nhdsU
+49:    ⟨V, xV, openV, fun y hy z hz f hf => hU y (VU hy) z (VU hz) ⟨f, hf⟩⟩
+50:  choose U hU using this
+51:  /- For all `x`, the set `hU x` is an open set containing `x` on which the elements of `A`
+52:    fluctuate by at most `ε₂`.
+53:    We extract finitely many of these sets that cover the whole space, by compactness. -/
+54:  obtain ⟨tα : Set α, _, hfin, htα : univ ⊆ ⋃ x ∈ tα, U x⟩ :=
+55:    isCompact_univ.elim_finite_subcover_image (fun x _ => (hU x).2.1) fun x _ =>
+56:      mem_biUnion (mem_univ _) (hU x).1
+57:  rcases hfin.nonempty_fintype with ⟨_⟩
+58:  obtain ⟨tβ : Set β, _, hfin, htβ : univ ⊆ ⋃ y ∈ tβ, ball y ε₂⟩ :=
+59:    @finite_cover_balls_of_compact β _ _ isCompact_univ _ ε₂0
+60:  rcases hfin.nonempty_fintype with ⟨_⟩
+61:  -- Associate to every point `y` in the space a nearby point `F y` in `tβ`
+62:  choose F hF using fun y => show ∃ z ∈ tβ, dist y z < ε₂ by simpa using htβ (mem_univ y)
+63:  -- `F : β → β`, `hF : ∀ (y : β), F y ∈ tβ ∧ dist y (F y) < ε₂`
+64:  /- Associate to every function a discrete approximation, mapping each point in `tα`
+65:    to a point in `tβ` close to its true image by the function. -/
+66:  classical
+67:  refine ⟨tα → tβ, by infer_instance, fun f a => ⟨F (f.1 a), (hF (f.1 a)).1⟩, ?_⟩
+68:  rintro ⟨f, hf⟩ ⟨g, hg⟩ f_eq_g
+69:  -- If two functions have the same approximation, then they are within distance `ε`
+70:  refine lt_of_le_of_lt ((dist_le <| le_of_lt ε₁0).2 fun x => ?_) εε₁
+71:  obtain ⟨x', x'tα, hx'⟩ := mem_iUnion₂.1 (htα (mem_univ x))
+72:  calc
+73:    dist (f x) (g x) ≤ dist (f x) (f x') + dist (g x) (g x') + dist (f x') (g x') :=
+74:      dist_triangle4_right _ _ _ _
+75:    _ ≤ ε₂ + ε₂ + ε₁ / 2 := by
+76:      refine le_of_lt (add_lt_add (add_lt_add ?_ ?_) ?_)
+77:      · exact (hU x').2.2 _ hx' _ (hU x').1 hf
+78:      · exact (hU x').2.2 _ hx' _ (hU x').1 hg
+79:      · have F_f_g : F (f x') = F (g x') :=
+80:          (congr_arg (fun f : tα → tβ => (f ⟨x', x'tα⟩ : β)) f_eq_g :)
+81:        calc
+82:          dist (f x') (g x') ≤ dist (f x') (F (f x')) + dist (g x') (F (f x')) :=
+83:            dist_triangle_right _ _ _
+84:          _ = dist (f x') (F (f x')) + dist (g x') (F (g x')) := by rw [F_f_g]
+85:          _ < ε₂ + ε₂ := (add_lt_add (hF (f x')).2 (hF (g x')).2)
+86:          _ = ε₁ / 2 := add_halves _
+87:    _ = ε₁ := by rw [add_halves, add_halves]
+88:
+89:/-- Second version, with pointwise equicontinuity and range in a compact subset. -/
+90:theorem arzela_ascoli₂ (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β)) (closed : IsClosed A)
+91:    (in_s : ∀ (f : α →ᵇ β) (x : α), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → α → β)) :
+92:    IsCompact A := by
+93:  /- This version is deduced from the previous one by restricting to the compact type in the target,
+94:  using compactness there and then lifting everything to the original space. -/
+95:  have M : LipschitzWith 1 Subtype.val := LipschitzWith.subtype_val s
+96:  let F : (α →ᵇ s) → α →ᵇ β := comp (↑) M
+97:  refine IsCompact.of_isClosed_subset ((?_ : IsCompact (F ⁻¹' A)).image (continuous_comp M)) closed
+98:      fun f hf => ?_
+99:  · have : CompactSpace s := isCompact_iff_compactSpace.1 hs
+100:    refine arzela_ascoli₁ _ (continuous_iff_isClosed.1 (continuous_comp M) _ closed) ?_
+101:    rw [isUniformEmbedding_subtype_val.isUniformInducing.equicontinuous_iff]
+102:    exact H.comp (A.restrictPreimage F)
+103:  · let g := codRestrict s f fun x => in_s f x hf
+104:    rw [show f = F g by ext; rfl] at hf ⊢
+105:    exact ⟨g, hf, rfl⟩
+106:
+107:/-- Third (main) version, with pointwise equicontinuity and range in a compact subset, but
+108:without closedness. The closure is then compact. -/
+109:theorem arzela_ascoli [T2Space β] (s : Set β) (hs : IsCompact s) (A : Set (α →ᵇ β))
+110:    (in_s : ∀ (f : α →ᵇ β) (x : α), f ∈ A → f x ∈ s) (H : Equicontinuous ((↑) : A → α → β)) :
+111:    IsCompact (closure A) :=
+112:  /- This version is deduced from the previous one by checking that the closure of `A`, in
+113:  addition to being closed, still satisfies the properties of compact range and equicontinuity. -/
+114:  arzela_ascoli₂ s hs (closure A) isClosed_closure
+115:    (fun _ x hf =>
+116:      (mem_of_closed' hs.isClosed).2 fun ε ε0 =>
+117:        let ⟨g, gA, dist_fg⟩ := Metric.mem_closure_iff.1 hf ε ε0
+118:        ⟨g x, in_s g x gA, lt_of_le_of_lt (dist_coe_le_dist _) dist_fg⟩)
+119:    (H.closure' continuous_coe)
+120:
+121:end BoundedContinuousFunction
+SOURCE Analysis/InnerProductSpace/Adjoint.lean
+118:@[inherit_doc]
+119:scoped[InnerProduct] postfix:1000 "†" => ContinuousLinearMap.adjoint
+120:open InnerProduct
+121:
+122:/-- The fundamental property of the adjoint. -/
+123:theorem adjoint_inner_left (A : E →L[𝕜] F) (x : E) (y : F) : ⟪(A†) y, x⟫ = ⟪y, A x⟫ :=
+124:  adjointAux_inner_left A x y
+125:
+126:/-- The fundamental property of the adjoint. -/
+127:theorem adjoint_inner_right (A : E →L[𝕜] F) (x : E) (y : F) : ⟪x, (A†) y⟫ = ⟪A x, y⟫ :=
+128:  adjointAux_inner_right A x y
+129:
+130:/-- The adjoint is involutive. -/
+131:@[simp]
+132:theorem adjoint_adjoint (A : E →L[𝕜] F) : A†† = A :=
+133:  adjointAux_adjointAux A
+134:
+135:/-- The adjoint of the composition of two operators is the composition of the two adjoints
+136:in reverse order. -/
+137:@[simp]
+138:theorem adjoint_comp (A : F →L[𝕜] G) (B : E →L[𝕜] F) : (A ∘L B)† = B† ∘L A† := by
+139:  ext v
+140:  refine ext_inner_left 𝕜 fun w => ?_
+141:  simp [adjoint_inner_right]
+142:
+143:theorem apply_norm_sq_eq_inner_adjoint_left (A : E →L[𝕜] F) (x : E) :
+144:    ‖A x‖ ^ 2 = re ⟪(A† ∘L A) x, x⟫ := by
+145:  have h : ⟪(A† ∘L A) x, x⟫ = ⟪A x, A x⟫ := by rw [← adjoint_inner_left]; rfl
+146:  rw [h, ← inner_self_eq_norm_sq (𝕜 := 𝕜) _]
+147:
+148:theorem apply_norm_eq_sqrt_inner_adjoint_left (A : E →L[𝕜] F) (x : E) :
+149:    ‖A x‖ = √(re ⟪(A† ∘L A) x, x⟫) := by
+150:  rw [← apply_norm_sq_eq_inner_adjoint_left, Real.sqrt_sq (norm_nonneg _)]
+151:
+152:theorem apply_norm_sq_eq_inner_adjoint_right (A : E →L[𝕜] F) (x : E) :
+153:    ‖A x‖ ^ 2 = re ⟪x, (A† ∘L A) x⟫ := by
+154:  have h : ⟪x, (A† ∘L A) x⟫ = ⟪A x, A x⟫ := by rw [← adjoint_inner_right]; rfl
+155:  rw [h, ← inner_self_eq_norm_sq (𝕜 := 𝕜) _]
+156:
+157:theorem apply_norm_eq_sqrt_inner_adjoint_right (A : E →L[𝕜] F) (x : E) :
+158:    ‖A x‖ = √(re ⟪x, (A† ∘L A) x⟫) := by
+159:  rw [← apply_norm_sq_eq_inner_adjoint_right, Real.sqrt_sq (norm_nonneg _)]
+160:
+SOURCE Analysis/InnerProductSpace/Dual.lean
+43:
+44:open ComplexConjugate Module
+45:
+46:namespace InnerProductSpace
+47:
+48:open RCLike ContinuousLinearMap
+49:
+50:variable (𝕜 E : Type*)
+51:
+52:section Seminormed
+53:
+54:variable [RCLike 𝕜] [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+55:
+56:local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
+57:
+58:local postfix:90 "†" => starRingEnd _
+59:

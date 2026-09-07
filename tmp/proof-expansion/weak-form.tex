@@ -1,0 +1,583 @@
+\section{The exact weak-gradient space and its variational operator}
+Fix a real Euclidean space $E$ of positive finite dimension and a nonempty
+open set $D\subset E$. Put $\mu=\mathrm{volume}|_D$. Unless a weight is
+specified, all $L^2$ spaces and integrals in this section use $\mu$.
+A test means an ambient $C^\infty$ function with compact support contained
+in $D$. Its derivative in a constant direction $v$ is $\partial_v\phi$.
+The pair $(f,G)$ is a weak-gradient pair precisely when $f\in L^2(D)$,
+$G\in L^2(D;E)$ and
+\begin{equation}\label{eq:weak-pair-exact}
+ \int_D f\partial_v\phi=-\int_D\langle G,v\rangle\phi
+ \quad\text{for every test $\phi$ and every $v\in E$}.
+\end{equation}
+This is the predicate in \texttt{Showcase.lean}, interpreted on a.e. classes;
+ambient representatives will be addressed explicitly below.
+
+\begin{lemma}\label{lem:weak-test-functionals}
+For every test $\phi$ and $v\in E$, the expression
+\[
+ L_{\phi,v}(f,G)=\int_D f\partial_v\phi+
+                         \int_D\langle G,v\rangle\phi
+\]
+is a well-defined continuous linear functional on the Hilbert direct sum
+$L^2(D)\oplus_2 L^2(D;E)$. In particular,
+\[
+ |L_{\phi,v}(f,G)|\le\norm{\partial_v\phi}_2\norm f_2+
+                \norm v\norm\phi_2\norm G_2.
+\]
+It suffices to require its vanishing for the vectors of one orthonormal
+basis of $E$.
+\end{lemma}
+\bp{input:sobolev}
+\requires{The existing $L^2$ spaces, Cauchy--Schwarz and finite-dimensional differentiation.}
+\begin{proof}
+Both $\phi$ and $\partial_v\phi$ are continuous, vanish outside the compact
+support of $\phi$, and are bounded there. Compact sets have finite volume,
+so both functions belong to $L^2(D)$. Cauchy--Schwarz and
+$|\langle G(x),v\rangle|\le\norm{G(x)}\norm v$ prove integrability
+and the bound. Integrals of integrable functions are unchanged by a.e.
+replacement, so the formula is well-defined on classes. Linearity follows
+from linearity of the integral and inner product. The displayed bound
+also bounds the functional by a constant times the direct-sum norm,
+proving continuity. Write $v=\sum_i v_i e_i$. Both derivatives and inner
+products are linear in $v$, so $L_{\phi,v}=\sum_i v_iL_{\phi,e_i}$.
+This proves the last assertion without reducing the class of scalar tests.
+\end{proof}
+
+\begin{lemma}\label{lem:weak-gradient-unique}
+A function has at most one weak gradient up to $\mu$-a.e. equality.
+The weak-gradient predicate is invariant under a.e. replacement of either
+component, including arbitrary changes outside $D$.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Lemma~\ref{lem:weak-test-functionals} and the open-set fundamental lemma for compact smooth tests.}
+\begin{proof}
+If $(f,G)$ and $(f,H)$ are weak pairs, subtraction gives
+$\int_D\langle G-H,e_i\rangle\phi=0$ for every test and every basis
+vector. Extend the scalar integrand by zero outside $D$. It is in the
+ambient $L^2$ space, hence locally integrable by Cauchy--Schwarz on
+compact sets. Its integral against an ambient test supported in $D$
+is exactly the displayed restricted integral. The open-set fundamental
+lemma gives $\langle G-H,e_i\rangle=0$ for a.e. point of $D$.
+There are finitely many $i$, so their exceptional sets have null union.
+Outside that union every coordinate of $G-H$ is zero. The vector is
+therefore zero. For invariance, $L^2$ membership is invariant under a.e.
+equality, and each integral in \eqref{eq:weak-pair-exact} is invariant by
+Lemma~\ref{lem:weak-test-functionals}. Restricted volume ignores the
+complement of $D$, proving the final qualification.
+\end{proof}
+
+\begin{proposition}\label{prop:weak-gradient-hilbert}
+The set $\mathcal H_D$ of weak-gradient pairs, as a subspace of
+$L^2(D)\oplus_2L^2(D;E)$, is a closed Hilbert subspace, with
+\[
+ \langle(f,G),(g,H)\rangle_{\mathcal H_D}
+       =\int_D fg+\int_D\langle G,H\rangle.
+\]
+Its first-coordinate map $J:\mathcal H_D\to L^2(D)$ is bounded with
+norm at most one and is injective. Its gradient-coordinate map is also
+bounded with norm at most one. In particular, limits of weak pairs in
+both $L^2$ components remain weak pairs.
+\end{proposition}
+\bp{input:sobolev}
+\requires{Lemmas~\ref{lem:weak-test-functionals} and~\ref{lem:weak-gradient-unique}, and completeness of closed subspaces of Hilbert spaces.}
+\begin{proof}
+The defining set is exactly $\bigcap_{\phi,i}\ker L_{\phi,e_i}$.
+Each kernel is a closed linear subspace by continuity and linearity.
+An arbitrary intersection of closed linear subspaces is closed and linear.
+The ambient Hilbert direct sum is complete; a Cauchy sequence in the
+subspace has an ambient limit, and closedness puts that limit in the
+subspace. Thus the restricted inner product makes it a Hilbert space.
+Both coordinate norms are bounded by the direct-sum norm, proving the
+operator bounds. If $J(f,G)=0$, invariance makes $(0,G)$ a weak pair.
+The pair $(0,0)$ is a weak pair as well. Uniqueness forces $G=0$ a.e.,
+so the whole pair is zero. Finally, convergence of both components is
+convergence in the direct-sum norm, so closedness proves the limit claim.
+For a direct estimate, apply the bound in
+Lemma~\ref{lem:weak-test-functionals} to the difference from the proposed
+limit; the defining functional tends to zero for every fixed test.
+
+In Lean the direct sum here is the $2$-norm product, available as
+\nolinkurl{WithLp 2 (Prod L2Scalar L2Vector)}. The default product norm
+is not the asserted Hilbert norm. Existing $L^2$ quotient types and a
+closed subspace suffice; a new equivalence-relation quotient is unnecessary.
+\end{proof}
+
+\begin{lemma}\label{lem:weak-gradient-weighted}
+Let $w$ be measurable and $0<m\le w\le M<\infty$ a.e. on $D$.
+The weak-pair set is unchanged if both $L^2$ requirements use $w\mu$.
+Keep the distributional identity \eqref{eq:weak-pair-exact} unweighted.
+It is a Hilbert space $\mathcal H_{D,w}$ for
+\[
+ \norm{(f,G)}_{\mathcal H_{D,w}}^2=\int_D(f^2+|G|^2)w,
+ \qquad \mathcal E_w((f,G),(g,H))=\int_D\langle G,H\rangle w.
+\]
+The norm squares lie between $m$ and $M$ times their unweighted values.
+The inclusion $J_w:\mathcal H_{D,w}\to L^2(w\mu)$ is bounded by one
+and injective, and $\mathcal E_w$ is continuous, symmetric and nonnegative.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Proposition~\ref{prop:weak-gradient-hilbert} and weighted integration.}
+\begin{proof}
+For every nonnegative measurable $q$,
+$m\int_Dq\le\int_Dqw\le M\int_Dq$. This proves equivalence of
+$L^2$ membership, the norm bounds, and equality of the null sets of the
+two measures. Thus the same a.e. classes satisfy the same distributional
+identities. A weighted-norm Cauchy sequence is unweighted-norm Cauchy;
+its unweighted limit is a weak pair by closedness. The upper norm bound
+makes the convergence weighted too. This proves completeness with the
+weighted inner product. Coordinate contraction and uniqueness give the
+claims about $J_w$. Weighted Cauchy--Schwarz bounds the energy by the
+product of the two Hilbert norms and proves continuity; symmetry and
+nonnegativity follow from the Euclidean inner product. Multiplying $w$
+by a fixed positive normalization constant changes both form and scalar
+inner product by that constant and preserves the weak eigenvalues.
+Inserting $w$ into the distributional identity would define a different
+notion of gradient and is not part of this construction.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth-weak-gradient}
+If an ambient $C^1$ function $u$ and its classical gradient belong to the
+indicated $L^2(D)$ spaces, they form a weak pair. Every ambient smooth
+compact test is therefore in $\mathcal H_D$. If $\mu(D)<\infty$, the
+constant function one belongs to $\mathcal H_D$ with gradient zero.
+These assertions also hold with the equivalent weighted norms above.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Finite-dimensional integration, the fundamental theorem of calculus and Lemma~\ref{lem:weak-gradient-weighted}.}
+\begin{proof}
+For a test $\phi$, the ambient function $u\phi$ is $C^1$ and has compact
+support in $D$. Integrate its derivative in a coordinate direction over
+all of $E$. Fubini applies because that derivative is bounded and compactly
+supported. On every coordinate line its integral is zero by the fundamental
+theorem of calculus, since the product vanishes at both ends of a sufficiently
+large interval. Thus $\int_E\partial_{e_i}(u\phi)=0$.
+The product rule, followed by restriction to $D$ where the support lies,
+gives \eqref{eq:weak-pair-exact} for $e_i$. Linearity gives every $v$.
+For a smooth test both it and its gradient are bounded with compact
+support and hence square integrable. For one, its squared integral is
+$\mu(D)$ and its gradient is zero. Weighted norm equivalence gives the
+weighted assertions without altering the distributional calculation.
+\end{proof}
+
+\begin{lemma}\label{lem:zero-gradient-constant}
+If $D$ is connected, every weak pair $(f,0)$ has $f=c$ a.e. on $D$ for
+one real constant $c$. In particular, for bounded connected $D$ the
+zero-energy subspace of $\mathcal H_{D,w}$ is exactly the constants.
+\end{lemma}
+\bp{input:sobolev}
+\requires{The open-set fundamental lemma, smooth compact mollifiers, their differentiation and Fubini, connectedness, and second countability of Euclidean space.}
+\begin{proof}
+Choose a ball $B(a,2r)\subset D$, with $r>0$. Extend $f$ by zero off $D$
+and convolve with a nonnegative smooth kernel $\rho_\delta$ of integral
+one supported in $B(0,\delta)$, where $0<\delta<r$. On $B(a,r)$,
+\[
+ f_\delta(x)=\int_E f(y)\rho_\delta(x-y)\dd y
+\]
+is smooth. Indeed every derivative of the kernel is bounded and compactly
+supported in a fixed compact set locally in $x$, and $f$ is integrable
+on that set by local Cauchy--Schwarz. Differentiating under the integral
+and using $\partial_{x_i}\rho_\delta(x-y)=-\partial_{y_i}\rho_\delta(x-y)$,
+the weak-gradient identity applied to $y\mapsto\rho_\delta(x-y)$
+gives $\partial_i f_\delta(x)=0$. The line-segment fundamental theorem
+inside the convex ball shows $f_\delta=c_\delta$ on $B(a,r)$.
+
+Fix a smooth compact test $\psi_0$ in this ball with integral one.
+For any smooth compact $\psi$ in the ball, Fubini gives
+\[
+ \int f_\delta\psi=\int f(y)\left(\int\rho_\delta(z)\psi(y+z)\dd z\right)\dd y
+       \longrightarrow \int f\psi.
+\]
+To justify the limit, for small $\delta$ all integrands are supported in
+one compact neighborhood $K$ of $\supp\psi$, and the difference of the
+inner factor from $\psi(y)$ is at most
+$\delta\norm{\nabla\psi}_\infty$. Its integrated error is at most
+$\delta\norm{\nabla\psi}_\infty\int_K|f|$, tending to zero.
+Using $\psi_0$ first gives $c_\delta\to c=\int f\psi_0$; using arbitrary
+$\psi$ then gives $\int(f-c)\psi=0$. The fundamental lemma yields
+$f=c$ a.e. on $B(a,r)$. No convergence of mollifiers in a domain Sobolev
+norm has been assumed.
+
+Such balls cover $D$. On any nonempty intersection of two of them, which
+is open and has positive volume, their a.e. constants agree. Thus these
+local constants define a locally constant function on $D$ (choose any
+ball containing the point). A locally constant function on a connected
+space is constant: the inverse image of one of its attained values and
+its complement are both open, so a nonempty such image is the whole
+space. To turn the local a.e. statements into a global one, choose a
+countable subcover of the balls by second countability. The union of
+its exceptional null sets is null. Hence $f$ equals that single constant
+a.e. on $D$. Finally zero weighted energy implies $G=0$ a.e. since
+$w\ge m>0$. On bounded $D$ all constants are admitted by
+Lemma~\ref{lem:smooth-weak-gradient}, proving the last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:weak-eigen-identities}
+Suppose $\mu(D)<\infty$. A nonzero weak eigenfunction of the Neumann
+form has $\lambda\ge0$, and if $\lambda>0$ it has weighted mean zero.
+Eigenfunctions of distinct eigenvalues are orthogonal in $L^2(w\mu)$.
+If $D$ is connected, the zero eigenspace consists exactly of constants.
+For bounded $D$, a nonzero positive-eigenvalue eigenfunction continuous
+on $\overline D$ takes both positive and negative values in $D$.
+\end{lemma}
+\bp{input:spectral,bridge:showcase}
+\requires{Lemmas~\ref{lem:smooth-weak-gradient} and~\ref{lem:zero-gradient-constant}.}
+\begin{proof}
+Write the form identity as
+$\mathcal E_w(h,k)=\lambda\langle J_wh,J_wk\rangle_2$ for every
+$k\in\mathcal H_{D,w}$. Use $k=h$. Its scalar norm is positive by
+injectivity of $J_w$ and $h\ne0$, and its energy is nonnegative, so
+$\lambda\ge0$. Use the constant test $(1,0)$ to obtain
+$0=\lambda\int_D fw$, proving mean zero for positive $\lambda$.
+For eigenvectors $h,k$ of eigenvalues $\lambda,\nu$, testing with each
+other and using symmetry gives
+$(\lambda-\nu)\langle J_wh,J_wk\rangle=0$. At eigenvalue zero,
+self-testing makes the gradient zero; the preceding lemma gives a constant,
+and conversely constants satisfy the identity. Finally, if a continuous
+representative were everywhere nonpositive in $D$, its mean zero would
+force it to vanish a.e.; nonzero $L^2$ norm excludes this. The same
+argument for a nonnegative representative proves both signs occur.
+Continuity on the compact closure then yields a positive closure maximum
+and a negative closure minimum. This does not prove positivity of the
+maximum on the frontier.
+\end{proof}
+
+\begin{proposition}\label{prop:weak-eigen-bridge}
+For $w=1$, the nonzero form eigenvectors in $\mathcal H_D$ at $\lambda$
+correspond exactly, by first coordinate, to the a.e. classes of functions
+satisfying \texttt{IsNeumannEigenfunction D $\lambda$} in
+\texttt{Showcase.lean}. For a given nonzero eigenpair, its firstness predicate says exactly that $\lambda$
+is positive and no smaller positive form eigenvalue exists. For a first positive eigenpair, its simplicity
+predicate says exactly that this form eigenspace is one-dimensional.
+\end{proposition}
+\bp{bridge:showcase}
+\requires{Lemmas~\ref{lem:weak-gradient-unique} and~\ref{lem:smooth-weak-gradient}, Proposition~\ref{prop:weak-gradient-hilbert}, and the literal predicates in \texttt{Showcase.lean}.}
+\begin{proof}
+An ambient function and gradient satisfying the source weak-gradient
+predicate determine their $L^2$ classes and hence an element of
+$\mathcal H_D$, by \eqref{eq:weak-pair-exact}. Conversely, representatives
+of any two $L^2$ coordinates give ambient functions; invariance under a.e.
+replacement makes them satisfy precisely that predicate. Every possible
+source test pair $(v,Dv)$ gives an element of $\mathcal H_D$, and every
+element has such representatives. Its source energy identity is therefore
+exactly the form identity for \emph{all} $k\in\mathcal H_D$; no boundary
+restriction on these tests has been introduced. The integrals agree by
+$L^2$ Cauchy--Schwarz. Source nontriviality $\int_Du^2>0$ is exactly
+$Ju\ne0$, which is equivalent to a nonzero pair by injectivity.
+Gradient uniqueness makes the correspondence independent of the
+existentially chosen source gradient.
+
+This is a bijection of nonzero eigenclasses at each real $\lambda$.
+Quantifying over smaller positive eigenvalues on either side gives the
+same firstness statement. Fix a nonzero eigenvector $h$. If every source
+eigenfunction is a.e. equal to a scalar multiple of its representative,
+then every nonzero form eigenvector has first coordinate $cJh$ and,
+by uniqueness, equals $ch$. The zero vector also belongs to this span.
+Conversely, a one-dimensional eigenspace containing $h\ne0$ is its span;
+representatives of a vector $ch$ equal $c$ times the representative of
+$h$ a.e. This is exactly the source simplicity predicate. Equalities at
+points outside $D$ are neither asserted nor needed. This result identifies
+the particular form constructed here; it does not certify any unrelated
+operator merely called a Neumann operator.
+\end{proof}
+
+\begin{proposition}\label{prop:neumann-resolvent}
+Let $V$ be a closed subspace of $\mathcal H_{D,w}$ containing every smooth
+compact test pair. This includes the full Neumann space; mixed spaces
+require a separate proof of closedness. Write $J:V\to L^2(w\mu)$ for
+the first coordinate. There is a uniquely specified operator $T$ on
+$L^2(w\mu)$: for $f$, let $h_f\in V$ be the solution of
+\begin{equation}\label{eq:resolvent-riesz}
+ \langle h_f,k\rangle_V=\langle f,Jk\rangle_2\quad(k\in V),
+ \qquad Tf=Jh_f.
+\end{equation}
+It is bounded linear, self-adjoint, injective, positive, with $\norm T\le1$.
+If $J$ is compact, so is $T$. For $\tau>0$, $Tf=\tau f$, $f\ne0$, is
+equivalent to a form eigenfunction $Ju=f$ at eigenvalue $\tau^{-1}-1$.
+Conversely every nonzero form eigenvector at $\lambda\ge0$ gives a
+$T$-eigenvector at $(1+\lambda)^{-1}$.
+\end{proposition}
+\bp{input:spectral,bridge:showcase}
+\requires{Lemma~\ref{lem:weak-gradient-weighted}, Lemma~\ref{lem:smooth-weak-gradient}, the Hilbert-space Riesz representation theorem, and the open-set fundamental lemma.}
+\begin{proof}
+For fixed $f$, $k\mapsto\langle f,Jk\rangle_2$ is a continuous real
+linear functional with norm at most $\norm f_2$, since $\norm J\le1$.
+Riesz representation on the complete space $V$ gives a unique $h_f$.
+Uniqueness and linearity of the functional give linearity in $f$.
+Taking $k=h_f$ gives $\norm{h_f}_V^2\le\norm f_2\norm{h_f}_V$,
+hence $\norm{h_f}_V\le\norm f_2$, including the zero case. Therefore
+$T=JJ^*$ is bounded by one; here $J^*f=h_f$ is the existing Hilbert
+adjoint. For $f,g$, symmetry of the real inner product and
+\eqref{eq:resolvent-riesz} give
+\[
+ \langle Tf,g\rangle_2=\langle h_f,h_g\rangle_V
+                       =\langle f,Tg\rangle_2,
+ \qquad \langle Tf,f\rangle_2=\norm{h_f}_V^2\ge0.
+\]
+If $Tf=0$, injectivity of $J$ gives $h_f=0$, so
+$\langle f,Jk\rangle_2=0$ for every $k\in V$. In particular
+$\int_D fw\phi=0$ for all smooth compact tests. The zero extension
+of $fw$ is locally integrable (indeed square integrable, since $w\le M$
+and the norms are equivalent). The fundamental lemma gives $fw=0$
+a.e. on $D$. Since $w\ge m>0$, $f=0$. This proves injectivity without
+assuming smooth density in the full $H^1$ norm. Compactness of $J$ implies
+compactness of its composition with the bounded map $J^*$.
+
+If $Tf=\tau f$, put $u=h_f/\tau$. Then $Ju=f$ and
+\[
+ \tau\big(\mathcal E_w(u,k)+\langle Ju,Jk\rangle_2\big)
+      =\langle f,Jk\rangle_2
+\]
+for every $k\in V$, which is the asserted form identity. Conversely,
+if $u$ has form eigenvalue $\lambda\ge0$ and $f=Ju$, then
+$h_f=u/(1+\lambda)$ satisfies \eqref{eq:resolvent-riesz}; uniqueness
+gives $Tf=f/(1+\lambda)$. These arguments also give $\tau\le1$
+for every positive eigenvalue, by self-testing the resulting form identity.
+\end{proof}
+
+\begin{theorem}\label{thm:compact-form-spectrum}
+Under Proposition~\ref{prop:neumann-resolvent}, assume additionally that
+$J$ is compact. Then there are an $L^2(w\mu)$ orthonormal basis
+$(e_j)_{j\ge0}$ of actual form eigenfunctions and eigenvalues
+\[
+ 0\le\mu_0\le\mu_1\le\cdots\longrightarrow\infty,
+\]
+repeated with their finite multiplicities. For $h\in V$, put
+$c_j=\langle Jh,e_j\rangle_2$. Then
+\[
+ \norm h_V^2=\sum_j(1+\mu_j)c_j^2,\quad
+ \mathcal E_w(h,h)=\sum_j\mu_jc_j^2,
+ \quad\norm{Jh}_2^2=\sum_jc_j^2.
+\]
+Conversely, an $L^2$ function with $\sum_j(1+\mu_j)c_j^2<\infty$
+has a unique lift in $V$. Moreover
+\[
+ \mu_j=\inf_{\substack{W\subset V\\\dim W=j+1}}
+        \ \sup_{0\ne h\in W}\frac{\mathcal E_w(h,h)}{\norm{Jh}_2^2}.
+\]
+For bounded connected $D$ and $V=\mathcal H_{D,w}$, $\mu_0=0$ is
+simple and $\mu_1>0$. For any such $D$ and $V$ containing no nonzero
+constant pair, $\mu_0>0$.
+\end{theorem}
+\bp{input:spectral,bridge:showcase}
+\requires{Proposition~\ref{prop:neumann-resolvent}, Lemma~\ref{lem:zero-gradient-constant}, the compact self-adjoint theorem that the closed span of eigenspaces is the entire Hilbert space, and Hilbert orthonormal-basis identities.}
+\begin{proof}
+Apply the compact self-adjoint theorem to $T$. Its eigenvalues are
+nonnegative by positivity and at most one by its norm bound; zero has
+zero eigenspace by injectivity. Distinct eigenspaces are orthogonal,
+since symmetry gives $(\tau-\sigma)\langle e,f\rangle=0$.
+Each nonzero eigenspace is finite-dimensional: otherwise it contains an
+infinite orthonormal sequence $(f_i)$; the images $Tf_i=\tau f_i$
+have pairwise distance $\sqrt2\tau>0$, contradicting relative compactness
+of the image of the unit ball. More generally, any orthonormal family
+of eigenvectors with eigenvalues at least $\delta>0$ is finite, by the
+same distance bound $\norm{\tau_i f_i-\tau_k f_k}^2
+=\tau_i^2+\tau_k^2\ge2\delta^2$ and total boundedness.
+
+Choose an orthonormal basis of each nonzero eigenspace. Their union is
+orthonormal and complete by the cited compact theorem. It is countable,
+since the vectors with eigenvalue at least $1/n$ are finite and these
+sets cover it. The ambient $L^2$ space is infinite-dimensional: choose
+a ball $B(a,r)\subset D$ and a unit vector $v$. The balls with centers
+$a+r2^{-j}v$ and radii $r2^{-j-3}$, $j\ge1$, are pairwise disjoint
+and lie in $B(a,r)$. They have positive finite weighted volume, so their
+normalized indicator functions form an infinite orthonormal family.
+Thus our complete eigenfamily is infinite. Enumerate it by nonincreasing
+eigenvalues $\tau_j>0$, with repetition. Such an enumeration exists:
+any nonempty remaining collection has a largest eigenvalue, because,
+if its supremum is $s>0$, only finitely many eigenvalues are above $s/2$;
+the largest of these is the supremum. Repeatedly remove one vector.
+Every vector is eventually removed because there are only finitely many
+with eigenvalue at least its own. The same finiteness shows $\tau_j\to0$.
+Set $\mu_j=\tau_j^{-1}-1$ and use the resolvent correspondence to
+obtain unique lifts $h_j\in V$ with $Jh_j=e_j$.
+
+For every $h\in V$, the form identity gives
+$\langle h,h_j\rangle_V=\tau_j^{-1}\langle Jh,e_j\rangle_2$.
+Consequently $b_j=\sqrt{\tau_j}h_j$ is an orthonormal family in $V$.
+If $h$ is orthogonal to all $b_j$, then $Jh$ is orthogonal to the complete
+$L^2$ basis, so $Jh=0$ and injectivity gives $h=0$. Thus $(b_j)$ is
+complete in $V$ as well. Parseval in the two Hilbert spaces gives
+$\norm h_V^2=\sum_j c_j^2/\tau_j$ and
+$\norm{Jh}_2^2=\sum_j c_j^2$. Subtract finite partial sums and then
+take limits; both sums converge, giving the energy formula. If a scalar
+$L^2$ function has the finite weighted coefficient sum in the statement,
+its partial lifts $\sum_{j\le N}c_jh_j$ are Cauchy in $V$ by
+orthogonality. Completeness gives a limit, and continuity of $J$ identifies
+its image with that function. Injectivity gives uniqueness.
+
+On the span of $h_0,\ldots,h_j$ the quotient is at most $\mu_j$,
+so the min--max right side is at most $\mu_j$. On any $(j+1)$-dimensional
+$W$, the $j$ linear conditions $\langle Jh,e_i\rangle=0$ for $i<j$
+have a common nonzero solution by elementary dimension counting.
+Its remaining coefficients have indices at least $j$, so the energy
+formula makes its quotient at least $\mu_j$. This proves the reverse
+inequality, including $j=0$ when there are no conditions. Finally,
+zero energy means a constant pair on a connected domain. In the full
+bounded-domain space constants form a one-dimensional zero eigenspace,
+so the next eigenvalue is positive. If $V$ excludes all nonzero constants,
+zero cannot be the first eigenvalue. These are statements about the
+actual ordered spectrum, not an assumption of a spectral gap.
+\end{proof}
+
+\begin{lemma}\label{lem:spectral-heat-explicit}
+With the basis in Theorem~\ref{thm:compact-form-spectrum}, the series
+\[
+ S_tf=\sum_{j\ge0}e^{-\mu_jt}\langle f,e_j\rangle_2e_j\quad(t\ge0)
+\]
+defines a strongly continuous self-adjoint contraction semigroup on
+$L^2(w\mu)$. For $t>0$, $S_tf$ belongs to $J(V)$ and
+\[
+ \mathcal E_w(J^{-1}S_tf,J^{-1}S_tf)
+           \le\frac1{2et}\norm f_2^2.
+\]
+It acts on every eigenvector by its stated scalar exponential.
+\end{lemma}
+\bp{input:heat,lem:interval}
+\requires{Theorem~\ref{thm:compact-form-spectrum}, Parseval, convergence of nonnegative series and elementary exponential calculus.}
+\begin{proof}
+The coefficient squares are bounded termwise by those of $f$, so the
+series converges in $L^2$ and defines a linear contraction. For $s,t\ge0$,
+multiplication of each coefficient by the two exponentials gives
+$S_sS_t=S_{s+t}$; completeness of the basis proves equality. At zero the
+coefficients are unchanged, so $S_0$ is the identity. Symmetry follows
+by taking the scalar product of convergent partial sums, where the
+coefficients are real; the limit is absolutely summable by Cauchy--Schwarz.
+For fixed $f$, Parseval gives
+$\norm{S_tf-f}_2^2=\sum_j|e^{-\mu_jt}-1|^2|\langle f,e_j\rangle|^2$.
+The terms tend to zero as $t\downarrow0$ and are dominated by the
+summable coefficient squares. Splitting off a finite initial sum and
+then bounding the tail proves convergence to zero. At an arbitrary
+$t_0\ge0$, the same argument with the two coefficient factors proves
+strong continuity. Elementary differentiation of $xe^{-2tx}$ on
+$[0,\infty)$ gives its maximum $1/(2et)$. Therefore
+\[
+ \sum_j(1+\mu_j)e^{-2\mu_jt}|\langle f,e_j\rangle|^2
+       \le(1+(2et)^{-1})\norm f_2^2.
+\]
+The form-domain characterization supplies the lift in $V$ and its
+energy identity proves the asserted bound. A basis eigenvector has
+only one nonzero coefficient; linearity covers its eigenspace.
+These statements do not assert order preservation for nonnegative
+functions, a heat kernel, boundary regularity, or an identity with a
+stochastic transition operator. Those conclusions require separate proofs.
+\end{proof}
+
+\section{Discharging the interval spectral interface}
+\begin{lemma}\label{lem:interval-compactness-explicit}
+Let $I=(0,A)$, $A>0$, and $w\in C([0,A])$ be strictly positive.
+The first-coordinate inclusion of $\mathcal H_{I,w}$ into $L^2(w\dd x)$
+is compact. Its subspace $V_0=\{h:h(0)=0\}$, where the value uses the
+unique continuous representative, is closed, contains every smooth
+compact test, and contains no nonzero constant.
+\end{lemma}
+\bp{lem:baseline,lem:interval}
+\requires{Lemma~\ref{lem:interval-ac}, Lemma~\ref{lem:weak-gradient-weighted}, and Arzel\`a--Ascoli on a compact interval.}
+\begin{proof}
+The scalar weak derivative identity is the one-dimensional instance of
+\eqref{eq:weak-pair-exact}: testing the direction $1$ suffices, since
+all other directions are scalar multiples. Positivity and compactness
+give $0<m\le w\le M$. If $(h_n)$ is bounded by $C$ in the weighted
+Hilbert norm, both unweighted component norms are at most $C/\sqrt m$.
+Lemma~\ref{lem:interval-ac} gives continuous representatives with a common
+supremum bound $(A^{-1/2}+\sqrt A)C/\sqrt m$ and modulus of continuity
+$(C/\sqrt m)\sqrt{|x-y|}$. Arzel\`a--Ascoli supplies a uniformly
+convergent subsequence on $[0,A]$. Uniform convergence implies convergence
+in weighted $L^2$, since the squared error is at most
+$MA$ times the squared uniform error. Thus every bounded sequence has
+an image subsequence converging in $L^2$. In metric spaces this is exactly
+relative compactness of the image of the unit ball, proving compactness
+of the bounded linear inclusion. The endpoint estimate in the same
+lemma makes $h\mapsto h(0)$ a bounded linear functional. Its kernel
+is closed. Every compact test supported inside $I$ vanishes near zero
+and belongs to that kernel. A constant representative in the kernel is
+zero. The restriction of a compact map to a closed subspace remains
+compact, so the mixed inclusion also is compact.
+\end{proof}
+
+\begin{proposition}\label{prop:interval-spectral-realization}
+For positive $w\in C^1([0,A])$, both the full interval Neumann space
+and its mixed subspace $V_0$ have the actual compact spectral realization,
+complete eigenbasis, min--max formula, exact weak-derivative energy
+identity and $L^2$ semigroup of the preceding section. Every eigenspace
+of either realization is one-dimensional. The mixed ground eigenvalue
+is positive, and its eigenfunction may be chosen strictly positive on
+$(0,A]$ with value one at $A$; then its derivative is strictly positive
+on $[0,A)$. The Neumann zero eigenvalue is simple and its next eigenvalue
+is positive.
+\end{proposition}
+\bp{lem:baseline,lem:interval,input:spectral}
+\requires{Proposition~\ref{prop:neumann-resolvent}, Theorem~\ref{thm:compact-form-spectrum}, Lemmas~\ref{lem:spectral-heat-explicit}, \ref{lem:interval-compactness-explicit}, \ref{lem:interval-ac} and~\ref{lem:interval-regularity}, and a.e. differentiability of real Lipschitz functions.}
+\begin{proof}
+Construct the two Hilbert form spaces as above. Their inclusions are
+compact by Lemma~\ref{lem:interval-compactness-explicit}. The resolvent,
+compact-spectrum and spectral-semigroup results therefore apply, with
+no assumed interval spectral realization. The mixed space excludes
+nonzero constants, giving a positive ground eigenvalue; the Neumann
+space includes precisely a one-dimensional zero eigenspace. The
+weak-to-classical result in Lemma~\ref{lem:interval-regularity} applies
+to every obtained eigenvector and gives the classical differential equation,
+the correct endpoint conditions and simplicity by ODE uniqueness.
+
+Let $f$ be a real mixed ground eigenfunction and let $\lambda>0$ be
+its eigenvalue. It is $C^2([0,A])$, so $f$ and $|f|$ are Lipschitz on
+the interval. The latter is absolutely continuous. At $f(x)\ne0$ its
+a.e. derivative is $\operatorname{sgn}(f(x))f'(x)$. At a zero where
+$|f|$ is differentiable, necessarily $f'(x)=0$: a nonzero derivative
+would give opposite one-sided derivatives for $|f|$. If $f'(x)=0$,
+$|f(x+h)|=o(|h|)$ proves the derivative of $|f|$ is zero. Lipschitz
+a.e. differentiability therefore gives $|(|f|)'|^2=|f'|^2$ a.e.
+The converse in Lemma~\ref{lem:interval-ac} puts $|f|$ in $V_0$ with
+the same norm and energy as $f$. Hence it also attains the Rayleigh
+minimum $\lambda$.
+
+For every $v\in V_0$ and real $t$, the nonnegative quadratic form
+$Q(h)=\mathcal E_w(h,h)-\lambda\norm{Jh}_2^2$ satisfies
+$Q(|f|+tv)\ge0$ and $Q(|f|)=0$. Expanding it gives a linear coefficient
+$2(\mathcal E_w(|f|,v)-\lambda\langle |f|,Jv\rangle)$ and a finite
+quadratic coefficient. If the linear coefficient were nonzero, a
+sufficiently small $t$ of the opposite sign would make the expression
+negative. Thus it vanishes for every $v$, proving the mixed weak eigenfunction
+identity for $|f|$. Regularity makes its continuous representative $C^2$;
+uniqueness of continuous representatives identifies it pointwise with
+$|f|$. An interior zero of this nonnegative function would have derivative
+zero, and ODE uniqueness would force it to vanish everywhere. A zero
+at $A$ also has derivative zero by its Neumann condition and yields the
+same contradiction, using uniqueness with initial time $A$. Thus it is
+positive on $(0,A]$, and normalization at $A$ is legitimate. Integrating
+$-(wf')'=\lambda wf$ from $x$ to $A$ gives
+\[
+ w(x)f'(x)=\lambda\int_x^A w(s)f(s)\dd s>0\quad(0\le x<A).
+\]
+The strict inequality follows because the interval of integration has
+positive length and its integrand is positive in its interior. This
+proves all ground-state assertions without importing a multidimensional
+principal-eigenfunction theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:interval-spectral-discharge}
+The spectral-realization hypothesis in Proposition~\ref{prop:interval-uniform}
+is discharged by the preceding construction for $w_\epsilon=e^{-2x-\epsilon x^2}$
+and for its Neumann comparison weights $e^{-ax-\epsilon x^2}$. Consequently
+all the interval eigenvalue, normalized-eigenfunction, gap and uniform
+$L^\infty$ smoothing estimates in that proposition hold for these actual
+variational semigroups. Their identification with a killed/reflected
+diffusion is a separate, still unresolved interface.
+\end{corollary}
+\bp{lem:baseline,lem:interval}
+\requires{Proposition~\ref{prop:interval-spectral-realization} and Proposition~\ref{prop:interval-uniform}.}
+\begin{proof}
+Each displayed weight is $C^1$ and strictly positive on the compact
+interval, for every fixed real parameter under consideration.
+Proposition~\ref{prop:interval-spectral-realization} supplies exactly the
+complete basis, weak form, min--max and semigroup assumed in
+Proposition~\ref{prop:interval-uniform}, including the form-energy identity
+needed for its smoothing estimate. Probability normalization scales the
+form and scalar inner product together, so it preserves eigenvalues,
+representatives and the linear semigroup. The earlier proposition's
+explicit comparison constants apply on its specified parameter ranges;
+no uniform compactness theorem over all parameters is needed. Substitution
+proves its conclusions. No step equates the constructed semigroup with
+a transition expectation, so this argument leaves that separate interface
+open rather than assuming it in the interval construction.
+\end{proof}

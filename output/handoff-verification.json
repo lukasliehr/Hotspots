@@ -1,0 +1,100 @@
+{
+  "checked_at_utc": "2026-09-07T13:08:55.304903+00:00",
+  "archive_sha256": "ca44442add460741374893adcc8c996a03ba7217d4f112242464e8f6a2fbda42",
+  "archive_bytes": 4175196,
+  "archive_file_count": 156,
+  "crc_ok": true,
+  "file_hashes_checked": 155,
+  "manifest_covers_all_payload_files": true,
+  "all_payloads_match_current_workspace": true,
+  "extracted_structural_validation_passed": true,
+  "delivered_pdfs_match_archive": true,
+  "proof_statements": 225,
+  "further_proof_steps": 217,
+  "selected_route_proofs": 204,
+  "selected_route_definitions": 1,
+  "pdf_pages": {
+    "proof_supplement": 144,
+    "main_blueprint": 38
+  },
+  "mathematical_preparation_complete": true,
+  "mathematical_proof_verified": false,
+  "lean_checker_run": false,
+  "second_review": "blueprint/READINESS_RECHECK.md",
+  "source_excerpt_recheck": {
+    "revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+    "read_only": true,
+    "lean_invoked": false,
+    "evidence_files": [
+      "mathlib-neumann-regularity-source.txt",
+      "mathlib-deterministic-lower-source.txt"
+    ],
+    "source_files": 13,
+    "blocks_checked": 14,
+    "lines_checked": 367,
+    "all_lines_match": true
+  },
+  "structural_validation": {
+    "node_count": 115,
+    "paper_nodes": 92,
+    "helper_and_bridge_nodes": 23,
+    "labels_unique": true,
+    "references_resolve": true,
+    "node_graph_acyclic": true,
+    "proposed_module_graph_acyclic": true,
+    "proposed_module_count": 44,
+    "lean_implementation_files_created": 0,
+    "formal_completion_markers": 0,
+    "original_sources_match_manifest": true,
+    "html": {
+      "performed": true,
+      "pages": 15,
+      "graph_nodes": 115,
+      "broken_local_links": 0
+    },
+    "pdf": {
+      "performed": true,
+      "latex_warnings": 0,
+      "overfull_boxes": 0
+    },
+    "mathematical_proof_verified": false,
+    "lean_checker_run_by_blueprint_build": false,
+    "proof_supplement": {
+      "statements": 225,
+      "blueprint_nodes_addressed": 102,
+      "labels_and_references_valid": true,
+      "source_hash_matches_index": true,
+      "radial_regularity_correction_present": true,
+      "kernel_verified": false
+    },
+    "combined_proposed_module_graph": {
+      "count": 44,
+      "acyclic": true,
+      "scope": "Main node plan plus explicit local proof-step file edges"
+    },
+    "further_proof_steps": {
+      "count": 217,
+      "acyclic": true,
+      "local_proposed_modules": 33,
+      "local_module_graph_acyclic": true,
+      "statements_and_proofs_match_source": true,
+      "contracts_present": true,
+      "source_links_valid": true,
+      "kernel_verified": false
+    },
+    "mathematical_route_updates": {
+      "count": 64,
+      "references_valid": true,
+      "full_node_certificates": false
+    },
+    "selected_mathematical_route": {
+      "proof_units": 204,
+      "definitions": 1,
+      "declared_closure_valid": true,
+      "acyclic": true,
+      "unsupported_alternative_packages_excluded": true,
+      "instantiation_records": 12,
+      "kernel_verified": false
+    }
+  }
+}

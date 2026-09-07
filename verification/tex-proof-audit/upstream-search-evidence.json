@@ -1,0 +1,3910 @@
+{
+  "checked_at_utc": "2026-09-06T21:27:46.744829+00:00",
+  "upstream": {
+    "sha": "80cbd0498ab39e21d24d6730b3f932cec672a702",
+    "date": "2026-09-06T20:44:10Z",
+    "message": " feat: evaluating symmetric polynomials (#43501)"
+  },
+  "source_archive_sha256": "831e9bc2a8263fac3c0a5798900839a8a6dcebb10c7ef1738b4aaac0fa7842d3",
+  "files_searched": 8488,
+  "compiled": false,
+  "searches": {
+    "neumann": {
+      "regex": "neumann",
+      "count": 189,
+      "matches": [
+        {
+          "file": "Mathlib/Algebra/Group/Monoid.lean",
+          "line": 40,
+          "text": "Also called von Neumann-finite or directly finite. -/"
+        },
+        {
+          "file": "Mathlib/Algebra/Star/CHSH.lean",
+          "line": 25,
+          "text": "(in particular a von Neumann algebra) this is a strict generalization of the usual statement."
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Birkhoff.lean",
+          "line": 34,
+          "text": "Doubly stochastic, Birkhoff's theorem, Birkhoff-von Neumann theorem"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/DoublyStochasticMatrix.lean",
+          "line": 26,
+          "text": "Doubly stochastic, Birkhoff's theorem, Birkhoff-von Neumann theorem"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/GaugeRescale.lean",
+          "line": 13,
+          "text": "Given two convex von Neumann bounded neighbourhoods of the origin"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/GaugeRescale.lean",
+          "line": 36,
+          "text": "provided that `t` is absorbent and von Neumann bounded. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Defs.lean",
+          "line": 506,
+          "text": "/-- In a topological vector space, if the unit ball of a continuous inner product is von Neumann"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean",
+          "line": 12,
+          "text": "# Von Neumann Mean Ergodic Theorem in a Hilbert Space"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean",
+          "line": 14,
+          "text": "In this file we prove the von Neumann Mean Ergodic Theorem for an operator in a Hilbert space."
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean",
+          "line": 31,
+          "text": "/-- **Von Neumann Mean Ergodic Theorem**, a version for a normed space."
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/MeanErgodic.lean",
+          "line": 82,
+          "text": "/-- **Von Neumann Mean Ergodic Theorem** for an operator in a Hilbert space."
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/OfNorm.lean",
+          "line": 48,
+          "text": "- [Jordan, P. and von Neumann, J., *On inner products in linear, metric spaces*][Jordan1935]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/OfNorm.lean",
+          "line": 50,
+          "text": "- https://math.dartmouth.edu/archive/m113w10/public_html/jordan-vneumann-thm.pdf"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/OfNorm.lean",
+          "line": 204,
+          "text": "/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/OfNorm.lean",
+          "line": 220,
+          "text": "/-- **Fréchet–von Neumann–Jordan Theorem**. A normed space `E` whose norm satisfies the"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/StandardSubspace.lean",
+          "line": 17,
+          "text": "modular theory for von Neumann algebras. By considering inclusions of standard subspaces, one can"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Barrelled.lean",
+          "line": 43,
+          "text": "Any family `𝓕 : ι → E →L[𝕜] F` of continuous linear maps that is pointwise von Neumann bounded"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 17,
+          "text": "# Von Neumann Boundedness"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 19,
+          "text": "This file defines natural or von Neumann bounded sets and proves elementary properties."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 23,
+          "text": "* `Bornology.IsVonNBounded`: A set `s` is von Neumann-bounded if every neighborhood of zero"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 25,
+          "text": "* `Bornology.vonNBornology`: The bornology made of the von Neumann-bounded sets."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 30,
+          "text": "von Neumann-bounded sets."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 63,
+          "text": "/-- A set `s` is von Neumann bounded if every neighborhood of 0 absorbs `s`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 251,
+          "text": "/-- If a set is von Neumann bounded with respect to a smaller field,"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 252,
+          "text": "then it is also von Neumann bounded with respect to a larger field."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 366,
+          "text": "/-- The von Neumann bornology defined by the von Neumann bounded sets."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 502,
+          "text": "/-- In a normed space, the von Neumann bornology (`Bornology.vonNBornology`) is equal to the"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 536,
+          "text": "/-- A locally convex space is quasi-complete if every closed and von Neumann bounded set is"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Bounded.lean",
+          "line": 540,
+          "text": "/-- A locally convex space is quasi-complete if every closed and von Neumann bounded set is"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/ContinuousOfBounded.lean",
+          "line": 12,
+          "text": "# Continuity and Von Neumann boundedness"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/ContinuousOfBounded.lean",
+          "line": 108,
+          "text": "-- The range of `fun n ↦ c ^ (-n) • u n` is von Neumann bounded"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/ContinuousOfBounded.lean",
+          "line": 111,
+          "text": "-- Hence, by assumption, the range of `fun n ↦ (σ c) ^ (-n) • f (u n)` is von Neumann bounded"
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Montel.lean",
+          "line": 15,
+          "text": "(von Neumann) bounded set is compact."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/Montel.lean",
+          "line": 42,
+          "text": "(von Neumann) bounded set is compact."
+        },
+        {
+          "file": "Mathlib/Analysis/LocallyConvex/WithSeminorms.lean",
+          "line": 47,
+          "text": "Neumann boundedness in terms of that seminorm family. Together with"
+        },
+        {
+          "file": "Mathlib/Analysis/Normed/Module/WeakDual.lean",
+          "line": 77,
+          "text": "While the natural bornology for a weak topology is technically the von Neumann bornology"
+        },
+        {
+          "file": "Mathlib/Analysis/Normed/Module/WeakDual.lean",
+          "line": 125,
+          "text": "the von Neumann bornology (pointwise boundedness). However, in the normed setting,"
+        },
+        {
+          "file": "Mathlib/Analysis/Normed/Module/WeakDual.lean",
+          "line": 191,
+          "text": "von Neumann bornology of the weak-\\* topology (`IsVonNBounded`)."
+        },
+        {
+          "file": "Mathlib/Analysis/Normed/Module/WeakDual.lean",
+          "line": 194,
+          "text": "Uniform Boundedness Principle, it coincides with the von Neumann bornology whenever"
+        },
+        {
+          "file": "Mathlib/Analysis/Normed/Operator/Compact/Basic.lean",
+          "line": 373,
+          "text": "-- But any compact set Von-Neumann bounded. Thus, `K` absorbs `U`."
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 12,
+          "text": "# Von Neumann algebras"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 14,
+          "text": "We give the \"abstract\" and \"concrete\" definitions of a von Neumann algebra."
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 17,
+          "text": "An abstract von Neumann algebra `WStarAlgebra M` is a C⋆ algebra with a Banach space predual,"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 20,
+          "text": "A concrete von Neumann algebra `VonNeumannAlgebra H` (where `H` is a Hilbert space)"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 23,
+          "text": "We'll also need to prove the von Neumann double commutant theorem,"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 32,
+          "text": "/-- Sakai's definition of a von Neumann algebra as a C⋆ algebra with a Banach space predual."
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 34,
+          "text": "So that we can unambiguously talk about these \"abstract\" von Neumann algebras"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 52,
+          "text": "-- TODO: Without this, `VonNeumannAlgebra` times out. Why?"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 53,
+          "text": "/-- The double commutant definition of a von Neumann algebra,"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 63,
+          "text": "Thus we can't say that the bounded operators `H →L[ℂ] H` form a `VonNeumannAlgebra`"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 65,
+          "text": "and instead will use `⊤ : VonNeumannAlgebra H`."
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 67,
+          "text": "structure VonNeumannAlgebra (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H]"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 69,
+          "text": "/-- The double commutant (a.k.a. centralizer) of a `VonNeumannAlgebra` is itself. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 72,
+          "text": "/-- Consider a von Neumann algebra acting on a Hilbert space `H` as a \\*-subalgebra of `H →L[ℂ] H`."
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 76,
+          "text": "add_decl_doc VonNeumannAlgebra.toStarSubalgebra"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 78,
+          "text": "namespace VonNeumannAlgebra"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 82,
+          "text": "instance instSetLike : SetLike (VonNeumannAlgebra H) (H →L[ℂ] H) where"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 86,
+          "text": "instance : PartialOrder (VonNeumannAlgebra H) := .ofSetLike (VonNeumannAlgebra H) (H →L[ℂ] H)"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 88,
+          "text": "noncomputable instance instStarMemClass : StarMemClass (VonNeumannAlgebra H) (H →L[ℂ] H) where"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 91,
+          "text": "instance instSubringClass : SubringClass (VonNeumannAlgebra H) (H →L[ℂ] H) where"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 99,
+          "text": "theorem mem_carrier {S : VonNeumannAlgebra H} {x : H →L[ℂ] H} :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 104,
+          "text": "theorem coe_toStarSubalgebra (S : VonNeumannAlgebra H) :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 110,
+          "text": "((⟨S, h⟩ : VonNeumannAlgebra H) : Set (H →L[ℂ] H)) = S :="
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 114,
+          "text": "theorem ext {S T : VonNeumannAlgebra H} (h : ∀ x, x ∈ S ↔ x ∈ T) : S = T :="
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 118,
+          "text": "theorem centralizer_centralizer (S : VonNeumannAlgebra H) :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 122,
+          "text": "/-- The centralizer of a `VonNeumannAlgebra`, as a `VonNeumannAlgebra`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 123,
+          "text": "noncomputable def commutant (S : VonNeumannAlgebra H) : VonNeumannAlgebra H where"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 128,
+          "text": "theorem coe_commutant (S : VonNeumannAlgebra H) :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 133,
+          "text": "theorem mem_commutant_iff {S : VonNeumannAlgebra H} {z : H →L[ℂ] H} :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 139,
+          "text": "theorem commutant_commutant (S : VonNeumannAlgebra H) : S.commutant.commutant = S :="
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 143,
+          "text": "/-- An idempotent is an element in a von Neumann algebra if and only if"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 146,
+          "text": "(S : VonNeumannAlgebra H) :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 151,
+          "text": "open VonNeumannAlgebra ContinuousLinearMap in"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 152,
+          "text": "/-- A star projection is an element in a von Neumann algebra if and only if"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 155,
+          "text": "(S : VonNeumannAlgebra H) :"
+        },
+        {
+          "file": "Mathlib/Analysis/VonNeumannAlgebra/Basic.lean",
+          "line": 162,
+          "text": "end VonNeumannAlgebra"
+        },
+        {
+          "file": "Mathlib/Dynamics/BirkhoffSum/NormedSpace.lean",
+          "line": 19,
+          "text": "are motivated by the proof of the von Neumann Mean Ergodic Theorem,"
+        },
+        {
+          "file": "Mathlib/GroupTheory/CommutingProbability.lean",
+          "line": 23,
+          "text": "* Neumann's theorem."
+        },
+        {
+          "file": "Mathlib/GroupTheory/CosetCover.lean",
+          "line": 13,
+          "text": "/-! # Lemma of B. H. Neumann on coverings of a group by cosets."
+        },
+        {
+          "file": "Mathlib/GroupTheory/CosetCover.lean",
+          "line": 43,
+          "text": "[1] [Neumann-1954], *Groups Covered By Permutable Subsets*, Lemma 4.1"
+        },
+        {
+          "file": "Mathlib/GroupTheory/CosetCover.lean",
+          "line": 45,
+          "text": "[3] <http://alpha.math.uga.edu/~pete/Neumann54.pdf>"
+        },
+        {
+          "file": "Mathlib/GroupTheory/CosetCover.lean",
+          "line": 343,
+          "text": "/-- B. H. Neumann Lemma :"
+        },
+        {
+          "file": "Mathlib/GroupTheory/CosetCover.lean",
+          "line": 346,
+          "text": "@[to_additive /-- B. H. Neumann Lemma :"
+        },
+        {
+          "file": "Mathlib/GroupTheory/HNNExtension.lean",
+          "line": 19,
+          "text": "from `G` into the `HNNExtension`. This construction is named after Graham Higman, Bernhard Neumann"
+        },
+        {
+          "file": "Mathlib/GroupTheory/HNNExtension.lean",
+          "line": 20,
+          "text": "and Hanna Neumann."
+        },
+        {
+          "file": "Mathlib/Order/ConditionallyCompletePartialOrder/Defs.lean",
+          "line": 25,
+          "text": "One common use case for these classes is the order on a von Neumann algebra, or W⋆-algebra."
+        },
+        {
+          "file": "Mathlib/Order/ConditionallyCompletePartialOrder/Defs.lean",
+          "line": 26,
+          "text": "This is the strongest order-theoretic structure satisfied by a von Neumann algebra;"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Basic.lean",
+          "line": 25,
+          "text": "* `ZFSet.omega`: The von Neumann ordinal `ω` as a `Set`."
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Basic.lean",
+          "line": 357,
+          "text": "/-- `omega` is the first infinite von Neumann ordinal -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 13,
+          "text": "# Von Neumann ordinals"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 15,
+          "text": "This file works towards the development of von Neumann ordinals, i.e. transitive sets, well-ordered"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 106,
+          "text": "/-- A set `x` is a von Neumann ordinal when it's a transitive set, that's transitive under `∈`. We"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 268,
+          "text": "/-! ### Type-theoretic ordinals to von Neumann ordinals -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 273,
+          "text": "/-- The von Neumann ordinal corresponding to a given `Ordinal`, as a `PSet`."
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 299,
+          "text": "/-- The von Neumann ordinal corresponding to a given `Ordinal`, as a `ZFSet`."
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/Ordinal.lean",
+          "line": 390,
+          "text": "/-- `Ordinal` is order-equivalent to the type of von Neumann ordinals. -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/PSet.lean",
+          "line": 28,
+          "text": "* `PSet.omega`: The von Neumann ordinal `ω` as a `PSet`."
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/PSet.lean",
+          "line": 360,
+          "text": "/-- The n-th von Neumann ordinal -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/PSet.lean",
+          "line": 365,
+          "text": "/-- The von Neumann ordinal ω -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 12,
+          "text": "# Von Neumann hierarchy"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 14,
+          "text": "This file defines the von Neumann hierarchy of sets `V_ o` for ordinal `o`, which is recursively"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 20,
+          "text": "- `V_ o` is notation for `vonNeumann o`. It is scoped in the `ZFSet` namespace."
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 31,
+          "text": "/-- The von Neumann hierarchy is defined so that `V_ o` is the union of the powersets of all"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 34,
+          "text": "- `vonNeumann_zero`: `V_ 0 = ∅`"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 35,
+          "text": "- `vonNeumann_add_one`: `V_ (a + 1) = powerset (V_ a)`"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 36,
+          "text": "- `vonNeumann_of_isSuccPrelimit`: `IsSuccPrelimit a → V_ a = ⋃ b < a, V_ b`"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 38,
+          "text": "noncomputable def vonNeumann (o : Ordinal.{u}) : ZFSet.{u} :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 39,
+          "text": "⋃ a : Set.Iio o, powerset (vonNeumann a)"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 44,
+          "text": "scoped notation \"V_ \" => vonNeumann"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 48,
+          "text": "lemma mem_vonNeumann' : x ∈ V_ o ↔ ∃ a < o, x ⊆ V_ a := by rw [vonNeumann]; simp"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 50,
+          "text": "theorem isTransitive_vonNeumann (o : Ordinal) : IsTransitive (V_ o) := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 51,
+          "text": "rw [vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 52,
+          "text": "exact .iUnion fun ⟨a, _⟩ => (isTransitive_vonNeumann a).powerset"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 55,
+          "text": "@[gcongr] theorem vonNeumann_mem_of_lt (h : a < b) : V_ a ∈ V_ b := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 56,
+          "text": "rw [vonNeumann]; aesop"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 58,
+          "text": "@[gcongr] theorem vonNeumann_subset_of_le (h : a ≤ b) : V_ a ⊆ V_ b :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 59,
+          "text": "h.eq_or_lt.rec (by simp_all) fun h ↦ isTransitive_vonNeumann _ _ <| vonNeumann_mem_of_lt h"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 61,
+          "text": "theorem subset_vonNeumann {o : Ordinal} {x : ZFSet} : x ⊆ V_ o ↔ rank x ≤ o := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 65,
+          "text": "simp_rw [rank_le_iff, mem_vonNeumann']"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 67,
+          "text": "exact (subset_vonNeumann.1 hz).trans_lt ha"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 68,
+          "text": "· rw [mem_vonNeumann']"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 70,
+          "text": "exact ⟨_, this, subset_vonNeumann.2 le_rfl⟩"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 73,
+          "text": "theorem subset_vonNeumann_self (x : ZFSet) : x ⊆ V_ (rank x) := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 74,
+          "text": "simp [subset_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 76,
+          "text": "theorem mem_vonNeumann : x ∈ V_ o ↔ rank x < o := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 77,
+          "text": "simp_rw [mem_vonNeumann', subset_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 80,
+          "text": "theorem mem_vonNeumann_succ (x : ZFSet) : x ∈ V_ (succ (rank x)) := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 81,
+          "text": "simp [mem_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 83,
+          "text": "/-- Every set is in some element of the von Neumann hierarchy. -/"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 84,
+          "text": "theorem exists_mem_vonNeumann (x : ZFSet) : ∃ o, x ∈ V_ o :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 85,
+          "text": "⟨_, mem_vonNeumann_succ x⟩"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 88,
+          "text": "theorem rank_vonNeumann (o : Ordinal) : rank (V_ o) = o :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 89,
+          "text": "le_antisymm (by rw [← subset_vonNeumann]) <| le_of_forall_lt fun a ha ↦"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 90,
+          "text": "rank_vonNeumann a ▸ rank_lt_of_mem (vonNeumann_mem_of_lt ha)"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 94,
+          "text": "theorem vonNeumann_mem_vonNeumann_iff : V_ a ∈ V_ b ↔ a < b := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 95,
+          "text": "simp [mem_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 98,
+          "text": "theorem vonNeumann_subset_vonNeumann_iff : V_ a ⊆ V_ b ↔ a ≤ b := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 99,
+          "text": "simp [subset_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 101,
+          "text": "theorem mem_vonNeumann_of_subset {y : ZFSet} (h : x ⊆ y) (hy : y ∈ V_ o) : x ∈ V_ o := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 102,
+          "text": "rw [mem_vonNeumann] at *"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 105,
+          "text": "theorem vonNeumann_strictMono : StrictMono vonNeumann :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 108,
+          "text": "theorem vonNeumann_injective : Function.Injective vonNeumann :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 109,
+          "text": "vonNeumann_strictMono.injective"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 112,
+          "text": "theorem vonNeumann_inj : V_ a = V_ b ↔ a = b :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 113,
+          "text": "vonNeumann_injective.eq_iff"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 116,
+          "text": "theorem vonNeumann_zero : V_ 0 = ∅ :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 117,
+          "text": "(eq_empty _).2 (by simp [mem_vonNeumann])"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 120,
+          "text": "theorem vonNeumann_add_one (o : Ordinal) : V_ (o + 1) = powerset (V_ o) :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 121,
+          "text": "ext fun z ↦ by rw [mem_vonNeumann, mem_powerset, subset_vonNeumann, lt_add_one_iff]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 123,
+          "text": "@[deprecated vonNeumann_add_one (since := \"2026-05-25\")]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 124,
+          "text": "theorem vonNeumann_succ (o : Ordinal) : V_ (succ o) = powerset (V_ o) :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 125,
+          "text": "vonNeumann_add_one o"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 127,
+          "text": "theorem vonNeumann_of_isSuccPrelimit (h : IsSuccPrelimit o) :"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 128,
+          "text": "V_ o = ⋃ a : Set.Iio o, vonNeumann a :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 129,
+          "text": "ext fun z ↦ by simpa [mem_vonNeumann] using h.lt_iff_exists_lt"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 131,
+          "text": "theorem iUnion_vonNeumann : ⋃ o, (V_ o : Class) = Class.univ :="
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 132,
+          "text": "Class.eq_univ_of_forall fun x ↦ Set.mem_iUnion.2 <| exists_mem_vonNeumann x"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 134,
+          "text": "theorem _root_.Ordinal.toZFSet_subset_vonNeumann (o : Ordinal) : o.toZFSet ⊆ V_ o := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 135,
+          "text": "simp [subset_vonNeumann]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 137,
+          "text": "lemma _root_.Ordinal.card_le_card_vonNeumann (o : Ordinal) : o.card ≤ card (V_ o) := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 138,
+          "text": "simpa using card_mono o.toZFSet_subset_vonNeumann"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 141,
+          "text": "theorem card_vonNeumann (o : Ordinal.{u}) : card (V_ o) = preBeth o := by"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 147,
+          "text": "vonNeumann_of_isSuccPrelimit ho.isSuccPrelimit]"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 157,
+          "text": "(Ordinal.card_le_card_vonNeumann _).trans_lt <| (cantor _).trans_le ?_"
+        },
+        {
+          "file": "Mathlib/SetTheory/ZFC/VonNeumann.lean",
+          "line": 158,
+          "text": "rw [← card_powerset, ← vonNeumann_add_one]"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 12,
+          "text": "# Images of (von Neumann) bounded sets under continuous multilinear maps"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 15,
+          "text": "send von Neumann bounded sets to von Neumann bounded sets."
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 41,
+          "text": "/-- The image of a von Neumann bounded set under a continuous multilinear map"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 42,
+          "text": "is von Neumann bounded."
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 89,
+          "text": "/-- The image of a von Neumann bounded set under a continuous multilinear map"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Multilinear/Bounded.lean",
+          "line": 90,
+          "text": "is von Neumann bounded."
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 143,
+          "text": "/-- If `s` is a von Neumann bounded set and `U` is a neighbourhood of zero,"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 150,
+          "text": "/-- If `S` is a von Neumann bounded set of continuous linear maps `f : E →SL[σ] F`"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 151,
+          "text": "and `s` is a von Neumann bounded set in the domain,"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 152,
+          "text": "then the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded."
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 162,
+          "text": "/-- A set `S` of continuous linear maps is von Neumann bounded"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 163,
+          "text": "iff for any von Neumann bounded set `s`,"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.lean",
+          "line": 164,
+          "text": "the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded."
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/UniformConvergenceCLM.lean",
+          "line": 331,
+          "text": "is von Neumann bounded iff for any `s ∈ 𝔖`,"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/Spaces/UniformConvergenceCLM.lean",
+          "line": 332,
+          "text": "the set `{f x | (f ∈ S) (x ∈ s)}` is von Neumann bounded. -/"
+        },
+        {
+          "file": "Mathlib/Topology/Algebra/Module/UniformConvergence.lean",
+          "line": 56,
+          "text": "Let `H` be a submodule of `α →ᵤ E` such that the range of each `f ∈ H` is von Neumann bounded."
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 12,
+          "text": "/-! # Formalization of Sion's version of the von Neumann minimax theorem"
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 27,
+          "text": "As a particular case, one get the von Neumann theorem where"
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 48,
+          "text": "- Spell out the particular case of von Neumann theorem."
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 55,
+          "text": "- [Neumann, John von (1928)."
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 56,
+          "text": "”Zur Theorie der Gesellschaftsspiele”. *Mathematische Annalen* 100 (1): 295‑320][vonNeumann-1928]"
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 407,
+          "text": "/-- The Sion-von Neumann minimax theorem (saddle point form) -/"
+        },
+        {
+          "file": "Mathlib/Topology/Sion.lean",
+          "line": 456,
+          "text": "/-- The Sion-von Neumann minimax theorem (saddle point form),"
+        },
+        {
+          "file": "Mathlib/Topology/UniformSpace/UniformConvergenceTopology.lean",
+          "line": 29,
+          "text": "Von Neumann bounded subsets of `E`"
+        }
+      ]
+    },
+    "domain_sobolev": {
+      "regex": "(?:weak|distributional).{0,30}(?:deriv|gradient)|HasH1|Sobolev",
+      "count": 86,
+      "matches": [
+        {
+          "file": "Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+          "line": 269,
+          "text": "This lemma is a weaker version of `HasDerivWithinAt.limsup_norm_slope_le`"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/DerivNotation.lean",
+          "line": 24,
+          "text": "test functions, distributions, tempered distributions, and Sobolev spaces (and other generalized"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 11,
+          "text": "/-! # Sobolev tempered distributions"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 13,
+          "text": "In this file we define Sobolev spaces on normed vector spaces via the Fourier transform."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 16,
+          "text": "tempered distribution `u` belongs to the Sobolev space `H ^ {s, p}` if"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 22,
+          "text": "the definition of the Sobolev spaces."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 24,
+          "text": "The bundled variant of `TemperedDistribution.MemSobolev` is called `BesselPotentialSpace`."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 30,
+          "text": "* `TemperedDistribution.MemSobolev`: A tempered distribution lies in the Sobolev space of order `s`"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 35,
+          "text": "* `SchwartzMap.memSobolev`: Each Schwartz function belongs to every Sobolev space"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 36,
+          "text": "* `TemperedDistribution.memSobolev_two_iff_fourier`: The characterization of `p = 2` Sobolev"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 38,
+          "text": "* `TemperedDistribution.MemSobolev.fourierMultiplierCLM_of_bounded`: If `u` is a Sobolev"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 39,
+          "text": "function, then `g • u` is a Sobolev function of the same order provided `g` is bounded."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 40,
+          "text": "* `TemperedDistribution.MemSobolev.lineDerivOp`: If `u` is a Sobolev function of order `s`, then"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 41,
+          "text": "`∂_{m} u` is a Sobolev function of order `s - 1`."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 42,
+          "text": "* `TemperedDistribution.MemSobolev.laplacian`: If `u` is a Sobolev function of order `s`, then"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 43,
+          "text": "`Δ u` is a Sobolev function of order `s - 2`."
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 149,
+          "text": "/-- A tempered distribution `f` is a Sobolev function of order `s` if there exists an `Lp` function"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 152,
+          "text": "The bundled variant of these variant of Sobolev functions is called `BesselPotentialSpace`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 153,
+          "text": "def MemSobolev (s : ℝ) (p : ℝ≥0∞) [hp : Fact (1 ≤ p)] (f : 𝓢'(E, F)) : Prop :="
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 157,
+          "text": "theorem memSobolev_zero_iff {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {f : 𝓢'(E, F)} : MemSobolev 0 p f ↔"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 159,
+          "text": "simp [MemSobolev]"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 161,
+          "text": "theorem MemSobolev.add {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {f g : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 162,
+          "text": "(hf : MemSobolev s p f) (hg : MemSobolev s p g) : MemSobolev s p (f + g) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 169,
+          "text": "theorem MemSobolev.sub {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {f g : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 170,
+          "text": "(hf : MemSobolev s p f) (hg : MemSobolev s p g) : MemSobolev s p (f - g) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 177,
+          "text": "theorem MemSobolev.neg {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {f : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 178,
+          "text": "(hf : MemSobolev s p f) : MemSobolev s p (-f) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 184,
+          "text": "theorem MemSobolev.smul {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (c : ℂ) {f : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 185,
+          "text": "(hf : MemSobolev s p f) : MemSobolev s p (c • f) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 193,
+          "text": "theorem memSobolev_fun_zero (s : ℝ) (p : ℝ≥0∞) [hp : Fact (1 ≤ p)] :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 194,
+          "text": "MemSobolev s p (0 : 𝓢'(E, F)) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 200,
+          "text": "theorem memSobolev_besselPotential_iff {s r : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] {f : 𝓢'(E, F)} :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 201,
+          "text": "MemSobolev s p (besselPotential E F r f) ↔ MemSobolev (r + s) p f := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 202,
+          "text": "simp [MemSobolev]"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 204,
+          "text": "/-- Schwartz functions are in every Sobolev space. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 205,
+          "text": "theorem _root_.SchwartzMap.memSobolev {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)] (f : 𝓢(E, F)) :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 206,
+          "text": "MemSobolev s p (f : 𝓢'(E, F)) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 220,
+          "text": "/-- A tempered distribution belongs to the Sobolev space of order `s` and `p = 2` if and only if"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 222,
+          "text": "theorem memSobolev_iff_exists_smulLeftCLM_fourier {s : ℝ} {f : 𝓢'(E, F)} :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 223,
+          "text": "MemSobolev s 2 f ↔ ∃ (f' : Lp F 2 (volume : Measure E)),"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 237,
+          "text": "theorem memSobolev_zero_iff_exists_fourier {f : 𝓢'(E, F)} :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 238,
+          "text": "MemSobolev 0 2 f ↔ ∃ (f' : Lp F 2 (volume : Measure E)), 𝓕 f = f' := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 239,
+          "text": "simp [memSobolev_iff_exists_smulLeftCLM_fourier]"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 241,
+          "text": "/-- The Fourier transform of a Sobolev function of order `s` with `s > d / 2` can be represented by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 244,
+          "text": "This is the main calculation of the Sobolev embedding theorem. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 245,
+          "text": "theorem MemSobolev.fourier_memL1 {s : ℝ} (hs : Module.finrank ℝ E < 2 * s) {f : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 246,
+          "text": "(hf : MemSobolev s 2 f) :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 248,
+          "text": "obtain ⟨u, hu⟩ := memSobolev_iff_exists_smulLeftCLM_fourier.mp hf"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 285,
+          "text": "theorem MemSobolev.fourierMultiplierCLM_of_bounded {s : ℝ} {f : 𝓢'(E, F)}"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 286,
+          "text": "(hf : MemSobolev s 2 f) {g : E → ℂ} (hg₁ : g.HasTemperateGrowth) (hg₂ : ∃ C, ∀ x, ‖g x‖ ≤ C) :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 287,
+          "text": "MemSobolev s 2 (fourierMultiplierCLM F g f) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 288,
+          "text": "rw [memSobolev_iff_exists_smulLeftCLM_fourier] at hf ⊢"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 302,
+          "text": "theorem MemSobolev.mono {s s' : ℝ} (h : s' ≤ s) {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 303,
+          "text": "MemSobolev s' 2 f := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 308,
+          "text": "rw [hs, ← memSobolev_besselPotential_iff]"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 320,
+          "text": "theorem MemSobolev.lineDerivOp {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) {m : E} :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 321,
+          "text": "MemSobolev (s - 1) 2 (∂_{m} f) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 322,
+          "text": "rw [SubNegMonoid.sub_eq_add_neg s 1, add_comm, ← memSobolev_besselPotential_iff,"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 348,
+          "text": "theorem MemSobolev.laplacian {s : ℝ} {f : 𝓢'(E, F)} (hf : MemSobolev s 2 f) :"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 349,
+          "text": "MemSobolev (s - 2) 2 (Δ f) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/Distribution/Sobolev.lean",
+          "line": 350,
+          "text": "rw [SubNegMonoid.sub_eq_add_neg s 2, add_comm, ← memSobolev_besselPotential_iff,"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 8,
+          "text": "public import Mathlib.Analysis.Distribution.Sobolev"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 12,
+          "text": "We define the Bessel potential space or Fourier-theoretic Sobolev space, with smoothness parameter"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 18,
+          "text": "In `Mathlib.Analysis.Distribution.Sobolev` the unbundled version `TemperedDistribution.MemSobolev`"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 41,
+          "text": "/-- The Bessel potential space of order `s : ℝ` and `p : ℝ≥0∞`, also known as the Sobolev space and"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 77,
+          "text": "theorem memSobolev_toDistr (f : H^{s, p}(E, F)) : f.toDistr.MemSobolev s p  :="
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 93,
+          "text": "/-- Transfer a Sobolev function in `H^{s,p}` to `H^{s', p}` given that `s = s'`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 214,
+          "text": "/-- Every `Lp` function defines a Sobolev function by `f ↦ besselPotential E F (-s) f`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 298,
+          "text": "/-- Every unbundled Sobolev tempered distribution defines an element in `H^{s, p}`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 299,
+          "text": "def MemSobolev.toBesselPotentialSpace {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) : H^{s, p}(E, F) where"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 305,
+          "text": "theorem MemSobolev.toBesselPotentialSpace_toDistr {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) :"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 308,
+          "text": "theorem MemSobolev.toBesselPotentialSpace_injective {f g : 𝓢'(E, F)} (hf : f.MemSobolev s p)"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/BesselPotentialSpace.lean",
+          "line": 309,
+          "text": "(hg : g.MemSobolev s p) (h : hf.toBesselPotentialSpace = hg.toBesselPotentialSpace) :"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 15,
+          "text": "# Gagliardo-Nirenberg-Sobolev inequality"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 17,
+          "text": "In this file we prove the Gagliardo-Nirenberg-Sobolev inequality."
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 79,
+          "text": "Sobolev inequality."
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 108,
+          "text": "/-- The main inductive step in the grid-lines lemma for the Gagliardo-Nirenberg-Sobolev inequality."
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 291,
+          "text": "/-! ## The Gagliardo-Nirenberg-Sobolev inequality -/"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 295,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 366,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 435,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 458,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 589,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 645,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Analysis/FunctionalSpaces/SobolevInequality.lean",
+          "line": 696,
+          "text": "/-- The **Gagliardo-Nirenberg-Sobolev inequality**.  Let `u` be a continuously differentiable"
+        },
+        {
+          "file": "Mathlib/Topology/UniformSpace/UniformApproximation.lean",
+          "line": 22,
+          "text": "we prove the results under these weaker assumptions. Then, we derive the results on uniform"
+        }
+      ]
+    },
+    "domain_compactness_trace": {
+      "regex": "Rellich|Kondrachov|trace theorem|extension operator|Lipschitz domain",
+      "count": 0,
+      "matches": []
+    },
+    "heat_pde": {
+      "regex": "heat.{0,25}(?:semigroup|equation|kernel)|heatKernel|HeatEquation|HeatSemigroup",
+      "count": 0,
+      "matches": []
+    },
+    "operator_semigroups": {
+      "regex": "MarkovSemigroup|DiffusionSemigroup|strongly continuous semigroup|C0Semigroup|Hille.Yosida|Dirichlet form",
+      "count": 0,
+      "matches": []
+    },
+    "stochastic_calculus": {
+      "regex": "\\bIt[oôō](?:\\b|_)|stochastic integral|stochasticIntegral|quadratic variation|QuadraticVariation|semimartingale",
+      "count": 0,
+      "matches": []
+    },
+    "reflected_diffusion": {
+      "regex": "Skorokhod|local time|reflected Brownian|Ornstein|Feynman|killed Brownian|normal reflection|\\bSDE\\b",
+      "count": 1,
+      "matches": [
+        {
+          "file": "Mathlib/MeasureTheory/Integral/CurveIntegral/Basic.lean",
+          "line": 64,
+          "text": "- we reserve the name \"path integral\" for Feynman-style integrals over the space of paths."
+        }
+      ]
+    },
+    "convex_spectral_gap": {
+      "regex": "Bochner.{0,20}(?:identity|formula)|Bakry|Emery|Brascamp|log.Sobolev|Poincar[eé].{0,35}(?:inequality|constant)|spectral gap",
+      "count": 0,
+      "matches": []
+    },
+    "spectral_variational": {
+      "regex": "Courant.Fischer|min.max principle|Rayleigh|spectral theorem|compact.{0,25}self.adjoint",
+      "count": 98,
+      "matches": [
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 15,
+          "text": "# The Rayleigh quotient"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 17,
+          "text": "The Rayleigh quotient of a self-adjoint operator `T` on an inner product space `E` is the function"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 22,
+          "text": "Rayleigh quotient attains its global maximum/minimum over some sphere at the point `x₀`, then `x₀`"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 54,
+          "text": "/-- The *Rayleigh quotient* of a continuous linear map `T` (over `ℝ` or `ℂ`) at a vector `x` is"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 56,
+          "text": "noncomputable abbrev rayleighQuotient (x : E) := T.reApplyInnerSelf x / ‖(x : E)‖ ^ 2"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 58,
+          "text": "theorem rayleigh_smul (x : E) {c : 𝕜} (hc : c ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 59,
+          "text": "rayleighQuotient T (c • x) = rayleighQuotient T x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 64,
+          "text": "theorem rayleighQuotient_add (S : E →L[𝕜] E) {x : E} :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 65,
+          "text": "(T + S).rayleighQuotient x = T.rayleighQuotient x + S.rayleighQuotient x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 66,
+          "text": "simp [rayleighQuotient, reApplyInnerSelf_apply, inner_add_left, add_div]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 69,
+          "text": "theorem rayleighQuotient_zero_apply (x : E) : rayleighQuotient (0 : E →L[𝕜] E) x = 0 := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 73,
+          "text": "theorem rayleighQuotient_apply_zero : rayleighQuotient T 0 = 0 := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 77,
+          "text": "theorem rayleighQuotient_neg_apply (x : E) : rayleighQuotient (-T) x = -rayleighQuotient T x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 78,
+          "text": "simp [rayleighQuotient, reApplyInnerSelf_apply, neg_div]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 81,
+          "text": "theorem rayleighQuotient_apply_neg (x : E) : rayleighQuotient T (-x) = rayleighQuotient T x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 82,
+          "text": "simp [rayleighQuotient, reApplyInnerSelf_apply]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 84,
+          "text": "theorem image_rayleigh_eq_image_rayleigh_sphere {r : ℝ} (hr : 0 < r) :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 85,
+          "text": "rayleighQuotient T '' {0}ᶜ = rayleighQuotient T '' sphere 0 r := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 93,
+          "text": "· rw [T.rayleigh_smul x this]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 98,
+          "text": "theorem iSup_rayleigh_eq_iSup_rayleigh_sphere {r : ℝ} (hr : 0 < r) :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 99,
+          "text": "⨆ x : { x : E // x ≠ 0 }, rayleighQuotient T x ="
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 100,
+          "text": "⨆ x : sphere (0 : E) r, rayleighQuotient T x :="
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 101,
+          "text": "show ⨆ x : ({0}ᶜ : Set E), rayleighQuotient T x = _ by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 102,
+          "text": "simp only [← @sSup_image' _ _ _ _ (rayleighQuotient T),"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 103,
+          "text": "T.image_rayleigh_eq_image_rayleigh_sphere hr]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 105,
+          "text": "theorem iInf_rayleigh_eq_iInf_rayleigh_sphere {r : ℝ} (hr : 0 < r) :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 106,
+          "text": "⨅ x : { x : E // x ≠ 0 }, rayleighQuotient T x ="
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 107,
+          "text": "⨅ x : sphere (0 : E) r, rayleighQuotient T x :="
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 108,
+          "text": "show ⨅ x : ({0}ᶜ : Set E), rayleighQuotient T x = _ by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 109,
+          "text": "simp only [← @sInf_image' _ _ _ _ (rayleighQuotient T),"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 110,
+          "text": "T.image_rayleigh_eq_image_rayleigh_sphere hr]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 112,
+          "text": "theorem rayleighQuotient_le_norm (x : E) : |T.rayleighQuotient x| ≤ ‖T‖ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 113,
+          "text": "grw [rayleighQuotient, reApplyInnerSelf_apply, abs_div, abs_sq, abs_re_le_norm,"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 117,
+          "text": "theorem bddAbove_rayleighQuotient : BddAbove (Set.range fun x ↦ |T.rayleighQuotient x|) :="
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 118,
+          "text": "⟨‖T‖, fun _ ⟨y, h⟩ ↦ h ▸ T.rayleighQuotient_le_norm y⟩"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 120,
+          "text": "theorem norm_eq_iSup_rayleighQuotient (hT : T.IsSymmetric) :"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 121,
+          "text": "‖T‖ = ⨆ x, |T.rayleighQuotient x| := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 122,
+          "text": "set M := ⨆ x, |T.rayleighQuotient x|"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 123,
+          "text": "have nonneg : 0 ≤ M := le_ciSup_of_le T.bddAbove_rayleighQuotient 0 (abs_nonneg _)"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 125,
+          "text": "have hM : |T.rayleighQuotient x| ≤ M := le_ciSup T.bddAbove_rayleighQuotient x"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 127,
+          "text": "· rwa [rayleighQuotient, abs_div, abs_sq, reApplyInnerSelf, div_le_iff₀ hx] at hM"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 129,
+          "text": "refine le_antisymm ?_ (ciSup_le T.rayleighQuotient_le_norm)"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 138,
+          "text": "private theorem rayleighQuotient_le_of_mem_resolventSet"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 140,
+          "text": "∃ c > 0, ∀ x, T.rayleighQuotient x ≤ (t ^ 2 + ‖T‖ ^ 2) / (2 * t) - c := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 148,
+          "text": "suffices T.rayleighQuotient x ≤ (t ^ 2 + ‖T‖ ^ 2) / (2 * t) - c ^ 2 / (2 * t) by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 150,
+          "text": "rw [rayleighQuotient, reApplyInnerSelf_apply]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 159,
+          "text": "/-- If `‖T‖` is not in the spectrum, then `T.rayleighQuotient x` don't reach `‖T‖`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 160,
+          "text": "theorem rayleighQuotient_le_of_norm_mem_resolventSet [Nontrivial E]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 162,
+          "text": "∃ ε > 0, ∀ x, T.rayleighQuotient x ≤ ‖T‖ - ε := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 165,
+          "text": "obtain ⟨ε, hε0, hε⟩ := T.rayleighQuotient_le_of_mem_resolventSet ‖T‖ (by positivity) hT'"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 171,
+          "text": "/-- If `±‖T‖` are not in the spectrum, then `|T.rayleighQuotient x|` doesn't reach `‖T‖`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 172,
+          "text": "theorem abs_rayleighQuotient_le_of_norm_mem_resolventSet [Nontrivial E]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 174,
+          "text": "∃ ε > 0, ∀ x, |T.rayleighQuotient x| ≤ ‖T‖ - ε := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 175,
+          "text": "obtain ⟨ε, hε0, hε⟩ := T.rayleighQuotient_le_of_norm_mem_resolventSet hT'"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 176,
+          "text": "obtain ⟨ε', hε'0, hε'⟩ := (-T).rayleighQuotient_le_of_norm_mem_resolventSet <| by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 178,
+          "text": "exact ⟨min ε ε', by grind, fun x ↦ by grind [rayleighQuotient_neg_apply, norm_neg]⟩"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 191,
+          "text": "obtain ⟨c, hc0, hc⟩ := T.abs_rayleighQuotient_le_of_norm_mem_resolventSet h.1 h.2"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 192,
+          "text": "grind [ciSup_le hc, norm_eq_iSup_rayleighQuotient T hT.isSymmetric]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 237,
+          "text": "T x₀ = T.rayleighQuotient x₀ • x₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 260,
+          "text": "T x₀ = (T.rayleighQuotient x₀ : 𝕜) • x₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 265,
+          "text": "/-- For a self-adjoint operator `T`, a local extremum of the Rayleigh quotient of `T` on a sphere"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 269,
+          "text": "HasEigenvector (T : E →ₗ[𝕜] E) (T.rayleighQuotient x₀) x₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 274,
+          "text": "/-- For a self-adjoint operator `T`, a maximum of the Rayleigh quotient of `T` on a sphere centred"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 275,
+          "text": "at the origin is an eigenvector of `T`, with eigenvalue the global supremum of the Rayleigh"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 279,
+          "text": "HasEigenvector (T : E →ₗ[𝕜] E) (⨆ x : { x : E // x ≠ 0 }, T.rayleighQuotient x : ℝ) x₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 283,
+          "text": "rw [T.iSup_rayleigh_eq_iSup_rayleigh_sphere hx₀']"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 288,
+          "text": "simp only [ContinuousLinearMap.rayleighQuotient]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 293,
+          "text": "/-- For a self-adjoint operator `T`, a minimum of the Rayleigh quotient of `T` on a sphere centred"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 294,
+          "text": "at the origin is an eigenvector of `T`, with eigenvalue the global infimum of the Rayleigh"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 298,
+          "text": "HasEigenvector (T : E →ₗ[𝕜] E) (⨅ x : { x : E // x ≠ 0 }, T.rayleighQuotient x : ℝ) x₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 302,
+          "text": "rw [T.iInf_rayleigh_eq_iInf_rayleigh_sphere hx₀']"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 307,
+          "text": "simp only [ContinuousLinearMap.rayleighQuotient]"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 324,
+          "text": "/-- The supremum of the Rayleigh quotient of a symmetric operator `T` on a nontrivial"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Rayleigh.lean",
+          "line": 343,
+          "text": "/-- The infimum of the Rayleigh quotient of a symmetric operator `T` on a nontrivial"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 8,
+          "text": "public import Mathlib.Analysis.InnerProductSpace.Rayleigh"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 53,
+          "text": "The third part of the file covers properties of compact self-adjoint operators:"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 54,
+          "text": "* `orthogonalComplement_iSup_eigenspaces_eq_bot`: the eigenspaces of a compact self-adjoint operator"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 56,
+          "text": "* `finite_dimensional_eigenspace`: the eigenspaces of a compact self-adjoint operator are"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 65,
+          "text": "self-adjoint operator, spectral theorem, diagonalization theorem"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 189,
+          "text": "/-- *Diagonalization theorem*, *spectral theorem*; version 1: A self-adjoint operator `T` on a"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 329,
+          "text": "/-- *Diagonalization theorem*, *spectral theorem*; version 2: A self-adjoint operator `T` on a"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 441,
+          "text": "/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact"
+        },
+        {
+          "file": "Mathlib/Analysis/InnerProductSpace/Spectrum.lean",
+          "line": 461,
+          "text": "/-- The **Spectral Theorem** for compact self-adjoint operators: the eigenspaces of a compact"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/HermitianFunctionalCalculus.lean",
+          "line": 31,
+          "text": "spectral theorem, diagonalization theorem, continuous functional calculus"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/HermitianFunctionalCalculus.lean",
+          "line": 128,
+          "text": "spectral theorem. Note that this actually operates on bare functions since every function is"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/Spectrum.lean",
+          "line": 17,
+          "text": "This file proves the spectral theorem for matrices. The proof of the spectral theorem is based on"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/Spectrum.lean",
+          "line": 18,
+          "text": "the spectral theorem for linear maps (`LinearMap.IsSymmetric.eigenvectorBasis_apply_self_apply`)."
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/Spectrum.lean",
+          "line": 22,
+          "text": "spectral theorem, diagonalization theorem -/"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/Spectrum.lean",
+          "line": 140,
+          "text": "/-- **Diagonalization theorem**, **spectral theorem** for matrices; A Hermitian matrix can be"
+        },
+        {
+          "file": "Mathlib/Analysis/Matrix/Spectrum.lean",
+          "line": 141,
+          "text": "diagonalized by a change of basis. For the spectral theorem on linear maps, see"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 12,
+          "text": "# Rayleigh's theorem on Beatty sequences"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 14,
+          "text": "This file proves Rayleigh's theorem on Beatty sequences. We start by proving `compl_beattySeq`,"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 15,
+          "text": "which is a generalization of Rayleigh's theorem, and eventually prove"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 16,
+          "text": "`Irrational.beattySeq_symmDiff_beattySeq_pos`, which is Rayleigh's theorem."
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 47,
+          "text": "beatty, sequence, rayleigh, irrational, floor, positive"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 118,
+          "text": "/-- Generalization of Rayleigh's theorem on Beatty sequences. Let `r` be a real number greater"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 137,
+          "text": "/-- Generalization of Rayleigh's theorem on Beatty sequences. Let `r` be a real number greater"
+        },
+        {
+          "file": "Mathlib/NumberTheory/Rayleigh.lean",
+          "line": 175,
+          "text": "/-- **Rayleigh's theorem** on Beatty sequences. Let `r` be an irrational number greater than 1, and"
+        }
+      ]
+    },
+    "special_spectral": {
+      "regex": "Sturm.Liouville|spherical harmonic|Laplace.Beltrami|Sz[eé]g[oő]|Weinberger|Faber.Krahn|hot spots|HotSpots|de Dios Pont",
+      "count": 0,
+      "matches": []
+    },
+    "maximum_principle": {
+      "regex": "maximum principle|comparison principle|strong maximum|Harnack",
+      "count": 9,
+      "matches": [
+        {
+          "file": "Mathlib/Analysis/Complex/OpenMapping.lean",
+          "line": 26,
+          "text": "on a small `sphere z₀ r` around `z₀`, and then use the maximum principle applied to the auxiliary"
+        },
+        {
+          "file": "Mathlib/Analysis/Complex/OpenMapping.lean",
+          "line": 55,
+          "text": "/- This is a direct application of the maximum principle. Pick `v` close to `f z₀`, and look at"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 13,
+          "text": "# Jensen's inequality and maximum principle for convex functions"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 15,
+          "text": "In this file, we prove the finite Jensen inequality and the finite maximum principle for convex"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 31,
+          "text": "* `ConvexOn.exists_ge_of_mem_convexHull`: Maximum principle for convex functions."
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 331,
+          "text": "/-! ### Maximum principle -/"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 375,
+          "text": "/-- **Maximum principle** for convex functions. If a function `f` is convex on the convex hull of"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 390,
+          "text": "/-- **Maximum principle** for convex functions on a segment. If a function `f` is convex on the"
+        },
+        {
+          "file": "Mathlib/Analysis/Convex/Jensen.lean",
+          "line": 401,
+          "text": "/-- **Maximum principle** for convex functions on an interval. If a function `f` is convex on the"
+        }
+      ]
+    },
+    "transport_pde": {
+      "regex": "transport equation|method of characteristics|vanishing viscosity|viscosity solution",
+      "count": 0,
+      "matches": []
+    },
+    "density_mollification": {
+      "regex": "mollif|smooth approximation|convex.{0,25}convolution",
+      "count": 0,
+      "matches": []
+    },
+    "probability_bounds": {
+      "regex": "Hoeffding|Chernoff|Doob|subgaussian|subGaussian|exponential martingale",
+      "count": 204,
+      "matches": [
+        {
+          "file": "Mathlib/MeasureTheory/Function/FactorsThrough.lean",
+          "line": 18,
+          "text": "This is the content of the [Doob-Dynkin lemma](https://en.wikipedia.org/wiki/Doob–Dynkin_lemma):"
+        },
+        {
+          "file": "Mathlib/Probability/Kernel/Disintegration/Density.lean",
+          "line": 67,
+          "text": "`countableFiltration γ`. By Doob's martingale L1 convergence theorem, that martingale converges to"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Centering.lean",
+          "line": 15,
+          "text": "**Doob's decomposition theorem**. From a process `f`, a filtration `ℱ` and a measure `μ`, we define"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/OptionalStopping.lean",
+          "line": 18,
+          "text": "This file also contains Doob's maximal inequality: given a non-negative submartingale `f`, for all"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/OptionalStopping.lean",
+          "line": 26,
+          "text": "* `MeasureTheory.maximal_ineq`: Doob's maximal inequality."
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/OptionalStopping.lean",
+          "line": 139,
+          "text": "/-- **Doob's maximal inequality**: Given a non-negative submartingale `f`, for all `ε : ℝ≥0`,"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/OptionalStopping.lean",
+          "line": 142,
+          "text": "In some literature, the Doob's maximal inequality refers to what we call Doob's Lp inequality"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 16,
+          "text": "# Doob's upcrossing estimate"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 19,
+          "text": "number of times $f_n$ crossed from below $a$ to above $b$ before time $N$, Doob's upcrossing"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 20,
+          "text": "estimate (also known as Doob's inequality) states that"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 22,
+          "text": "Doob's upcrossing estimate is an important inequality and is central in proving the martingale"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 49,
+          "text": "* `MeasureTheory.Submartingale.mul_integral_upcrossingsBefore_le_integral_pos_part`: Doob's"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 52,
+          "text": "obtained by taking the supremum on both sides of Doob's upcrossing estimate."
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 685,
+          "text": "/-- **Doob's upcrossing estimate**: given a real-valued discrete submartingale `f` and real"
+        },
+        {
+          "file": "Mathlib/Probability/Martingale/Upcrossing.lean",
+          "line": 798,
+          "text": "/-- A variant of Doob's upcrossing estimate obtained by taking the supremum on both sides. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 34,
+          "text": "Chernoff bound on the upper (resp. lower) tail of a random variable. For `t` nonnegative such that"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 426,
+          "text": "section Chernoff"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 428,
+          "text": "/-- **Chernoff bound** on the upper tail of a real random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 450,
+          "text": "/-- **Chernoff bound** on the lower tail of a real random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 460,
+          "text": "/-- **Chernoff bound** on the upper tail of a real random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 468,
+          "text": "/-- **Chernoff bound** on the lower tail of a real random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/Basic.lean",
+          "line": 476,
+          "text": "end Chernoff"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 36,
+          "text": "inequalities using Chernoff's method."
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 55,
+          "text": "* `Kernel.HasSubgaussianMGF`: a random variable `X` has a sub-Gaussian moment-generating function"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 59,
+          "text": "* `HasCondSubgaussianMGF`: a random variable `X` has a conditionally sub-Gaussian moment-generating"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 63,
+          "text": "The actual definition uses `Kernel.HasSubgaussianMGF`: `HasCondSubgaussianMGF` is defined as"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 66,
+          "text": "* `HasSubgaussianMGF`: a random variable `X` has a sub-Gaussian moment-generating function"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 70,
+          "text": "This is equivalent to `Kernel.HasSubgaussianMGF` with a constant kernel."
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 71,
+          "text": "See `HasSubgaussianMGF_iff_kernel`."
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 75,
+          "text": "* `measure_sum_ge_le_of_iIndepFun`: Hoeffding's inequality for sums of independent sub-Gaussian"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 77,
+          "text": "* `hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero`: Hoeffding's lemma for random variables with"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 79,
+          "text": "* `measure_sum_ge_le_of_HasCondSubgaussianMGF`: the Azuma-Hoeffding inequality for sub-Gaussian"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 84,
+          "text": "### Definition of `Kernel.HasSubgaussianMGF`"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 88,
+          "text": "structure Kernel.HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 101,
+          "text": "### Definition of `HasCondSubgaussianMGF`"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 103,
+          "text": "We define `HasCondSubgaussianMGF` as a special case of `Kernel.HasSubgaussianMGF` with the"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 142,
+          "text": "structure Kernel.HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 147,
+          "text": "namespace Kernel.HasSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 151,
+          "text": "lemma aestronglyMeasurable (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 156,
+          "text": "lemma ae_integrable_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 160,
+          "text": "lemma ae_aestronglyMeasurable (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 166,
+          "text": "lemma ae_forall_integrable_exp_mul (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 174,
+          "text": "lemma ae_forall_memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (p : ℝ≥0) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 189,
+          "text": "lemma memLp_exp_mul (h : HasSubgaussianMGF X c κ ν) (t : ℝ) (p : ℝ≥0) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 204,
+          "text": "lemma cgf_le (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 217,
+          "text": "lemma isFiniteMeasure (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 222,
+          "text": "lemma measure_univ_le_one (h : HasSubgaussianMGF X c κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 233,
+          "text": "Kernel.HasSubgaussianMGF X c κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 248,
+          "text": "HasSubgaussianMGF (fun _ ↦ 0) 0 κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 253,
+          "text": "lemma zero [IsFiniteMeasure ν] [IsZeroOrMarkovKernel κ] : HasSubgaussianMGF 0 0 κ ν := fun_zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 256,
+          "text": "lemma zero_kernel : HasSubgaussianMGF X c (0 : Kernel Ω' Ω) ν := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 262,
+          "text": "lemma zero_measure : HasSubgaussianMGF X c κ (0 : Measure Ω') := ⟨by simp, by simp⟩"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 264,
+          "text": "lemma neg {c : ℝ≥0} (h : HasSubgaussianMGF X c κ ν) : HasSubgaussianMGF (-X) c κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 268,
+          "text": "lemma congr {Y : Ω → ℝ} (h : HasSubgaussianMGF X c κ ν) (h' : X =ᵐ[κ ∘ₘ ν] Y) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 269,
+          "text": "HasSubgaussianMGF Y c κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 279,
+          "text": "lemma _root_.ProbabilityTheory.Kernel.HasSubgaussianMGF_congr {Y : Ω → ℝ} (h : X =ᵐ[κ ∘ₘ ν] Y) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 280,
+          "text": "HasSubgaussianMGF X c κ ν ↔ HasSubgaussianMGF Y c κ ν :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 284,
+          "text": "{Y : Ω'' → Ω} {X : Ω → ℝ} (hY : Measurable Y) (h : HasSubgaussianMGF X c (κ.map Y) ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 285,
+          "text": "HasSubgaussianMGF (X ∘ Y) c κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 299,
+          "text": "HasSubgaussianMGF id c (κ.map X) ν ↔ HasSubgaussianMGF X c κ ν := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 301,
+          "text": "· change HasSubgaussianMGF (id ∘ X) c κ ν"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 308,
+          "text": "protected lemma const_mul (h : HasSubgaussianMGF X c κ ν) (r : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 309,
+          "text": "HasSubgaussianMGF (fun ω ↦ r * X ω) (.mk (r ^ 2) (sq_nonneg r) * c) κ ν where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 321,
+          "text": "section ChernoffBound"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 323,
+          "text": "lemma measure_ge_le_exp_add (h : HasSubgaussianMGF X c κ ν) (ε : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 333,
+          "text": "/-- Chernoff bound on the right tail of a sub-Gaussian random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 334,
+          "text": "lemma measure_ge_le (h : HasSubgaussianMGF X c κ ν) {ε : ℝ} (hε : 0 ≤ ε) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 348,
+          "text": "end ChernoffBound"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 352,
+          "text": "lemma measure_pos_eq_zero_of_hasSubGaussianMGF_zero (h : HasSubgaussianMGF X 0 κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 378,
+          "text": "lemma ae_eq_zero_of_hasSubgaussianMGF_zero (h : HasSubgaussianMGF X 0 κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 380,
+          "text": "filter_upwards [(h.neg).measure_pos_eq_zero_of_hasSubGaussianMGF_zero,"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 381,
+          "text": "h.measure_pos_eq_zero_of_hasSubGaussianMGF_zero]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 390,
+          "text": "/-- Auxiliary lemma for `ae_eq_zero_of_hasSubgaussianMGF_zero'`. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 391,
+          "text": "lemma ae_eq_zero_of_hasSubgaussianMGF_zero_of_measurable"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 392,
+          "text": "(hX : Measurable X) (h : HasSubgaussianMGF X 0 κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 395,
+          "text": "exact h.ae_eq_zero_of_hasSubgaussianMGF_zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 397,
+          "text": "lemma ae_eq_zero_of_hasSubgaussianMGF_zero' (h : HasSubgaussianMGF X 0 κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 400,
+          "text": "have h' : HasSubgaussianMGF (hX.mk X) 0 κ ν := h.congr hX.ae_eq_mk"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 401,
+          "text": "exact hX.ae_eq_mk.trans (ae_eq_zero_of_hasSubgaussianMGF_zero_of_measurable hX.measurable_mk h')"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 407,
+          "text": "lemma add {Y : Ω → ℝ} {cX cY : ℝ≥0} (hX : HasSubgaussianMGF X cX κ ν)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 408,
+          "text": "(hY : HasSubgaussianMGF Y cY κ ν) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 409,
+          "text": "HasSubgaussianMGF (fun ω ↦ X ω + Y ω) ((cX.sqrt + cY.sqrt) ^ 2) κ ν := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 413,
+          "text": "filter_upwards [ae_eq_zero_of_hasSubgaussianMGF_zero' hX] with ω hX0 using by simp [hX0]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 417,
+          "text": "filter_upwards [ae_eq_zero_of_hasSubgaussianMGF_zero' hY] with ω hY0 using by simp [hY0]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 454,
+          "text": "lemma prodMkLeft_compProd {η : Kernel Ω Ω''} (h : HasSubgaussianMGF Y cY η (κ ∘ₘ ν)) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 455,
+          "text": "HasSubgaussianMGF Y cY (prodMkLeft Ω' η) (ν ⊗ₘ κ) := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 469,
+          "text": "(hX : HasSubgaussianMGF X c κ ν) (hY : HasSubgaussianMGF Y cY η (ν ⊗ₘ κ)) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 492,
+          "text": "(hX : HasSubgaussianMGF X c κ ν) (hY : HasSubgaussianMGF Y cY η (ν ⊗ₘ κ)) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 493,
+          "text": "HasSubgaussianMGF (fun p ↦ X p.1 + Y p.2) (c + cY) (κ ⊗ₖ η) ν := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 522,
+          "text": "(hX : HasSubgaussianMGF X c κ ν) (hY : HasSubgaussianMGF Y cY η (κ ∘ₘ ν)) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 523,
+          "text": "HasSubgaussianMGF (fun p ↦ X p.1 + Y p.2) (c + cY) (κ ⊗ₖ prodMkLeft Ω' η) ν :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 528,
+          "text": "end Kernel.HasSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 546,
+          "text": "The actual definition uses `Kernel.HasSubgaussianMGF`: `HasCondSubgaussianMGF` is defined as"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 549,
+          "text": "def HasCondSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 551,
+          "text": "Kernel.HasSubgaussianMGF X c (condExpKernel μ m) (μ.trim hm)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 553,
+          "text": "namespace HasCondSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 555,
+          "text": "lemma mgf_le (h : HasCondSubgaussianMGF m hm X c μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 557,
+          "text": "Kernel.HasSubgaussianMGF.mgf_le h"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 559,
+          "text": "lemma cgf_le (h : HasCondSubgaussianMGF m hm X c μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 561,
+          "text": "Kernel.HasSubgaussianMGF.cgf_le h"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 563,
+          "text": "lemma ae_trim_condExp_le (h : HasCondSubgaussianMGF m hm X c μ) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 571,
+          "text": "lemma ae_condExp_le (h : HasCondSubgaussianMGF m hm X c μ) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 576,
+          "text": "lemma fun_zero : HasCondSubgaussianMGF m hm (fun _ ↦ 0) 0 μ := Kernel.HasSubgaussianMGF.fun_zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 579,
+          "text": "lemma zero : HasCondSubgaussianMGF m hm 0 0 μ := Kernel.HasSubgaussianMGF.zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 581,
+          "text": "lemma memLp_exp_mul (h : HasCondSubgaussianMGF m hm X c μ) (t : ℝ) (p : ℝ≥0) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 583,
+          "text": "condExpKernel_comp_trim (μ := μ) hm ▸ Kernel.HasSubgaussianMGF.memLp_exp_mul h t p"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 585,
+          "text": "lemma integrable_exp_mul (h : HasCondSubgaussianMGF m hm X c μ) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 587,
+          "text": "condExpKernel_comp_trim (μ := μ) hm ▸ Kernel.HasSubgaussianMGF.integrable_exp_mul h t"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 589,
+          "text": "end HasCondSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 602,
+          "text": "This is equivalent to `Kernel.HasSubgaussianMGF X c (Kernel.const Unit μ) (Measure.dirac ())`,"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 603,
+          "text": "as proved in `HasSubgaussianMGF_iff_kernel`."
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 605,
+          "text": "`Kernel.HasSubgaussianMGF` when possible. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 606,
+          "text": "structure HasSubgaussianMGF (X : Ω → ℝ) (c : ℝ≥0) (μ : Measure Ω := by volume_tac) : Prop where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 610,
+          "text": "lemma HasSubgaussianMGF_iff_kernel :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 611,
+          "text": "HasSubgaussianMGF X c μ"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 612,
+          "text": "↔ Kernel.HasSubgaussianMGF X c (Kernel.const Unit μ) (Measure.dirac ()) :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 615,
+          "text": "namespace HasSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 617,
+          "text": "lemma aestronglyMeasurable (h : HasSubgaussianMGF X c μ) : AEStronglyMeasurable X μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 621,
+          "text": "lemma aemeasurable (h : HasSubgaussianMGF X c μ) : AEMeasurable X μ :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 624,
+          "text": "lemma congr (h : HasSubgaussianMGF X c μ) {Y : Ω → ℝ} (h' : X =ᵐ[μ] Y) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 625,
+          "text": "HasSubgaussianMGF Y c μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 626,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at h ⊢"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 630,
+          "text": "lemma memLp_exp_mul (h : HasSubgaussianMGF X c μ) (t : ℝ) (p : ℝ≥0) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 632,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at h"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 635,
+          "text": "lemma cgf_le (h : HasSubgaussianMGF X c μ) (t : ℝ) : cgf X μ t ≤ c * t ^ 2 / 2 := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 636,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at h"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 640,
+          "text": "lemma fun_zero [IsZeroOrProbabilityMeasure μ] : HasSubgaussianMGF (fun _ ↦ 0) 0 μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 641,
+          "text": "simp [HasSubgaussianMGF_iff_kernel]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 644,
+          "text": "lemma zero [IsZeroOrProbabilityMeasure μ] : HasSubgaussianMGF 0 0 μ := fun_zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 646,
+          "text": "lemma neg {c : ℝ≥0} (h : HasSubgaussianMGF X c μ) : HasSubgaussianMGF (-X) c μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 647,
+          "text": "simpa [HasSubgaussianMGF_iff_kernel] using (HasSubgaussianMGF_iff_kernel.1 h).neg"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 650,
+          "text": "{Y : Ω' → Ω} {X : Ω → ℝ} (hY : AEMeasurable Y μ) (h : HasSubgaussianMGF X c (μ.map Y)) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 651,
+          "text": "HasSubgaussianMGF (X ∘ Y) c μ where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 660,
+          "text": "HasSubgaussianMGF id c (μ.map X) ↔ HasSubgaussianMGF X c μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 670,
+          "text": "{Y : Ω' → ℝ} (hX : HasSubgaussianMGF X c μ) (hXY : IdentDistrib X Y μ μ') :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 671,
+          "text": "HasSubgaussianMGF Y c μ' := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 675,
+          "text": "lemma trim (hm : m ≤ mΩ) (hXm : Measurable[m] X) (hX : HasSubgaussianMGF X c μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 676,
+          "text": "HasSubgaussianMGF X c (μ.trim hm) where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 685,
+          "text": "protected lemma const_mul (h : HasSubgaussianMGF X c μ) (r : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 686,
+          "text": "HasSubgaussianMGF (fun ω ↦ r * X ω) (⟨r ^ 2, sq_nonneg r⟩ * c) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 687,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at h ⊢"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 688,
+          "text": "exact Kernel.HasSubgaussianMGF.const_mul h r"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 690,
+          "text": "lemma integrableExpSet_eq_univ (hX : HasSubgaussianMGF X c μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 695,
+          "text": "lemma memLp (hX : HasSubgaussianMGF X c μ) (p : ℝ≥0) : MemLp X p μ :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 698,
+          "text": "lemma integrable (hX : HasSubgaussianMGF X c μ) : Integrable X μ :="
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 701,
+          "text": "section ChernoffBound"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 703,
+          "text": "/-- Chernoff bound on the right tail of a sub-Gaussian random variable. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 704,
+          "text": "lemma measure_ge_le (h : HasSubgaussianMGF X c μ) {ε : ℝ} (hε : 0 ≤ ε) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 706,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at h"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 709,
+          "text": "end ChernoffBound"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 713,
+          "text": "lemma ae_eq_zero_of_hasSubgaussianMGF_zero (h : HasSubgaussianMGF X 0 μ) : X =ᵐ[μ] 0 := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 714,
+          "text": "simpa using (HasSubgaussianMGF_iff_kernel.1 h).ae_eq_zero_of_hasSubgaussianMGF_zero"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 720,
+          "text": "lemma add {Y : Ω → ℝ} {cX cY : ℝ≥0} (hX : HasSubgaussianMGF X cX μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 721,
+          "text": "(hY : HasSubgaussianMGF Y cY μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 722,
+          "text": "HasSubgaussianMGF (fun ω ↦ X ω + Y ω) ((cX.sqrt + cY.sqrt) ^ 2) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 723,
+          "text": "have := (HasSubgaussianMGF_iff_kernel.1 hX).add (HasSubgaussianMGF_iff_kernel.1 hY)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 724,
+          "text": "simpa [HasSubgaussianMGF_iff_kernel] using this"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 726,
+          "text": "lemma add_of_indepFun {Y : Ω → ℝ} {cX cY : ℝ≥0} (hX : HasSubgaussianMGF X cX μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 727,
+          "text": "(hY : HasSubgaussianMGF Y cY μ) (hindep : X ⟂ᵢ[μ] Y) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 728,
+          "text": "HasSubgaussianMGF (fun ω ↦ X ω + Y ω) (cX + cY) μ where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 745,
+          "text": "lemma sub_of_indepFun {Y : Ω → ℝ} {cX cY : ℝ≥0} (hX : HasSubgaussianMGF X cX μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 746,
+          "text": "(hY : HasSubgaussianMGF Y cY μ) (hindep : X ⟂ᵢ[μ] Y) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 747,
+          "text": "HasSubgaussianMGF (fun ω ↦ X ω - Y ω) (cX + cY) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 754,
+          "text": "{s : Finset ι} (h_subG : ∀ i ∈ s, HasSubgaussianMGF (X i) (c i) μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 755,
+          "text": "HasSubgaussianMGF (fun ω ↦ ∑ i ∈ s, X i ω) (∑ i ∈ s, c i) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 769,
+          "text": "{s : Finset ι} (h_subG : ∀ i ∈ s, HasSubgaussianMGF (X i) (c i) μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 770,
+          "text": "HasSubgaussianMGF (fun ω ↦ ∑ i ∈ s, X i ω) (∑ i ∈ s, c i) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 771,
+          "text": "have : HasSubgaussianMGF (fun ω ↦ ∑ (i : s), X i ω) (∑ (i : s), c i) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 779,
+          "text": "/-- **Hoeffding inequality** for sub-Gaussian random variables. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 782,
+          "text": "{s : Finset ι} (h_subG : ∀ i ∈ s, HasSubgaussianMGF (X i) (c i) μ) {ε : ℝ} (hε : 0 ≤ ε) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 786,
+          "text": "/-- **Hoeffding inequality** for sub-Gaussian random variables. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 788,
+          "text": "{n : ℕ} (h_subG : ∀ i < n, HasSubgaussianMGF (X i) c μ) {ε : ℝ} (hε : 0 ≤ ε) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 797,
+          "text": "(hX : HasSubgaussianMGF (fun ω ↦ X ω - μ[X]) cX μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 798,
+          "text": "(hY : HasSubgaussianMGF (fun ω ↦ Y ω - μ[Y]) cY μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 818,
+          "text": "end HasSubgaussianMGF"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 820,
+          "text": "section HoeffdingLemma"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 839,
+          "text": "/-- **Hoeffding's lemma**: with respect to a probability measure `μ`, if `X` is a random variable"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 842,
+          "text": "lemma hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero [IsProbabilityMeasure μ] {a b : ℝ}"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 844,
+          "text": "HasSubgaussianMGF X ((‖b - a‖₊ / 2) ^ 2) μ where"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 859,
+          "text": "/-- A corollary of Hoeffding's lemma for bounded random variables. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 860,
+          "text": "lemma hasSubgaussianMGF_of_mem_Icc [IsProbabilityMeasure μ] {a b : ℝ} (hm : AEMeasurable X μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 862,
+          "text": "HasSubgaussianMGF (fun ω ↦ X ω - μ[X]) ((‖b - a‖₊ / 2) ^ 2) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 864,
+          "text": "apply hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero (hm.sub_const _)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 868,
+          "text": "end HoeffdingLemma"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 878,
+          "text": "`HasSubgaussianMGF X cX (μ.trim hm)` can be obtained from `HasSubgaussianMGF X cX μ` if `X` is"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 879,
+          "text": "`m`-measurable. See `HasSubgaussianMGF.trim`. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 880,
+          "text": "lemma HasSubgaussianMGF.add_of_hasCondSubgaussianMGF [IsFiniteMeasure μ]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 882,
+          "text": "(hX : HasSubgaussianMGF X cX (μ.trim hm)) (hY : HasCondSubgaussianMGF m hm Y cY μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 883,
+          "text": "HasSubgaussianMGF (X + Y) (cX + cY) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 884,
+          "text": "suffices HasSubgaussianMGF (fun p ↦ X p.1 + Y p.2) (cX + cY)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 888,
+          "text": "refine HasSubgaussianMGF.of_map ?_ this"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 891,
+          "text": "rw [HasSubgaussianMGF_iff_kernel] at hX ⊢"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 892,
+          "text": "have hY' : Kernel.HasSubgaussianMGF Y cY (condExpKernel μ m)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 904,
+          "text": "lemma HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure μ]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 905,
+          "text": "(h_adapted : StronglyAdapted ℱ Y) (h0 : HasSubgaussianMGF (Y 0) (cY 0) μ) (n : ℕ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 906,
+          "text": "(h_subG : ∀ i < n - 1, HasCondSubgaussianMGF (ℱ i) (ℱ.le i) (Y (i + 1)) (cY (i + 1)) μ) :"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 907,
+          "text": "HasSubgaussianMGF (fun ω ↦ ∑ i ∈ Finset.range n, Y i ω) (∑ i ∈ Finset.range n, cY i) μ := by"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 916,
+          "text": "refine HasSubgaussianMGF.add_of_hasCondSubgaussianMGF (ℱ.le n) ?_ (h_subG n (by lia))"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 917,
+          "text": "refine HasSubgaussianMGF.trim (ℱ.le n) ?_ hn"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 923,
+          "text": "/-- **Azuma-Hoeffding inequality** for sub-Gaussian random variables. -/"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 924,
+          "text": "lemma measure_sum_ge_le_of_hasCondSubgaussianMGF [IsZeroOrProbabilityMeasure μ]"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 925,
+          "text": "(h_adapted : StronglyAdapted ℱ Y) (h0 : HasSubgaussianMGF (Y 0) (cY 0) μ) (n : ℕ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 926,
+          "text": "(h_subG : ∀ i < n - 1, HasCondSubgaussianMGF (ℱ i) (ℱ.le i) (Y (i + 1)) (cY (i + 1)) μ)"
+        },
+        {
+          "file": "Mathlib/Probability/Moments/SubGaussian.lean",
+          "line": 930,
+          "text": "(HasSubgaussianMGF.sum_of_hasCondSubgaussianMGF h_adapted h0 n h_subG).measure_ge_le hε"
+        }
+      ]
+    },
+    "ode_flow": {
+      "regex": "Picard.Lindel[oö]f|Gronwall|continuous.{0,20}dependence|flow of|IsIntegralCurve",
+      "count": 176,
+      "matches": [
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 20,
+          "text": "* `IsIntegralCurve γ v`: `γ t` is tangent to `v t (γ t)` for all `t : ℝ`. That is, `γ` is a global"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 22,
+          "text": "* `IsIntegralCurveOn γ v s`: `γ t` is tangent to `v t (γ t)` for all `t ∈ s`, where `s : Set ℝ`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 23,
+          "text": "* `IsIntegralCurveAt γ v t₀`: `γ t` is tangent to `v t (γ t)` for all `t` in some open interval"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 28,
+          "text": "* Implement `IsIntegralCurveWithinAt`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 43,
+          "text": "/-- `IsIntegralCurveOn γ v s` means `γ t` is tangent to `v t (γ t)` within `s` for all `t ∈ s`. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 44,
+          "text": "def IsIntegralCurveOn (γ : ℝ → E) (v : ℝ → E → E) (s : Set ℝ) : Prop :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 47,
+          "text": "/-- `IsIntegralCurveAt γ v t₀` means `γ : ℝ → E` is a local integral curve of `v` in a neighbourhood"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 49,
+          "text": "def IsIntegralCurveAt (γ : ℝ → E) (v : ℝ → E → E) (t₀ : ℝ) : Prop :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 52,
+          "text": "/-- `IsIntegralCurve γ v` means `γ : ℝ → E` is a global integral curve of `v`. That is, `γ t` is"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 54,
+          "text": "def IsIntegralCurve (γ : ℝ → E) (v : ℝ → E → E) : Prop :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 59,
+          "text": "lemma IsIntegralCurve.isIntegralCurveOn (h : IsIntegralCurve γ v) (s : Set ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 60,
+          "text": "IsIntegralCurveOn γ v s := fun t _ ↦ (h t).hasDerivWithinAt"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 62,
+          "text": "lemma isIntegralCurveOn_univ :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 63,
+          "text": "IsIntegralCurveOn γ v univ ↔ IsIntegralCurve γ v :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 64,
+          "text": "⟨fun h t ↦ (h t (mem_univ _)).hasDerivAt Filter.univ_mem, fun h ↦ h.isIntegralCurveOn _⟩"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 66,
+          "text": "lemma isIntegralCurveAt_iff_exists_mem_nhds :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 67,
+          "text": "IsIntegralCurveAt γ v t₀ ↔ ∃ s ∈ 𝓝 t₀, IsIntegralCurveOn γ v s := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 68,
+          "text": "rw [IsIntegralCurveAt, Filter.eventually_iff_exists_mem]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 81,
+          "text": "lemma isIntegralCurveAt_iff_exists_pos :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 82,
+          "text": "IsIntegralCurveAt γ v t₀ ↔ ∃ ε > 0, IsIntegralCurveOn γ v (Metric.ball t₀ ε) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 83,
+          "text": "rw [IsIntegralCurveAt, Metric.eventually_nhds_iff_ball]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 87,
+          "text": "lemma IsIntegralCurve.isIntegralCurveAt (h : IsIntegralCurve γ v) (t : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 88,
+          "text": "IsIntegralCurveAt γ v t :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 89,
+          "text": "isIntegralCurveAt_iff_exists_mem_nhds.mpr"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 92,
+          "text": "lemma isIntegralCurve_iff_isIntegralCurveAt :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 93,
+          "text": "IsIntegralCurve γ v ↔ ∀ t : ℝ, IsIntegralCurveAt γ v t :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 94,
+          "text": "⟨fun h ↦ h.isIntegralCurveAt, fun h t ↦ by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 95,
+          "text": "obtain ⟨s, hs, h⟩ := isIntegralCurveAt_iff_exists_mem_nhds.mp (h t)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 98,
+          "text": "lemma IsIntegralCurveOn.mono (h : IsIntegralCurveOn γ v s) (hs : s' ⊆ s) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 99,
+          "text": "IsIntegralCurveOn γ v s' := fun t ht ↦ h t (hs ht) |>.mono hs"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 101,
+          "text": "lemma IsIntegralCurveAt.hasDerivAt (h : IsIntegralCurveAt γ v t₀) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 103,
+          "text": "have ⟨_, hs, h⟩ := isIntegralCurveAt_iff_exists_mem_nhds.mp h"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 106,
+          "text": "lemma IsIntegralCurveOn.isIntegralCurveAt (h : IsIntegralCurveOn γ v s) (hs : s ∈ 𝓝 t₀) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 107,
+          "text": "IsIntegralCurveAt γ v t₀ := isIntegralCurveAt_iff_exists_mem_nhds.mpr ⟨s, hs, h⟩"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 110,
+          "text": "lemma IsIntegralCurveAt.isIntegralCurveOn (h : ∀ t ∈ s, IsIntegralCurveAt γ v t) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 111,
+          "text": "IsIntegralCurveOn γ v s := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 116,
+          "text": "lemma isIntegralCurveOn_iff_isIntegralCurveAt (hs : IsOpen s) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 117,
+          "text": "IsIntegralCurveOn γ v s ↔ ∀ t ∈ s, IsIntegralCurveAt γ v t :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 118,
+          "text": "⟨fun h _ ht ↦ h.isIntegralCurveAt (hs.mem_nhds ht), IsIntegralCurveAt.isIntegralCurveOn⟩"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 120,
+          "text": "lemma IsIntegralCurveOn.continuousWithinAt (hγ : IsIntegralCurveOn γ v s) (ht : t₀ ∈ s) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 123,
+          "text": "lemma IsIntegralCurveOn.continuousOn (hγ : IsIntegralCurveOn γ v s) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 126,
+          "text": "lemma IsIntegralCurveAt.continuousAt (hγ : IsIntegralCurveAt γ v t₀) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 128,
+          "text": "have ⟨_, hs, hγ⟩ := isIntegralCurveAt_iff_exists_mem_nhds.mp hγ"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 131,
+          "text": "lemma IsIntegralCurve.continuous (hγ : IsIntegralCurve γ v) : Continuous γ :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Basic.lean",
+          "line": 132,
+          "text": "continuous_iff_continuousAt.mpr (hγ.isIntegralCurveAt · |>.continuousAt)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 24,
+          "text": "* `discrete_gronwall_prod_general`: product form, over any ordered commutative semiring."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 25,
+          "text": "* `discrete_gronwall`: classical exponential bound for the `(1 + c)` form, over `ℝ`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 26,
+          "text": "* `discrete_gronwall_Ico`: uniform bound over an interval, over `ℝ`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 31,
+          "text": "system of differential equations*][Gronwall_1919]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 35,
+          "text": "* `Mathlib.Analysis.ODE.Gronwall` for the continuous Grönwall inequality for ODEs."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 50,
+          "text": "theorem discrete_gronwall_prod_general {n₀ : ℕ} (hu : ∀ n ≥ n₀, u (n + 1) ≤ c n * u n + b n)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 79,
+          "text": "theorem discrete_gronwall {n₀ : ℕ} (hun₀ : 0 ≤ u n₀)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 86,
+          "text": "discrete_gronwall_prod_general hu (by grind) hn"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 97,
+          "text": "theorem discrete_gronwall_Ico {n₀ n₁ : ℕ} (hun₀ : 0 ≤ u n₀)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/DiscreteGronwall.lean",
+          "line": 102,
+          "text": "exact (discrete_gronwall hun₀ hu hc hb (mem_Ico.mp hn).1).trans (by gcongr <;> grind)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 8,
+          "text": "public import Mathlib.Analysis.ODE.Gronwall"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 19,
+          "text": "* `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt`: the Picard-Lindelöf theorem,"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 36,
+          "text": "integral curve, vector field, existence, uniqueness, Picard-Lindelöf, Gronwall"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 53,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 69,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 76,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 111,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/ExistUnique.lean",
+          "line": 123,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, differential form. This version shows the"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 14,
+          "text": "`norm_le_gronwallBound_of_norm_deriv_right_le`. It states that if `f : ℝ → E` satisfies `‖f a‖ ≤ δ`"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 22,
+          "text": "Sec. 4.5][HubbardWest-ode], where `norm_le_gronwallBound_of_norm_deriv_right_le` is called"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 39,
+          "text": "/-! ### Technical lemmas about `gronwallBound` -/"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 43,
+          "text": "noncomputable def gronwallBound (δ K ε x : ℝ) : ℝ :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 46,
+          "text": "theorem gronwallBound_K0 (δ ε : ℝ) : gronwallBound δ 0 ε = fun x => δ + ε * x :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 49,
+          "text": "theorem gronwallBound_of_K_ne_0 {δ K ε : ℝ} (hK : K ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 50,
+          "text": "gronwallBound δ K ε = fun x => δ * exp (K * x) + ε / K * (exp (K * x) - 1) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 53,
+          "text": "theorem hasDerivAt_gronwallBound (δ K ε x : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 54,
+          "text": "HasDerivAt (gronwallBound δ K ε) (K * gronwallBound δ K ε x + ε) x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 57,
+          "text": "simp only [gronwallBound_K0, zero_mul, zero_add]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 60,
+          "text": "· simp only [gronwallBound_of_K_ne_0 hK]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 67,
+          "text": "theorem hasDerivAt_gronwallBound_shift (δ K ε x a : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 68,
+          "text": "HasDerivAt (fun y => gronwallBound δ K ε (y - a)) (K * gronwallBound δ K ε (x - a) + ε) x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 69,
+          "text": "convert! (hasDerivAt_gronwallBound δ K ε _).comp x ((hasDerivAt_id x).sub_const a) using 1"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 72,
+          "text": "theorem gronwallBound_x0 (δ K ε : ℝ) : gronwallBound δ K ε 0 = δ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 74,
+          "text": "· simp only [gronwallBound, ite_eq_left hK, mul_zero, add_zero]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 75,
+          "text": "· simp only [gronwallBound, ite_eq_right hK, mul_zero, exp_zero, sub_self, mul_one,"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 78,
+          "text": "theorem gronwallBound_ε0 (δ K x : ℝ) : gronwallBound δ K 0 x = δ * exp (K * x) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 80,
+          "text": "· simp only [gronwallBound_K0, hK, zero_mul, exp_zero, add_zero, mul_one]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 81,
+          "text": "· simp only [gronwallBound_of_K_ne_0 hK, zero_div, zero_mul, add_zero]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 83,
+          "text": "theorem gronwallBound_ε0_δ0 (K x : ℝ) : gronwallBound 0 K 0 x = 0 := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 84,
+          "text": "simp only [gronwallBound_ε0, zero_mul]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 86,
+          "text": "theorem gronwallBound_continuous_ε (δ K x : ℝ) : Continuous fun ε => gronwallBound δ K ε x := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 88,
+          "text": "· simp only [gronwallBound_K0, hK]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 90,
+          "text": "· simp only [gronwallBound_of_K_ne_0 hK]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 94,
+          "text": "lemma gronwallBound_mono {δ K ε : ℝ} (hδ : 0 ≤ δ) (hε : 0 ≤ ε) (hK : 0 ≤ K) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 95,
+          "text": "Monotone (gronwallBound δ K ε) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 97,
+          "text": "unfold gronwallBound"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 108,
+          "text": "is bounded by `gronwallBound δ K ε (x - a)` on `[a, b]`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 110,
+          "text": "See also `norm_le_gronwallBound_of_norm_deriv_right_le` for a version bounding `‖f x‖`,"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 112,
+          "text": "theorem le_gronwallBound_of_liminf_deriv_right_le {f f' : ℝ → ℝ} {δ K ε : ℝ} {a b : ℝ}"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 116,
+          "text": "∀ x ∈ Icc a b, f x ≤ gronwallBound δ K ε (x - a) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 117,
+          "text": "have H : ∀ x ∈ Icc a b, ∀ ε' ∈ Ioi ε, f x ≤ gronwallBound δ K ε' (x - a) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 120,
+          "text": "· rwa [sub_self, gronwallBound_x0]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 121,
+          "text": "· exact fun x => hasDerivAt_gronwallBound_shift δ K ε' x a"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 125,
+          "text": "change f x ≤ (fun ε' => gronwallBound δ K ε' (x - a)) ε"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 128,
+          "text": "exact (gronwallBound_continuous_ε δ K (x - a)).continuousWithinAt"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 132,
+          "text": "`∀ x ∈ [a, b), ‖f' x‖ ≤ K * ‖f x‖ + ε`, then `‖f x‖` is bounded by `gronwallBound δ K ε (x - a)`"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 134,
+          "text": "theorem norm_le_gronwallBound_of_norm_deriv_right_le {f f' : ℝ → E} {δ K ε : ℝ} {a b : ℝ}"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 137,
+          "text": "∀ x ∈ Icc a b, ‖f x‖ ≤ gronwallBound δ K ε (x - a) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 138,
+          "text": "le_gronwallBound_of_liminf_deriv_right_le (continuous_norm.comp_continuousOn hf)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 150,
+          "text": "_ ≤ gronwallBound 0 K 0 (x - a) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 151,
+          "text": "norm_le_gronwallBound_of_norm_deriv_right_le hf hf' (by simp [ha]) (by simpa using bound) _ hx"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 152,
+          "text": "_ = 0 := by rw [gronwallBound_ε0_δ0]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 173,
+          "text": "∀ t ∈ Icc a b, dist (f t) (g t) ≤ gronwallBound δ K (εf + εg) (t - a) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 177,
+          "text": "apply norm_le_gronwallBound_of_norm_deriv_right_le (hf.fun_sub hg) h_deriv ha"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 197,
+          "text": "∀ t ∈ Icc a b, dist (f t) (g t) ≤ gronwallBound δ K (εf + εg) (t - a) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Gronwall.lean",
+          "line": 221,
+          "text": "rwa [zero_add, gronwallBound_ε0] at this"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 13,
+          "text": "# Picard-Lindelöf (Cauchy-Lipschitz) Theorem"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 39,
+          "text": "* `IsPicardLindelof`: the structure holding the assumptions of the Picard-Lindelöf theorem"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 47,
+          "text": "proof of the Picard-Lindelöf theorem and are not intended to be used outside of this file."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 58,
+          "text": "`IsIntegralCurveOn.eqOn` and related theorems in `Mathlib/Analysis/ODE/ExistUnique.lean`."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 62,
+          "text": "differential equation, dynamical system, initial value problem, Picard-Lindelöf theorem,"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 72,
+          "text": "/-! ## Assumptions of the Picard-Lindelöf theorem-/"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 74,
+          "text": "/-- Prop structure holding the assumptions of the Picard-Lindelöf theorem."
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 605,
+          "text": "/-- Shrink the Picard-Lindelöf parameters to a smaller ball and time interval. The new radius `a'`"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 674,
+          "text": "Picard-Lindelöf theorem. -/"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/PicardLindelof.lean",
+          "line": 717,
+          "text": "/-- **Picard-Lindelöf (Cauchy-Lipschitz) theorem**, integral form. This version shows the existence"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 37,
+          "text": "lemma IsIntegralCurveOn.comp_add (hγ : IsIntegralCurveOn γ v s) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 38,
+          "text": "IsIntegralCurveOn (γ ∘ (· + dt)) (v ∘ (· + dt)) (-dt +ᵥ s) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 45,
+          "text": "lemma isIntegralCurveOn_comp_add {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 46,
+          "text": "IsIntegralCurveOn (γ ∘ (· + dt)) (v ∘ (· + dt)) (-dt +ᵥ s) ↔ IsIntegralCurveOn γ v s := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 55,
+          "text": "lemma isIntegralCurveOn_comp_sub {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 56,
+          "text": "IsIntegralCurveOn (γ ∘ (· - dt)) (v ∘ (· - dt)) (dt +ᵥ s) ↔ IsIntegralCurveOn γ v s := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 57,
+          "text": "simpa using! isIntegralCurveOn_comp_add (dt := -dt)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 59,
+          "text": "lemma IsIntegralCurveOn.comp_sub (hγ : IsIntegralCurveOn γ v s) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 60,
+          "text": "IsIntegralCurveOn (γ ∘ (· - dt)) (v ∘ (· - dt)) (dt +ᵥ s) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 61,
+          "text": "isIntegralCurveOn_comp_sub.mpr hγ"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 63,
+          "text": "lemma isIntegralCurveAt_comp_add {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 64,
+          "text": "IsIntegralCurveAt (γ ∘ (· + dt)) (v ∘ (· + dt)) (t₀ - dt) ↔ IsIntegralCurveAt γ v t₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 65,
+          "text": "simp_rw [isIntegralCurveAt_iff_exists_pos]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 67,
+          "text": "convert! isIntegralCurveOn_comp_add"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 70,
+          "text": "lemma IsIntegralCurveAt.comp_add (hγ : IsIntegralCurveAt γ v t₀) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 71,
+          "text": "IsIntegralCurveAt (γ ∘ (· + dt)) (v ∘ (· + dt)) (t₀ - dt) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 72,
+          "text": "isIntegralCurveAt_comp_add.mpr hγ"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 74,
+          "text": "lemma isIntegralCurveAt_comp_sub {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 75,
+          "text": "IsIntegralCurveAt (γ ∘ (· - dt)) (v ∘ (· - dt)) (t₀ + dt) ↔ IsIntegralCurveAt γ v t₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 76,
+          "text": "simpa using! isIntegralCurveAt_comp_add (dt := -dt)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 78,
+          "text": "lemma IsIntegralCurveAt.comp_sub (hγ : IsIntegralCurveAt γ v t₀) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 79,
+          "text": "IsIntegralCurveAt (γ ∘ (· - dt)) (v ∘ (· - dt)) (t₀ + dt) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 80,
+          "text": "isIntegralCurveAt_comp_sub.mpr hγ"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 82,
+          "text": "lemma IsIntegralCurve.comp_add (hγ : IsIntegralCurve γ v) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 83,
+          "text": "IsIntegralCurve (γ ∘ (· + dt)) (v ∘ (· + dt)) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 84,
+          "text": "rw [← isIntegralCurveOn_univ] at *"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 87,
+          "text": "lemma isIntegralCurve_comp_add {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 88,
+          "text": "IsIntegralCurve (γ ∘ (· + dt)) (v ∘ (· + dt)) ↔ IsIntegralCurve γ v := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 89,
+          "text": "simp_rw [← isIntegralCurveOn_univ]"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 90,
+          "text": "convert! isIntegralCurveOn_comp_add"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 93,
+          "text": "lemma isIntegralCurve_comp_sub {dt : ℝ} :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 94,
+          "text": "IsIntegralCurve (γ ∘ (· - dt)) (v ∘ (· - dt)) ↔ IsIntegralCurve γ v := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 95,
+          "text": "simpa using! isIntegralCurve_comp_add (dt := -dt)"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 97,
+          "text": "lemma IsIntegralCurve.comp_sub (hγ : IsIntegralCurve γ v) (dt : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 98,
+          "text": "IsIntegralCurve (γ ∘ (· - dt)) (v ∘ (· - dt)) :="
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 99,
+          "text": "isIntegralCurve_comp_sub.mpr hγ"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 107,
+          "text": "lemma IsIntegralCurveOn.comp_mul (hγ : IsIntegralCurveOn γ v s) (a : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 108,
+          "text": "IsIntegralCurveOn (γ ∘ (· * a)) (a • v ∘ (· * a)) { t | t * a ∈ s } := fun t ht ↦ by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 113,
+          "text": "lemma isIntegralCurveOn_comp_mul_ne_zero {a : ℝ} (ha : a ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 114,
+          "text": "IsIntegralCurveOn (γ ∘ (· * a)) (a • v ∘ (· * a)) (a⁻¹ • s) ↔ IsIntegralCurveOn γ v s := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 129,
+          "text": "lemma IsIntegralCurveAt.comp_mul_ne_zero (hγ : IsIntegralCurveAt γ v t₀) {a : ℝ} (ha : a ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 130,
+          "text": "IsIntegralCurveAt (γ ∘ (· * a)) (a • v ∘ (· * a)) (t₀ / a) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 131,
+          "text": "rw [isIntegralCurveAt_iff_exists_pos] at *"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 139,
+          "text": "lemma isIntegralCurveAt_comp_mul_ne_zero {a : ℝ} (ha : a ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 140,
+          "text": "IsIntegralCurveAt (γ ∘ (· * a)) (a • v ∘ (· * a)) (t₀ / a) ↔ IsIntegralCurveAt γ v t₀ := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 150,
+          "text": "lemma IsIntegralCurve.comp_mul (hγ : IsIntegralCurve γ v) (a : ℝ) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 151,
+          "text": "IsIntegralCurve (γ ∘ (· * a)) (a • v ∘ (· * a)) := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 152,
+          "text": "rw [← isIntegralCurveOn_univ] at *"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 155,
+          "text": "lemma isIntegralCurve_comp_mul_ne_zero {a : ℝ} (ha : a ≠ 0) :"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 156,
+          "text": "IsIntegralCurve (γ ∘ (· * a)) (a • v ∘ (· * a)) ↔ IsIntegralCurve γ v := by"
+        },
+        {
+          "file": "Mathlib/Analysis/ODE/Transform.lean",
+          "line": 167,
+          "text": "lemma isIntegralCurve_const {x : E} (h : ∀ t, v t x = 0) : IsIntegralCurve (fun _ ↦ x) v :="
+        },
+        {
+          "file": "Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean",
+          "line": 177,
+          "text": "Picard-Lindelöf/Cauchy-Lipschitz theorem. -/"
+        },
+        {
+          "file": "Mathlib/Dynamics/Flow.lean",
+          "line": 86,
+          "text": "/-- The map `τ → α → α` underlying a flow of `τ` on `α`. -/"
+        },
+        {
+          "file": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+          "line": 9,
+          "text": "public import Mathlib.Analysis.ODE.Gronwall"
+        },
+        {
+          "file": "Mathlib/Geometry/Manifold/IntegralCurve/ExistUnique.lean",
+          "line": 72,
+          "text": "-- use Picard-Lindelöf theorem to extract a solution to the ODE in the local chart"
+        }
+      ]
+    }
+  }
+}

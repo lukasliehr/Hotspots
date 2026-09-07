@@ -1,0 +1,203 @@
+Pinned revision: db584cd6d46c92f209a44c0f1c829460d327499d
+Read-only source inspection; no Lean invocation. 7 September 2026.
+
+Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:85-99
+85: 
+86: @[simp]
+87: theorem toSphere_apply_univ : μ.toSphere univ = dim E * μ (ball 0 1) := by
+88:   nontriviality E
+89:   rw [toSphere_apply_univ', measure_sdiff_null (measure_singleton _)]
+90: 
+91: @[simp]
+92: theorem toSphere_real_apply_univ : μ.toSphere.real univ = dim E * μ.real (ball 0 1) := by
+93:   simp [measureReal_def]
+94: 
+95: theorem toSphere_eq_zero_iff_finrank : μ.toSphere = 0 ↔ dim E = 0 := by
+96:   rw [← measure_univ_eq_zero, toSphere_apply_univ]
+97:   simp [IsOpen.measure_ne_zero]
+98: 
+99: theorem toSphere_eq_zero_iff : μ.toSphere = 0 ↔ Subsingleton E :=
+
+Mathlib/MeasureTheory/Constructions/HaarToSphere.lean:137-147
+137:   (finiteSpanningSetsIn_volumeIoiPow_range_Iio n).sigmaFinite
+138: 
+139: /-- The homeomorphism `homeomorphUnitSphereProd E` sends an additive Haar measure `μ`
+140: to the product of `μ.toSphere` and `MeasureTheory.Measure.volumeIoiPow (dim E - 1)`,
+141: where `dim E = Module.finrank ℝ E` is the dimension of `E`. -/
+142: theorem measurePreserving_homeomorphUnitSphereProd :
+143:     MeasurePreserving (homeomorphUnitSphereProd E) (μ.comap (↑))
+144:       (μ.toSphere.prod (volumeIoiPow (dim E - 1))) := by
+145:   nontriviality E
+146:   refine ⟨(homeomorphUnitSphereProd E).measurable, .symm ?_⟩
+147:   refine prod_eq_generateFrom generateFrom_measurableSet
+
+Mathlib/MeasureTheory/Measure/Lebesgue/EqHaar.lean:435-448
+435:     [BorelSpace E] (μ : Measure E) [IsAddHaarMeasure μ] (x : E) (r : ℝ) :
+436:     μ.real (closedBall x r) = μ.real (closedBall (0 : E) r) := by
+437:   simp [measureReal_def, addHaar_closedBall_center]
+438: 
+439: theorem addHaar_ball_mul_of_pos (x : E) {r : ℝ} (hr : 0 < r) (s : ℝ) :
+440:     μ (ball x (r * s)) = ENNReal.ofReal (r ^ finrank ℝ E) * μ (ball 0 s) := by
+441:   have : ball (0 : E) (r * s) = r • ball (0 : E) s := by
+442:     simp only [_root_.smul_ball hr.ne' (0 : E) s, Real.norm_eq_abs, abs_of_nonneg hr.le, smul_zero]
+443:   simp only [this, addHaar_smul, abs_of_nonneg hr.le, addHaar_ball_center, abs_pow]
+444: 
+445: theorem addHaar_ball_of_pos (x : E) {r : ℝ} (hr : 0 < r) :
+446:     μ (ball x r) = ENNReal.ofReal (r ^ finrank ℝ E) * μ (ball 0 1) := by
+447:   rw [← addHaar_ball_mul_of_pos μ x hr, mul_one]
+448: 
+
+Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:242-252
+242: theorem integral_add' {f g : α → G} (hf : Integrable f μ) (hg : Integrable g μ) :
+243:     ∫ a, (f + g) a ∂μ = ∫ a, f a ∂μ + ∫ a, g a ∂μ :=
+244:   integral_add hf hg
+245: 
+246: theorem integral_finsetSum {ι} (s : Finset ι) {f : ι → α → G} (hf : ∀ i ∈ s, Integrable (f i) μ) :
+247:     ∫ a, ∑ i ∈ s, f i a ∂μ = ∑ i ∈ s, ∫ a, f i a ∂μ := by
+248:   simp only [integral_eq_setToFun]
+249:   exact setToFun_finsetSum (dominatedFinMeasAdditive_weightedSMul _) s hf
+250: 
+251: @[deprecated (since := "2026-04-08")] alias integral_finset_sum := integral_finsetSum
+252: 
+
+Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:623-631
+623: lemma integral_nonpos {f : α → E} (hf : f ≤ 0) :
+624:     ∫ x, f x ∂μ ≤ 0 :=
+625:   integral_nonpos_of_ae (ae_of_all _ hf)
+626: 
+627: lemma integral_mono_ae {f g : α → E} (hf : Integrable f μ) (hg : Integrable g μ)
+628:     (h : f ≤ᵐ[μ] g) : ∫ x, f x ∂μ ≤ ∫ x, g x ∂μ := by
+629:   rw [← sub_nonneg, ← integral_sub hg hf]
+630:   refine integral_nonneg_of_ae ?_
+631:   filter_upwards [h] with x hx
+
+Mathlib/MeasureTheory/Integral/Bochner/Basic.lean:1128-1140
+1128: /-- **Markov's inequality** also known as **Chebyshev's first inequality**. -/
+1129: theorem mul_meas_ge_le_integral_of_nonneg {f : α → ℝ} (hf_nonneg : 0 ≤ᵐ[μ] f)
+1130:     (hf_int : Integrable f μ) (ε : ℝ) : ε * μ.real { x | ε ≤ f x } ≤ ∫ x, f x ∂μ := by
+1131:   rcases eq_top_or_lt_top (μ {x | ε ≤ f x}) with hμ | hμ
+1132:   · simpa [measureReal_def, hμ] using integral_nonneg_of_ae hf_nonneg
+1133:   · have := Fact.mk hμ
+1134:     calc
+1135:       ε * μ.real { x | ε ≤ f x } = ∫ _ in {x | ε ≤ f x}, ε ∂μ := by simp [mul_comm]
+1136:       _ ≤ ∫ x in {x | ε ≤ f x}, f x ∂μ :=
+1137:         integral_mono_ae (integrable_const _) (hf_int.mono_measure μ.restrict_le_self) <|
+1138:           ae_restrict_mem₀ <| hf_int.aemeasurable.nullMeasurable measurableSet_Ici
+1139:       _ ≤ _ := integral_mono_measure μ.restrict_le_self hf_nonneg hf_int
+1140: 
+
+Mathlib/MeasureTheory/Measure/MeasureSpace.lean:640-654
+640:     exact congrArg μ <| iInter_congr fun i ↦ (biInf_const nonempty_Ici).symm
+641:   · exact fun i j h ↦ biInter_mono (Iic_subset_Iic.2 h) fun _ _ ↦ Set.Subset.rfl
+642:   · exact fun i ↦ .biInter (to_countable _) fun _ _ ↦ h _
+643:   · refine hfin.imp fun k hk ↦ ne_top_of_le_ne_top hk <| measure_mono <| iInter₂_subset k ?_
+644:     rfl
+645: 
+646: /-- Continuity from below: the measure of the union of an increasing sequence of (not necessarily
+647: measurable) sets is the limit of the measures. -/
+648: theorem tendsto_measure_iUnion_atTop [Preorder ι] [IsCountablyGenerated (atTop : Filter ι)]
+649:     {s : ι → Set α} (hm : Monotone s) : Tendsto (μ ∘ s) atTop (𝓝 (μ (⋃ n, s n))) := by
+650:   refine .of_neBot_imp fun h ↦ ?_
+651:   have := (atTop_neBot_iff.1 h).2
+652:   rw [hm.measure_iUnion]
+653:   exact tendsto_atTop_iSup fun n m hnm => measure_mono <| hm hnm
+654: 
+
+Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean:143-151
+143:       · rw [min_eq_left hc] at hx; exact hx.1.ne'
+144:     · contrapose hr; rw [hr]; ring
+145:   · exact intervalIntegrable_cpow' h
+146: 
+147: theorem integral_rpow {r : ℝ} (h : -1 < r ∨ r ≠ -1 ∧ (0 : ℝ) ∉ [[a, b]]) :
+148:     ∫ x in a..b, x ^ r = (b ^ (r + 1) - a ^ (r + 1)) / (r + 1) := by
+149:   have h' : -1 < (r : ℂ).re ∨ (r : ℂ) ≠ -1 ∧ (0 : ℝ) ∉ [[a, b]] := by
+150:     cases h
+151:     · left; rwa [Complex.ofReal_re]
+
+Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean:171-176
+171: 
+172: @[simp]
+173: theorem integral_pow : ∫ x in a..b, x ^ n = (b ^ (n + 1) - a ^ (n + 1)) / (n + 1) := by
+174:   simpa only [← Int.natCast_succ, zpow_natCast] using! integral_zpow (Or.inl n.cast_nonneg)
+175: 
+176: /-- Integral of `|x - a| ^ n` over `Ι a b`. This integral appears in the proof of the
+
+Mathlib/Analysis/SpecificLimits/Basic.lean:182-195
+182:     [Semiring α] [LinearOrder α] [IsStrictOrderedRing α] [ExistsAddOfLE α] [Archimedean α] {r : α}
+183:     (h : 1 < r) : Tendsto (fun n : ℕ ↦ r ^ n) atTop atTop := by
+184:   obtain ⟨r, r0, rfl⟩ := exists_pos_add_of_lt' h
+185:   rw [add_comm]
+186:   exact tendsto_add_one_pow_atTop_atTop_of_pos r0
+187: 
+188: theorem tendsto_pow_atTop_nhds_zero_of_lt_one {𝕜 : Type*}
+189:     [Semifield 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [ExistsAddOfLE 𝕜] [Archimedean 𝕜]
+190:     [TopologicalSpace 𝕜] [OrderTopology 𝕜] {r : 𝕜} (h₁ : 0 ≤ r) (h₂ : r < 1) :
+191:     Tendsto (fun n : ℕ ↦ r ^ n) atTop (𝓝 0) :=
+192:   h₁.eq_or_lt.elim
+193:     (fun hr ↦ (tendsto_add_atTop_iff_nat 1).mp <| by
+194:       simp [_root_.pow_succ, ← hr])
+195:     (fun hr ↦
+
+Mathlib/Analysis/Real/Sqrt.lean:117-130
+117: prefix:max "√" => Real.sqrt
+118: 
+119: variable {x y : ℝ}
+120: 
+121: @[simp, norm_cast]
+122: theorem coe_sqrt {x : ℝ≥0} : (NNReal.sqrt x : ℝ) = √(x : ℝ) := by
+123:   rw [Real.sqrt, Real.toNNReal_coe]
+124: 
+125: @[continuity, fun_prop]
+126: theorem continuous_sqrt : Continuous (√· : ℝ → ℝ) := by unfold sqrt; fun_prop
+127: 
+128: @[simp]
+129: lemma map_sqrt_atTop : map (√·) atTop = atTop := by
+130:   unfold sqrt
+
+Mathlib/Analysis/Real/Sqrt.lean:175-183
+175:     _ ↔ x = 1 := by rw [eq_comm, mul_one]
+176: 
+177: @[simp]
+178: theorem sq_sqrt (h : 0 ≤ x) : √x ^ 2 = x := by rw [sq, mul_self_sqrt h]
+179: 
+180: @[simp]
+181: theorem sqrt_sq (h : 0 ≤ x) : √(x ^ 2) = x := by rw [sq, sqrt_mul_self h]
+182: 
+183: theorem sqrt_eq_iff_eq_sq (hx : 0 ≤ x) (hy : 0 ≤ y) : √x = y ↔ x = y ^ 2 := by
+
+Mathlib/Analysis/Real/Sqrt.lean:363-372
+363:   grind
+364: 
+365: @[simp]
+366: theorem sqrt_mul {x : ℝ} (hx : 0 ≤ x) (y : ℝ) : √(x * y) = √x * √y := by
+367:   simp_rw [Real.sqrt, ← NNReal.coe_mul, NNReal.coe_inj, Real.toNNReal_mul hx, NNReal.sqrt_mul]
+368: 
+369: @[simp]
+370: theorem sqrt_mul' (x) {y : ℝ} (hy : 0 ≤ y) : √(x * y) = √x * √y := by
+371:   rw [mul_comm, sqrt_mul hy, mul_comm]
+372: 
+
+Mathlib/Analysis/SpecialFunctions/ExpDeriv.lean:262-277
+262: namespace Real
+263: 
+264: theorem hasStrictDerivAt_exp (x : ℝ) : HasStrictDerivAt exp (exp x) x :=
+265:   (Complex.hasStrictDerivAt_exp x).real_of_complex
+266: 
+267: theorem hasDerivAt_exp (x : ℝ) : HasDerivAt exp (exp x) x :=
+268:   (Complex.hasDerivAt_exp x).real_of_complex
+269: 
+270: @[fun_prop]
+271: theorem contDiff_exp {n : WithTop ℕ∞} : ContDiff ℝ n exp :=
+272:   Complex.contDiff_exp.real_of_complex
+273: 
+274: @[simp]
+275: theorem differentiable_exp : Differentiable ℝ exp := fun x => (hasDerivAt_exp x).differentiableAt
+276: 
+277: @[simp]
+
+Focused named-theorem search:
+Command: rg -n Talenti|talenti|Weinberger|weinberger|Faber.Krahn|symmetric.decreasing.rearrangement Mathlib
+Exit code: 1
+(No matching lines.)
+
+This absence of named matches is not an exhaustive proof of library absence.

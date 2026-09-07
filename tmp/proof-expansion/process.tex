@@ -1,0 +1,231 @@
+\section{Coupling, reaction factors and normalization}
+\begin{lemma}[Synchronous contraction with a bounded additional drift]
+\label{lem:coupling-explicit}
+Let $Y,Z$ be continuous reflected processes in the closed ball
+$\overline B_R\subset\R^n$ driven by the same Brownian motion, with
+\[
+ \dd Y=\sqrt2\dd W-2Y\dd t+e_t\dd t-\nu(Y)\dd L_Y,
+ \qquad \dd Z=\sqrt2\dd W-2Z\dd t-\nu(Z)\dd L_Z,
+ \qquad |e_t|\le E_0.
+\]
+Here $L_Y,L_Z$ are increasing, supported on the boundary, and $\nu$ is
+its outward unit normal. Then, pathwise for every $t\ge0$,
+$|Y_t-Z_t|\le e^{-2t}|Y_0-Z_0|+(E_0/2)(1-e^{-2t})$.
+\end{lemma}
+\bp{lem:coupling,lem:actual-hot}
+\requires{Existence on the same filtered probability space of processes satisfying these integral identities and the reflection support condition.}
+\begin{proof}
+The difference $D=Y-Z$ is locally of bounded variation: Brownian terms
+cancel. On the support of $\dd L_Y$,
+$\langle Y-Z,\nu(Y)\rangle=(R^2-\langle Z,Y\rangle)/R\ge0$.
+On the support of $\dd L_Z$,
+$\langle Y-Z,\nu(Z)\rangle=(\langle Y,Z\rangle-R^2)/R\le0$.
+Thus both reflection terms in $\dd|D|^2$ are nonpositive, and
+$\dd|D|^2\le(-4|D|^2+2E_0|D|)\dd t$ as measures.
+To include zeros without dividing by $|D|$, set
+$r_\alpha=\sqrt{|D|^2+\alpha^2}$, $\alpha>0$.
+The bounded-variation chain rule gives
+$\dd r_\alpha\le(-2r_\alpha+2\alpha+E_0)\dd t$,
+since $\alpha^2/r_\alpha\le\alpha$ and $|D|/r_\alpha\le1$.
+Multiply by $e^{2t}$ and integrate this measure inequality.
+It gives
+$r_\alpha(t)\le e^{-2t}r_\alpha(0)
++(E_0+2\alpha)(1-e^{-2t})/2$. Let $\alpha\downarrow0$.
+The integral formulation makes this a simultaneous pathwise bound at all
+times on the probability-one set where the process identities hold.
+\end{proof}
+
+\begin{proposition}[Uniform hot entry with an explicit common-space construction]
+\label{prop:actual-hot-explicit}
+Suppose the half-core reflected SDE has a strong solution, pathwise
+uniqueness and the strong Markov property, and the reflected OU equation
+on $B_n=B_{2\sqrt n}$ has the same properties and invariant law $\pi_n$.
+Suppose each statistic defining the hot plateau has Lipschitz constant
+at most $L/\sqrt n$ on $\overline B_n$. Fix an inner hot set with a margin
+$\delta_*>0$ in each statistic to the complement of the plateau $a_n=2$.
+Assume stationary OU paths leave this inner set before time $K\log n$
+with probability at most $Cn^Me^{-cn}$. Then a fixed $t_0>0$ satisfies
+\[
+ \sup_{(x,y)\in\overline R_n^+}
+ \Prob_{x,y}\{\exists t\in[t_0,t_0+K\log n]:a_n(Y_t)\ne2\}
+ \le Cn^Me^{-cn}
+\]
+for all sufficiently large $n$.
+\end{proposition}
+\bp{lem:actual-hot}
+\requires{The strong SDE constructions and invariance stated here; the stationary inner-hot path estimate is supplied by Proposition~\ref{prop:hot} when its stochastic prerequisites hold.}
+\begin{proof}
+Start with a space carrying independent longitudinal and transverse
+Brownian motions and an initial $Z_0$ of law $\pi_n$, independent of both.
+For a deterministic actual start $(x,y)$ solve its strong SDE using those
+Brownian motions, and solve $Z$ using the same transverse Brownian motion
+and $Z_0$. This is a construction from the assumed strong solution maps;
+independence is imposed only on the initial data and Brownian coordinates,
+not on the resulting $Y,Z$.
+At the longitudinal killing time set the additional transverse drift to
+zero and solve the reflected OU equation from the current position,
+using the subsequent same transverse increments. Concatenation produces
+a continuous adapted $Y$ for all times. Before killing its extra drift
+is $-X_t\nabla a_n(Y_t)$; afterwards it is zero. Its norm is always
+at most $AK_1/\sqrt n$.
+Lemma~\ref{lem:coupling-explicit} and $|y-Z_0|\le4\sqrt n$ give
+\[
+ |Y_t-Z_t|/\sqrt n\le4e^{-2t}+AK_1/(2n).
+\]
+Choose $t_0$ with $4Le^{-2t_0}<\delta_*/2$, then $n_0$ with
+$LAK_1/(2n)<\delta_*/2$ for $n\ge n_0$. Each statistic of $Y$ is now
+within $\delta_*$ of that of $Z$ at all $t\ge t_0$.
+By stationarity the segment of $Z$ starting at the deterministic time
+$t_0$ has the same law as its segment starting at zero. If it stays in
+the inner hot set for the required length, $Y$ stays on the hot plateau.
+This event inclusion is pathwise. All its constants and its probability
+bound are independent of $(x,y)$, proving the supremum assertion.
+An initial point on the killed face is covered by the specified immediate
+OU continuation; starts on the reflecting boundary are included in the
+assumed strong solution interface.
+\end{proof}
+
+\begin{lemma}[Product projection with the reaction factor kept in place]
+\label{lem:projection-explicit}
+Assume the uniform interval estimates above and transverse Markov
+contractions $Q_t^{(n)}$ with invariant probability $\pi_n$ and
+$\norm{Q_t f-\pi_n(f)}_\infty\le C\sqrt n e^{-2t}\norm f_\infty$ for
+$t\ge1$. Let $0\le u_n\le1$, $\epsilon_n=D_*/n$ and
+$0\le\Delta_n=\lambda_n-\lambda_{\epsilon_n}\le Ce^{-cn}$.
+Define $c_n$ as in the blueprint and $t_n=K\log n$.
+Then for $K>1$ the product error $\delta_n$ tends to zero, with
+\[
+ \norm{e^{\lambda_nt_n}(S_{t_n}^{\epsilon_n}\otimes Q_{t_n}^{(n)})u_n
+                  -c_n\varphi_{\epsilon_n}}_\infty\le\delta_n,
+ \quad
+ \delta_n\le C'\left(n^{-\gamma K}+n^{1/2-2K}
+                                  +(\log n)e^{-cn}\right)
+\]
+on a sufficiently large tail.
+\end{lemma}
+\bp{lem:product-projection,def:projection}
+\requires{The product semigroup acts by the iterated transition integrals (Fubini), with the stated contractions.}
+\begin{proof}
+Write $P=P_{\epsilon_n}$ and $\Pi f=\pi_n(f)$ in the separate variables.
+Set $R_t=e^{\lambda_{\epsilon_n}t}S_t-P$.
+The exact operator identity is
+\[
+ e^{\lambda_n t}S_tQ_t-P\Pi
+ =e^{\Delta_n t}R_tQ_t
+   +e^{\Delta_n t}P(Q_t-\Pi)+(e^{\Delta_n t}-1)P\Pi.
+\]
+The projection norms are uniformly bounded on $L^\infty$: its formula,
+$0\le\varphi_\epsilon\le1$ and $C^1$ convergence imply that
+$\int\varphi_\epsilon^2\dd\nu_\epsilon$ is bounded away from zero.
+Thus the three terms are bounded respectively by
+$Ce^{\Delta_n t}e^{-\gamma t}$,
+$Ce^{\Delta_n t}\sqrt n e^{-2t}$ and $C|e^{\Delta_n t}-1|$.
+For $t=t_n$, $\Delta_n t_n\to0$; eventually its exponential is at most
+$e$, and $e^{\Delta_n t_n}-1\le e\Delta_n t_n$.
+Substitution gives the displayed estimate. The identity
+$P\Pi u_n=c_n\varphi_{\epsilon_n}$ follows from the two projection
+integrals. In particular no uncancelled factor $e^{\lambda_0t_n}$
+multiplies the transverse mixing error.
+\end{proof}
+
+\begin{lemma}[Two-sided normalization, including the discarded Gaussian mass]
+\label{lem:normalization-explicit}
+Assume the actual killed eigenfunction identity, $0\le u_n\le1$ on the
+half-core and $\max u_n=1$, and the following conclusions already proved
+under their stated prerequisites: $\lambda_n\le L$, $0<c_n\le C_0$,
+$\Delta_n\to0$, the product error $\delta_n\to0$, and the uniform hot
+entry probability $p_n^*\le Cn^Me^{-cn}$.
+Assume also that a product process started with transverse law
+$\Gamma_{v,n}=\gamma_v^{\otimes n}$, $1/2\le v\le1$, leaves the hot
+plateau or the ball by $t_n$ with probability at most $p_n^*$, uniformly
+in $v$, including initial mass outside the ball in this bad event.
+Then, uniformly on the half-core,
+\[
+ u_n(x,y)\le c_n\varphi_{\epsilon_n}(x)+o(1),\qquad c_n\longrightarrow1,
+ \qquad \int_{B_n}q_n(y)\dd\Gamma_{v,n}(y)\longrightarrow1
+\]
+with the last convergence uniform in $v$.
+\end{lemma}
+\bp{lem:normalization-lower,lem:normalization-upper,prop:hot-average}
+\requires{Common-noise uniqueness identifies actual and product processes up to the first plateau exit or killing; the killed baseline super-solution inequality is justified below from It\^o's formula.}
+\begin{proof}
+A bounded killed observable is set to zero after killing. For two such
+observables, of magnitude at most one, coupled to agree outside an event
+of probability $p$, their expectations differ by at most $2p$. At a
+reaction time $s$ the bound becomes $2e^{\lambda_ns}p$.
+Apply the actual Markov identity at time $t_0$ and compare the final
+segment of length $t_n$ with the product process using the hot entry
+bound. On the event of no plateau exit, $a_n=2$ and $\nabla a_n=0$;
+both SDE coordinates and their reflection/killing rules agree. Pathwise
+uniqueness therefore gives equality of the killed observables.
+The projection estimate then yields
+\[
+ u_n(x,y)\le c_n e^{\lambda_nt_0}
+ \E_{x,y}[\varphi_{\epsilon_n}(X_{t_0});\ t_0<\zeta]
+ + e^{Lt_0}\delta_n+2e^{L(t_0+t_n)}p_n^*.
+\]
+Here $\zeta$ is the killing time. All errors tend to zero, because an
+exponential $e^{-cn}$ dominates every fixed power of $n$.
+The actual generator applied to $\phi=\varphi_{\epsilon_n}(x)$ is
+$-\lambda_{\epsilon_n}\phi-(a_n-2)\phi'\le-\lambda_{\epsilon_n}\phi$.
+It\^o applied to $e^{\lambda_{\epsilon_n}(t\wedge\zeta)}
+\phi(X_{t\wedge\zeta})$ has nonpositive drift, zero reflecting-boundary
+term since $\phi'(A)=0$, and zero killed value since $\phi(0)=0$.
+The bounded integrands on the fixed interval make the stopped martingale
+integrable. Taking expectations gives
+$e^{\lambda_{\epsilon_n}t_0}\E[\phi(X_{t_0});t_0<\zeta]\le\phi(x)$.
+Thus the main term is at most $c_ne^{\Delta_nt_0}\phi(x)
+=c_n\phi(x)+o(1)$ uniformly. Evaluate at a maximizer of $u_n$ and use
+$\phi\le1$ to obtain $1\le c_n+o(1)$.
+
+For the other inequality start longitudinally at $A$ and integrate the
+actual time-$t_n$ identity over initial $y\in B_n$ against
+$\Gamma_{v,n}$, without renormalizing this restricted measure.
+The assumed good-path coupling and the projection estimate give
+\[
+ \left|\int_{B_n}q_n\dd\Gamma_{v,n}
+                    -c_n\Gamma_{v,n}(B_n)\right|
+ \le\delta_n+2e^{Lt_n}p_n^*.
+\]
+The missing initial mass is at most $p_n^*$, so the right comparison can
+be changed to $c_n$ at an extra cost at most $C_0p_n^*$. The integral
+is at most one because $q_n\le1$. Consequently $c_n\le1+o(1)$.
+Combine with the lower bound to get $c_n\to1$, and substitute back to
+obtain the final uniform convergence. None of these limits changes the
+order in which $K,t_0,b,D_*$ are fixed before $n\to\infty$.
+\end{proof}
+
+\begin{lemma}[A path hitting estimate for free Brownian heat]
+\label{lem:brownian-exit}
+Let $W$ be standard Brownian motion in $\R^n$, started at zero. For
+$0<T<1/2$,
+\[
+ \Prob\{\sup_{0\le s\le T}|\sqrt2 W_s|\ge2\sqrt n\}
+ \le\exp\left[-n\left(\frac1{2T}-\frac{\log2}{2}\right)\right].
+\]
+Consequently bounded observables in $[0,1]$ evaluated by ordinary
+reflected ball heat at time $T$ and by the free Gaussian endpoint law
+$\gamma_{2T}^{\otimes n}$ differ in expectation by at most this quantity.
+\end{lemma}
+\bp{prop:transverse-heat}
+\requires{Gaussian increments, their quadratic exponential integral, and coupling of ordinary reflected heat with free Brownian motion until the first boundary hit.}
+\begin{proof}
+For $\theta=1/(8T)$ the process
+$X_s=\exp(\theta|\sqrt2W_s|^2)$ is a nonnegative submartingale on
+$[0,T]$: the exponential of the squared norm is convex, so conditional
+Jensen and the martingale property of $W$ prove the assertion.
+Its terminal expectation is
+$\E X_T=(1-4\theta T)^{-n/2}=2^{n/2}$ by the product Gaussian integral.
+The maximal inequality $\Prob\{\sup X_s\ge a\}\le\E X_T/a$
+follows first on a finite grid by partitioning according to the first
+threshold crossing and using conditional expectations; increasing dyadic
+grids and continuous paths give the continuous-time result, first for
+strict thresholds and then by limits. Take $a=e^{4\theta n}$ to obtain
+the displayed estimate. Its exponent is strictly negative because
+$1/(2T)>1>\log2/2$.
+Under the stipulated coupling the two endpoint observables agree unless
+there was a hit. Their difference has magnitude at most one everywhere,
+so its expectation is bounded by the hitting probability.
+This is a path estimate and therefore justifies a coupling that an
+endpoint Gaussian tail alone would not justify.
+\end{proof}

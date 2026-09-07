@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Objects, target, and formalization contract</title>
+<link rel="next" href="sect0004.html" title="Required foundations and small analytic consequences" />
+<link rel="prev" href="sect0002.html" title="Independent helper lemmas and target bridges" />
+<link rel="up" href="index.html" title="Convex hot spots: formalization blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Convex hot spots: formalization blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">Reading and implementation contract</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Independent helper lemmas and target bridges</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Objects, target, and formalization contract</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Required foundations and small analytic consequences</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Clipping, statistics, and the scalar detector</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Boundary heat distinguishes the cold set</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">The weighted core and its first eigenpair</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Hot paths, cold persistence, and global normalization</span></a>
+ </li>
+<li class="">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Convex wings: geometry, confinement, and spectral limit</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">Wing transport and the complete weighted heat ratio</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The barrel: geometry and spectral convergence</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The barrel: uniform outer trace and heat extension</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Finite-parameter regularity and final assembly</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0013.html#a0000000015"><span class="toc_ref">12.1</span> <span class="toc_entry">Parameter order to preserve in the blueprint</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000004">2 Objects, target, and formalization contract</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="def:domain">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.1</span>
+    <span class="definition_thmtitle">Domains and weighted weak eigenfunctions</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:domain">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">def:domain</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Definitions.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> Context specification; see <span class="ttfamily">CONTRACTS.md</span> and <span class="ttfamily">REUSE.md</span>. </p>
+<p><b class="bfseries">Implementation status:</b> context specification not a ready theorem.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: D.</span></small></p>
+<p> A domain in \(\mathbb R^k\), \(k\ge 1\), means a nonempty bounded open convex set \(D\). Its closure and boundary are denoted by \(\overline D\) and \(\partial D\). All functions evaluated there have specified continuous representatives. An admissible potential is a real convex function on an open convex neighborhood of \(\overline D\), Lipschitz on a neighborhood of \(\overline D\). In particular its restriction and its weak gradient are bounded. Set </p>
+<div class="displaymath" id="a0000000038">
+  \[  Z_V=\int _D e^{-V(x)}\, \mathrm dx,\qquad \, \mathrm d\mu _V=Z_V^{-1}e^{-V(x)}\, \mathrm dx,\qquad \mathcal E_V(f,g)=\int _D\nabla f\cdot \nabla g\, \mathrm d\mu _V .  \]
+</div>
+<p> The form domain is \(H^1(D)\), defined by square-integrable weak derivatives. A nonzero weak Neumann eigenfunction at \(\lambda \) satisfies </p>
+<div class="displaymath" id="a0000000039">
+  \[  \mathcal E_V(u,v)=\lambda \int _D uv\, \mathrm d\mu _V \quad \text{for every }v\in H^1(D),\qquad \int _D u^2\, \mathrm d\mu _V{\gt}0.  \]
+</div>
+<p> The first positive eigenvalue is the least positive eigenvalue. It is <em>simple</em> if every eigenfunction at it is a scalar multiple of \(u\) almost everywhere. A mixed problem restricts the form domain to functions whose trace is zero on specified Dirichlet faces; other faces are Neumann. The notation \(L_V=-\Delta +\nabla V\cdot \nabla \) denotes the operator associated with this form, once its existence has been established. </p>
+
+  </div>
+</div>
+<div class="convention_thmwrapper theorem-style-definition" id="def:heat">
+  <div class="convention_thmheading">
+    <span class="convention_thmcaption">
+    Convention
+    </span>
+    <span class="convention_thmlabel">2.2</span>
+    <span class="convention_thmtitle">Heat, representatives, and normalizations</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:heat">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:domain">Definition 2.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="convention_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">def:heat</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Definitions.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> Context specification; see <span class="ttfamily">CONTRACTS.md</span> and <span class="ttfamily">REUSE.md</span>. </p>
+<p><b class="bfseries">Implementation status:</b> context specification not a ready theorem.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: D.</span></small></p>
+<p>Ordinary Neumann heat \(P_t^D\) has generator \(\Delta \). Weighted Neumann heat \(S_t^V\) has generator \(\Delta -\nabla V\cdot \nabla \). Free Brownian increments for both conventions are \(\sqrt2\, W_t\), with \(W_t\) standard Brownian motion. A killed heat semigroup has zero value after its Dirichlet killing time. Pointwise suprema use continuous representatives, not arbitrary \(L^2\) representatives. Unless explicitly changed, a constructed odd eigenfunction is positive on its positive half and has positive global maximum one. Absolute sup norms and signed maxima are different. The use of these conventions does not establish existence or regularity of any semigroup or representative. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:ratios">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">2.3</span>
+    <span class="definition_thmtitle">Signed ratios</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:ratios">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:domain">Definition 2.1</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">def:ratios</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Definitions.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> Context specification; see <span class="ttfamily">CONTRACTS.md</span> and <span class="ttfamily">REUSE.md</span>. </p>
+<p><b class="bfseries">Implementation status:</b> context specification not a ready theorem.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: D.</span></small></p>
+<p>For an unweighted domain \(K\) and a continuous first positive eigenfunction, write </p>
+<div class="displaymath" id="a0000000040">
+  \[  \mathsf{HS}(K,u)=\frac{\max _{\overline K}u}{\max _{\partial K}u},\qquad C_d^{\rm cvx}=\sup \{ \mathsf{HS}(K,u): K\subset \mathbb R^d,\  u\text{ as above}\} .  \]
+</div>
+<p> The supremum allows multiplicity. Positivity of the boundary denominator, nonemptiness and boundedness of this ratio set are separate proof obligations. For a finite weighted base with simple first positive eigenpair \((\lambda ,\phi )\), \(\max _{\overline D}\phi =1\), define </p>
+<div class="displaymath" id="a0000000041">
+  \[  H(t,x)=e^{\lambda t}P_t^D\phi (x),\qquad \mathcal R_T(D,V,\phi )= \frac{\max _{\overline D\times [0,T]}H}{\max \{ 1,\max _{\partial D\times [0,T]}H\} }.  \]
+</div>
+<p> The eigenfunction argument is retained: replacing \(\phi \) by \(-\phi \) need not preserve a signed ratio. </p>
+
+  </div>
+</div>
+<div class="target_thmwrapper theorem-style-definition" id="target:main">
+  <div class="target_thmheading">
+    <span class="target_thmcaption">
+    Target theorem
+    </span>
+    <span class="target_thmlabel">2.4</span>
+    <span class="target_thmtitle">Main result to be established</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#target:main">#</a>
+    
+    <a class="icon proof" href="sect0003.html#a0000000042"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0003.html#def:ratios">Definition 2.3</a></li>
+          
+          <li><a href="sect0013.html#thm:assembly">Theorem 12.5</a></li>
+          
+          <li><a href="sect0013.html#cor:final-limit">Corollary 12.8</a></li>
+          
+          <li><a href="sect0002.html#bridge:showcase">Lemma 1.23</a></li>
+          
+          <li><a href="sect0002.html#bridge:extrema">Lemma 1.21</a></li>
+          
+          <li><a href="sect0002.html#bridge:euclidean">Lemma 1.22</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="../lean-source/find/#doc/HotSpots.main" class="lean_decl">HotSpots.main</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="target_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">target:main</span>. <b class="bfseries">Suggested file:</b> <small class="small">Showcase.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.main</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+  </p>
+<p><small class="footnotesize"><span class="sffamily">Status: T.</span></small></p>
+<p>For every \(\eta {\gt}0\) there is \(d_0\in \mathbb N\), \(d_0\ge 1\), such that every integer \(d\ge d_0\) admits a domain \(K\subset \mathbb R^d\) and a continuous real eigenfunction \(u\) for its simple first positive Neumann eigenvalue with </p>
+<div class="displaymath" id="a0000000043">
+  \[  \mathsf{HS}(K,u){\gt}\sqrt e-\eta .  \]
+</div>
+<p> Furthermore \(\lim _{d\to \infty }C_d^{\rm cvx}=\sqrt e\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000042">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof obligation
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>  Assemble the stated dependencies and discharge the target bridges; this is an uncompleted proof obligation. </p>
+
+  </div>
+</div>
+<p>The final deduction is given separately in Theorem&#160;<a href="sect0013.html#thm:assembly">12.5</a> and Corollary&#160;<a href="sect0013.html#cor:final-limit">12.8</a>. The target node combines those two results with the explicit Showcase bridges. </p>
+<div class="convention_thmwrapper theorem-style-definition" id="def:errors">
+  <div class="convention_thmheading">
+    <span class="convention_thmcaption">
+    Convention
+    </span>
+    <span class="convention_thmlabel">2.5</span>
+    <span class="convention_thmtitle">Parameters and error notation</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0003.html#def:errors">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="convention_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">def:errors</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Definitions.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> Context specification; see <span class="ttfamily">CONTRACTS.md</span> and <span class="ttfamily">REUSE.md</span>. </p>
+<p><b class="bfseries">Implementation status:</b> context specification not a ready theorem.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: D.</span></small></p>
+<p> The transverse dimension \(n\) and fiber dimension \(p\) are positive integers. Wing parameters \(m,\ell \) are positive real numbers. Every assertion \(a_n=o_n(1)\) means that an actual nonnegative error sequence \(e_n\to 0\) exists with \(|a_n|\le e_n\) for all sufficiently large \(n\). Uniformity means a single such sequence works for all displayed variables. For fixed \(n\), \(o_m(1)\) has its own constants and threshold; for fixed \((n,m)\), \(o_\ell (1)\) has its own constants and threshold. No uniformity in earlier parameters is implied. An iterated limit first takes \(\ell \to \infty \), then \(m\to \infty \), then \(n\to \infty \). Every \(C,c,M\) in an \(n\)-estimate is fixed before \(n\) varies, with \(c{\gt}0\). An automatic formalization should replace this notation by explicit error functions or epsilon–threshold statements, not exchange limits. </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0002.html" title="Independent helper lemmas and target bridges"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Convex hot spots: formalization blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0004.html" title="Required foundations and small analytic consequences"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

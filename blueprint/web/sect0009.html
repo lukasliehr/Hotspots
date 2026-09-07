@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Convex wings: geometry, confinement, and spectral limit</title>
+<link rel="next" href="sect0010.html" title="Wing transport and the complete weighted heat ratio" />
+<link rel="prev" href="sect0008.html" title="Hot paths, cold persistence, and global normalization" />
+<link rel="up" href="index.html" title="Convex hot spots: formalization blueprint" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Convex hot spots: formalization blueprint</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="sect0001.html"><span class="toc_ref"></span> <span class="toc_entry">Reading and implementation contract</span></a>
+ </li>
+<li class="">
+  <a href="sect0002.html"><span class="toc_ref">1</span> <span class="toc_entry">Independent helper lemmas and target bridges</span></a>
+ </li>
+<li class="">
+  <a href="sect0003.html"><span class="toc_ref">2</span> <span class="toc_entry">Objects, target, and formalization contract</span></a>
+ </li>
+<li class="">
+  <a href="sect0004.html"><span class="toc_ref">3</span> <span class="toc_entry">Required foundations and small analytic consequences</span></a>
+ </li>
+<li class="">
+  <a href="sect0005.html"><span class="toc_ref">4</span> <span class="toc_entry">Clipping, statistics, and the scalar detector</span></a>
+ </li>
+<li class="">
+  <a href="sect0006.html"><span class="toc_ref">5</span> <span class="toc_entry">Boundary heat distinguishes the cold set</span></a>
+ </li>
+<li class="">
+  <a href="sect0007.html"><span class="toc_ref">6</span> <span class="toc_entry">The weighted core and its first eigenpair</span></a>
+ </li>
+<li class="">
+  <a href="sect0008.html"><span class="toc_ref">7</span> <span class="toc_entry">Hot paths, cold persistence, and global normalization</span></a>
+ </li>
+<li class=" active current">
+  <a href="sect0009.html"><span class="toc_ref">8</span> <span class="toc_entry">Convex wings: geometry, confinement, and spectral limit</span></a>
+ </li>
+<li class="">
+  <a href="sect0010.html"><span class="toc_ref">9</span> <span class="toc_entry">Wing transport and the complete weighted heat ratio</span></a>
+ </li>
+<li class="">
+  <a href="sect0011.html"><span class="toc_ref">10</span> <span class="toc_entry">The barrel: geometry and spectral convergence</span></a>
+ </li>
+<li class="">
+  <a href="sect0012.html"><span class="toc_ref">11</span> <span class="toc_entry">The barrel: uniform outer trace and heat extension</span></a>
+ </li>
+<li class="">
+  <a href="sect0013.html"><span class="toc_ref">12</span> <span class="toc_entry">Finite-parameter regularity and final assembly</span></a>
+  <span class="expand-toc">▶</span>
+  <ul class="sub-toc-1">
+     <li class="">
+  <a href="sect0013.html#a0000000015"><span class="toc_ref">12.1</span> <span class="toc_entry">Parameter order to preserve in the blueprint</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="a0000000010">8 Convex wings: geometry, confinement, and spectral limit</h1>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:core-extension">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">8.1</span>
+    <span class="lemma_thmtitle">A convex extension of the finite core</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:core-extension">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000118"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0007.html#def:core">Definition 6.1</a></li>
+          
+          <li><a href="sect0007.html#lem:core-convex">Lemma 6.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">lem:core-extension</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Geometry.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Geometry.core_extension</small>. </p>
+<p><b class="bfseries">Implementation status:</b> candidate for api check and formalization.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: C.</span></small></p>
+<p>For fixed sufficiently large \(n\) there is an even-in-\(x\), globally Lipschitz convex extension \(V_n^{\rm ext}\) to \(\mathbb R^{1+n}\) agreeing with \(V_n\) on \(\overline R_n\). An additive shift can make it at least one there and on any prescribed finite enlarged cylinder. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000118">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  
+<p>Use the supremum of supporting affine functions based at points of a slightly larger convex neighborhood of \(\overline R_n\), with bounded subgradients. Their slopes and values on the core are uniformly bounded, so the supremum is finite and globally Lipschitz, and equals \(V_n\) on the core. Symmetrize by averaging the extension with its reflection in \(x\) if necessary. Adding a constant does not change weighted forms. Only a fixed enlarged cylinder is needed for each \(m\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:wings">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">8.2</span>
+    <span class="definition_thmtitle">Wing geometry and potential</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#def:wings">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#lem:core-extension">Lemma 8.1</a></li>
+          
+          <li><a href="sect0005.html#lem:clip-flow">Lemma 4.3</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">def:wings</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Geometry.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Geometry.wings</small>. </p>
+<p><b class="bfseries">Implementation status:</b> candidate for api check and formalization.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: D.</span></small></p>
+<p>Fix \(n\). For sufficiently large real \(m{\gt}0\) set </p>
+<div class="displaymath" id="a0000000119">
+  \[  r_m(y)=1-\frac{2g_n(y)}{m^2}{\gt}0,\quad L_m=\sqrt2m,\quad D_m=(-A-L_m,A+L_m)\times B_n,  \]
+</div>
+<div class="displaymath" id="a0000000120">
+  \[  \Psi _m(z,y)=\frac{z^2}{2r_m(y)}\quad (z\ge 0),\qquad W_{m,\ell }(x,y)= \max \{ V_n^{\rm ext}(x,y),\, \ell \Psi _m((|x|-A)_+,y)\} .  \]
+</div>
+<p> Shift the extension, if needed, before this definition so that it is positive on \(\overline D_m\). This preserves its core eigenpair and all ratios. The inequality \(r_m{\gt}0\) is required on a neighborhood of \(\overline B_n\). The attaching faces \(x=\pm A\) are interior interfaces, not boundary faces of \(D_m\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:wing-convex">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">8.3</span>
+    <span class="lemma_thmtitle">Convexity and eventual pure-wing region</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:wing-convex">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000121"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:wings">Definition 8.2</a></li>
+          
+          <li><a href="sect0007.html#prop:core-eigenpair">Proposition 6.9</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">lem:wing-convex</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Geometry.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Geometry.wing_convex</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: C.</span></small></p>
+<p>The potential \(W_{m,\ell }\) is convex, even in \(x\), and Lipschitz on a neighborhood of \(\overline D_m\). It agrees with the shifted core potential on \(\overline R_n\). For fixed \(n,m\), one can choose \(C_m{\gt}0\) before \(\ell \) so that it equals \(\ell \Psi _m(z,y)\) in each wing whenever \(z\ge z_0:=C_m/\sqrt\ell \), for all sufficiently large \(\ell \). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000121">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  <p>The function \(r_m\) is positive and concave and at most one. The identity </p>
+<div class="displaymath" id="a0000000122">
+  \[  \Psi _m(z,y)=\sup _{\xi \ge 0}\{ \xi z-\tfrac 12\xi ^2r_m(y)\}   \]
+</div>
+<p> shows joint convexity and monotonicity in \(z\ge 0\). Composition with \((|x|-A)_+\) and taking a maximum preserve convexity. Positivity of the extension gives agreement on the core. On the compact cylinder the extension is bounded above; choose \(C_m^2/2\) above that bound. Then \(\ell \Psi _m(z,y)\ge \ell z^2/2\ge C_m^2/2\) for \(z\ge z_0\). </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:wing-gap">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">8.4</span>
+    <span class="lemma_thmtitle">Pure-wing mixed gap</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:wing-gap">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000123"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:wings">Definition 8.2</a></li>
+          
+          <li><a href="sect0007.html#prop:core-eigenpair">Proposition 6.9</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+          <li><a href="sect0009.html#lem:wing-convex">Lemma 8.3</a></li>
+          
+          <li><a href="sect0004.html#input:sobolev">Required analytic input 3.1</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">lem:wing-gap</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Confinement.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Confinement.wing_gap</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: C.</span></small></p>
+<p>On \((z_0,L_m)\times B_n\) with weight \(e^{-\ell \Psi _m}\) and zero trace at \(z=z_0\), </p>
+<div class="displaymath" id="a0000000124">
+  \[  \int |\nabla F|^2e^{-\ell \Psi _m}\ge \ell \int F^2e^{-\ell \Psi _m}.  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000123">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proof
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  
+<p>First take smooth \(F=(z-z_0)v\), put \(w(z)=e^{-\ell z^2/(2r_m(y))}\), and integrate in \(z\): </p>
+<div class="displaymath" id="a0000000125">
+  \begin{align*}  \int _{z_0}^{L_m}|F_z|^2w & =\int _{z_0}^{L_m}(z-z_0)^2|v_z|^2w\\ & \quad +\int _{z_0}^{L_m}\frac{\ell z}{r_m(y)}(z-z_0)v^2w +(L_m-z_0)v(L_m)^2w(L_m). \end{align*}
+</div>
+<p> The last term is nonnegative and \(z/[r_m(y)(z-z_0)]\ge 1\). Integrate in \(y\), add nonnegative transverse energy, and use the zero-trace density result. </p>
+
+  </div>
+</div>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:wing-sup">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">8.5</span>
+    <span class="lemma_thmtitle">Wing barrier and transition-layer absorption</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:wing-sup">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000126"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:wings">Definition 8.2</a></li>
+          
+          <li><a href="sect0007.html#prop:core-eigenpair">Proposition 6.9</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+          <li><a href="sect0009.html#lem:wing-gap">Lemma 8.4</a></li>
+          
+          <li><a href="sect0004.html#lem:comparison">Lemma 3.9</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient">Lemma 3.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">lem:wing-sup</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Confinement.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Confinement.wing_sup</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: V.</span></small></p>
+<p>Fix \(n,m\) and a finite eigenvalue bound \(\lambda \le L\). Every continuous eigenfunction \(F\) of \(W_{m,\ell }\) at such an eigenvalue satisfies, for \(\ell \) large, </p>
+<div class="displaymath" id="a0000000127">
+  \[  \left\lVert F\right\rVert _{L^\infty (\overline D_m)} \le (1+e_\ell )\left\lVert F\right\rVert _{L^\infty (\overline R_n)},\qquad e_\ell \to 0 .  \]
+</div>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000126">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proposed proof route
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  
+<p>On a pure wing take \(b_\ell (z)=1+\beta _mz/\sqrt\ell \). The differential expression is </p>
+<div class="displaymath" id="a0000000128">
+  \[  (L_{\ell \Psi _m}-\lambda )b_\ell =\beta _m\sqrt\ell \, z/r_m-\lambda (1+\beta _mz/\sqrt\ell ).  \]
+</div>
+<p> Choose \(\beta _m\) sufficiently large using \(z\ge C_m/\sqrt\ell \), then increase \(\ell \). Its normal derivative is zero laterally and nonnegative at the terminal face. Mixed comparison applied to both signs of \(F\) bounds the pure-wing supremum by \((1+o_\ell (1))\) times the entrance supremum. The gradient bound gives \(\operatorname {Lip}(F)\le C_L\left\lVert F\right\rVert _\infty \). Across the transition layer of width \(z_0\), the entrance supremum is at most the core supremum plus \(C_Lz_0\left\lVert F\right\rVert _\infty \). Absorb this last term. </p>
+
+  </div>
+</div>
+<p><b class="bfseries">Verification obligation.</b> Implement the weak facewise supersolution test on the product domain and verify the comparison applies to both signs. Keep \(n,m,L\) fixed when absorbing the transition-layer term.</p>
+<div class="lemma_thmwrapper theorem-style-plain" id="lem:wing-upper">
+  <div class="lemma_thmheading">
+    <span class="lemma_thmcaption">
+    Lemma
+    </span>
+    <span class="lemma_thmlabel">8.6</span>
+    <span class="lemma_thmtitle">Upper eigenvalue bound from core test functions</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#lem:wing-upper">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000129"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:wings">Definition 8.2</a></li>
+          
+          <li><a href="sect0007.html#prop:core-eigenpair">Proposition 6.9</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+          <li><a href="sect0009.html#lem:wing-convex">Lemma 8.3</a></li>
+          
+          <li><a href="sect0004.html#input:spectral">Required analytic input 3.2</a></li>
+          
+          <li><a href="sect0004.html#lem:gradient">Lemma 3.8</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="lemma_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">lem:wing-upper</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/Confinement.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.Confinement.wing_upper</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: V.</span></small></p>
+<p>For fixed \(n,m\) the first positive eigenvalue \(\lambda _{m,\ell }\) satisfies \(\limsup _{\ell \to \infty }\lambda _{m,\ell }\le \lambda _n\). </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000129">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proposed proof route
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  
+<p>Extend \(u_n\) constantly in \(x\) into each wing using its attaching-face trace, with odd sign on the left. The extension is an admissible \(H^1\) test by the Lipschitz estimate and has zero weighted mean by symmetry. Since \(W_{m,\ell }\ge \ell z^2/2\) in a wing, its additional mass and energy are \(O(\ell ^{-1/2})\). The core Rayleigh quotient therefore tends to \(\lambda _n\). </p>
+
+  </div>
+</div>
+<p><b class="bfseries">Verification obligation.</b> Prove admissibility across the interfaces and estimate the transverse trace energy under the varying weights.</p>
+<div class="proposition_thmwrapper theorem-style-plain" id="prop:wing-spectrum">
+  <div class="proposition_thmheading">
+    <span class="proposition_thmcaption">
+    Proposition
+    </span>
+    <span class="proposition_thmlabel">8.7</span>
+    <span class="proposition_thmtitle">Spectral convergence and eventual simplicity</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="sect0009.html#prop:wing-spectrum">#</a>
+    
+    <a class="icon proof" href="sect0009.html#a0000000130"><svg  class="icon icon-cogs "><use xlink:href="symbol-defs.svg#icon-cogs"></use></svg>
+</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="sect0009.html#def:wings">Definition 8.2</a></li>
+          
+          <li><a href="sect0007.html#prop:core-eigenpair">Proposition 6.9</a></li>
+          
+          <li><a href="sect0003.html#def:heat">Convention 2.2</a></li>
+          
+          <li><a href="sect0009.html#lem:wing-upper">Lemma 8.6</a></li>
+          
+          <li><a href="sect0009.html#lem:wing-sup">Lemma 8.5</a></li>
+          
+          <li><a href="sect0004.html#input:sobolev">Required analytic input 3.1</a></li>
+          
+          <li><a href="sect0004.html#input:spectral">Required analytic input 3.2</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="proposition_thmcontent">
+  
+<p><p><b class="bfseries">Blueprint ID:</b> <span class="ttfamily">prop:wing-spectrum</span>. <b class="bfseries">Suggested file:</b> <small class="small">HotSpots/Wings/SpectralLimit.lean</small>. </p>
+<p><b class="bfseries">Suggested declaration/group:</b> <small class="small">HotSpots.Wings.SpectralLimit.wing_spectrum</small>. </p>
+<p><b class="bfseries">Implementation status:</b> blocked by known unsupported interface.</p>
+ </p>
+<p><small class="footnotesize"><span class="sffamily">Status: V.</span></small></p>
+<p>For fixed \(n,m\), \(\lambda _{m,\ell }\to \lambda _n\) as \(\ell \to \infty \). For all sufficiently large \(\ell \) the first eigenvalue is simple and its eigenfunction is odd in \(x\). With sign positive on the positive half and positive global maximum one, denote it by \(\phi _{m,\ell }\). Then \(\phi _{m,\ell }|_{\overline R_n}\to u_n\) uniformly. These eigenfunctions are uniformly bounded and Lipschitz on the entire fixed \(\overline D_m\), and hence are precompact there. </p>
+
+  </div>
+</div>
+<div class="proof_wrapper" id="a0000000130">
+  <div class="proof_heading">
+    <span class="proof_caption">
+    Proposed proof route
+    </span>
+    <span class="expand-proof">▼</span>
+  </div>
+  <div class="proof_content">
+  
+<p>Normalize first in \(L^2\) of the weighted probability measure. The sup bound by the core and the eigenfunction Lipschitz bound imply a uniform supremum bound: on the fixed core the density is bounded below, so a peak of height \(M\) with Lipschitz constant at most \(CM\) has an \(L^2\) mass at least a fixed positive multiple of \(M^2\). Wing mass tends to zero. Restrictions to the core are bounded in \(H^1\), and subsequential limits have core mean zero and norm one. Lower semicontinuity and the core Poincaré inequality give the reverse eigenvalue bound and identify the limit with its simple first eigenspace. If multiplicity persisted, two orthonormal eigenfunctions would give two orthonormal limits in that one-dimensional eigenspace. Reflection of an eventually simple eigenfunction is either itself or its negative; convergence to the odd core state rules out the even case. Positivity on the positive half follows from its mixed ground state characterization. Finally convert from \(L^2\) normalization to the specified global-maximum normalization. </p>
+
+  </div>
+</div>
+<p><b class="bfseries">Verification obligation.</b> Prove the compactness and changing-measure limits for norms, means, and inner products, including both-eigenfunction subsequences in the simplicity argument. Small wing mass alone does not exclude wing modes.</p>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <a href="sect0008.html" title="Hot paths, cold persistence, and global normalization"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Convex hot spots: formalization blueprint"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="sect0010.html" title="Wing transport and the complete weighted heat ratio"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+</body>
+</html>

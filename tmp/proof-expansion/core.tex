@@ -1,0 +1,170 @@
+\section{Conditional variance and quantitative core estimates}
+\begin{lemma}[Differentiation of the conditional probability kernel]
+\label{lem:conditional-kernel}
+Let $B\subset\R^n$ be a bounded open ball, $a\in C^{1,1}(\overline B)$,
+$2\le a\le b$, and $\epsilon\ge0$. Put
+\[
+ Z(y)=\int_0^A e^{-a(y)x-\epsilon x^2}\dd x,\qquad
+ \rho_y(x)=Z(y)^{-1}e^{-a(y)x-\epsilon x^2},\qquad
+ U(y)=|y|^2-\log Z(y).
+\]
+For smooth $F$ on the closed cylinder and $m_F(y)=\int_0^A F\rho_y\dd x$,
+\begin{align*}
+ \nabla m_F&=\E_{\rho_y}\nabla_yF-operatorname{Cov}_{\rho_y}(F,x)\nabla a,\\
+ \nabla U&=2y+\E_{\rho_y}[x]\nabla a,\\
+ \nabla^2U&=2I+\E_{\rho_y}[x]\nabla^2a
+               -\operatorname{Var}_{\rho_y}(x)\nabla a\otimes\nabla a
+ \quad\text{a.e.}
+\end{align*}
+If $\norm{\nabla a}\le K_1/\sqrt n$ and
+$\norm{\nabla^2a}\le K_2/n$ a.e., then
+$\nabla^2 U\ge h_n I$ a.e., where
+$h_n=2-(AK_2+A^2K_1^2)/n$.
+\end{lemma}
+\bp{lem:core-variance}
+\requires{Differentiation under a dominated integral, and the a.e. derivative/product/chain rules for $C^{1,1}$ maps.}
+\begin{proof}
+One has $Ae^{-bA-\epsilon A^2}\le Z\le A$.
+On the compact integration interval every first derivative of the
+integrand is bounded by $A\norm{\nabla a}$ times a fixed finite constant.
+The difference-quotient mean value estimate supplies this same dominating
+bound locally in $y$, justifying differentiation. It gives
+$\nabla\log Z=-\E_{\rho_y}[x]\nabla a$ and
+$\nabla\rho_y=-(x-\E_{\rho_y}x)\rho_y\nabla a$.
+Differentiate $m_F$ and expand the centered term to get its formula.
+Apply it to $F=x$ to obtain
+$\nabla\E_{\rho_y}x=-\operatorname{Var}_{\rho_y}(x)\nabla a$.
+Differentiate $\nabla U$ at points where $\nabla a$ is differentiable.
+This proves the Hessian identity. Since $0\le x\le A$, its expectation
+is at most $A$ and its variance is at most $A^2$.
+Testing the identity on each vector and using the assumed operator norm
+bounds proves $\nabla^2U\ge h_n I$.
+In particular the Hessian estimate is an a.e. statement for a
+$C^{1,1}$ potential; no pointwise second derivative at every point is asserted.
+\end{proof}
+
+\begin{proposition}[The conditional gradient for Sobolev functions]
+\label{prop:conditional-weak}
+Let $\mu(\dd x,\dd y)=\rho_y(x)\dd x\,\bar\mu(\dd y)$, where
+$\bar\mu$ is the probability density proportional to $e^{-U}$ on $B$.
+Assume smooth functions are dense in the weighted $H^1$ space on the
+cylinder and the weak-gradient operator on $B$ is closed.
+Then $F\mapsto m_F$ is a bounded map from this $H^1$ space to
+$H^1(\bar\mu)$ and its weak gradient is the formula in
+Lemma~\ref{lem:conditional-kernel}. For $s>0$,
+\[
+ \int|\nabla m_F|^2\dd\bar\mu
+ \le(1+s)\E_\mu|\nabla_yF|^2
+       +(1+s^{-1})\frac{A^2K_1^2}{n}
+                              \E_{\bar\mu}\operatorname{Var}_{\rho_y}F.
+\]
+\end{proposition}
+\bp{lem:core-variance}
+\requires{The density and closedness assumptions explicitly stated here, Jensen's inequality, and Fubini's theorem for the displayed positive densities.}
+\begin{proof}
+For smooth $F$, conditional Jensen gives
+$|\E_{\rho_y}\nabla_yF|^2\le\E_{\rho_y}|\nabla_yF|^2$.
+Conditional Cauchy--Schwarz gives
+$|\operatorname{Cov}_{\rho_y}(F,x)|^2
+\le A^2\operatorname{Var}_{\rho_y}F$.
+Use $|u+v|^2\le(1+s)|u|^2+(1+s^{-1})|v|^2$ in the kernel formula and
+integrate; this proves the inequality for smooth $F$.
+
+For general $F$ choose smooth $F_j\to F$ in the stipulated weighted
+$H^1$ norm. Conditional Jensen gives $m_{F_j}\to m_F$ in $L^2(\bar\mu)$,
+where the latter is the actual conditional integral defined for a.e. $y$
+by Fubini. The conditional expectations of $\nabla_yF_j$ converge in
+$L^2$ by the same argument. The covariance maps also converge in $L^2$,
+since for $D=F_j-F$ their squared difference is at most
+$A^2\E_{\rho_y}|D|^2$. Multiplying by bounded $\nabla a$ preserves this
+convergence. Closedness of the weak-gradient operator therefore proves
+that the limit formula is the weak gradient of $m_F$.
+To pass the inequality, observe that
+$\E\operatorname{Var}_{\rho_y}F_j=\norm{F_j}_2^2-\norm{m_{F_j}}_2^2$
+converges to the same expression for $F$. Every other norm in the
+inequality also converges. Taking limits proves the assertion and the
+boundedness of the map (use $s=1$ and $\operatorname{Var}F\le\E F^2$).
+This step proves the conditional operation once density and closedness
+are available; it does not prove those domain results themselves.
+\end{proof}
+
+\begin{proposition}[An explicit error in the core variance bound]
+\label{prop:core-variance-explicit}
+In the preceding setting take $\epsilon=D_*/n$ and assume the marginal
+Poincar\'e inequality with constant $h_n^{-1}$ whenever $h_n>0$.
+Assume the conditional spectral forms agree with the interval forms above.
+Set $g_n=e^{-D_*A^2/n}\Lambda_0$, $s_n=n^{-1/2}$ and
+\[
+ C_{x,n}=g_n^{-1}\left(1+h_n^{-1}(1+s_n^{-1})A^2K_1^2/n\right),
+ \qquad C_{y,n}=h_n^{-1}(1+s_n).
+\]
+For every weighted $H^1$ function,
+$\operatorname{Var}_\mu F\le C_{x,n}\E|\partial_xF|^2
++C_{y,n}\E|\nabla_yF|^2$.
+For fixed $A,D_*,K_1,K_2$, these constants tend to
+$\Lambda_0^{-1}$ and $1/2$, respectively.
+\end{proposition}
+\bp{lem:core-variance}
+\requires{The marginal Poincar\'e inequality on the ball for the $C^{1,1}$ strongly convex potential. Its derivation from the Hessian bound remains a separate analytic prerequisite.}
+\begin{proof}
+Expanding $F-\E_\mu F=(F-m_F)+(m_F-\E_\mu F)$ gives total variance;
+the cross term vanishes because $\E_{\rho_y}(F-m_F)=0$ a.e. Thus
+$\operatorname{Var}_\mu F=\E\operatorname{Var}_{\rho_y}F
++\operatorname{Var}_{\bar\mu}m_F$.
+The interval bound in Proposition~\ref{prop:interval-uniform} gives
+$\E\operatorname{Var}_{\rho_y}F\le g_n^{-1}\E|\partial_xF|^2$.
+For smooth $F$ this holds on every slice. For general $F$ it follows by
+the same dense approximation used in Proposition~\ref{prop:conditional-weak};
+this avoids assuming a separate slicing theorem without proof.
+Apply the marginal inequality to $m_F$ and then that proposition with
+$s=s_n$. Substitute the conditional bound in both places where its
+variance occurs. The coefficients are precisely $C_{x,n},C_{y,n}$.
+Now $g_n\to\Lambda_0>0$, $h_n\to2>0$, $s_n\to0$ and
+$(1+s_n^{-1})/n=n^{-1}+n^{-1/2}\to0$. This proves the limits.
+For the original common error take
+$e_n=\max\{|C_{x,n}-\Lambda_0^{-1}|,|C_{y,n}-1/2|\}$
+on the tail where $h_n>0$; arbitrary finitely many initial values do not
+affect convergence. Constants are fixed before taking this limit.
+\end{proof}
+
+\begin{lemma}[The mixed core comparison with its boundary terms]
+\label{lem:core-mixed-explicit}
+Assume the actual mixed core ground state $u>0$ exists, is an admissible
+weighted $H^1$ test, and has eigenvalue $\lambda_n$. Let
+$p_n=\pi_n\{a_n\ne2\}<1$. Then
+\[
+ \lambda_\epsilon\le\lambda_n\le\lambda_\epsilon/(1-p_n).
+\]
+In particular, if $p_n\le Ce^{-cn}$ and $\epsilon=D_*/n$, then
+$0\le\lambda_n-\lambda_\epsilon\le C'e^{-cn}$ and
+$\lambda_n\to\lambda_0$.
+\end{lemma}
+\bp{lem:core-mixed}
+\requires{The actual core variational ground state, its positivity, and density of smooth mixed tests with the prescribed trace.}
+\begin{proof}
+Let $\phi=\varphi_\epsilon(x)$. It vanishes at $x=0$, has zero derivative
+at $A$, and has zero transverse derivative. Its conormal derivative is
+therefore zero on the reflecting faces. Integration by parts on each
+longitudinal slice, first for smooth mixed tests and then by density,
+gives
+\[
+ \mathcal E(\phi,u)=\int u\,[\lambda_\epsilon\phi
+                   +(a_n-2)\phi']\,e^{-V_n}\dd x\dd y.
+\]
+The test at zero vanishes and the derivative at $A$ vanishes, so there
+are no endpoint terms. The eigenfunction identity tested against $\phi$
+and symmetry of the form make the left side
+$\lambda_n\int u\phi e^{-V_n}$. Since $a_n\ge2$, $\phi'\ge0$ and
+$u>0$, this proves the lower bound after division by the positive integral.
+
+For the upper bound use $\phi$ as Rayleigh test. The factor
+$e^{-(a_n(y)-2)x}$ is at most one, so its numerator is at most
+$\int e^{-|y|^2}\dd y\int_0^A (\phi')^2 e^{-2x-\epsilon x^2}\dd x$.
+Restrict the denominator to $a_n=2$: it is at least $1-p_n$ times
+$\int e^{-|y|^2}\dd y\int_0^A\phi^2e^{-2x-\epsilon x^2}\dd x$.
+The common positive factors cancel, giving the upper bound by the
+baseline energy identity. Eventually $p_n\le1/2$ and
+$\lambda_\epsilon$ is bounded, so
+$\lambda_n-\lambda_\epsilon\le2\lambda_\epsilon p_n$.
+The stated convergence follows from Proposition~\ref{prop:interval-uniform}.
+\end{proof}

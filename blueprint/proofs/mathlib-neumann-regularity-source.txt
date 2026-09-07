@@ -1,0 +1,251 @@
+Pinned Mathlib: db584cd6d46c92f209a44c0f1c829460d327499d
+Read-only source evidence; no Lean invocation.
+
+FILE: Mathlib/Analysis/Calculus/ImplicitContDiff.lean LINES: 35-99
+35: open scoped Topology ContDiff
+36: 
+37: namespace ImplicitFunctionData
+38: 
+39: /-- The implicit function defined by a $C^n$ implicit equation is $C^n$. This applies to the general
+40: form of the implicit function theorem. -/
+41: theorem contDiffAt_implicitFunction {φ : ImplicitFunctionData 𝕜 E₁ E₂ F} {n : ℕ∞ω}
+42:     (hl : ContDiffAt 𝕜 n φ.leftFun φ.pt) (hr : ContDiffAt 𝕜 n φ.rightFun φ.pt) (pn : n ≠ 0) :
+43:     ContDiffAt 𝕜 n φ.implicitFunction.uncurry (φ.prodFun φ.pt) := by
+44:   rw [implicitFunction_def, Function.uncurry_curry, ← HasStrictFDerivAt.localInverse_def]
+45:   refine ContDiffAt.to_localInverse ?_ (φ.hasStrictFDerivAt.hasFDerivAt) pn
+46:   convert! hl.prodMk hr <;> simp
+47: 
+48: end ImplicitFunctionData
+49: 
+50: namespace ContDiffAt
+51: 
+52: variable {u : E₁ × E₂} {f : E₁ × E₂ → F} {n : ℕ∞ω}
+53: 
+54: /-- Implicit function `ψ` defined by `f (x, ψ x) = f u`. -/
+55: noncomputable def implicitFunction
+56:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+57:     E₁ → E₂ :=
+58:   (cdf.hasStrictFDerivAt pn).implicitFunctionOfProdDomain if₂
+59: 
+60: theorem implicitFunction_def
+61:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+62:     cdf.implicitFunction pn if₂ = (cdf.hasStrictFDerivAt pn).implicitFunctionOfProdDomain if₂ := by
+63:   rfl
+64: 
+65: /-- At the base point `u.1`, the implicit function evaluates to `u.2`. -/
+66: theorem implicitFunction_apply_self
+67:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+68:     cdf.implicitFunction pn if₂ u.1 = u.2 :=
+69:   eq_of_tendsto_nhds ((cdf.hasStrictFDerivAt pn).tendsto_implicitFunctionOfProdDomain if₂)
+70: 
+71: /-- `implicitFunction` is indeed the (local) implicit function defined by `f`. -/
+72: theorem eventually_apply_implicitFunction
+73:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+74:     ∀ᶠ x in 𝓝 u.1, f (x, cdf.implicitFunction pn if₂ x) = f u :=
+75:   (cdf.hasStrictFDerivAt pn).eventually_apply_implicitFunctionOfProdDomain if₂
+76: 
+77: theorem eventually_apply_eq_iff_implicitFunction
+78:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+79:     ∀ᶠ v in 𝓝 u, f v = f u ↔ cdf.implicitFunction pn if₂ v.1 = v.2 :=
+80:   (cdf.hasStrictFDerivAt pn).eventually_apply_eq_iff_implicitFunctionOfProdDomain if₂
+81: 
+82: theorem hasStrictFDerivAt_implicitFunction
+83:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+84:     HasStrictFDerivAt (cdf.implicitFunction pn if₂)
+85:       (-(fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).inverse ∘L (fderiv 𝕜 f u ∘L .inl 𝕜 E₁ E₂)) u.1 :=
+86:   (cdf.hasStrictFDerivAt pn).hasStrictFDerivAt_implicitFunctionOfProdDomain if₂
+87: 
+88: /-- If the implicit equation `f` is $C^n$ at `(u₁, u₂)`, then its implicit function `ψ` around `u₁`
+89: is also $C^n$ at `u₁`. -/
+90: theorem contDiffAt_implicitFunction
+91:     (cdf : ContDiffAt 𝕜 n f u) (pn : n ≠ 0) (if₂ : (fderiv 𝕜 f u ∘L .inr 𝕜 E₁ E₂).IsInvertible) :
+92:     ContDiffAt 𝕜 n (cdf.implicitFunction pn if₂) u.1 := by
+93:   rw [ContDiffAt.implicitFunction_def, HasStrictFDerivAt.implicitFunctionOfProdDomain_def]
+94:   set φ := (cdf.hasStrictFDerivAt pn).implicitFunctionDataOfProdDomain if₂
+95:   have : ContDiffAt 𝕜 n φ.implicitFunction.uncurry (f u, u.1) := by
+96:     simpa [φ] using φ.contDiffAt_implicitFunction
+97:       (by simpa [φ] using cdf) (by simpa [φ] using contDiffAt_fst) pn
+98:   fun_prop
+99: 
+
+FILE: Mathlib/Analysis/Calculus/BumpFunction/FiniteDimension.lean LINES: 40-62
+40: 
+41: variable [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+42: 
+43: /-- If a set `s` is a neighborhood of `x`, then there exists a smooth function `f` taking
+44: values in `[0, 1]`, supported in `s` and with `f x = 1`. -/
+45: theorem exists_contDiff_tsupport_subset {s : Set E} {x : E} {n : ℕ∞} (hs : s ∈ 𝓝 x) :
+46:     ∃ f : E → ℝ,
+47:       tsupport f ⊆ s ∧ HasCompactSupport f ∧ ContDiff ℝ n f ∧ range f ⊆ Icc 0 1 ∧ f x = 1 := by
+48:   obtain ⟨d : ℝ, d_pos : 0 < d, hd : Euclidean.closedBall x d ⊆ s⟩ :=
+49:     Euclidean.nhds_basis_closedBall.mem_iff.1 hs
+50:   let c : ContDiffBump (toEuclidean x) :=
+51:     { rIn := d / 2
+52:       rOut := d
+53:       rIn_pos := half_pos d_pos
+54:       rIn_lt_rOut := half_lt_self d_pos }
+55:   let f : E → ℝ := c ∘ toEuclidean
+56:   have f_supp : f.support ⊆ Euclidean.ball x d := by
+57:     intro y hy
+58:     have : toEuclidean y ∈ Function.support c := by
+59:       simpa only [Function.mem_support, Function.comp_apply, Ne] using! hy
+60:     rwa [c.support_eq] at this
+61:   have f_tsupp : tsupport f ⊆ Euclidean.closedBall x d := by
+62:     rw [tsupport, ← Euclidean.closure_ball _ d_pos.ne']
+
+FILE: Mathlib/LinearAlgebra/Vandermonde.lean LINES: 218-237
+218: theorem det_vandermonde (v : Fin n → R) :
+219:     det (vandermonde v) = ∏ i : Fin n, ∏ j ∈ Ioi i, (v j - v i) := by
+220:   simp [vandermonde_eq_projVandermonde, det_projVandermonde]
+221: 
+222: theorem det_vandermonde_eq_zero_iff [IsDomain R] {v : Fin n → R} :
+223:     det (vandermonde v) = 0 ↔ ∃ i j : Fin n, v i = v j ∧ i ≠ j := by
+224:   constructor
+225:   · simp only [det_vandermonde v, Finset.prod_eq_zero_iff, sub_eq_zero, forall_exists_index]
+226:     rintro i ⟨_, j, h₁, h₂⟩
+227:     exact ⟨j, i, h₂, (mem_Ioi.mp h₁).ne'⟩
+228:   · simp only [Ne, forall_exists_index, and_imp]
+229:     refine fun i j h₁ h₂ => Matrix.det_zero_of_row_eq h₂ (funext fun k => ?_)
+230:     rw [vandermonde_apply, vandermonde_apply, h₁]
+231: 
+232: theorem det_vandermonde_ne_zero_iff [IsDomain R] {v : Fin n → R} :
+233:     det (vandermonde v) ≠ 0 ↔ Function.Injective v := by
+234:   unfold Function.Injective
+235:   simp only [det_vandermonde_eq_zero_iff, Ne, not_exists, not_and, Classical.not_not]
+236: 
+237: @[simp]
+
+FILE: Mathlib/Analysis/Calculus/ContDiff/Convolution.lean LINES: 419-435
+419:   apply (contDiffOn_convolution_left_with_param L hs hk hgs hf hg).comp (contDiffOn_id.prodMk hv)
+420:   intro x hx
+421:   simp only [hx, prodMk_mem_set_prod_eq, mem_univ, and_self_iff, _root_.id]
+422: 
+423: theorem _root_.HasCompactSupport.contDiff_convolution_right {n : ℕ∞} (hcg : HasCompactSupport g)
+424:     (hf : LocallyIntegrable f μ) (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n (f ⋆[L, μ] g) := by
+425:   rcases exists_compact_iff_hasCompactSupport.2 hcg with ⟨k, hk, h'k⟩
+426:   rw [← contDiffOn_univ]
+427:   exact contDiffOn_convolution_right_with_param_comp L contDiffOn_id isOpen_univ hk
+428:     (fun p x _ hx => h'k x hx) hf (hg.comp contDiff_snd).contDiffOn
+429: 
+430: theorem _root_.HasCompactSupport.contDiff_convolution_left [μ.IsAddLeftInvariant] [μ.IsNegInvariant]
+431:     {n : ℕ∞} (hcf : HasCompactSupport f) (hf : ContDiff 𝕜 n f) (hg : LocallyIntegrable g μ) :
+432:     ContDiff 𝕜 n (f ⋆[L, μ] g) := by
+433:   rw [← convolution_flip]
+434:   exact hcf.contDiff_convolution_right L.flip hg hf
+435: 
+
+FILE: Mathlib/Analysis/Normed/Module/WeakDual.lean LINES: 360-375
+360:   simpa using IsSeqCompact.range seq_cont_phi
+361: 
+362: /-- The **Sequential Banach-Alaoglu theorem**: the polar set of a neighborhood `s` of the origin in
+363: a separable normed space `V` is a sequentially compact subset of `WeakDual 𝕜 V`. -/
+364: theorem isSeqCompact_polar {s : Set E} (s_nhd : s ∈ 𝓝 (0 : E)) :
+365:     IsSeqCompact (polar 𝕜 s) :=
+366:   isSeqCompact_of_isBounded_of_isClosed 𝕜 _ (isBounded_polar 𝕜 s_nhd) (isClosed_polar _ _)
+367: 
+368: /-- The **Sequential Banach-Alaoglu theorem**: closed balls of the dual of a separable
+369: normed space `V` are sequentially compact in the weak-\* topology. -/
+370: theorem isSeqCompact_closedBall (x' : StrongDual 𝕜 E) (r : ℝ) :
+371:     IsSeqCompact (toStrongDual ⁻¹' Metric.closedBall x' r) :=
+372:   isSeqCompact_of_isBounded_of_isClosed 𝕜 _ (isBounded_closedBall x' r) (isClosed_closedBall x' r)
+373: 
+374: end WeakDual
+375: 
+
+FILE: Mathlib/Analysis/Calculus/UniformLimitsDeriv.lean LINES: 397-429
+397: theorem hasFDerivAt_of_tendstoLocallyUniformlyOn [NeBot l] {s : Set E} (hs : IsOpen s)
+398:     (hf' : TendstoLocallyUniformlyOn f' g' l s) (hf : ∀ n, ∀ x ∈ s, HasFDerivAt (f n) (f' n x) x)
+399:     (hfg : ∀ x ∈ s, Tendsto (fun n => f n x) l (𝓝 (g x))) (hx : x ∈ s) :
+400:     HasFDerivAt g (g' x) x := by
+401:   have h1 : s ∈ 𝓝 x := hs.mem_nhds hx
+402:   have h3 : Set.univ ×ˢ s ∈ l ×ˢ 𝓝 x := by simp only [h1, prod_mem_prod_iff, univ_mem, and_self_iff]
+403:   have h4 : ∀ᶠ n : ι × E in l ×ˢ 𝓝 x, HasFDerivAt (f n.1) (f' n.1 n.2) n.2 :=
+404:     eventually_of_mem h3 fun ⟨n, z⟩ ⟨_, hz⟩ => hf n z hz
+405:   refine hasFDerivAt_of_tendstoUniformlyOnFilter ?_ h4 (eventually_of_mem h1 hfg)
+406:   simpa [IsOpen.nhdsWithin_eq hs hx] using tendstoLocallyUniformlyOn_iff_filter.mp hf' x hx
+407: 
+408: /-- A slight variant of `hasFDerivAt_of_tendstoLocallyUniformlyOn` with the assumption stated
+409: in terms of `DifferentiableOn` rather than `HasFDerivAt`. This makes a few proofs nicer in
+410: complex analysis where holomorphicity is assumed but the derivative is not known a priori. -/
+411: theorem hasFDerivAt_of_tendsto_locally_uniformly_on' [NeBot l] {s : Set E} (hs : IsOpen s)
+412:     (hf' : TendstoLocallyUniformlyOn (fderiv 𝕜 ∘ f) g' l s) (hf : ∀ n, DifferentiableOn 𝕜 (f n) s)
+413:     (hfg : ∀ x ∈ s, Tendsto (fun n => f n x) l (𝓝 (g x))) (hx : x ∈ s) :
+414:     HasFDerivAt g (g' x) x := by
+415:   refine hasFDerivAt_of_tendstoLocallyUniformlyOn hs hf' (fun n z hz => ?_) hfg hx
+416:   exact ((hf n z hz).differentiableAt (hs.mem_nhds hz)).hasFDerivAt
+417: 
+418: /-- `(d/dx) lim_{n → ∞} f n x = lim_{n → ∞} f' n x` when the `f' n` converge
+419: _uniformly_ to their limit on an open set containing `x`. -/
+420: theorem hasFDerivAt_of_tendstoUniformlyOn [NeBot l] {s : Set E} (hs : IsOpen s)
+421:     (hf' : TendstoUniformlyOn f' g' l s)
+422:     (hf : ∀ n : ι, ∀ x : E, x ∈ s → HasFDerivAt (f n) (f' n x) x)
+423:     (hfg : ∀ x : E, x ∈ s → Tendsto (fun n => f n x) l (𝓝 (g x))) (hx : x ∈ s) :
+424:     HasFDerivAt g (g' x) x :=
+425:   hasFDerivAt_of_tendstoLocallyUniformlyOn hs hf'.tendstoLocallyUniformlyOn hf hfg hx
+426: 
+427: /-- `(d/dx) lim_{n → ∞} f n x = lim_{n → ∞} f' n x` when the `f' n` converge
+428: _uniformly_ to their limit. -/
+429: theorem hasFDerivAt_of_tendstoUniformly [NeBot l] (hf' : TendstoUniformly f' g' l)
+
+FILE: Mathlib/MeasureTheory/Integral/IntervalIntegral/FundThmCalculus.lean LINES: 1167-1188
+1167:     · rintro -
+1168:       refine (hb.congr' ?_).mono_left (nhdsWithin_mono _ Ico_subset_Iio_self)
+1169:       filter_upwards [Ioo_mem_nhdsLT hab] with _ hz using (update_of_ne hz.1.ne' _ _).symm
+1170:   simpa [F, hab.ne, hab.ne'] using integral_eq_sub_of_hasDerivAt_of_le hab.le hcont Fderiv hint
+1171: 
+1172: /-- Fundamental theorem of calculus-2: If `f : ℝ → E` is differentiable at every `x` in `[a, b]` and
+1173: its derivative is integrable on `[a, b]`, then `∫ y in a..b, deriv f y` equals `f b - f a`.
+1174: 
+1175: See also `integral_deriv_of_contDiffOn_Icc` for a similar theorem assuming that `f` is `C^1`. -/
+1176: theorem integral_deriv_eq_sub (hderiv : ∀ x ∈ [[a, b]], DifferentiableAt ℝ f x)
+1177:     (hint : IntervalIntegrable (deriv f) volume a b) : ∫ y in a..b, deriv f y = f b - f a :=
+1178:   integral_eq_sub_of_hasDerivAt (fun x hx => (hderiv x hx).hasDerivAt) hint
+1179: 
+1180: theorem integral_deriv_eq_sub' (f) (hderiv : deriv f = f')
+1181:     (hdiff : ∀ x ∈ uIcc a b, DifferentiableAt ℝ f x) (hcont : ContinuousOn f' (uIcc a b)) :
+1182:     ∫ y in a..b, f' y = f b - f a := by
+1183:   rw [← hderiv, integral_deriv_eq_sub hdiff]
+1184:   rw [hderiv]
+1185:   exact hcont.intervalIntegrable
+1186: 
+1187: /-- Fundamental theorem of calculus-2: If `f : ℝ → E` is differentiable at every `x` in `(a, b)` and
+1188: its derivative is integrable on `[a, b]`, then `∫ y in a..b, deriv f y` equals `f b - f a`. -/
+
+FILE: Mathlib/MeasureTheory/Function/LpSpace/ContinuousFunctions.lean LINES: 172-208
+172: 
+173: @[simp]
+174: theorem coe_toLp (f : C(α, E)) :
+175:     (toLp (E := E) p μ 𝕜 f : α →ₘ[μ] E) = f.toAEEqFun μ :=
+176:   rfl
+177: 
+178: theorem toLp_injective [μ.IsOpenPosMeasure] :
+179:     Function.Injective (⇑(toLp p μ 𝕜 : C(α, E) →L[𝕜] Lp E p μ)) :=
+180:   (BoundedContinuousFunction.toLp_injective _).comp (linearIsometryBoundedOfCompact α E 𝕜).injective
+181: 
+182: theorem toLp_inj {f g : C(α, E)} [μ.IsOpenPosMeasure] :
+183:     toLp (E := E) p μ 𝕜 f = toLp (E := E) p μ 𝕜 g ↔ f = g :=
+184:   (toLp_injective μ).eq_iff
+185: 
+186: variable {μ}
+187: 
+188: /-- If a sum of continuous functions `g n` is convergent, and the same sum converges in `Lᵖ` to `h`,
+189: then in fact `g n` converges uniformly to `h`. -/
+190: theorem hasSum_of_hasSum_Lp {β : Type*} [μ.IsOpenPosMeasure]
+191:     {g : β → C(α, E)} {f : C(α, E)} (hg : Summable g)
+192:     (hg2 : HasSum (toLp (E := E) p μ 𝕜 ∘ g) (toLp (E := E) p μ 𝕜 f)) : HasSum g f := by
+193:   convert! Summable.hasSum hg
+194:   exact toLp_injective μ (hg2.unique ((toLp p μ 𝕜).hasSum <| Summable.hasSum hg))
+195: 
+196: variable (μ) {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 E]
+197: 
+198: theorem toLp_norm_eq_toLp_norm_coe :
+199:     ‖(toLp p μ 𝕜 : C(α, E) →L[𝕜] Lp E p μ)‖ =
+200:       ‖(BoundedContinuousFunction.toLp p μ 𝕜 : (α →ᵇ E) →L[𝕜] Lp E p μ)‖ :=
+201:   ContinuousLinearMap.opNorm_comp_linearIsometryEquiv _ _
+202: 
+203: /-- Bound for the operator norm of `ContinuousMap.toLp`. -/
+204: theorem toLp_norm_le :
+205:     ‖(toLp p μ 𝕜 : C(α, E) →L[𝕜] Lp E p μ)‖ ≤ measureUnivNNReal μ ^ p.toReal⁻¹ := by
+206:   rw [toLp_norm_eq_toLp_norm_coe]
+207:   exact BoundedContinuousFunction.toLp_norm_le μ
+208: 

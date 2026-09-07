@@ -1,0 +1,649 @@
+\section{Smooth density and compactness on bounded convex domains}
+In this section $E$ is a real Euclidean space of dimension $d\ge1$, and
+$D\subset E$ is nonempty, bounded, open and convex. Lebesgue measure is
+used unless a weight is displayed. The weak-pair spaces are precisely the
+graph spaces constructed above. We prove the additional domain properties
+needed for their compact spectral realization; no domain density or Rellich
+theorem is assumed in this section.
+
+\begin{lemma}\label{lem:convex-inner-buffer}
+Choose $a\in D$, $r>0$ with $B(a,r)\subset D$. For $0<t<1$, set
+$H_t(x)=a+t(x-a)$ and $O_t=H_t^{-1}(D)$. Then $O_t$ is bounded, open
+and convex, and contains $\overline D$ together with a uniform neighborhood:
+\[
+ \overline D+\overline B(0,b_t)\subset O_t,
+ \qquad b_t=\frac{(1-t)r}{2t}>0.
+\]
+In particular $H_t(D)\subset D$.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Convexity, the definition of closure and elementary affine geometry.}
+\begin{proof}
+The map $H_t$ is an affine homeomorphism with linear part $tI$, so its
+inverse image of a bounded open convex set has these three properties.
+For $x\in D$ and $|z|< (1-t)r$, write
+$H_t(x)+z=tx+(1-t)(a+z/(1-t))$. Both points in this convex combination
+belong to $D$, so its value belongs to $D$. This includes $z=0$.
+For $x\in\overline D$ and $|z|<(1-t)r$, choose $x'\in D$ so close
+to $x$ that $|z+t(x-x')|<(1-t)r$, using the strictly positive margin.
+Then the same argument with $x'$ and $z+t(x-x')$ gives
+$H_t(x)+z\in D$. If $x\in\overline D$ and $|h|\le b_t$, put
+$z=th$. Its norm is at most $(1-t)r/2<(1-t)r$, and
+$H_t(x+h)=H_t(x)+z\in D$. Thus $x+h\in O_t$, proving the inclusion.
+An interior point and such a ball exist because $D$ is nonempty and open.
+\end{proof}
+
+\begin{lemma}\label{lem:affine-l2-continuity}
+Let $F$ take values in a finite-dimensional real Hilbert space and belong
+to $L^2(D)$. For $0<t<1$, the pullback $F\circ H_t$ is well-defined
+on a.e. classes, belongs to $L^2(D)$, and
+\[
+ \norm{F\circ H_t}_{L^2(D)}\le t^{-d/2}\norm F_{L^2(D)},
+ \qquad \norm{F\circ H_t-F}_{L^2(D)}\longrightarrow0
+                  \quad(t\uparrow1).
+\]
+\end{lemma}
+\bp{input:sobolev}
+\requires{Lemma~\ref{lem:convex-inner-buffer}, affine Lebesgue change of variables, and density of bounded continuous ambient functions in $L^2$ of a finite regular Borel measure.}
+\begin{proof}
+The determinant of $H_t$'s linear part has absolute value $t^d$.
+Change of variables gives
+$\int_D|F(H_t x)|^2\dd x=t^{-d}\int_{H_t(D)}|F(y)|^2\dd y$.
+Since $H_t(D)\subset D$, this proves the bound. It also shows that
+pullbacks of a.e. equal representatives agree a.e.; the inverse image
+of a null set is null under this nonsingular affine map.
+
+Given $\epsilon>0$, choose an ambient bounded continuous $g$ with
+$\norm{F-g}_{L^2(D)}<\epsilon$. The density theorem applies to restricted
+volume, a finite regular Borel measure. For $t\ge1/2$, the two approximation
+errors in the triangle inequality are bounded by
+$(2^{d/2}+1)\epsilon$. The remaining term is
+$\norm{g\circ H_t-g}_{L^2(D)}$. The points $H_t x$ and $x$ lie in the
+compact set $\overline D$, and
+$\sup_{x\in D}|H_t x-x|\le(1-t)\sup_{x\in D}|x-a|\to0$.
+Uniform continuity of $g$ on this compact set makes the function difference
+uniformly tend to zero. Its $L^2$ norm is at most that uniform difference
+times $\sqrt{|D|}$. First let $t\uparrow1$, and then let $\epsilon\downarrow0$.
+The argument uses ambient continuous approximants for the finite restricted
+measure, so it does not require an extension theorem for domain Sobolev
+functions or an identification of whole-space Sobolev spaces.
+\end{proof}
+
+\begin{lemma}\label{lem:weak-affine-pullback}
+If $(f,G)$ is a weak pair on $D$ and $0<t<1$, then
+$(f\circ H_t,tG\circ H_t)$ is a weak pair on $O_t$.
+Restricted to $D$, these pairs converge to $(f,G)$ in both $L^2$
+components as $t\uparrow1$.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Lemmas~\ref{lem:convex-inner-buffer} and~\ref{lem:affine-l2-continuity}, affine change of variables and the smooth chain rule for tests.}
+\begin{proof}
+On $O_t$, change of variables gives component norm squares
+$t^{-d}\int_Df^2$ and $t^{2-d}\int_D|G|^2$, which are finite.
+Let $\phi$ be an ambient smooth compact test supported in $O_t$, and
+put $\psi=\phi\circ H_t^{-1}$. Its support is the compact set
+$H_t(\supp\phi)\subset D$, and it is smooth. The chain rule gives
+$\partial_v\psi(y)=t^{-1}\partial_v\phi(H_t^{-1}y)$.
+Thus the weak identity on $D$ yields
+\begin{align*}
+ \int_{O_t}f(H_t x)\partial_v\phi(x)\dd x
+ &=t^{1-d}\int_D f(y)\partial_v\psi(y)\dd y\\
+ &=-t^{1-d}\int_D\langle G(y),v\rangle\psi(y)\dd y
+ =-\int_{O_t}\langle tG(H_t x),v\rangle\phi(x)\dd x.
+\end{align*}
+Every test on $D\subset O_t$ is also a test on $O_t$, so restriction
+is a weak pair on $D$. Lemma~\ref{lem:affine-l2-continuity} proves scalar
+convergence and $G\circ H_t\to G$. Finally
+$tG\circ H_t-G=t(G\circ H_t-G)+(t-1)G$, proving gradient convergence.
+\end{proof}
+
+\begin{lemma}\label{lem:local-l2-mollification}
+Let $K\subset E$ be bounded and measurable and let $F\in L^2(E;W)$,
+where $W$ is a finite-dimensional real Hilbert space. Then
+\[
+ \sup_{|h|\le\delta}\norm{F(\cdot-h)-F}_{L^2(K)}\longrightarrow0
+                    \quad(\delta\downarrow0).
+\]
+If $\rho_\delta$ is a nonnegative smooth compact kernel, supported in
+$\overline B(0,\delta)$ and of integral one, then
+$\rho_\delta*F\to F$ in $L^2(K)$. If $(f,G)$ is a weak pair on a
+bounded open neighborhood $O$ of $\overline D$, and
+$\overline D+\overline B(0,b)\subset O$ for some $b>0$, extend both
+components by zero outside $O$. For $0<\delta<b$, their mollifications
+satisfy on $D$
+\[
+ \nabla(\rho_\delta*f)=\rho_\delta*G,
+ \qquad (\rho_\delta*f,\nabla(\rho_\delta*f))\longrightarrow(f,G)
+                                  \quad\text{in }L^2(D)\oplus_2L^2(D;E).
+\]
+The scalar mollification is an ambient smooth compactly supported function.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Bounded-continuous $L^2$ density for finite restricted volume, translation invariance of volume, Fubini, Jensen and differentiation of convolution with a smooth compact kernel.}
+\begin{proof}
+Choose a compact ball $Q$ containing every $x-h$ with $x\in K$, $|h|\le1$,
+and containing $K$. Approximate $F$ in $L^2(Q)$ by an ambient bounded
+continuous $g$ with error less than $\epsilon$. Translation invariance gives
+$\norm{(F-g)(\cdot-h)}_{L^2(K)}\le\norm{F-g}_{L^2(Q)}$ for $|h|\le1$;
+the error without translation has the same bound. Uniform continuity of
+$g$ on $Q$ gives
+\[
+ \norm{F(\cdot-h)-F}_{L^2(K)}
+ \le2\epsilon+\sqrt{|K|}\sup_{\substack{x,x-h\in Q\\|h|\le\delta}}
+                                      |g(x-h)-g(x)|.
+\]
+The supremum tends to zero. Let $\delta\downarrow0$ and then
+$\epsilon\downarrow0$. The supremum in the statement is finite, since
+each norm is at most $2\norm F_{L^2(E)}$.
+
+The convolution exists pointwise: on a translate of the compact kernel
+support, $F$ is integrable by local Cauchy--Schwarz, and the kernel is bounded.
+The probability measure $\rho_\delta(h)\dd h$ and Jensen give
+\[
+ \int_K\left|\int\rho_\delta(h)(F(x-h)-F(x))\dd h\right|^2\dd x
+ \le\int\rho_\delta(h)\norm{F(\cdot-h)-F}_{L^2(K)}^2\dd h.
+\]
+Fubini applies to the nonnegative bound; square integrability follows from
+the uniform bound just proved. The right side tends to zero by the first
+assertion, proving the approximation claim.
+
+For the final assertion the zero extensions are in ambient $L^2$, since
+the original components are in $L^2(O)$. Convolution is smooth by
+differentiating the compact smooth kernel against the locally integrable
+zero extension. For $x\in D$, the test $y\mapsto\rho_\delta(x-y)$
+has compact support inside $O$. Differentiating with respect to $x_i$,
+and using the weak identity with the opposite $y_i$ derivative, yields
+$\partial_i(\rho_\delta*f)(x)=\int\rho_\delta(x-y)G_i(y)\dd y$.
+This proves the vector identity. Apply the already proved $L^2$
+approximation to each zero-extended component on $D$. Finally the scalar
+convolution vanishes outside the sum of the bounded support closure
+$\overline O$ and the compact kernel support. That sum is compact in
+finite dimension, so the ambient smooth function has compact support.
+No weak derivative of the zero extension across $\partial O$ has been claimed.
+\end{proof}
+
+\begin{theorem}\label{thm:convex-smooth-density}
+Every weak pair $(f,G)$ on $D$ is the limit in both $L^2$ components of
+$(u_j,\nabla u_j)|_D$, where each $u_j$ is ambient $C^\infty$ with compact
+support. The same approximation holds in the weighted graph norm for every
+measurable weight $0<m\le w\le M<\infty$ a.e. on $D$.
+The ambient supports need not be contained in $D$.
+\end{theorem}
+\bp{input:sobolev}
+\requires{Lemmas~\ref{lem:weak-affine-pullback}, \ref{lem:convex-inner-buffer} and~\ref{lem:local-l2-mollification}, and weighted norm equivalence.}
+\begin{proof}
+Choose $t_j=1-1/(j+2)$, so $0<t_j<1$ and $t_j\uparrow1$.
+The pulled pair $(f_j,G_j)=(f\circ H_{t_j},t_jG\circ H_{t_j})$
+is defined on $O_{t_j}$, has finite graph norm there, and converges to
+$(f,G)$ on $D$. Lemma~\ref{lem:convex-inner-buffer} gives a positive
+buffer $b_{t_j}$ about $\overline D$ inside $O_{t_j}$. For each $j$,
+choose $0<\delta_j<b_{t_j}$ so small that the two-component $L^2(D)$
+error between this pair and its mollification is less than $1/(j+1)$.
+This is possible by Lemma~\ref{lem:local-l2-mollification}. Let $u_j$
+be the scalar mollification. That lemma makes it ambient smooth and compactly
+supported and identifies its gradient on $D$. The triangle inequality
+with the pulled pair gives convergence to $(f,G)$. Multiplying squared
+errors by $w\le M$ gives the weighted convergence. The support qualification
+is essential: smooth functions supported strictly inside $D$ would describe
+a zero-boundary subspace, which is not the full Neumann form domain.
+\end{proof}
+
+\begin{lemma}\label{lem:convex-cell-poincare}
+Let $U\subset E$ be nonempty, bounded, open and convex, and let
+$(f,G)$ be a weak pair on $U$. If $|x-y|\le L$ for all $x,y\in U$, and
+$f_U=|U|^{-1}\int_U f$, then
+\[
+ \int_U|f-f_U|^2\le 2^{d-1}L^2\int_U|G|^2.
+\]
+All integrals and $f_U$ are well-defined, and $0<|U|<\infty$.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Theorem~\ref{thm:convex-smooth-density}, line-segment calculus, Cauchy--Schwarz, Fubini and affine change of variables.}
+\begin{proof}
+Positive finite volume follows from nonempty openness and boundedness;
+$L^1$ integrability follows from $L^2$ and finite volume. For ambient smooth
+$f$, the line segment lies in $U$ by convexity and
+\[
+ |f(x)-f(y)|^2\le L^2\int_0^1
+                       |\nabla f((1-s)x+sy)|^2\dd s.
+\]
+For $0\le s\le1/2$, hold $y$ fixed and change $x$ to $z=(1-s)x+sy$.
+The image is contained in $U$ and the inverse Jacobian is
+$(1-s)^{-d}\le2^d$. Consequently
+\[
+ \int_U\int_U|\nabla f((1-s)x+sy)|^2\dd x\dd y
+                  \le2^d|U|\int_U|\nabla f|^2.
+\]
+For $1/2\le s\le1$, hold $x$ fixed and change $y$ instead; the inverse
+Jacobian is $s^{-d}\le2^d$, yielding the same bound. The endpoints present
+no singularity in the indicated choice of variable. Integrate over $s$.
+Expanding the square and applying Fubini gives the exact variance identity
+\[
+ \int_U|f-f_U|^2=\frac1{2|U|}\int_U\int_U|f(x)-f(y)|^2\dd x\dd y.
+\]
+Combining the two formulas proves the constant $2^{d-1}L^2$.
+For a weak pair use Theorem~\ref{thm:convex-smooth-density} on $U$.
+The smooth functions and gradients converge in $L^2$; their means converge
+by Cauchy--Schwarz, and hence so do their centered functions. Pass to the
+limit in both squared norms. This gives an explicit finite-dimensional
+constant; no dimension-uniform or sharp Poincar\'e estimate is asserted.
+\end{proof}
+
+\begin{theorem}\label{thm:convex-compact-inclusion}
+The first-coordinate inclusion $J:\mathcal H_{D,w}\to L^2(w\dd x)$
+is compact for every measurable weight $0<m\le w\le M<\infty$ a.e.
+For each mesh size $\ell>0$ there is a finite-rank averaging operator
+$P_\ell$ on unweighted $L^2(D)$, bounded by one, such that
+\[
+ \norm{f-P_\ell f}_{L^2(D)}^2
+       \le 2^{d-1}d\ell^2\norm G_{L^2(D)}^2
+       \quad((f,G)\in\mathcal H_D).
+\]
+\end{theorem}
+\bp{input:sobolev,input:spectral}
+\requires{Lemma~\ref{lem:convex-cell-poincare}, elementary Euclidean grids, finite-dimensional compactness and completeness of $L^2$.}
+\begin{proof}
+Choose an orthonormal coordinate system. Partition space into half-open
+cubes of side $\ell$ with vertices in $\ell\mathbb Z^d$. Only finitely
+many cubes meet the bounded set $D$. Their faces lie in a countable union
+of coordinate hyperplanes, each of Lebesgue measure zero. Discarding those
+faces, let $U_i$ be the nonempty intersections of $D$ with the interiors
+of these cubes. Each $U_i$ is open and convex, of positive volume, and
+any two of its points have distance at most $\sqrt d\ell$. The $U_i$
+are disjoint and cover $D$ except for a null set.
+
+Define $P_\ell f$ to be the average $f_{U_i}$ on $U_i$ and zero on the
+discarded faces. Cauchy--Schwarz gives
+$|U_i||f_{U_i}|^2\le\int_{U_i}|f|^2$. Summing proves the $L^2$
+contraction and also well-definedness on a.e. classes. The range is in the
+finite span of the indicators of these cells. Restriction of a weak pair
+on $D$ to $U_i$ is a weak pair there: any compact test inside $U_i$ is
+also a valid test inside $D$. Apply Lemma~\ref{lem:convex-cell-poincare}
+on each cell and sum; the null faces contribute nothing. This proves the
+error bound.
+
+For a bounded set of pairs in $\mathcal H_D$, their first coordinates
+have a common $L^2$ bound and their errors from $P_\ell$ are uniformly
+$O(\ell)$. Given $\epsilon>0$, choose $\ell$ making every error less
+than $\epsilon/2$. The averaged functions form a bounded set in one
+finite-dimensional space, hence admit a finite $\epsilon/2$-net.
+Those same centers give a finite $\epsilon$-net for the original first
+coordinates. Thus the image of every bounded graph set is totally bounded.
+Its closure is compact because $L^2(D)$ is complete. This is compactness
+of the bounded linear inclusion. For a weighted graph-bounded set, the
+unweighted component norms are bounded by $1/\sqrt m$ times its bound.
+The preceding compactness supplies an unweighted $L^2$ convergent subsequence,
+and the upper weight bound makes the same subsequence converge in weighted
+$L^2$. Equivalently the finite-net argument transfers with factor
+$\sqrt{M/m}$. This proves the weighted assertion without any regularity
+assumption on the weight beyond its two bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:convex-neumann-realization}
+On every bounded nonempty open convex $D$ with a measurable weight bounded
+above and away from zero, the actual weak Neumann form has the compact
+resolvent, ordered complete spectrum, min--max formula, energy-series
+characterization and $L^2$ spectral semigroup proved above. Its zero
+eigenvalue is simple, and its first positive eigenvalue is strictly positive
+and attained. For $w=1$ these are eigenfunctions in the exact sense of
+\texttt{Showcase.lean}. No continuity on $\overline D$ or simplicity of
+the first positive eigenvalue is asserted by this corollary.
+\end{corollary}
+\bp{input:spectral,input:heat,bridge:showcase}
+\requires{Theorem~\ref{thm:convex-compact-inclusion}, Proposition~\ref{prop:neumann-resolvent}, Theorem~\ref{thm:compact-form-spectrum}, Lemma~\ref{lem:spectral-heat-explicit} and Proposition~\ref{prop:weak-eigen-bridge}.}
+\begin{proof}
+Convexity and nonempty openness imply connectedness, since each two points
+are joined by the segment in $D$. Apply the compact-inclusion theorem to
+the full graph $V=\mathcal H_{D,w}$, and then instantiate the constructed
+resolvent, spectrum and semigroup. The compact-spectrum theorem makes the
+zero eigenspace exactly the constants and gives a positive next eigenvalue
+with a nonzero eigenvector. The min--max formula or the ordered basis
+identifies it as the least positive eigenvalue. The exact source bridge
+applies when $w=1$. An $L^2$ eigenclass alone gives no continuous closure
+representative; that further regularity requirement in the final target
+has not been removed.
+\end{proof}
+
+\section{Chain rules, level sets and truncations in the exact graph}
+\begin{lemma}\label{lem:bounded-c1-chain}
+For a weak pair $(f,G)$ on the bounded convex $D$, and a scalar
+$C^1$ function $F:\R\to\R$ with bounded derivative, the pair
+$(F(f),F'(f)G)$ is a weak pair. Its gradient has norm at most
+$\norm{F'}_\infty|G|$ a.e. The same holds in every equivalent weighted
+graph space above.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Theorem~\ref{thm:convex-smooth-density}, Proposition~\ref{prop:weak-gradient-hilbert}, the classical chain rule and dominated convergence.}
+\begin{proof}
+The bound on $F'$ makes $F$ Lipschitz, with
+$|F(s)|\le|F(0)|+\norm{F'}_\infty|s|$. Finite volume gives $F(f)\in L^2$,
+and the proposed gradient is in $L^2$. Take smooth approximants
+$f_j\to f$, $G_j=\nabla f_j\to G$ from the density theorem and extract
+a subsequence with $f_j\to f$ a.e. The Lipschitz bound gives
+$F(f_j)\to F(f)$ in $L^2$. The ambient $C^1$ chain rule and
+Lemma~\ref{lem:smooth-weak-gradient} give weak gradient $F'(f_j)G_j$.
+Its difference from $F'(f)G$ is the sum of
+$F'(f_j)(G_j-G)$, whose $L^2$ norm tends to zero by boundedness of $F'$,
+and $(F'(f_j)-F'(f))G$. The second term tends to zero a.e. by continuity
+of $F'$ and is bounded in squared norm by
+$4\norm{F'}_\infty^2|G|^2$, an integrable function. Dominated convergence
+therefore gives gradient convergence in $L^2$. Closedness of the graph
+proves the weak identity for the limit. Weighted norm equivalence gives
+the same result for the weighted graph, with its distributional identity
+still unweighted.
+\end{proof}
+
+\begin{lemma}\label{lem:level-set-truncations}
+For every real $c$, the weak gradient of $f$ is zero a.e. on $\{f=c\}$.
+The functions $f_+=\max(f,0)$, $f_-=\max(-f,0)$, $|f|$ and
+$(f-c)_+$ belong to the graph, with respective weak gradients
+\[
+ \boldsymbol1_{f>0}G,\quad -\boldsymbol1_{f<0}G,\quad
+ \operatorname{sgn}(f)G,\quad\boldsymbol1_{f>c}G.
+\]
+If weak pairs $f_j\to f$ in graph norm, their positive and negative parts
+also converge in graph norm. These assertions hold with equivalent weights.
+\end{lemma}
+\bp{input:sobolev,lem:comparison}
+\requires{Lemma~\ref{lem:bounded-c1-chain}, weak-gradient uniqueness/closedness, smooth scalar cutoffs and dominated convergence.}
+\begin{proof}
+Choose a smooth compactly supported scalar $\chi$ equal to one near zero,
+and put $\theta(s)=s\chi(s)$. Then $\theta$ and $\theta'$ are bounded,
+$\theta'(0)=1$, and $\theta'$ vanishes outside a compact interval.
+For $\epsilon>0$ use the chain rule with
+$F_\epsilon(s)=\epsilon\theta((s-c)/\epsilon)$. Its values converge to
+zero uniformly, so $F_\epsilon(f)\to0$ in $L^2(D)$. Its gradients are
+$\theta'((f-c)/\epsilon)G$, which converge a.e. to
+$\boldsymbol1_{f=c}G$ and in $L^2$ by the bound
+$\norm{\theta'}_\infty|G|$. Closedness makes this limit a gradient of
+zero. Gradient uniqueness therefore gives $\boldsymbol1_{f=c}G=0$ a.e.
+This proves the level-set assertion without assuming differentiability
+of a particular representative of $f$.
+
+Apply the chain rule next to $F_\epsilon(s)=\sqrt{s^2+\epsilon^2}$.
+Its derivative is bounded by one. The function differs from $|s|$ by
+at most $\epsilon$; its gradients converge a.e. to
+$\operatorname{sgn}(f)G$ (take sign zero at zero), and in $L^2$ by
+dominated convergence. Closedness gives the asserted gradient of $|f|$.
+Now $f_+=(|f|+f)/2$ and $f_-=(|f|-f)/2$. On the zero level the gradient
+$G$ vanishes by the first part; away from it these linear combinations
+have the stated indicator gradients. Applying the same argument to $f-c$
+gives the final formula, since constants have gradient zero on finite volume.
+
+For graph convergence of positive parts, their scalar values converge
+in $L^2$ by the scalar Lipschitz bound. For the gradients, take any
+subsequence and a further subsequence along which $f_j\to f$ a.e.
+Write the gradient difference as
+\[
+ \boldsymbol1_{f_j>0}(G_j-G)+
+       (\boldsymbol1_{f_j>0}-\boldsymbol1_{f>0})G.
+\]
+The first term tends to zero in $L^2$. In the second, indicators eventually
+agree wherever $f\ne0$, and wherever $f=0$ the vector $G$ is zero a.e.
+The term thus tends to zero a.e., is bounded by $|G|$, and tends to zero
+in $L^2$ by domination. Every subsequence has a further subsequence with
+this convergence; if the full sequence failed to converge, a subsequence
+bounded away from zero would contradict it. Negative parts follow by
+replacing $f$ with $-f$. Equivalence of norms proves the weighted versions.
+\end{proof}
+
+\section{Cylinder slices, endpoint traces and mixed spectral realization}
+Let $B\subset\R^n$ be a bounded nonempty open convex set, $A>0$, and
+$D=(0,A)\times B$ with its Euclidean product norm and Lebesgue product
+measure. We use the exact weak-gradient graph on this cylinder.
+
+\begin{lemma}\label{lem:cylinder-slices-explicit}
+For a weak pair $(f,G)$ on $D$, for a.e. $y\in B$ the scalar section
+$x\mapsto f(x,y)$ has the unique absolutely continuous representative
+$F_y$ on $[0,A]$, with derivative $G_x(x,y)$ a.e. in $x$. Moreover
+\[
+ \int_B\norm{F_y}_{H^1(0,A)}^2\dd y
+       =\int_D(|f|^2+|G_x|^2)\le\norm{(f,G)}_{\mathcal H_D}^2.
+\]
+This conclusion concerns a.e. sections; it makes no assertion on a chosen
+exceptional fiber of an arbitrary ambient representative.
+\end{lemma}
+\bp{input:sobolev}
+\requires{Theorem~\ref{thm:convex-smooth-density}, Fubini, completeness of the interval graph and Lemma~\ref{lem:interval-ac}.}
+\begin{proof}
+Choose ambient smooth approximants $u_j$ with full graph error at most
+$2^{-j}$, after passing to a subsequence. By Fubini, the sum over $j$ of
+\[
+ \int_B\int_0^A\bigl(|u_j-f|^2+
+                       |\partial_xu_j-G_x|^2\bigr)\dd x\dd y
+\]
+is finite. Tonelli implies that for a.e. $y$, the sum of these nonnegative
+section errors is finite, so each error tends to zero. Fubini also gives
+finite $L^2(0,A)$ norms of $f(\cdot,y)$ and $G_x(\cdot,y)$ for a.e. $y$.
+For every such $y$, the smooth section pairs converge in the two $L^2$
+coordinates to $(f(\cdot,y),G_x(\cdot,y))$. Closedness of the interval
+graph makes this a genuine weak pair. Lemma~\ref{lem:interval-ac} supplies
+its unique AC representative and identifies its derivative. The displayed
+identity is then Fubini applied to its two component norm squares. Thus no
+uncountable intersection over all scalar test functions has been used.
+\end{proof}
+
+\begin{proposition}\label{prop:cylinder-endpoint-trace}
+There are bounded linear maps $\operatorname{Tr}_0,\operatorname{Tr}_A$
+from the cylinder graph to $L^2(B)$, given by the a.e. section endpoint
+values $F_y(0),F_y(A)$, with for $s=0,A$
+\[
+ \norm{\operatorname{Tr}_s f}_{L^2(B)}^2
+       \le\frac2A\norm f_{L^2(D)}^2+2A\norm{G_x}_{L^2(D)}^2.
+\]
+They agree with classical endpoint restriction for smooth functions, and
+with endpoint restriction for any representative continuous on $\overline D$.
+They commute with positive/negative part and with $(f-c)_+$.
+For $\psi\in C^1([0,A])$, for a.e. $y$ one has
+\[
+ \int_0^A G_x(x,y)\psi(x)\dd x
+ =\operatorname{Tr}_A f(y)\psi(A)-\operatorname{Tr}_0 f(y)\psi(0)
+                         -\int_0^A f(x,y)\psi'(x)\dd x.
+\]
+The traces remain bounded for the equivalent weighted graph norms.
+\end{proposition}
+\bp{input:sobolev}
+\requires{Lemma~\ref{lem:cylinder-slices-explicit}, the interval endpoint bound and AC integration by parts, and Lemma~\ref{lem:level-set-truncations}.}
+\begin{proof}
+For each admissible section, the interval estimate gives
+$|F_y(s)|\le A^{-1/2}\norm{f(\cdot,y)}_2+
+\sqrt A\norm{G_x(\cdot,y)}_2$. Square using $(a+b)^2\le2a^2+2b^2$
+and integrate in $y$, obtaining the bound. To justify measurability of
+these endpoint values, use the smooth sequence from the slice proof.
+For a.e. $y$ it converges in interval graph norm; the endpoint bound
+therefore makes $u_j(s,y)\to F_y(s)$. These are measurable functions of
+$y$, so the a.e. limit is measurable. The same integrated bound on
+differences shows that these smooth traces converge in $L^2(B)$ and that
+the resulting trace does not depend on the sequence. Uniqueness of section
+representatives gives linearity and well-definedness on a.e. graph classes.
+
+For a continuous representative on $\overline D$, Fubini says that on
+a.e. fiber its restriction equals the AC representative a.e. in $x$.
+Both are continuous on $[0,A]$, so they agree everywhere there, including
+the endpoints. The identical argument applied to the continuous scalar
+compositions of each AC section proves trace commutation with the stated
+truncations; their graph membership is supplied by
+Lemma~\ref{lem:level-set-truncations}. The final displayed identity is
+ordinary AC integration by parts on each admissible fiber. Every term is
+integrable in $y$ when paired with a bounded measurable function on $B$,
+by the endpoint bounds and Cauchy--Schwarz, so Fubini may also integrate
+this identity over the cylinder. Weighted graph bounds follow by dividing
+the right side's norm bounds by the positive weight lower bound.
+\end{proof}
+
+\begin{corollary}\label{cor:cylinder-mixed-realization}
+The mixed cylinder form domain
+$V_0=\ker(\operatorname{Tr}_0)\subset\mathcal H_{D,w}$ is a closed
+Hilbert subspace containing every compact interior test. Its inclusion
+in weighted $L^2(D)$ is compact. It contains no nonzero constant and
+has a positive attained first eigenvalue, complete ordered spectrum,
+min--max and the spectral semigroup of the constructed form.
+The space is preserved by positive/negative parts and by $(f-c)_+$ for
+$c\ge0$. No simplicity or strict positivity of its ground eigenfunction
+is asserted here.
+\end{corollary}
+\bp{input:sobolev,input:spectral,input:heat,lem:core-mixed}
+\requires{Proposition~\ref{prop:cylinder-endpoint-trace}, Theorem~\ref{thm:convex-compact-inclusion}, Proposition~\ref{prop:neumann-resolvent}, Theorem~\ref{thm:compact-form-spectrum} and Lemma~\ref{lem:spectral-heat-explicit}.}
+\begin{proof}
+The trace is bounded and linear, so its kernel is closed. Smooth compact
+tests supported inside the cylinder vanish near the endpoint face and have
+zero trace. A constant pair has constant trace, which vanishes in $L^2(B)$
+only if the constant is zero, because $|B|>0$. The cylinder is bounded,
+open and convex. Compactness of its full inclusion restricts to the closed
+subspace $V_0$. The resolvent and compact-spectrum constructions apply
+to exactly this subspace; the exclusion of constants gives a strictly
+positive first eigenvalue. Its weak eigenidentity uses all pairs with
+zero trace on this one face. Other faces are not restricted. The spectral
+semigroup follows from the same basis. Trace commutation gives
+$\operatorname{Tr}_0 f_\pm=(\operatorname{Tr}_0 f)_\pm=0$.
+For $c\ge0$, the trace of $(f-c)_+$ is $(0-c)_+=0$, proving the
+last preservation assertion. It would be incorrect to infer a simple or
+strictly positive mixed ground state merely from these compactness facts.
+\end{proof}
+
+\begin{lemma}\label{lem:form-ground-nonnegative}
+For the full weighted graph on a bounded convex domain, or the mixed
+cylinder space $V_0$, a lowest form eigenfunction can be chosen nonnegative
+a.e. and nonzero. This concerns the lowest eigenvalue in the chosen space,
+not an arbitrary positive Neumann eigenvalue. It proves neither strict
+positivity nor one-dimensionality of the ground eigenspace.
+\end{lemma}
+\bp{input:spectral,lem:core-mixed}
+\requires{Corollaries~\ref{cor:convex-neumann-realization} and~\ref{cor:cylinder-mixed-realization}, Lemma~\ref{lem:level-set-truncations} and the min--max formula.}
+\begin{proof}
+Choose a nonzero eigenvector $h$ at the lowest eigenvalue $\lambda$,
+which exists by the corresponding compact realization. Its absolute value
+belongs to the same form space, by the truncation and trace results.
+Its scalar norm is unchanged. Its gradient has the same squared norm
+a.e.: off the zero level the sign has square one, and on the zero level
+the original gradient vanishes. Thus $|h|$ has the same energy and attains
+the same Rayleigh minimum $\lambda$. On the whole chosen space the
+quadratic form $Q(v)=\mathcal E_w(v,v)-\lambda\norm{Jv}_2^2$ is
+nonnegative. For any $v$, expand $Q(|h|+tv)\ge0$ in real $t$.
+Its constant term is zero. If the linear coefficient
+$2(\mathcal E_w(|h|,v)-\lambda\langle |Jh|,Jv\rangle)$ were nonzero,
+a sufficiently small $t$ with the opposite sign would give a negative
+value. Therefore this coefficient is zero for every $v$. This is the
+actual weak eigenidentity for $|h|$, whose scalar norm is positive and
+whose representative is nonnegative. The argument relies on minimization
+in the whole chosen space. Applying it to the first positive Neumann
+eigenvector would lose the required mean-zero restriction and is not justified.
+\end{proof}
+
+\section{Order preservation from the actual variational forms}
+Here $D$ is bounded, open, nonempty and convex, with $0<m\le w\le M$.
+Let $V$ be either the full graph or the mixed cylinder subspace just proved.
+These spaces are stable under all truncations used below and have compact
+inclusion. The eigenvalues $\mu_j$ and basis $e_j$ are those of their actual
+form, as constructed above.
+
+\begin{proposition}\label{prop:resolvent-order-explicit}
+For every $s>0$ and $f\in L^2(w\dd x)$ there is a unique $u\in V$ with
+\[
+ \langle Ju,Jv\rangle_2+s\mathcal E_w(u,v)=\langle f,Jv\rangle_2
+                                  \quad(v\in V).
+\]
+Write $R_sf=Ju$. This is a linear $L^2$ contraction, acts on $e_j$ by
+$(1+s\mu_j)^{-1}$, preserves nonnegative functions and preserves the
+a.e. interval $[0,1]$. On the full Neumann space, $R_s1=1$.
+For bounded $f$, $\norm{R_sf}_\infty\le\norm f_\infty$, where the
+norm is the essential supremum.
+\end{proposition}
+\bp{input:heat,lem:comparison}
+\requires{Riesz representation, the exact graph, Lemma~\ref{lem:level-set-truncations}, Corollary~\ref{cor:cylinder-mixed-realization} for the mixed case, and the constructed eigenbasis.}
+\begin{proof}
+Use on $V$ the inner product
+$\langle Ju,Jv\rangle_2+s\mathcal E_w(u,v)$. Its norm squared lies
+between $\min(1,s)$ and $\max(1,s)$ times the original graph norm
+squared, so it is complete. Riesz gives a unique solution; uniqueness
+makes it linear in $f$. Self-testing gives
+$\norm{Ju}_2^2+s\mathcal E_w(u,u)=\langle f,Ju\rangle_2
+\le\norm f_2\norm{Ju}_2$, hence the $L^2$ contraction. Testing with
+an eigenvector lift gives
+$(1+s\mu_j)\langle Ju,e_j\rangle=\langle f,e_j\rangle$, proving
+the coefficient formula and the eigenvector assertion.
+
+Suppose $f\ge0$ a.e. The negative part $u_-$ belongs to $V$.
+The exact truncation gradient formula gives
+$\mathcal E_w(u,u_-)=-\mathcal E_w(u_-,u_-)$ and
+$\langle Ju,Ju_-\rangle_2=-\norm{Ju_-}_2^2$.
+The weak equation tested with $u_-$ therefore has a nonpositive left side
+$-\norm{Ju_-}_2^2-s\mathcal E_w(u_-,u_-)$ and a nonnegative right side.
+Both must be zero, so $Ju_-=0$ and $Ju\ge0$ a.e.
+If also $f\le1$, the test $v=(u-1)_+$ belongs to $V$; in the mixed
+case its trace is zero, although the constant one is not itself in $V$.
+On the set where $v>0$ one has $Ju=Jv+1$, and its gradient is the
+corresponding truncation of the gradient of $u$. The weak equation gives
+\[
+ \norm{Jv}_2^2+s\mathcal E_w(v,v)
+       =\int_D(f-1)Jv\,w\dd x\le0.
+\]
+Thus $v=0$ and $Ju\le1$. In the full Neumann space the constant pair
+solves the equation for $f=1$, so uniqueness gives $R_s1=1$.
+Linearity and positivity imply order preservation: if $f\le g$, apply
+positivity to $g-f$. For $B\ge0$ and $-B\le f\le B$, positivity and
+the bound $0\le R_s1\le1$ give $-B\le R_sf\le B$.
+Use $B=\norm f_\infty$ for bounded $L^2$ functions. Finite weighted
+volume ensures the constants appearing on the right belong to $L^2$.
+\end{proof}
+
+\begin{corollary}\label{cor:heat-order-explicit}
+The actual spectral semigroup $S_t$ preserves nonnegative functions, is
+an essential-$L^\infty$ contraction, and satisfies $0\le S_t1\le1$.
+For the full Neumann form $S_t1=1$ and
+$\int_D S_tf\,w=\int_D f\,w$ for every $f\in L^2(w\dd x)$.
+The proof constructs these properties without a heat kernel or diffusion.
+\end{corollary}
+\bp{input:heat}
+\requires{Proposition~\ref{prop:resolvent-order-explicit}, Lemma~\ref{lem:spectral-heat-explicit}, Parseval and elementary exponential limits.}
+\begin{proof}
+For fixed $t>0$ and integer $N\ge1$, the coefficient of
+$(R_{t/N})^Nf$ at $e_j$ is
+$(1+t\mu_j/N)^{-N}\langle f,e_j\rangle$. It tends to
+$e^{-t\mu_j}\langle f,e_j\rangle$, since
+$N\log(1+t\mu_j/N)\to t\mu_j$. Both multipliers lie in $[0,1]$.
+Parseval and domination by $4|\langle f,e_j\rangle|^2$ give convergence
+in $L^2$ to $S_tf$. Each finite composition preserves nonnegativity,
+$[0,1]$ and any symmetric interval $[-B,B]$ by the preceding proposition.
+These a.e. order bounds pass to $L^2$ limits: if $g_N\ge0$, then
+$\norm{g_-}_2\le\norm{g-g_N}_2$; for other bounds apply the same
+inequality after subtracting the constant. This proves positivity and
+$L^\infty$ contraction and the assertion about one. At $t=0$ all statements
+hold because $S_0$ is the identity. For the full form each resolvent fixes
+one, so its limit does as well. Self-adjointness of the spectral semigroup
+gives
+$\langle S_tf,1\rangle_2=\langle f,S_t1\rangle_2=\langle f,1\rangle_2$,
+which is the weighted integral identity. These order properties do not
+provide a continuous boundary representative or identify $S_t$ with the
+transition operator of a reflected or killed stochastic process.
+\end{proof}
+
+\begin{corollary}\label{cor:convex-density-discharge}
+For the actual bounded convex barrels with positive Lipschitz radius in
+Lemma~\ref{lem:geometry}, and fixed positive weights bounded above and
+away from zero, the smooth-density and weak-gradient-closedness assumptions
+in Propositions~\ref{prop:spherical-projection-explicit} and
+\ref{prop:radial-pullback-explicit} are now discharged. Their angular and
+radial conclusions therefore apply to all actual domain weak pairs.
+For the bounded convex product core, the corresponding density/closedness
+assumptions of Proposition~\ref{prop:conditional-weak} are also discharged.
+\end{corollary}
+\bp{input:sobolev,input:sphere,lem:angular-exclusion,lem:radial-energy,lem:radial-compactness,lem:core-variance}
+\requires{Lemma~\ref{lem:geometry}, Theorem~\ref{thm:convex-smooth-density}, Proposition~\ref{prop:weak-gradient-hilbert}, and the three stated local propositions.}
+\begin{proof}
+The geometry lemma makes each indicated barrel a bounded nonempty open
+convex subset of its Euclidean product space. Apply the density theorem
+in that ambient dimension; it gives exactly ambient smooth restrictions
+converging in both components, as used by the spherical projection proof.
+Positive bounded weights preserve convergence. The graph is closed by
+Proposition~\ref{prop:weak-gradient-hilbert}. Substitute these two facts
+into the spherical projection, then its radial pullback proof. These
+substitutions use no boundary trace theorem. The product core and its
+base ball are also bounded nonempty open convex sets, so the same density
+and closedness results justify the conditional-gradient passage there.
+Other hypotheses of those propositions, such as the polar measure formula,
+radius bounds and conditional density formulas, remain the ones explicitly
+proved or stated in their respective results. This corollary does not
+assert a generic density theorem for nonconvex domains or zero-trace smooth
+density for every mixed boundary decomposition.
+\end{proof}

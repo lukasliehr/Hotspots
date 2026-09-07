@@ -1,0 +1,52 @@
+db584cd6d46c92f209a44c0f1c829460d327499d
+
+/-- The **extreme value theorem**: a continuous function realizes its minimum on a compact set. -/
+theorem IsCompact.exists_isMinOn [ClosedIicTopology α] {s : Set β} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMinOn f s x := by
+  rcases (hs.image_of_continuousOn hf).exists_isLeast (ne_s.image f) with ⟨_, ⟨x, hxs, rfl⟩, hx⟩
+  refine ⟨x, hxs, forall_mem_image.1 (fun _ hb => hx <| mem_image_of_mem f ?_)⟩
+  rwa [(image_id' s).symm]
+
+/-- If a continuous function lies strictly above `a` on a compact set,
+  it has a lower bound strictly above `a`. -/
+theorem IsCompact.exists_forall_le' [ClosedIicTopology α] [NoMaxOrder α] {f : β → α}
+    {s : Set β} (hs : IsCompact s) (hf : ContinuousOn f s) {a : α} (hf' : ∀ b ∈ s, a < f b) :
+    ∃ a', a < a' ∧ ∀ b ∈ s, a' ≤ f b := by
+  rcases s.eq_empty_or_nonempty with (rfl | hs')
+  · obtain ⟨a', ha'⟩ := exists_gt a
+    exact ⟨a', ha', fun _ a ↦ a.elim⟩
+  · obtain ⟨x, hx, hx'⟩ := hs.exists_isMinOn hs' hf
+    exact ⟨f x, hf' x hx, hx'⟩
+
+/-- The **extreme value theorem**: a continuous function realizes its maximum on a compact set. -/
+theorem IsCompact.exists_isMaxOn [ClosedIciTopology α] {s : Set β} (hs : IsCompact s)
+    (ne_s : s.Nonempty) {f : β → α} (hf : ContinuousOn f s) : ∃ x ∈ s, IsMaxOn f s x :=
+  IsCompact.exists_isMinOn (α := αᵒᵈ) hs ne_s hf
+
+
+alias dist_eq_norm' := dist_eq_norm_sub'
+
+@[to_additive]
+theorem norm_inv_mul (a b : E) : ‖a⁻¹ * b‖ = ‖a / b‖ := by
+  rw [← dist_eq_norm_inv_mul, dist_eq_norm_div]
+
+@[to_additive abs_norm_sub_norm_le]
+theorem abs_norm_sub_norm_le' (a b : E) : |‖a‖ - ‖b‖| ≤ ‖a / b‖ :=
+  (abs_norm_sub_norm_le_norm_inv_mul a b).trans_eq (norm_inv_mul a b)
+
+@[to_additive norm_sub_norm_le]
+theorem norm_sub_norm_le' (a b : E) : ‖a‖ - ‖b‖ ≤ ‖a / b‖ :=
+  (le_abs_self _).trans (abs_norm_sub_norm_le' a b)
+
+/-- The integral of the derivative of a product of two maps.
+Special case of `integral_deriv_mul_eq_sub_of_hasDeriv_right` where the functions have a
+two-sided derivative in the interior of the interval. -/
+theorem integral_deriv_mul_eq_sub_of_hasDerivAt (hu : ContinuousOn u [[a, b]])
+    (hv : ContinuousOn v [[a, b]]) (huu' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivAt u (u' x) x)
+    (hvv' : ∀ x ∈ Ioo (min a b) (max a b), HasDerivAt v (v' x) x)
+    (hu' : IntervalIntegrable u' volume a b)
+    (hv' : IntervalIntegrable v' volume a b) :
+    ∫ x in a..b, u' x * v x + u x * v' x = u b * v b - u a * v a :=
+  integral_deriv_mul_eq_sub_of_hasDeriv_right hu hv
+    (fun x hx ↦ huu' x hx |>.hasDerivWithinAt) (fun x hx ↦ hvv' x hx |>.hasDerivWithinAt) hu' hv'
+

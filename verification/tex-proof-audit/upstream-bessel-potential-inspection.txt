@@ -1,0 +1,313 @@
+1: /-
+2: Copyright (c) 2026 Moritz Doll. All rights reserved.
+3: Released under Apache 2.0 license as described in the file LICENSE.
+4: Authors: Moritz Doll
+5: -/
+6: module
+7: 
+8: public import Mathlib.Analysis.Distribution.Sobolev
+9: 
+10: /-! # Bessel potential spaces
+11: 
+12: We define the Bessel potential space or Fourier-theoretic Sobolev space, with smoothness parameter
+13: `s` and integrability parameter `p`. Informally, this space is given as the set of all tempered
+14: distributions `u` such that `𝓕⁻ (1 + ‖ξ‖ ^ 2) ^ (s / 2) 𝓕 u` is an `Lp` function.
+15: 
+16: ### Implementation notes
+17: 
+18: In `Mathlib.Analysis.Distribution.Sobolev` the unbundled version `TemperedDistribution.MemSobolev`
+19: is defined as `∃ v : Lp, besselPotential E F s u = v`. While it would be possible to define
+20: the bundled space in the same way, the existence quantifier makes proving theorems more involved and
+21: hence we bundle the `Lp` function `v` into the structure.
+22: 
+23: We also note that since every `Lp` function uniquely defines a distribution via
+24: `u = besselPotential E F (-s) v`, it would be possible to define the Bessel potential space
+25: as a one-field structure of `Lp`. The approach of having both `u` and `v` as part of the structure
+26: gives better definitional equalities.
+27: -/
+28: 
+29: public noncomputable section
+30: 
+31: variable {E F : Type*}
+32: 
+33: variable [NormedAddCommGroup E] [NormedAddCommGroup F]
+34:   [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
+35:   [CompleteSpace F]
+36: 
+37: open FourierTransform TemperedDistribution ENNReal MeasureTheory
+38: open scoped SchwartzMap
+39: 
+40: variable (E F) in
+41: /-- The Bessel potential space of order `s : ℝ` and `p : ℝ≥0∞`, also known as the Sobolev space and
+42: usually denoted by `H^{s,p}`.
+43: 
+44: It is defined as the set of all tempered distributions `u` such that
+45: `𝓕⁻ (1 + ‖x‖ ^ 2) ^ (s / 2) 𝓕 u` can be represented by a `Lp` function `v`. Both `u` and `v` are
+46: stored as data to avoid using `Classical.choose`. -/
+47: structure BesselPotentialSpace [NormedSpace ℂ F] (s : ℝ) (p : ℝ≥0∞) [hp : Fact (1 ≤ p)] where
+48:   /-- The underlying tempered distribution -/
+49:   toDistr : 𝓢'(E, F)
+50:   /-- The underlying `Lp` function -/
+51:   toLp : Lp F p (volume : Measure E)
+52:   /-- The `Lp` function is obtained by applying the Bessel potential operator to the distribution -/
+53:   bessel_toDistr_eq_toLp : besselPotential E F s toDistr = toLp
+54: 
+55: attribute [coe] BesselPotentialSpace.toDistr
+56: 
+57: namespace BesselPotentialSpace
+58: 
+59: @[inherit_doc] scoped notation "H^{" s ", " p "}(" E ", " F ")" => BesselPotentialSpace E F s p
+60: @[inherit_doc] scoped notation "H^{" s ", " p "}(" E ")" => BesselPotentialSpace E ℂ s p
+61: @[inherit_doc] scoped notation "H^{" s "}(" E ", " F ")" => BesselPotentialSpace E F s 2
+62: @[inherit_doc] scoped notation "H^{" s "}(" E ")" => BesselPotentialSpace E ℂ s 2
+63: 
+64: section NormedSpace
+65: 
+66: variable [NormedSpace ℂ F]
+67: 
+68: variable {s s' : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
+69: 
+70: instance : CoeHead H^{s, p}(E, F) 𝓢'(E, F) where
+71:   coe f := f.toDistr
+72: 
+73: private theorem ext' {f g : H^{s, p}(E, F)}
+74:     (h₁ : f.toDistr = g.toDistr) (h₂ : f.toLp = g.toLp) : f = g := by
+75:   cases f; cases g; congr
+76: 
+77: theorem memSobolev_toDistr (f : H^{s, p}(E, F)) : f.toDistr.MemSobolev s p  :=
+78:   ⟨f.toLp, f.bessel_toDistr_eq_toLp⟩
+79: 
+80: @[simp]
+81: theorem besselPotential_neg_toLp_eq {f : H^{s, p}(E, F)} :
+82:     besselPotential E F (-s) f.toLp = f := by
+83:   simp [← f.bessel_toDistr_eq_toLp]
+84: 
+85: @[ext]
+86: theorem ext {f g : H^{s, p}(E, F)} (h₁ : f.toDistr = g.toDistr) : f = g := by
+87:   apply ext' h₁ (LinearMap.ker_eq_bot.mp MeasureTheory.Lp.ker_toTemperedDistributionCLM_eq_bot _)
+88:   calc
+89:     f.toLp = besselPotential E F s f.toDistr := f.bessel_toDistr_eq_toLp.symm
+90:     _ = besselPotential E F s g.toDistr := by congr
+91:     _ = g.toLp := g.bessel_toDistr_eq_toLp
+92: 
+93: /-- Transfer a Sobolev function in `H^{s,p}` to `H^{s', p}` given that `s = s'`. -/
+94: def copy (s' : ℝ) (f : H^{s, p}(E, F)) (hs : s = s' := by grind) : H^{s', p}(E, F) where
+95:   toDistr := f.toDistr
+96:   toLp := f.toLp
+97:   bessel_toDistr_eq_toLp := by
+98:     rw [← hs]
+99:     exact f.bessel_toDistr_eq_toLp
+100: 
+101: @[simp]
+102: theorem toDistr_copy (f : H^{s, p}(E, F)) (hs : s = s') :
+103:   (f.copy s').toDistr = f := by rfl
+104: 
+105: @[simp]
+106: theorem toLp_copy (f : H^{s, p}(E, F)) (hs : s = s') :
+107:   (f.copy s').toLp = f.toLp := by rfl
+108: 
+109: variable (E F s p) in
+110: theorem injective_toLp :
+111:     Function.Injective (toLp (s := s) (p := p) (E := E) (F := F)) := by
+112:   intro f g hfg
+113:   refine ext' ?_ hfg
+114:   calc
+115:     f.toDistr = besselPotential E F (-s) f.toLp := by simp
+116:     _ = besselPotential E F (-s) g.toLp := by congr
+117:     _ = g.toDistr := by simp
+118: 
+119: instance : Zero H^{s, p}(E, F) where
+120:   zero := {
+121:     toDistr := 0
+122:     toLp := 0
+123:     bessel_toDistr_eq_toLp := by simp [← Lp.toTemperedDistributionCLM_apply] }
+124: 
+125: @[simp, norm_cast]
+126: theorem toDistr_zero : (0 : H^{s, p}(E, F)).toDistr = 0 := rfl
+127: 
+128: @[simp]
+129: theorem toLp_zero : (0 : H^{s, p}(E, F)).toLp = 0 := rfl
+130: 
+131: instance : Add H^{s, p}(E, F) where
+132:   add f g := {
+133:     toDistr := f + g
+134:     toLp := f.toLp + g.toLp
+135:     bessel_toDistr_eq_toLp := by simp [← Lp.toTemperedDistributionCLM_apply, map_add,
+136:       f.bessel_toDistr_eq_toLp, g.bessel_toDistr_eq_toLp] }
+137: 
+138: @[simp, norm_cast]
+139: theorem toDistr_add (f g : H^{s, p}(E, F)) : (f + g).toDistr = f + g := rfl
+140: 
+141: @[simp]
+142: theorem toLp_add (f g : H^{s, p}(E, F)) : (f + g).toLp = f.toLp + g.toLp := rfl
+143: 
+144: instance : Sub H^{s, p}(E, F) where
+145:   sub f g := {
+146:     toDistr := f - g
+147:     toLp := f.toLp - g.toLp
+148:     bessel_toDistr_eq_toLp := by simp [← Lp.toTemperedDistributionCLM_apply, map_sub,
+149:       f.bessel_toDistr_eq_toLp, g.bessel_toDistr_eq_toLp] }
+150: 
+151: @[simp, norm_cast]
+152: theorem toDistr_sub (f g : H^{s, p}(E, F)) : (f - g).toDistr = f - g := rfl
+153: 
+154: @[simp]
+155: theorem toLp_sub (f g : H^{s, p}(E, F)) : (f - g).toLp = f.toLp - g.toLp := rfl
+156: 
+157: instance : Neg H^{s, p}(E, F) where
+158:   neg f := {
+159:     toDistr := -f.toDistr
+160:     toLp := -f.toLp
+161:     bessel_toDistr_eq_toLp := by
+162:       simp [← Lp.toTemperedDistributionCLM_apply, map_neg, f.bessel_toDistr_eq_toLp] }
+163: 
+164: @[simp, norm_cast]
+165: theorem toDistr_neg (f : H^{s, p}(E, F)) : (-f).toDistr = -f := rfl
+166: 
+167: @[simp]
+168: theorem toLp_neg (f : H^{s, p}(E, F)) : (-f).toLp = -f.toLp := rfl
+169: 
+170: variable {R : Type*} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
+171:   [SMul R ℂ] [SMul R 𝓢'(E, F)] [SMul R (Lp F p (μ := (volume : Measure E)))]
+172:   [IsScalarTower R ℂ 𝓢'(E, F)] [IsScalarTower R ℂ (Lp F p (μ := (volume : Measure E)))]
+173: 
+174: instance : SMul R H^{s, p}(E, F) where
+175:   smul c f := {
+176:     toDistr := c • f.toDistr
+177:     toLp := c • f.toLp
+178:     bessel_toDistr_eq_toLp := by
+179:       simp [← Lp.toTemperedDistributionCLM_apply, f.bessel_toDistr_eq_toLp] }
+180: 
+181: @[simp, norm_cast]
+182: theorem toDistr_smul (c : R) (f : H^{s, p}(E, F)) : (c • f).toDistr = c • f := rfl
+183: 
+184: @[simp]
+185: theorem toLp_smul (c : R) (f : H^{s, p}(E, F)) : (c • f).toLp = c • f.toLp := rfl
+186: 
+187: instance : AddCommGroup H^{s, p}(E, F) :=
+188:   fast_instance% (injective_toLp E F s p).addCommGroup _ rfl (fun _ _ => rfl) (fun _ => rfl)
+189:     (fun _ _ => rfl) (fun _ _ => rfl) fun _ _ => rfl
+190: 
+191: variable (E F s p) in
+192: /-- Coercion to tempered distributions as an additive homomorphism. -/
+193: def coeAddMonoidHom : H^{s, p}(E, F) →+ 𝓢'(E, F) where
+194:   toFun f := f
+195:   map_zero' := rfl
+196:   map_add' _ _ := rfl
+197: 
+198: theorem coeAddMonoidHom_injective : Function.Injective (coeAddMonoidHom E F s p) := by
+199:   apply ext
+200: 
+201: instance : Module ℂ H^{s, p}(E, F) :=
+202:   fast_instance% coeAddMonoidHom_injective.module ℂ (coeAddMonoidHom E F s p) fun _ _ => by rfl
+203: 
+204: variable (E F s p) in
+205: /-- The map `u ↦ 𝓕⁻ (1 + ‖x‖ ^ 2) ^ (s / 2) 𝓕 u` as a linear map from `H^{s,p}` to `Lp`.
+206: 
+207: See `toLpₗᵢ` for the linear isometry equivalence. -/
+208: def toLpₗ : H^{s, p}(E, F) →ₗ[ℂ] Lp F p (volume : Measure E) where
+209:   toFun := toLp
+210:   map_add' f g := by rfl
+211:   map_smul' c f := by rfl
+212: 
+213: variable (s) in
+214: /-- Every `Lp` function defines a Sobolev function by `f ↦ besselPotential E F (-s) f`. -/
+215: def ofLp (f : Lp F p (volume : Measure E)) : H^{s, p}(E, F) where
+216:   toDistr := besselPotential E F (-s) f
+217:   toLp := f
+218:   bessel_toDistr_eq_toLp := by simp
+219: 
+220: @[simp]
+221: theorem toLp_ofLp (f : Lp F p (volume : Measure E)) :
+222:     (ofLp s f).toLp = f := by rfl
+223: 
+224: @[simp]
+225: theorem toDistr_ofLp (f : Lp F p (volume : Measure E)) :
+226:     (ofLp s f).toDistr = besselPotential E F (-s) f := by rfl
+227: 
+228: @[simp]
+229: theorem ofLp_toLp (f : H^{s, p}(E, F)) :
+230:     ofLp s f.toLp = f :=
+231:   injective_toLp E F s p rfl
+232: 
+233: @[simp]
+234: theorem toLpₗ_apply (f : H^{s, p}(E, F)) :
+235:     toLpₗ E F s p f = toLp f := by rfl
+236: 
+237: instance : NormedAddCommGroup H^{s, p}(E, F) :=
+238:   fast_instance% NormedAddCommGroup.induced H^{s, p}(E, F)
+239:     (Lp F p (volume : Measure E)) (toLpₗ E F s p) (by exact injective_toLp E F s p)
+240: 
+241: @[simp]
+242: theorem norm_toLp_eq (f : H^{s, p}(E, F)) : ‖f.toLp‖ = ‖f‖ := by rfl
+243: 
+244: instance : NormedSpace ℂ H^{s, p}(E, F) where
+245:   norm_smul_le c f := by
+246:     simp [← norm_toLp_eq, ← norm_smul]
+247: 
+248: variable (E F s p) in
+249: /-- The linear isometry between `H^{s,p}` and `Lp`. -/
+250: def toLpₗᵢ : H^{s, p}(E, F) ≃ₗᵢ[ℂ] Lp F p (volume : Measure E) where
+251:   __ := toLpₗ E F s p
+252:   invFun := ofLp s
+253:   left_inv f := by simp
+254:   right_inv f := by simp
+255:   norm_map' _ := rfl
+256: 
+257: @[simp]
+258: theorem toLpₗᵢ_apply (f : H^{s, p}(E, F)) :
+259:     toLpₗᵢ E F s p f = toLp f := by rfl
+260: 
+261: @[simp]
+262: theorem toLpₗᵢ_symm_apply (f : Lp F p (volume : Measure E)) :
+263:     (toLpₗᵢ E F s p).symm f = besselPotential E F (-s) f := by rfl
+264: 
+265: instance : CompleteSpace H^{s, p}(E, F) :=
+266:   (toLpₗᵢ E F s p).toIsometryEquiv.completeSpace
+267: 
+268: end NormedSpace
+269: 
+270: section InnerProductSpace
+271: 
+272: variable [InnerProductSpace ℂ F]
+273: 
+274: variable {s : ℝ}
+275: 
+276: theorem norm_fourier_toLp_eq (f : H^{s}(E, F)) : ‖𝓕 f.toLp‖ = ‖f‖ :=
+277:   LinearIsometryEquiv.norm_map' _ _
+278: 
+279: instance (s : ℝ) : InnerProductSpace ℂ H^{s}(E, F) where
+280:   inner f g := inner ℂ f.toLp g.toLp
+281:   norm_sq_eq_re_inner f := by exact norm_sq_eq_re_inner f.toLp
+282:   conj_inner_symm f g := by simp
+283:   add_left f g h := by simp [inner_add_left]
+284:   smul_left f g c := by simp [inner_smul_left]
+285: 
+286: end InnerProductSpace
+287: 
+288: end BesselPotentialSpace
+289: 
+290: namespace TemperedDistribution
+291: 
+292: open scoped BesselPotentialSpace
+293: 
+294: variable [NormedSpace ℂ F]
+295: 
+296: variable {s : ℝ} {p : ℝ≥0∞} [hp : Fact (1 ≤ p)]
+297: 
+298: /-- Every unbundled Sobolev tempered distribution defines an element in `H^{s, p}`. -/
+299: def MemSobolev.toBesselPotentialSpace {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) : H^{s, p}(E, F) where
+300:   toDistr := f
+301:   toLp := hf.choose
+302:   bessel_toDistr_eq_toLp := hf.choose_spec
+303: 
+304: @[simp]
+305: theorem MemSobolev.toBesselPotentialSpace_toDistr {f : 𝓢'(E, F)} (hf : f.MemSobolev s p) :
+306:     hf.toBesselPotentialSpace.toDistr = f := by rfl
+307: 
+308: theorem MemSobolev.toBesselPotentialSpace_injective {f g : 𝓢'(E, F)} (hf : f.MemSobolev s p)
+309:     (hg : g.MemSobolev s p) (h : hf.toBesselPotentialSpace = hg.toBesselPotentialSpace) :
+310:     f = g := by
+311:   rw [← hf.toBesselPotentialSpace_toDistr, ← hg.toBesselPotentialSpace_toDistr, h]
+312: 
+313: end TemperedDistribution

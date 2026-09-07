@@ -1,0 +1,415 @@
+{
+  "scope": "Mathematical route updates to read together with the original node dependencies. These are not formal-completion evidence and do not authorize Lean implementation at the current stage.",
+  "updates": [
+    {
+      "node_id": "input:sobolev",
+      "supplement_steps": [
+        "lem:smooth-multiplier-explicit",
+        "lem:cylinder-gluing-explicit",
+        "prop:cylinder-parity-explicit",
+        "lem:barrel-ray-slices",
+        "prop:barrel-outer-trace-explicit",
+        "lem:c1-multiplier-explicit",
+        "lem:cylinder-entrance-zero",
+        "lem:convex-local-volume",
+        "lem:convex-voronoi-cells",
+        "prop:convex-averaging-nash",
+        "thm:convex-nash-explicit",
+        "prop:bounded-gradient-representative",
+        "lem:fixed-domain-uniform-upgrade",
+        "lem:compact-interior-approximation",
+        "lem:weighted-local-green",
+        "lem:dirichlet-order-ideal"
+      ],
+      "use_this_route": "Use the proved convex graph, cylinder trace/gluing and parameterized barrel ray trace where those exact domains occur. The actual wing entrance-zero extension is also proved; odd ambient smooth tests replace the proposed transverse trace-energy extension. The fixed-domain convex Nash inequality is now proved. An essential weak-gradient bound gives a unique Lipschitz closure representative, and common Lipschitz bounds upgrade fixed-domain L2 limits uniformly. Compact interior weak pairs have a proved zero extension and positive smooth approximation; the weighted local Green identity uses only the actual graph and the Lipschitz potential. The actual compact-test Dirichlet space is now proved to be an order ideal by compact approximants and graph continuity of minimum; this supplies the exact weak upper-comparison test.",
+      "remaining_scope": "The generic package is not discharged: unlisted boundary faces and broader trace results remain obligations. The actual wing uses described here require no additional general extension theorem. These bridges do not prove the essential gradient estimates themselves.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "input:spectral",
+      "supplement_steps": [
+        "thm:lowest-simple-explicit",
+        "lem:parity-eigen-explicit",
+        "cor:barrel-mixed-realization-explicit",
+        "cor:eigenfunction-essential-bound",
+        "lem:exponential-ball-barrier",
+        "prop:positive-ball-propagation",
+        "thm:continuous-weak-strong-minimum",
+        "cor:ground-pointwise-bridge",
+        "prop:dirichlet-poisson-inverse"
+      ],
+      "use_this_route": "The specified compact forms now have positive-a.e. simple lowest mixed states; cylinder parity is proved at the graph and weak-equation level. Every actual full Neumann and constructed mixed cylinder eigenfunction is now essentially bounded, with an explicit fixed-domain constant and no simplicity assumption. A local exponential barrier supplies strict interior positivity when a continuous nonnegative representative exists. A finite essential gradient bound gives that representative and an individual positive maximum normalization. The unweighted compact-test Dirichlet energy norm also has an explicit Riesz Poisson inverse with positivity, order preservation and the norm bound 1/lambda_D.",
+      "remaining_scope": "The regularity premise is still unproved in the needed applications. Essential value bounds alone imply neither continuity nor an essential gradient bound; strict boundary positivity is not supplied.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "prop:core-eigenpair",
+      "supplement_steps": [
+        "thm:lowest-simple-explicit",
+        "prop:cylinder-parity-explicit",
+        "lem:parity-eigen-explicit",
+        "cor:core-parity-gap-explicit",
+        "cor:core-spectral-discharge",
+        "prop:positive-ball-propagation",
+        "thm:continuous-weak-strong-minimum",
+        "cor:ground-pointwise-bridge",
+        "cor:odd-eigenfunction-normalization"
+      ],
+      "use_this_route": "Use the actual mixed ground state, proved Gaussian-ball marginal and anisotropic variance bound, exceptional-mass comparison and parity correspondence. The written proofs now establish firstness and a.e. simplicity for every sufficiently large n, with convergence to lambda_0. Once a finite essential full-gradient bound is supplied, the proved odd-normalization bridge turns the actual a.e. core orientation into interior pointwise positivity and a signed maximum-one representative.",
+      "remaining_scope": "The actual gradient bound and its required uniform constant remain separate. The local positivity and individual maximum normalization now have explicit proofs under that premise; limiting maximum estimates are not supplied by normalization alone.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:barrel-mixed",
+      "supplement_steps": [
+        "lem:barrel-ray-slices",
+        "lem:radial-anchored-explicit",
+        "prop:barrel-outer-trace-explicit",
+        "cor:barrel-mixed-realization-explicit",
+        "cor:ground-pointwise-bridge"
+      ],
+      "use_this_route": "Interpret zero outer trace as the kernel of the constructed parameter trace. The anchored radial inequality gives the exact p/(8T) bound on this space. Its nonnegative lowest state becomes pointwise positive in the interior if a continuous representative or a finite gradient bound is supplied.",
+      "remaining_scope": "This replaces the proof route using a general curved-domain divergence identity for this application; it does not prove an equivalence with an unspecified Hausdorff-surface trace. No such regularity premise or boundary strict positivity is established by this conditional application.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:comparison",
+      "supplement_steps": [
+        "prop:barrel-comparison-explicit",
+        "cor:barrel-residual-comparison-explicit",
+        "prop:wing-comparison-explicit",
+        "lem:compact-interior-approximation",
+        "lem:weighted-local-green",
+        "lem:exponential-ball-barrier",
+        "prop:positive-ball-propagation"
+      ],
+      "use_this_route": "For the barrel use the actual trace kernel and its gap to test the negative part. On the pure wing, use its actual entrance-trace kernel and the proved scalar Gaussian mixed gap. A separate compact-test local comparison is now proved by an exponential ball barrier and exact positive-part energy testing.",
+      "remaining_scope": "This supplies the barrel and pure-wing specializations. Other applications of the general node must separately supply their exact test space and gap.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:barrel-barrier",
+      "supplement_steps": [
+        "lem:barrel-radial-green-explicit",
+        "prop:barrel-barrier-control-explicit"
+      ],
+      "use_this_route": "Use the explicit radial Laplacian and the proved radial Green identity for mixed graph tests; the parameter conditions on p are explicit.",
+      "remaining_scope": "The eigenvalue upper bound used to choose L still comes from its earlier spectral node; no general boundary normal or corner calculus is supplied.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:trace-control",
+      "supplement_steps": [
+        "prop:barrel-outer-trace-explicit",
+        "prop:barrel-barrier-control-explicit",
+        "cor:barrel-trace-average-l2"
+      ],
+      "use_this_route": "The essential interior-supremum bound by the outer trace and the L2 trace-average estimate are supplied.",
+      "remaining_scope": "The node also asks for Lipschitz bounds and a uniform trace-average error. These still require the missing dimension-uniform gradient/regularity theorem.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:trace-limit",
+      "supplement_steps": [
+        "cor:barrel-trace-average-l2"
+      ],
+      "use_this_route": "Use the direct L2 trace-average bound after radiality and the energy identity.",
+      "remaining_scope": "L2 convergence alone does not give uniform convergence. Equicontinuity/pointwise regularity is still needed for the existing compactness deduction.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:regularized-lift",
+      "supplement_steps": [
+        "cor:barrel-residual-comparison-explicit"
+      ],
+      "use_this_route": "The actual mixed residual-to-supremum comparison is now proved.",
+      "remaining_scope": "The claimed heat lift must first be shown to belong to the graph and have the stated weak residual and trace errors, with the needed heat regularity.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "prop:barrel-heat",
+      "supplement_steps": [
+        "cor:barrel-residual-comparison-explicit"
+      ],
+      "use_this_route": "Use the proved quantitative comparison after independently establishing the lift residual and boundary error.",
+      "remaining_scope": "The heat regularity and uniform trace convergence prerequisites remain unresolved.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:core-variance",
+      "supplement_steps": [
+        "lem:gaussian-radial-gap",
+        "lem:gaussian-radial-moment",
+        "prop:gaussian-ball-gap",
+        "lem:c1-multiplier-explicit",
+        "prop:small-log-gradient-gap",
+        "prop:core-marginal-direct",
+        "prop:core-variance-explicit",
+        "cor:core-variance-rate"
+      ],
+      "use_this_route": "Replace this node's original use of lem:strong-gap by the Gaussian-ball polar proof and small logarithmic-gradient perturbation. The actual core marginal has m_n tending to 1/2, and the resulting anisotropic variance error is at most C_star/sqrt n. The statement concerns every actual weak H1 pair.",
+      "remaining_scope": "This proves the needed actual-core specialization. The original general sharp strongly convex gap is not proved and is not needed in this replacement route; do not instantiate it as an axiom. Earlier original graph edges are retained for provenance, while these proof steps give the replacement.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:strong-gap",
+      "supplement_steps": [
+        "lem:interval-curvature-gap"
+      ],
+      "use_this_route": "Only the one-dimensional curvature theorem is supplied here. Its proof uses the actual interval spectrum and a differentiated eigenfunction identity.",
+      "remaining_scope": "The general multidimensional theorem remains unproved. Its sole direct use in the original node graph is lem:core-variance, which now has a separate sufficient Gaussian-ball route; do not infer the general theorem from its one-dimensional special case.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "def:core",
+      "supplement_steps": [
+        "lem:core-cutoff-construction"
+      ],
+      "use_this_route": "Use the explicit primitive-of-a-bump transition and product formula to construct Theta with the hot region and uniform cold plateaus.",
+      "remaining_scope": "This supplies the previously chosen cutoff. It does not itself supply eigenfunctions, regularity, heat processes or the later hot/cold estimates.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:core-derivatives",
+      "supplement_steps": [
+        "lem:core-cutoff-construction",
+        "lem:core-cutoff-bounds"
+      ],
+      "use_this_route": "Use the displayed S1,S2,K1,K2 on the larger ball of radius 3 sqrt n. The written proof supplies both a.e. Hessian bounds and separate bounds on every piece of every affine line.",
+      "remaining_scope": "The constants depend on the fixed detector and cutoff; choose them before dimension limits. No stochastic derivative statement is implied.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:core-convex",
+      "supplement_steps": [
+        "lem:core-cutoff-bounds",
+        "lem:core-convex-explicit"
+      ],
+      "use_this_route": "Choose D_star>K1^2/2 and n>=(A+1)K2. Partition every segment at the finite coordinate breaks, complete the square and verify the upward x=0 derivative jump. This proves convexity and Lipschitz continuity on a neighborhood of the closed core.",
+      "remaining_scope": "This concerns the core potential. Extending the weighted construction through the wings remains a separate application.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:core-mass",
+      "supplement_steps": [
+        "lem:core-mass-explicit"
+      ],
+      "use_this_route": "Apply fixed Gaussian concentration to hot-box failure; Markov gives a conditioning denominator at least 7/8. This gives fixed C,c>0 and p_n<=C exp(-c n) for every n>=1.",
+      "remaining_scope": "This is a static Gaussian measure estimate. It does not supply the pathwise hot/cold probabilities.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:core-extension",
+      "supplement_steps": [
+        "lem:core-extension-explicit"
+      ],
+      "use_this_route": "Use E(z)=min over the closed core of V(a)+L*norm(z-a). Compact minimization and the triangle inequality prove attainment, agreement, convexity, global Lipschitz continuity and reflection invariance.",
+      "remaining_scope": "No supporting-hyperplane or subgradient existence theorem is needed. The positive shift is chosen after fixing the finite enlarged cylinder and preserves the core probability law and eigenvalue.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "def:wings",
+      "supplement_steps": [
+        "lem:wing-geometry-explicit"
+      ],
+      "use_this_route": "Use the explicit larger-ball bound on m, the positive shifted extension and the actual maximum potential.",
+      "remaining_scope": "This supplies the potential and geometry, not a stochastic process or any pointwise eigenfunction estimate.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:wing-convex",
+      "supplement_steps": [
+        "lem:wing-geometry-explicit"
+      ],
+      "use_this_route": "Use the completed-square supremum formula, monotone composition and the explicit pure-region constant fixed before ell. The proof also supplies nondecreasing potential along every wing fiber.",
+      "remaining_scope": "Lipschitz continuity here is for each fixed potential W_ell. It is not the missing ell-uniform relative Lipschitz estimate for eigenfunctions.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:wing-gap",
+      "supplement_steps": [
+        "lem:wing-gaussian-gap",
+        "lem:cylinder-entrance-zero"
+      ],
+      "use_this_route": "Derive the scalar mixed gap from the actual interval ground state tested against z-a, retaining the nonnegative terminal boundary contribution. Apply it to a.e. AC fibers.",
+      "remaining_scope": "This gives the gap on the actual entrance-zero graph and avoids a separate zero-trace smooth-density theorem. No pointwise regularity is inferred.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:wing-sup",
+      "supplement_steps": [
+        "lem:cylinder-entrance-zero",
+        "prop:wing-comparison-explicit",
+        "lem:wing-barrier-explicit"
+      ],
+      "use_this_route": "The weak facewise comparison is now supplied by AC fiber integration and trace signs. Use prop:wing-bound for the remaining transition-layer absorption once the relative Lipschitz bound is proved.",
+      "remaining_scope": "The uniform inequality Lip(F)<=C_L*norm(F)_infinity remains an unresolved prerequisite. The new weak barrier does not establish it.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:wing-upper",
+      "supplement_steps": [
+        "lem:wing-gaussian-tail",
+        "lem:wing-odd-rayleigh"
+      ],
+      "use_this_route": "Approximate the odd weak core eigenfunction by odd ambient smooth functions. For each fixed approximation let ell tend to infinity, then let the approximation error tend to zero.",
+      "remaining_scope": "This proves the actual eigenvalue upper limit without any transverse H1 regularity of the attaching-face trace or pointwise core eigenfunction bound.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "prop:wing-spectrum",
+      "supplement_steps": [
+        "lem:wing-gaussian-tail",
+        "prop:wing-mass-energy",
+        "lem:wing-odd-rayleigh",
+        "prop:wing-core-compactness",
+        "thm:wing-spectral-l2",
+        "cor:wing-simple-odd",
+        "lem:fixed-domain-uniform-upgrade",
+        "cor:ground-pointwise-bridge",
+        "cor:odd-eigenfunction-normalization"
+      ],
+      "use_this_route": "The explicit mass-energy estimate excludes bounded-energy wing concentration. Use core compactness and the upper test for eigenvalue convergence, then two-eigenfunction compactness for eventual simplicity and reflection for oddness. Orient by positivity a.e. on the half to obtain the signed core L2 limit. Once a common Lipschitz bound is available, the fixed-core L2 limit has an explicit uniform-convergence upgrade. The odd-normalization bridge also supplies interior positivity and individual signed maximum-one representatives if a finite full-gradient bound is proved.",
+      "remaining_scope": "Actual finite and uniform gradient bounds, uniform full-cylinder convergence and convergence of maximum normalizations remain obligations. This route does not infer them from L2 convergence or essential value boundedness.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "input:heat",
+      "supplement_steps": [
+        "lem:convex-local-volume",
+        "lem:convex-voronoi-cells",
+        "prop:convex-averaging-nash",
+        "thm:convex-nash-explicit",
+        "lem:heat-l1-explicit",
+        "lem:heat-energy-derivative",
+        "lem:nash-scalar-decay",
+        "prop:heat-one-two-explicit",
+        "prop:heat-two-infinity-explicit",
+        "cor:eigenfunction-essential-bound",
+        "prop:bounded-gradient-representative",
+        "lem:hilbert-weak-subsequence",
+        "prop:inner-domain-resolvent",
+        "lem:weight-resolvent-bound",
+        "lem:uniform-euler-heat",
+        "thm:actual-heat-stability",
+        "lem:smooth-convex-potential",
+        "lem:smooth-convex-exhaustion",
+        "lem:inner-lipschitz-limit",
+        "lem:convex-parabolic-comparison",
+        "lem:smooth-neumann-bernstein",
+        "cor:gradient-smooth-reduction",
+        "lem:dirichlet-heat-order",
+        "lem:spectral-heat-time-derivative",
+        "lem:positive-part-square-derivative"
+      ],
+      "use_this_route": "Use the actual order-preserving spectral semigroup, the convex Nash inequality, its scalar energy derivative and elementary self-adjoint duality to prove L2-to-essential-Linfinity smoothing and eigenfunction essential bounds. A separately proved essential gradient bound converts to a closure Lipschitz representative by the explicit graph approximation argument. Inner-domain resolvents now converge strongly in both L2 components by actual weak testing and the energy identity. Uniform Euler approximation transfers that convergence to the actual heat operator. Uniform relative weight convergence also gives operator-norm heat convergence. Explicit smooth convex potentials and inner domains, direct parabolic comparison, and the smooth Bernstein calculation reduce the sharp gradient estimate to the exact smooth-heat realization premise of cor:gradient-smooth-reduction. The actual compact-test Dirichlet heat now has proved order preservation and exponential L2 decay; strong positive-time L2 differentiation is supplied for every constructed compact form. The positive-part squared-norm derivative supports a weak comparison without classical boundary regularity.",
+      "remaining_scope": "The smooth-heat realization premise is still unproved. Full-Neumann form/heat approximation is supplied, but strong continuity on C(closure D) at time zero, further boundary/time regularity, general mixed regularity and diffusion identification remain obligations. The approximation theorems alone do not create a classical solution.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:gradient",
+      "supplement_steps": [
+        "cor:eigenfunction-essential-bound",
+        "prop:bounded-gradient-representative",
+        "lem:fixed-domain-uniform-upgrade",
+        "lem:smooth-convex-potential",
+        "lem:smooth-convex-exhaustion",
+        "lem:inner-lipschitz-limit",
+        "lem:convex-parabolic-comparison",
+        "lem:smooth-neumann-bernstein",
+        "cor:gradient-smooth-reduction"
+      ],
+      "use_this_route": "Use the actual essential eigenfunction bound and the proved representative bridges. The new route proves smooth convex approximation, inner-domain and changing-weight heat convergence independently of eigenfunction stability. An explicit strict barrier proves parabolic comparison; coordinate and tangent-boundary differentiation give Bernstein for a supplied smooth solution. Under the precise smooth-heat realization premise, the two limits preserve the exact constant 1/sqrt(2t), and the actual eigenfunction identity gives Lip(u)<=sqrt(e lambda) norm(u)_infinity.",
+      "remaining_scope": "The actual spectral heat operator has not yet been proved to possess the smooth classical Neumann representative required on smooth convex regular sublevels. That premise is explicit in cor:gradient-smooth-reduction and must not become an axiom. Its absence still prevents claiming the full gradient theorem, even though the comparison, smooth calculation and nonsmooth passage now have written proofs.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "bridge:extrema",
+      "supplement_steps": [
+        "cor:eigenfunction-essential-bound",
+        "prop:bounded-gradient-representative",
+        "cor:odd-eigenfunction-normalization",
+        "lem:representatives",
+        "lem:continuous-zero-dirichlet",
+        "thm:first-frontier-signs",
+        "lem:interval-first-cosine",
+        "prop:cube-ratio-one",
+        "cor:ratio-basics-discharge"
+      ],
+      "use_this_route": "Essential value bounds are supplied. A finite essential gradient bound gives the unique continuous closure representative. For the actual odd cylinder orientation, signed closure maximum, absolute closure maximum and essential norm agree and the normalizing closure maximum is strictly positive. The new unweighted Dirichlet comparison proves frontier-maximum positivity for every existing continuous ratio witness in d>=2, with the interval case separate. Cube firstness and signed maxima give one in every positive-dimensional ratio set. The earlier elementary continuous-representative argument now has an explicit contract placed in EigenfunctionBoundary before these uses.",
+      "remaining_scope": "For already continuous unweighted ratio witnesses, positive signed denominators are now proved and no gradient theorem is needed. The constructed core and wing representatives still require the missing gradient/heat premises. Uniform maxima limits and upper boundedness of the full ratio sets remain separate obligations.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "lem:weight-stability",
+      "supplement_steps": [
+        "lem:weight-resolvent-bound",
+        "thm:actual-heat-stability",
+        "lem:smooth-convex-potential"
+      ],
+      "use_this_route": "The fixed-domain relative-weight resolvent estimate and uniform Euler approximation prove operator-norm convergence of the actual heat operators at every fixed positive time, independently of eigenfunction stability. Convex Lipschitz potentials have an explicit smooth convex approximation with uniform relative weight error.",
+      "remaining_scope": "This supplies a noncircular foundational approximation route. It does not by itself prove the complete later node, including eigenfunction uniform limits, convergence of maximum normalizations or their boundary values. Those still need the actual sharp gradient and the remaining spectral hypotheses.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "input:ratio-basics",
+      "supplement_steps": [
+        "lem:dirichlet-graph-explicit",
+        "lem:continuous-zero-dirichlet",
+        "prop:dirichlet-first-explicit",
+        "lem:plane-wave-green",
+        "lem:finite-plane-wave-independence",
+        "thm:first-neumann-strict-dirichlet",
+        "thm:first-frontier-signs",
+        "lem:interval-first-cosine",
+        "lem:cube-variance-explicit",
+        "prop:cube-ratio-one",
+        "cor:ratio-basics-discharge"
+      ],
+      "use_this_route": "The compact-test closure inside the actual graph has a coercive bound and an actual Dirichlet ground state with positive mean. Real sine/cosine wave testing and finite-dimensional independence prove lambda_N<lambda_D for d>=2. A nonpositive signed frontier maximum would put the nonzero positive part of a continuous first Neumann state in that closure with quotient lambda_N, a contradiction. Treat d=1 by the explicit interval cosine formula. Tensorized interval variance and full smooth graph density verify an actual cube eigenfunction with ratio one in every positive dimension. Closure continuity is already a hypothesis of the exact Showcase ratio witness, so this route needs no missing heat regularity theorem.",
+      "remaining_scope": "The mathematical ratio-basics conclusions are now supplied for all positive dimensions and all multiplicities in the unchanged class. Lean implementation is deferred. Upper boundedness and the asymptotic upper theorem remain separate obligations; membership of one does not justify a real-supremum inequality without boundedness above.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "bridge:euclidean",
+      "supplement_steps": [
+        "lem:isometry"
+      ],
+      "use_this_route": "Use the existing detailed isometry proof with its new individual contract: transport every compact gradient test, every unrestricted Neumann test, positive-eigenvalue competitors, a.e. simplicity, and the exact closure/frontier value sets. Put this elementary result in EigenfunctionBoundary before the cube and one-dimensional ratio applications; the later assembly imports it.",
+      "remaining_scope": "The mathematical transport proof is supplied. Its coordinate and product-norm instantiations must preserve the Euclidean sum norm and Euclidean volume as stated; no Lean implementation is performed now.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "input:upper",
+      "supplement_steps": [
+        "prop:dirichlet-poisson-inverse",
+        "prop:subcritical-dirichlet-solution",
+        "prop:neumann-dirichlet-majorant",
+        "lem:volume-inertia-bound",
+        "lem:dirichlet-heat-order",
+        "lem:spectral-heat-time-derivative",
+        "lem:positive-part-square-derivative",
+        "lem:gaussian-domain-integral",
+        "prop:dirichlet-gaussian-domination",
+        "lem:gaussian-volume-concentration",
+        "lem:dirichlet-heat-block-bound",
+        "prop:dirichlet-heat-resolvent-integral",
+        "prop:subcritical-bound-from-heat",
+        "thm:convex-upper-gaussian",
+        "cor:upper-gaussian-discharge"
+      ],
+      "use_this_route": "The Gaussian heat route in MATHLIB_GAUSSIAN_UPPER.md now proves the upper conclusions needed by the exact main theorem. Instantiate actual Dirichlet heat on the compact-test closure. Strong L2 time differentiation and an order-ideal positive-part test compare H_t1 to the explicit Gaussian integral on D. An equal-volume comparison of that radial integrand and its exact tilted integral give H_T1<=exp(-d*kappa(c)) at T=c*R^2/(2*d). Deterministic semigroup iteration, finite Hilbert-valued heat integrals and the positive Dirichlet spectral gap bound the actual subcritical majorant. The coordinate volume estimate mu_N*R^2<=d+2 yields a dimension-only ratio bound tending to exp(c/2) for each c>1. Choosing c near one gives the required sqrt(e) upper estimate and a fixed tail of nonempty bounded ratio sets, for every original continuous witness and all multiplicities.",
+      "remaining_scope": "The mathematical eventual boundedness and asymptotic upper estimate needed by the unchanged main theorem are supplied. The optional earlier Poisson comparison (P) remains unproved but is no longer needed. This route does not prove the broader original input's low-dimensional boundedness assertion, which is unnecessary for the main limit. Formal implementation is deferred. The lower main conjunct and its analytic dependencies remain unresolved; no full main-theorem certificate follows.",
+      "status": "written_route_update_not_full_node_certificate"
+    },
+    {
+      "node_id": "cor:final-limit",
+      "supplement_steps": [
+        "cor:upper-gaussian-discharge"
+      ],
+      "use_this_route": "Use the proved Gaussian upper estimate and its fixed tail of nonempty bounded ratio sets. For every eta>0, the actual simple lower witnesses from the first main conjunct belong to the original ratio set. Intersect their tail with the fixed boundedness tail before lower real-sSup comparison, then intersect with the proved upper tail. This yields convergence of the unchanged C_cvx to sqrt(e), without the former Poisson rearrangement premise or any low-dimensional upper bound.",
+      "remaining_scope": "The upper half is supplied mathematically; the lower construction is still an unproved obligation. Keep simplicity and every sufficiently large dimension in the first conjunct. No unconditional main theorem is claimed until that construction and the final dependency closure are complete.",
+      "status": "written_route_update_not_full_node_certificate"
+    }
+  ]
+}

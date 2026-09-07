@@ -1,0 +1,150 @@
+\section{Radial coordinates obtained by density}
+These arguments remove the need to assume a separate general Sobolev theorem
+for polar coordinates or to apply an a.e. classical derivative inequality to
+an arbitrary representative. Smooth radial approximants are obtained from the
+projection just constructed, and all inequalities pass in their energy norms.
+The only domain Sobolev input retained here is ambient smooth density on the
+actual barrel and closedness of weak gradients.
+
+\begin{proposition}[The radial pullback and its exact energy identity]
+\label{prop:radial-pullback-explicit}
+Use the domain and weight of
+Proposition~\ref{prop:spherical-projection-explicit}, with also
+$R\ge R_->0$. Let $\mu$ be its probability measure and let
+\[
+ \dd\nu(x)=\frac{W(x)R(x)^p\dd x}{\int_D W R^p},\qquad
+ \dd\beta_p(s)=p s^{p-1}\dd s\quad(0<s<1).
+\]
+For every radial $u\in H^1(K,W)$ there is a radial profile $g(x,s)$ with
+$u(x,R(x)s\omega)=g(x,s)$ a.e. The function $g$ and its distributional
+partial derivatives $A=\nabla_xg$, $B=\partial_sg$ belong to
+$L^2(\nu\otimes\beta_p)$, with weak derivatives interpreted locally on
+$D\times(0,1)$. Moreover
+\begin{align*}
+ \norm u_{L^2(\mu)}^2&=\int g^2\dd\nu\dd\beta_p,\\
+ \int u\dd\mu&=\int g\dd\nu\dd\beta_p,\\
+ \mathcal E_\mu(u,u)
+ &=\int\left(
+  \left|A-\frac{s}{R}B\nabla R\right|^2+
+  \left|\frac B R\right|^2\right)\dd\nu\dd\beta_p.
+\end{align*}
+There are radial approximants with profiles $g_j$ smooth in $s$ on $[0,1]$
+for every fixed $x$, such that $g_j,A_j,B_j\to g,A,B$ in the three
+weighted $L^2$ spaces.
+\end{proposition}
+\bp{lem:radial-energy,lem:radial-compactness}
+\requires{The density and closedness assumptions of Proposition~\ref{prop:spherical-projection-explicit}, Rademacher for the Lipschitz radius, and the polar integral formula. No pre-existing Sobolev composition theorem for the radial map is assumed.}
+\begin{proof}
+For a smooth ambient restriction $v$, its spherical average has a profile
+$m(x,r)=\int v(x,r\theta)\dd\sigma_p(\theta)$, smooth in $(x,r)$ near
+points with $x\in D$, $0\le r\le R(x)$, using the ambient extension.
+Put $g_v(x,s)=m(x,R(x)s)$. At every differentiability point of $R$ the
+ordinary chain rule gives
+\[
+ B_v=R m_r,\qquad A_v=\nabla_xm+s m_r\nabla R.
+\]
+The profile is locally Lipschitz in $(x,s)$, so these a.e. derivatives
+are its weak derivatives. At the corresponding fiber point $w=Rs\omega$,
+\[
+ \nabla_x(Pv)=A_v-(s/R)B_v\nabla R,\qquad
+ \nabla_w(Pv)=\omega B_v/R.
+\]
+The null exceptional set for differentiability of $R$ remains null after
+product integration. Polar integration followed by $r=R(x)s$, for each
+fixed $x$, gives the marginal $\nu$ and the probability $\beta_p$.
+It proves all three identities for $Pv$ immediately from these formulas.
+
+For a general radial $u$, choose ambient smooth restrictions $v_j\to u$
+in $H^1$ and replace them by $Pv_j$. The projection contraction proves
+$Pv_j\to Pu=u$ in $H^1$. The profile $L^2$ identity therefore makes
+$g_j=g_{v_j}$ Cauchy in $L^2(\nu\otimes\beta_p)$.
+For differences, the derivative formulas give
+\begin{align*}
+ \int|B_j-B_l|^2\dd\nu\dd\beta_p
+ &\le R_*^2\int|\nabla_wP(v_j-v_l)|^2\dd\mu,\\
+ \int|A_j-A_l|^2\dd\nu\dd\beta_p
+ &\le2\int|\nabla_xP(v_j-v_l)|^2\dd\mu
+       +2\Lip(R)^2\int|\nabla_wP(v_j-v_l)|^2\dd\mu.
+\end{align*}
+In the second estimate use $s\le1$ and $m_r^2=|\nabla_w Pv|^2$.
+Thus $A_j,B_j$ converge in the respective weighted $L^2$ spaces to
+functions $A,B$. On every compact subregion of $D\times(0,1)$ the
+weights are bounded above and away from zero: $W,R$ have the stated
+bounds and the radial variable is separated from zero. Passing to the
+limit in the weak identities for compact tests identifies $A,B$ as the
+local distributional derivatives of the limit $g$.
+
+The polar integral map from radial $L^2(K,\mu)$ to profile
+$L^2(\nu\otimes\beta_p)$ is an isometry on differences by the first
+identity, and its inverse sends $g(x,s)$ to $g(x,|w|/R(x))$ for $w\ne0$.
+The same integral formula proves this inverse is an isometry. The two
+limits therefore correspond, giving the asserted a.e. representation of
+$u$, independent of any pointwise choice on a radial ray.
+Means pass to the limit by Cauchy--Schwarz for probability measures.
+Finally $1/R$, $s/R$ and $\nabla R$ are bounded. Hence the two terms
+$A_j-(s/R)B_j\nabla R$ and $B_j/R$ converge in weighted $L^2$.
+Their squared norms converge to the displayed energy expression, while
+$H^1$ convergence gives convergence to $\mathcal E_\mu(u,u)$ on the
+original domain. This proves the exact limiting energy identity and the
+approximation assertion.
+\end{proof}
+
+\begin{lemma}[Radial variance and averaged weak derivative by approximation]
+\label{lem:radial-density-estimates}
+For the profile of Proposition~\ref{prop:radial-pullback-explicit}, define
+$\bar g(x)=\int g(x,s)\dd\beta_p(s)$. Then $\bar g\in H^1(D)$,
+\[
+ \nabla\bar g=\int A(x,s)\dd\beta_p(s),\qquad
+ \int|\nabla\bar g|^2\dd\nu\le\int|A|^2\dd\nu\dd\beta_p,
+\]
+and
+\[
+ \int|g-\bar g|^2\dd\nu\dd\beta_p
+ \le\frac4{p^2}\int s^2|B|^2\dd\nu\dd\beta_p.
+\]
+For the barrel $R_*^2\le2Tp$, put $a=\Lip(R)<1$. Its exact energy
+identity implies
+\[
+ \int|A|^2\dd\nu\dd\beta_p\le\frac{\mathcal E_\mu(u,u)}{1-a},
+ \qquad
+ \int|g-\bar g|^2\dd\nu\dd\beta_p
+ \le\frac{8T\mathcal E_\mu(u,u)}{p(1-a)}.
+\]
+\end{lemma}
+\bp{lem:radial-poincare,lem:radial-compactness,prop:barrel-spectrum}
+\requires{Proposition~\ref{prop:radial-pullback-explicit}, the scalar inequality in Lemma~\ref{lem:radial} for absolutely continuous profiles, and the elementary energy bound in Lemma~\ref{lem:energy}.}
+\begin{proof}
+For the smooth-in-$s$ profiles $g_j$ from the proposition, apply
+Lemma~\ref{lem:radial} at each fixed $x$ and integrate in $\nu$.
+It gives
+$\norm{g_j-\bar g_j}_2^2\le4p^{-2}\norm{s B_j}_2^2$.
+Each section is smooth on $[0,1]$, so the regularity hypothesis of that
+scalar lemma is satisfied. Conditional Jensen gives
+$\bar g_j\to\bar g$ in $L^2(\nu)$, and $B_j\to B$ with $s\le1$ gives
+$sB_j\to sB$ in the product $L^2$ space. Passing to limits proves the
+variance inequality. It has not been applied to an arbitrary a.e.
+classical derivative or to a possibly irregular section of the limit.
+
+For the derivative of the average, apply the local weak $x$-derivative
+identity of $g$ to tests $\psi(x)\chi_j(s)p s^{p-1}$, where
+$\psi\in C_c^\infty(D)$ and $0\le\chi_j\le1$ are smooth compact
+cutoffs on $(0,1)$ tending pointwise to one. These are legitimate smooth
+tests; no $s$-derivative is taken. Fubini and dominated convergence give
+$\int\bar g\partial_{x_i}\psi\dd x
+=-\int(\int A_i\dd\beta_p)\psi\dd x$.
+The required domination follows from weighted $L^2$ and the lower bound
+on the density of $\nu$ on the compact base support. Jensen bounds the
+average and its proposed derivative in $L^2(\nu)$. The fixed positive
+upper and lower density bounds for $\nu$ on $D$ convert these to ordinary
+$L^2(D)$ bounds, proving $\bar g\in H^1(D)$ and its asserted derivative.
+Jensen proves the gradient-energy bound as well.
+
+Apply Lemma~\ref{lem:energy} to $A$, $b=B/R$ and
+$c=s\nabla R$, whose norm is at most $a$. The integrand in the exact
+energy identity is at least $(1-a)(|A|^2+|B/R|^2)$.
+Since $R^2\le2Tp$, integration gives
+$\int|A|^2\le\mathcal E_\mu(u,u)/(1-a)$ and
+$\int|B|^2\le2Tp\mathcal E_\mu(u,u)/(1-a)$.
+Insert the second estimate into the radial variance inequality and use
+$s^2\le1$ to obtain the final bound.
+\end{proof}

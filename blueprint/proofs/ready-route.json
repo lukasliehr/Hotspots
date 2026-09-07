@@ -1,0 +1,3704 @@
+{
+  "scope": "Current complete written mathematical route, not Lean or mathematical verification by this script.",
+  "root": "thm:analytic-main-assembly",
+  "mathlib_commit": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "source_sha256": "ee1e217ee7a28cb83b2dfa4defec5ca1efbcc4627c072077999586c531d729ef",
+  "proof_count": 204,
+  "definition_count": 1,
+  "topological_order": [
+    "lem:weak-test-functionals",
+    "lem:weak-gradient-unique",
+    "prop:weak-gradient-hilbert",
+    "lem:weak-gradient-weighted",
+    "lem:smooth-weak-gradient",
+    "prop:neumann-resolvent",
+    "prop:weak-eigen-bridge",
+    "lem:zero-gradient-constant",
+    "thm:compact-form-spectrum",
+    "lem:convex-inner-buffer",
+    "lem:local-l2-mollification",
+    "lem:affine-l2-continuity",
+    "lem:weak-affine-pullback",
+    "thm:convex-smooth-density",
+    "lem:convex-cell-poincare",
+    "thm:convex-compact-inclusion",
+    "cor:convex-neumann-realization",
+    "lem:lipschitz-mollifier",
+    "lem:gaussian-ibp-rotation",
+    "lem:polar-probability",
+    "lem:gaussian-poincare-smooth",
+    "lem:gaussian-poincare-lipschitz",
+    "lem:sphere-homogeneous",
+    "prop:sphere-gap-explicit",
+    "prop:spherical-projection-explicit",
+    "lem:angular-exclusion-explicit",
+    "lem:changing",
+    "lem:geometry",
+    "lem:energy",
+    "lem:radial",
+    "prop:radial-pullback-explicit",
+    "lem:radial-density-estimates",
+    "lem:weights",
+    "lem:rayleigh-equality",
+    "prop:barrel-spectrum",
+    "cor:actual-barrel-spectral-discharge",
+    "lem:spectral-heat-explicit",
+    "lem:heat-energy-derivative",
+    "lem:interval-zero",
+    "lem:interval-ac",
+    "lem:cylinder-slices-explicit",
+    "lem:bounded-c1-chain",
+    "lem:level-set-truncations",
+    "prop:cylinder-endpoint-trace",
+    "cor:cylinder-mixed-realization",
+    "prop:resolvent-order-explicit",
+    "cor:heat-order-explicit",
+    "lem:heat-l1-explicit",
+    "lem:nash-scalar-decay",
+    "lem:convex-local-volume",
+    "lem:convex-voronoi-cells",
+    "prop:convex-averaging-nash",
+    "thm:convex-nash-explicit",
+    "prop:heat-one-two-explicit",
+    "prop:heat-two-infinity-explicit",
+    "cor:eigenfunction-essential-bound",
+    "prop:bounded-gradient-representative",
+    "lem:inner-lipschitz-limit",
+    "lem:smooth-convex-potential",
+    "lem:hilbert-weak-subsequence",
+    "prop:inner-domain-resolvent",
+    "lem:smooth-convex-exhaustion",
+    "lem:convex-parabolic-comparison",
+    "lem:smooth-neumann-bernstein",
+    "lem:uniform-euler-heat",
+    "lem:weight-resolvent-bound",
+    "thm:actual-heat-stability",
+    "cor:gradient-smooth-reduction",
+    "lem:local-weak-difference-quotients",
+    "lem:finite-box-extension-embedding",
+    "lem:neumann-boundary-h2",
+    "prop:neumann-elliptic-finite-regularity",
+    "thm:actual-neumann-finite-smooth-realization",
+    "cor:actual-neumann-gradient-discharge",
+    "lem:radial-anchored-explicit",
+    "lem:barrel-ray-slices",
+    "prop:barrel-outer-trace-explicit",
+    "lem:smooth-multiplier-explicit",
+    "lem:log-energy-explicit",
+    "prop:ground-positive-ae",
+    "thm:lowest-simple-explicit",
+    "cor:barrel-mixed-realization-explicit",
+    "lem:barrel-radial-green-explicit",
+    "prop:barrel-comparison-explicit",
+    "prop:barrel-barrier-control-explicit",
+    "cor:barrel-residual-comparison-explicit",
+    "lem:positive-part-square-derivative",
+    "lem:neumann-quadratic-moment",
+    "cor:neumann-continuous-heat-discharge",
+    "lem:compact-interior-approximation",
+    "lem:barrel-outer-zero-extension",
+    "prop:barrel-heat-residual-weak",
+    "lem:limits",
+    "prop:heatlift",
+    "cor:barrel-uniform-heat-discharge",
+    "lem:bounded-flow-construction",
+    "lem:interval-regularity",
+    "lem:interval-compactness-explicit",
+    "prop:interval-spectral-realization",
+    "lem:interval-first-cosine",
+    "lem:isometry",
+    "lem:representatives",
+    "lem:cube-variance-explicit",
+    "prop:cube-ratio-one",
+    "lem:dirichlet-graph-explicit",
+    "lem:continuous-zero-dirichlet",
+    "lem:weak-eigen-identities",
+    "lem:finite-plane-wave-independence",
+    "lem:weighted-local-green",
+    "lem:plane-wave-green",
+    "prop:dirichlet-first-explicit",
+    "thm:first-neumann-strict-dirichlet",
+    "thm:first-frontier-signs",
+    "cor:ratio-basics-discharge",
+    "lem:gaussian-domain-integral",
+    "lem:dirichlet-order-ideal",
+    "lem:dirichlet-heat-order",
+    "lem:spectral-heat-time-derivative",
+    "prop:dirichlet-gaussian-domination",
+    "lem:gaussian-volume-concentration",
+    "lem:volume-inertia-bound",
+    "prop:dirichlet-poisson-inverse",
+    "prop:subcritical-dirichlet-solution",
+    "prop:neumann-dirichlet-majorant",
+    "lem:dirichlet-heat-block-bound",
+    "prop:dirichlet-heat-resolvent-integral",
+    "prop:subcritical-bound-from-heat",
+    "thm:convex-upper-gaussian",
+    "cor:upper-gaussian-discharge",
+    "lem:finite",
+    "lem:times",
+    "lem:core-cutoff-construction",
+    "lem:detector",
+    "lem:mgf",
+    "lem:gaussstats",
+    "lem:core-mass-explicit",
+    "lem:form-ground-nonnegative",
+    "lem:root",
+    "lem:interval-classical",
+    "lem:weight-minmax",
+    "prop:interval-uniform",
+    "lem:core-mixed-explicit",
+    "lem:cylinder-gluing-explicit",
+    "prop:cylinder-parity-explicit",
+    "lem:parity-eigen-explicit",
+    "lem:conditional-kernel",
+    "prop:conditional-weak",
+    "lem:interval-curvature-gap",
+    "lem:gaussian-radial-gap",
+    "lem:gaussian-radial-moment",
+    "prop:gaussian-ball-gap",
+    "lem:c1-multiplier-explicit",
+    "prop:small-log-gradient-gap",
+    "prop:core-marginal-direct",
+    "prop:core-variance-explicit",
+    "cor:core-parity-gap-explicit",
+    "def:scalar",
+    "lem:clipping",
+    "lem:hcalc",
+    "lem:core-cutoff-bounds",
+    "lem:core-convex-explicit",
+    "cor:core-spectral-discharge",
+    "lem:exponential-ball-barrier",
+    "prop:positive-ball-propagation",
+    "thm:continuous-weak-strong-minimum",
+    "cor:ground-pointwise-bridge",
+    "cor:odd-eigenfunction-normalization",
+    "lem:core-extension-explicit",
+    "lem:wing-geometry-explicit",
+    "lem:wing-gaussian-tail",
+    "lem:wing-gaussian-gap",
+    "prop:wing-mass-energy",
+    "prop:wing-core-compactness",
+    "lem:wing-odd-rayleigh",
+    "thm:wing-spectral-l2",
+    "cor:wing-simple-odd",
+    "lem:fixed-domain-uniform-upgrade",
+    "lem:cylinder-entrance-zero",
+    "prop:wing-comparison-explicit",
+    "lem:wing-barrier-explicit",
+    "prop:wing-bound",
+    "cor:core-wing-pointwise-discharge",
+    "lem:transport-commutator",
+    "prop:characteristics-explicit",
+    "lem:wing-flow-explicit",
+    "prop:transport",
+    "cor:actual-wing-profile",
+    "lem:neumann-two-point-contraction",
+    "lem:analytic-ball-moments",
+    "lem:analytic-mixed-comparison",
+    "lem:analytic-boundary-detector",
+    "lem:analytic-interior-gaussian",
+    "lem:vector",
+    "lem:analytic-interval-survival",
+    "prop:analytic-cold-bound",
+    "lem:analytic-gaussian-pairing",
+    "cor:actual-transverse-ou-mixing",
+    "cor:interval-spectral-discharge",
+    "lem:projection-explicit",
+    "lem:analytic-product-heat",
+    "prop:analytic-core-normalization",
+    "cor:analytic-transverse-estimates",
+    "prop:analytic-wing-heat",
+    "thm:analytic-finite-base",
+    "thm:analytic-main-assembly"
+  ],
+  "primitive_and_constructed_packages": [
+    "basic-analysis",
+    "convex-domain-analysis",
+    "core-spectral-form",
+    "domain-sobolev",
+    "gaussian-calculus",
+    "hilbert-spectral",
+    "interval-spectral-form",
+    "local-lipschitz-calculus",
+    "ordinary-ode",
+    "polar-measure",
+    "smooth-neumann-realization",
+    "transverse-heat-mixing",
+    "weak-neumann-form",
+    "wing-compactness"
+  ],
+  "steps": [
+    {
+      "id": "lem:weak-test-functionals",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2838
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:weak-gradient-unique",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:weak-test-functionals"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2869
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:weak-gradient-hilbert",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:weak-gradient-unique",
+        "lem:weak-test-functionals"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2892
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:weak-gradient-weighted",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:weak-gradient-hilbert"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2928
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:smooth-weak-gradient",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:weak-gradient-weighted"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2966
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:neumann-resolvent",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "lem:weak-gradient-weighted"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3111
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:weak-eigen-bridge",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "lem:weak-gradient-unique",
+        "prop:weak-gradient-hilbert"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3072
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:zero-gradient-constant",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-weak-gradient"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2990
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "thm:compact-form-spectrum",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:zero-gradient-constant",
+        "prop:neumann-resolvent"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3165
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:convex-inner-buffer",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3420
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:local-l2-mollification",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3511
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:affine-l2-continuity",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:convex-inner-buffer"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3447
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:weak-affine-pullback",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:affine-l2-continuity",
+        "lem:convex-inner-buffer"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3483
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "thm:convex-smooth-density",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:convex-inner-buffer",
+        "lem:local-l2-mollification",
+        "lem:weak-affine-pullback"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3576
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:convex-cell-poincare",
+      "kind": "lemma",
+      "dependencies": [
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3602
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "thm:convex-compact-inclusion",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:convex-cell-poincare"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3643
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "cor:convex-neumann-realization",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:neumann-resolvent",
+        "prop:weak-eigen-bridge",
+        "thm:compact-form-spectrum",
+        "thm:convex-compact-inclusion"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3693
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:lipschitz-mollifier",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2092
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "lem:gaussian-ibp-rotation",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2298
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:polar-probability",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:gaussian-ibp-rotation"
+      ],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2423
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:gaussian-poincare-smooth",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:gaussian-ibp-rotation"
+      ],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2338
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:gaussian-poincare-lipschitz",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:gaussian-poincare-smooth",
+        "lem:lipschitz-mollifier"
+      ],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2382
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "local-lipschitz-calculus",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:sphere-homogeneous",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2470
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:sphere-gap-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:gaussian-poincare-lipschitz",
+        "lem:polar-probability",
+        "lem:sphere-homogeneous"
+      ],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2511
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "gaussian-calculus",
+        "polar-measure"
+      ]
+    },
+    {
+      "id": "prop:spherical-projection-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:lipschitz-mollifier",
+        "lem:polar-probability",
+        "prop:sphere-gap-explicit",
+        "prop:weak-gradient-hilbert",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/SphereGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2545
+      },
+      "prerequisite_packages": [
+        "domain-sobolev",
+        "polar-measure"
+      ]
+    },
+    {
+      "id": "lem:angular-exclusion-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:spherical-projection-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/AngularGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2638
+      },
+      "prerequisite_packages": [
+        "weak-neumann-form",
+        "domain-sobolev"
+      ]
+    },
+    {
+      "id": "lem:changing",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 904
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:geometry",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Barrel/Geometry.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 432
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:energy",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 501
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:radial",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 521
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:radial-pullback-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "prop:spherical-projection-explicit",
+        "prop:weak-gradient-hilbert",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2680
+      },
+      "prerequisite_packages": [
+        "domain-sobolev",
+        "polar-measure",
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "lem:radial-density-estimates",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:energy",
+        "lem:radial",
+        "prop:radial-pullback-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2763
+      },
+      "prerequisite_packages": [
+        "domain-sobolev",
+        "polar-measure"
+      ]
+    },
+    {
+      "id": "lem:weights",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Barrel/Geometry.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 471
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:rayleigh-equality",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 934
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:barrel-spectrum",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:changing",
+        "lem:energy",
+        "lem:radial-density-estimates",
+        "lem:rayleigh-equality",
+        "prop:radial-pullback-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 953
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:actual-barrel-spectral-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:convex-neumann-realization",
+        "lem:angular-exclusion-explicit",
+        "lem:changing",
+        "lem:geometry",
+        "lem:radial-density-estimates",
+        "lem:weights",
+        "prop:barrel-spectrum",
+        "prop:radial-pullback-explicit",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Barrel/RadialSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10655
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:spectral-heat-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3250
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:heat-energy-derivative",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:spectral-heat-explicit",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6036
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:interval-zero",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1396
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:interval-ac",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-zero"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1414
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:cylinder-slices-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-ac",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3806
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:bounded-c1-chain",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "prop:weak-gradient-hilbert",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3719
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:level-set-truncations",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:bounded-c1-chain"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3747
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:cylinder-endpoint-trace",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:cylinder-slices-explicit",
+        "lem:level-set-truncations"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3837
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "cor:cylinder-mixed-realization",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:cylinder-endpoint-trace",
+        "prop:neumann-resolvent",
+        "thm:compact-form-spectrum",
+        "thm:convex-compact-inclusion"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3885
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:resolvent-order-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:cylinder-mixed-realization",
+        "lem:level-set-truncations"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3950
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "cor:heat-order-explicit",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:spectral-heat-explicit",
+        "prop:resolvent-order-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4000
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:heat-l1-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:heat-order-explicit",
+        "lem:spectral-heat-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6013
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:nash-scalar-decay",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6073
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:convex-local-volume",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:convex-inner-buffer"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5838
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:convex-voronoi-cells",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:convex-local-volume"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5871
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:convex-averaging-nash",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:convex-cell-poincare",
+        "lem:convex-voronoi-cells"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5926
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:convex-nash-explicit",
+      "kind": "theorem",
+      "dependencies": [
+        "prop:convex-averaging-nash"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5977
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:heat-one-two-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:heat-energy-derivative",
+        "lem:heat-l1-explicit",
+        "lem:nash-scalar-decay",
+        "thm:convex-nash-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6096
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:heat-two-infinity-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "prop:heat-one-two-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6130
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:eigenfunction-essential-bound",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:spectral-heat-explicit",
+        "prop:heat-two-infinity-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6162
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:bounded-gradient-representative",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:convex-inner-buffer",
+        "lem:convex-local-volume",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6198
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:inner-lipschitz-limit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:bounded-gradient-representative"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6983
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:smooth-convex-potential",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6872
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:hilbert-weak-subsequence",
+      "kind": "lemma",
+      "dependencies": [
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6653
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:inner-domain-resolvent",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:hilbert-weak-subsequence",
+        "lem:weak-gradient-weighted",
+        "lem:weak-test-functionals",
+        "prop:resolvent-order-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6691
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:smooth-convex-exhaustion",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-convex-potential",
+        "prop:inner-domain-resolvent"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6920
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:convex-parabolic-comparison",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-convex-exhaustion"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7027
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:smooth-neumann-bernstein",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:convex-parabolic-comparison"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7075
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:uniform-euler-heat",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:spectral-heat-explicit",
+        "prop:resolvent-order-explicit",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6792
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:weight-resolvent-bound",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:weak-gradient-weighted",
+        "prop:resolvent-order-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6758
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:actual-heat-stability",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:uniform-euler-heat",
+        "lem:weight-resolvent-bound",
+        "prop:inner-domain-resolvent"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6828
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:gradient-smooth-reduction",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:eigenfunction-essential-bound",
+        "cor:heat-order-explicit",
+        "lem:inner-lipschitz-limit",
+        "lem:lipschitz-mollifier",
+        "lem:smooth-convex-exhaustion",
+        "lem:smooth-convex-potential",
+        "lem:smooth-neumann-bernstein",
+        "lem:spectral-heat-explicit",
+        "lem:weak-gradient-unique",
+        "lem:zero-gradient-constant",
+        "thm:actual-heat-stability"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7152
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "smooth-neumann-realization"
+      ]
+    },
+    {
+      "id": "lem:local-weak-difference-quotients",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:hilbert-weak-subsequence",
+        "lem:interval-ac",
+        "lem:weak-gradient-unique"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8767
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:finite-box-extension-embedding",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:local-weak-difference-quotients"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8847
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:neumann-boundary-h2",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:local-weak-difference-quotients"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8928
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:neumann-elliptic-finite-regularity",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:finite-box-extension-embedding",
+        "lem:local-weak-difference-quotients",
+        "lem:neumann-boundary-h2",
+        "lem:smooth-convex-exhaustion"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9001
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "thm:actual-neumann-finite-smooth-realization",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:finite-box-extension-embedding",
+        "prop:neumann-elliptic-finite-regularity"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9085
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:actual-neumann-gradient-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:gradient-smooth-reduction",
+        "lem:smooth-neumann-bernstein",
+        "thm:actual-neumann-finite-smooth-realization"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9159
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:radial-anchored-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:radial"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4462
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:barrel-ray-slices",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:geometry",
+        "lem:interval-ac",
+        "lem:polar-probability",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4416
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:barrel-outer-trace-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:barrel-ray-slices",
+        "lem:level-set-truncations",
+        "lem:radial-anchored-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4492
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure"
+      ]
+    },
+    {
+      "id": "lem:smooth-multiplier-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:cylinder-endpoint-trace"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4066
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:log-energy-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:bounded-c1-chain",
+        "lem:smooth-multiplier-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4091
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:ground-positive-ae",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:convex-cell-poincare",
+        "lem:log-energy-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4133
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "thm:lowest-simple-explicit",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:level-set-truncations",
+        "prop:ground-positive-ae"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4174
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:barrel-mixed-realization-explicit",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:radial-anchored-explicit",
+        "prop:barrel-outer-trace-explicit",
+        "thm:compact-form-spectrum",
+        "thm:convex-compact-inclusion",
+        "thm:lowest-simple-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4537
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:barrel-radial-green-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "prop:barrel-outer-trace-explicit",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4577
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:barrel-comparison-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:barrel-mixed-realization-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4623
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:barrel-barrier-control-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:barrel-radial-green-explicit",
+        "prop:barrel-comparison-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4654
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:barrel-residual-comparison-explicit",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:barrel-barrier-control-explicit",
+        "prop:barrel-comparison-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4704
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:positive-part-square-derivative",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8338
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:neumann-quadratic-moment",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:actual-neumann-gradient-discharge",
+        "lem:positive-part-square-derivative",
+        "thm:actual-heat-stability",
+        "thm:actual-neumann-finite-smooth-realization"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9193
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:neumann-continuous-heat-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:actual-neumann-gradient-discharge",
+        "lem:neumann-quadratic-moment"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9253
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:compact-interior-approximation",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:level-set-truncations",
+        "lem:local-l2-mollification"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6315
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:barrel-outer-zero-extension",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:barrel-ray-slices",
+        "lem:compact-interior-approximation",
+        "prop:barrel-outer-trace-explicit"
+      ],
+      "proposed_file": "HotSpots/Barrel/OuterTrace.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9365
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "weak-neumann-form"
+      ]
+    },
+    {
+      "id": "prop:barrel-heat-residual-weak",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:neumann-continuous-heat-discharge",
+        "lem:barrel-outer-zero-extension"
+      ],
+      "proposed_file": "HotSpots/Barrel/HeatLift.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9418
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "weak-neumann-form"
+      ]
+    },
+    {
+      "id": "lem:limits",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Assembly/Extrema.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 565
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:heatlift",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:geometry",
+        "lem:limits"
+      ],
+      "proposed_file": "HotSpots/Barrel/HeatLift.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1174
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:barrel-uniform-heat-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:actual-barrel-spectral-discharge",
+        "cor:actual-neumann-gradient-discharge",
+        "cor:barrel-mixed-realization-explicit",
+        "cor:barrel-residual-comparison-explicit",
+        "cor:neumann-continuous-heat-discharge",
+        "prop:barrel-barrier-control-explicit",
+        "prop:barrel-heat-residual-weak",
+        "prop:heatlift"
+      ],
+      "proposed_file": "HotSpots/Barrel/HeatLift.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9498
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "weak-neumann-form"
+      ]
+    },
+    {
+      "id": "lem:bounded-flow-construction",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/WeakTransport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10400
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:interval-regularity",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:bounded-flow-construction",
+        "lem:interval-ac"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1446
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "ordinary-ode"
+      ]
+    },
+    {
+      "id": "lem:interval-compactness-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-ac",
+        "lem:weak-gradient-weighted"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3294
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:interval-spectral-realization",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:interval-ac",
+        "lem:interval-compactness-explicit",
+        "lem:interval-regularity",
+        "lem:spectral-heat-explicit",
+        "prop:neumann-resolvent",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3325
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "ordinary-ode",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:interval-first-cosine",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-regularity",
+        "prop:interval-spectral-realization",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7537
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:isometry",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1279
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:representatives",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1328
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:cube-variance-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-first-cosine",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7591
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:cube-ratio-one",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:cube-variance-explicit",
+        "lem:isometry",
+        "lem:smooth-weak-gradient",
+        "prop:weak-eigen-bridge",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7635
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:dirichlet-graph-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:compact-interior-approximation",
+        "lem:level-set-truncations",
+        "prop:weak-gradient-hilbert",
+        "thm:convex-compact-inclusion"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7225
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:continuous-zero-dirichlet",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:level-set-truncations"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7275
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:weak-eigen-identities",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "lem:zero-gradient-constant"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3042
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:finite-plane-wave-independence",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7378
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:weighted-local-green",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:bounded-c1-chain",
+        "lem:compact-interior-approximation",
+        "lem:lipschitz-mollifier"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6373
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "lem:plane-wave-green",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:smooth-weak-gradient",
+        "lem:weighted-local-green"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7341
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:dirichlet-first-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:level-set-truncations",
+        "prop:neumann-resolvent",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7305
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:first-neumann-strict-dirichlet",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:finite-plane-wave-independence",
+        "lem:plane-wave-green",
+        "prop:dirichlet-first-explicit",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7430
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:first-frontier-signs",
+      "kind": "theorem",
+      "dependencies": [
+        "lem:continuous-zero-dirichlet",
+        "lem:level-set-truncations",
+        "lem:representatives",
+        "lem:weak-eigen-identities",
+        "prop:weak-eigen-bridge",
+        "thm:first-neumann-strict-dirichlet"
+      ],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7495
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:ratio-basics-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:interval-first-cosine",
+        "lem:isometry",
+        "lem:representatives",
+        "prop:cube-ratio-one",
+        "prop:weak-eigen-bridge",
+        "thm:first-frontier-signs"
+      ],
+      "proposed_file": "HotSpots/Foundations/EigenfunctionBoundary.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7691
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:gaussian-domain-integral",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:isometry",
+        "lem:smooth-weak-gradient"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8373
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:dirichlet-order-ideal",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:level-set-truncations"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7743
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:dirichlet-heat-order",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:dirichlet-order-ideal",
+        "lem:spectral-heat-explicit",
+        "prop:dirichlet-first-explicit",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8239
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:spectral-heat-time-derivative",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:spectral-heat-explicit",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8292
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:dirichlet-gaussian-domination",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:dirichlet-heat-order",
+        "lem:dirichlet-order-ideal",
+        "lem:gaussian-domain-integral",
+        "lem:positive-part-square-derivative",
+        "lem:spectral-heat-time-derivative"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8447
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:gaussian-volume-concentration",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:gaussian-domain-integral",
+        "prop:dirichlet-gaussian-domination"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8488
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:volume-inertia-bound",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:smooth-weak-gradient",
+        "thm:compact-form-spectrum"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7906
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure"
+      ]
+    },
+    {
+      "id": "prop:dirichlet-poisson-inverse",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:dirichlet-graph-explicit",
+        "lem:level-set-truncations",
+        "prop:dirichlet-first-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7770
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:subcritical-dirichlet-solution",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:level-set-truncations",
+        "prop:dirichlet-poisson-inverse"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7811
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:neumann-dirichlet-majorant",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:continuous-zero-dirichlet",
+        "lem:dirichlet-order-ideal",
+        "prop:subcritical-dirichlet-solution",
+        "prop:weak-eigen-bridge",
+        "thm:first-frontier-signs",
+        "thm:first-neumann-strict-dirichlet"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 7868
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:dirichlet-heat-block-bound",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-heat-order"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8529
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:dirichlet-heat-resolvent-integral",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:dirichlet-heat-order",
+        "prop:subcritical-dirichlet-solution"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8555
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:subcritical-bound-from-heat",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:dirichlet-heat-block-bound",
+        "prop:dirichlet-heat-resolvent-integral"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8601
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:convex-upper-gaussian",
+      "kind": "theorem",
+      "dependencies": [
+        "cor:ratio-basics-discharge",
+        "lem:gaussian-volume-concentration",
+        "lem:volume-inertia-bound",
+        "prop:neumann-dirichlet-majorant",
+        "prop:subcritical-bound-from-heat",
+        "prop:weak-eigen-bridge"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8653
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:upper-gaussian-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:ratio-basics-discharge",
+        "thm:convex-upper-gaussian"
+      ],
+      "proposed_file": "HotSpots/External/HotSpotsUpperBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 8706
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:finite",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Assembly/Arithmetic.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 417
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:times",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Assembly/Arithmetic.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 395
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:core-cutoff-construction",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Core/Potential.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5102
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:detector",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Core/Detector.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 254
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:mgf",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Core/Statistics.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 189
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:gaussstats",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:mgf"
+      ],
+      "proposed_file": "HotSpots/Core/Statistics.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 228
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:core-mass-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-cutoff-construction",
+        "lem:detector",
+        "lem:gaussstats"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5197
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "gaussian-calculus"
+      ]
+    },
+    {
+      "id": "lem:form-ground-nonnegative",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:convex-neumann-realization",
+        "cor:cylinder-mixed-realization",
+        "lem:level-set-truncations"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3914
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:root",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 318
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:interval-classical",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:bounded-flow-construction",
+        "lem:root",
+        "prop:interval-spectral-realization"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 349
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:weight-minmax",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:interval-spectral-realization"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1483
+      },
+      "prerequisite_packages": [
+        "interval-spectral-form"
+      ]
+    },
+    {
+      "id": "prop:interval-uniform",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:interval-ac",
+        "lem:interval-classical",
+        "lem:interval-regularity",
+        "lem:root",
+        "lem:weight-minmax",
+        "prop:interval-spectral-realization"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1515
+      },
+      "prerequisite_packages": [
+        "interval-spectral-form",
+        "basic-analysis",
+        "ordinary-ode"
+      ]
+    },
+    {
+      "id": "lem:core-mixed-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:cylinder-mixed-realization",
+        "lem:form-ground-nonnegative",
+        "prop:cylinder-endpoint-trace",
+        "prop:interval-spectral-realization",
+        "prop:interval-uniform"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1782
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "interval-spectral-form",
+        "convex-domain-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:cylinder-gluing-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:cylinder-endpoint-trace",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4238
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:cylinder-parity-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:cylinder-gluing-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4280
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:parity-eigen-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:cylinder-parity-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4326
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:conditional-kernel",
+      "kind": "lemma",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1616
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:conditional-weak",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:conditional-kernel",
+        "prop:weak-gradient-hilbert",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1660
+      },
+      "prerequisite_packages": [
+        "domain-sobolev"
+      ]
+    },
+    {
+      "id": "lem:interval-curvature-gap",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-regularity",
+        "prop:interval-spectral-realization"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4771
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "interval-spectral-form"
+      ]
+    },
+    {
+      "id": "lem:gaussian-radial-gap",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:interval-ac",
+        "lem:interval-curvature-gap"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4810
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:gaussian-radial-moment",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:gaussian-radial-gap"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4845
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:gaussian-ball-gap",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:gaussian-radial-gap",
+        "lem:gaussian-radial-moment",
+        "lem:polar-probability",
+        "prop:sphere-gap-explicit",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4865
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "polar-measure",
+        "gaussian-calculus",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:c1-multiplier-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "prop:weak-gradient-hilbert",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4926
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "prop:small-log-gradient-gap",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:c1-multiplier-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4956
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:core-marginal-direct",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:conditional-kernel",
+        "prop:gaussian-ball-gap",
+        "prop:small-log-gradient-gap"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5010
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:core-variance-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:conditional-kernel",
+        "lem:interval-classical",
+        "lem:weight-minmax",
+        "prop:conditional-weak",
+        "prop:core-marginal-direct",
+        "prop:interval-spectral-realization",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1705
+      },
+      "prerequisite_packages": [
+        "domain-sobolev",
+        "interval-spectral-form"
+      ]
+    },
+    {
+      "id": "cor:core-parity-gap-explicit",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:cylinder-mixed-realization",
+        "lem:core-mass-explicit",
+        "lem:core-mixed-explicit",
+        "lem:parity-eigen-explicit",
+        "prop:core-variance-explicit",
+        "thm:lowest-simple-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 4353
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "def:scalar",
+      "kind": "definition",
+      "dependencies": [],
+      "proposed_file": null,
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 74
+      },
+      "prerequisite_packages": []
+    },
+    {
+      "id": "lem:clipping",
+      "kind": "lemma",
+      "dependencies": [
+        "def:scalar"
+      ],
+      "proposed_file": "HotSpots/Core/Clipping.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 84
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:hcalc",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:clipping"
+      ],
+      "proposed_file": "HotSpots/Core/Statistics.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 142
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:core-cutoff-bounds",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-cutoff-construction",
+        "lem:hcalc"
+      ],
+      "proposed_file": "HotSpots/Core/Potential.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5142
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:core-convex-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-cutoff-bounds"
+      ],
+      "proposed_file": "HotSpots/Core/Potential.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5234
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:core-spectral-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:core-parity-gap-explicit",
+        "lem:core-convex-explicit",
+        "lem:core-cutoff-bounds",
+        "lem:core-cutoff-construction",
+        "lem:core-mass-explicit",
+        "lem:core-mixed-explicit",
+        "prop:core-variance-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/SpectralGap.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5287
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "core-spectral-form"
+      ]
+    },
+    {
+      "id": "lem:exponential-ball-barrier",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:weighted-local-green"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6418
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:positive-ball-propagation",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:compact-interior-approximation",
+        "lem:exponential-ball-barrier",
+        "lem:level-set-truncations",
+        "lem:weighted-local-green",
+        "lem:zero-gradient-constant"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6456
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "thm:continuous-weak-strong-minimum",
+      "kind": "theorem",
+      "dependencies": [
+        "prop:positive-ball-propagation"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6508
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:ground-pointwise-bridge",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:bounded-gradient-representative",
+        "thm:continuous-weak-strong-minimum"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6536
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:odd-eigenfunction-normalization",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:ground-pointwise-bridge",
+        "prop:bounded-gradient-representative"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6586
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:core-extension-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-convex-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Geometry.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5326
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:wing-geometry-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-extension-explicit",
+        "lem:hcalc"
+      ],
+      "proposed_file": "HotSpots/Wings/Geometry.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5369
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:wing-gaussian-tail",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:wing-geometry-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5429
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:wing-gaussian-gap",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:cylinder-slices-explicit",
+        "lem:interval-ac",
+        "prop:cylinder-endpoint-trace",
+        "prop:interval-spectral-realization"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5460
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "interval-spectral-form"
+      ]
+    },
+    {
+      "id": "prop:wing-mass-energy",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:wing-gaussian-gap",
+        "lem:wing-gaussian-tail",
+        "lem:wing-geometry-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5600
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:wing-core-compactness",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:wing-gaussian-tail",
+        "prop:wing-mass-energy",
+        "thm:compact-form-spectrum",
+        "thm:convex-compact-inclusion"
+      ],
+      "proposed_file": "HotSpots/Wings/SpectralLimit.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5693
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "lem:wing-odd-rayleigh",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:core-spectral-discharge",
+        "lem:wing-gaussian-tail",
+        "prop:cylinder-parity-explicit",
+        "thm:convex-smooth-density"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5662
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "convex-domain-analysis"
+      ]
+    },
+    {
+      "id": "thm:wing-spectral-l2",
+      "kind": "theorem",
+      "dependencies": [
+        "cor:core-spectral-discharge",
+        "lem:wing-odd-rayleigh",
+        "prop:wing-core-compactness"
+      ],
+      "proposed_file": "HotSpots/Wings/SpectralLimit.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5739
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:wing-simple-odd",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:wing-core-compactness",
+        "thm:lowest-simple-explicit",
+        "thm:wing-spectral-l2"
+      ],
+      "proposed_file": "HotSpots/Wings/SpectralLimit.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5775
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:fixed-domain-uniform-upgrade",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:convex-local-volume"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 6259
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:cylinder-entrance-zero",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:cylinder-gluing-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/DomainSobolev.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5501
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:wing-comparison-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:level-set-truncations",
+        "lem:wing-gaussian-gap"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5532
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:wing-barrier-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:cylinder-entrance-zero",
+        "lem:wing-geometry-explicit",
+        "prop:wing-comparison-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 5554
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "prop:wing-bound",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:wing-barrier-explicit",
+        "lem:wing-geometry-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Confinement.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1029
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:core-wing-pointwise-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:actual-neumann-gradient-discharge",
+        "cor:core-spectral-discharge",
+        "cor:odd-eigenfunction-normalization",
+        "cor:wing-simple-odd",
+        "lem:fixed-domain-uniform-upgrade",
+        "prop:wing-bound",
+        "thm:wing-spectral-l2"
+      ],
+      "proposed_file": "HotSpots/Wings/SpectralLimit.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9309
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "weak-neumann-form"
+      ]
+    },
+    {
+      "id": "lem:transport-commutator",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:lipschitz-mollifier"
+      ],
+      "proposed_file": "HotSpots/Foundations/WeakTransport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2141
+      },
+      "prerequisite_packages": [
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "prop:characteristics-explicit",
+      "kind": "proposition",
+      "dependencies": [
+        "lem:lipschitz-mollifier",
+        "lem:transport-commutator"
+      ],
+      "proposed_file": "HotSpots/Foundations/WeakTransport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2171
+      },
+      "prerequisite_packages": [
+        "ordinary-ode",
+        "local-lipschitz-calculus"
+      ]
+    },
+    {
+      "id": "lem:wing-flow-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:clipping",
+        "lem:hcalc",
+        "prop:characteristics-explicit"
+      ],
+      "proposed_file": "HotSpots/Wings/Transport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 2243
+      },
+      "prerequisite_packages": [
+        "ordinary-ode",
+        "wing-compactness"
+      ]
+    },
+    {
+      "id": "prop:transport",
+      "kind": "proposition",
+      "dependencies": [],
+      "proposed_file": "HotSpots/Wings/Transport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1133
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "cor:actual-wing-profile",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:core-wing-pointwise-discharge",
+        "lem:bounded-flow-construction",
+        "lem:wing-flow-explicit",
+        "lem:wing-geometry-explicit",
+        "prop:characteristics-explicit",
+        "prop:transport"
+      ],
+      "proposed_file": "HotSpots/Wings/Transport.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10449
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:neumann-two-point-contraction",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:neumann-continuous-heat-discharge",
+        "lem:convex-parabolic-comparison",
+        "thm:actual-neumann-finite-smooth-realization"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9557
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:analytic-ball-moments",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:neumann-two-point-contraction"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10128
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:analytic-mixed-comparison",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:dirichlet-order-ideal",
+        "lem:positive-part-square-derivative",
+        "lem:spectral-heat-time-derivative",
+        "prop:cylinder-endpoint-trace",
+        "prop:resolvent-order-explicit"
+      ],
+      "proposed_file": "HotSpots/Foundations/NeumannHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9657
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:analytic-boundary-detector",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:analytic-ball-moments",
+        "lem:analytic-mixed-comparison",
+        "lem:detector"
+      ],
+      "proposed_file": "HotSpots/Core/TransverseHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10197
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:analytic-interior-gaussian",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:analytic-mixed-comparison",
+        "lem:gaussian-domain-integral"
+      ],
+      "proposed_file": "HotSpots/Core/TransverseHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10300
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:vector",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:clipping"
+      ],
+      "proposed_file": "HotSpots/Core/Clipping.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 121
+      },
+      "prerequisite_packages": [
+        "basic-analysis"
+      ]
+    },
+    {
+      "id": "lem:analytic-interval-survival",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:actual-neumann-gradient-discharge",
+        "lem:analytic-mixed-comparison",
+        "prop:interval-uniform"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9837
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:analytic-cold-bound",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:core-wing-pointwise-discharge",
+        "lem:analytic-interval-survival",
+        "lem:analytic-mixed-comparison",
+        "lem:core-cutoff-construction",
+        "lem:neumann-quadratic-moment"
+      ],
+      "proposed_file": "HotSpots/Core/ColdBound.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10045
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:analytic-gaussian-pairing",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:detector",
+        "lem:gaussstats",
+        "thm:actual-neumann-finite-smooth-realization"
+      ],
+      "proposed_file": "HotSpots/Core/ProductMixing.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9784
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:actual-transverse-ou-mixing",
+      "kind": "corollary",
+      "dependencies": [
+        "cor:actual-neumann-gradient-discharge",
+        "lem:neumann-two-point-contraction"
+      ],
+      "proposed_file": "HotSpots/Core/ProductMixing.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9614
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:interval-spectral-discharge",
+      "kind": "corollary",
+      "dependencies": [
+        "prop:interval-spectral-realization",
+        "prop:interval-uniform"
+      ],
+      "proposed_file": "HotSpots/Core/IntervalSpectrum.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 3385
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "ordinary-ode",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "lem:projection-explicit",
+      "kind": "lemma",
+      "dependencies": [
+        "lem:core-mixed-explicit",
+        "prop:interval-uniform"
+      ],
+      "proposed_file": "HotSpots/Core/ProductMixing.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 1939
+      },
+      "prerequisite_packages": [
+        "transverse-heat-mixing"
+      ]
+    },
+    {
+      "id": "lem:analytic-product-heat",
+      "kind": "lemma",
+      "dependencies": [
+        "cor:actual-transverse-ou-mixing",
+        "cor:cylinder-mixed-realization",
+        "cor:interval-spectral-discharge",
+        "lem:projection-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/ProductMixing.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9716
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:analytic-core-normalization",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:core-wing-pointwise-discharge",
+        "lem:analytic-gaussian-pairing",
+        "lem:analytic-interval-survival",
+        "lem:analytic-mixed-comparison",
+        "lem:analytic-product-heat",
+        "lem:core-mass-explicit",
+        "lem:core-mixed-explicit"
+      ],
+      "proposed_file": "HotSpots/Core/Normalization.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 9895
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "cor:analytic-transverse-estimates",
+      "kind": "corollary",
+      "dependencies": [
+        "lem:analytic-ball-moments",
+        "lem:analytic-boundary-detector",
+        "lem:analytic-interior-gaussian",
+        "lem:vector",
+        "prop:analytic-cold-bound",
+        "prop:analytic-core-normalization"
+      ],
+      "proposed_file": "HotSpots/Core/TransverseHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10347
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "prop:analytic-wing-heat",
+      "kind": "proposition",
+      "dependencies": [
+        "cor:actual-wing-profile",
+        "cor:analytic-transverse-estimates",
+        "lem:analytic-product-heat",
+        "lem:neumann-quadratic-moment"
+      ],
+      "proposed_file": "HotSpots/Wings/BoundaryHeat.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10507
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "thm:analytic-finite-base",
+      "kind": "theorem",
+      "dependencies": [
+        "cor:actual-wing-profile",
+        "cor:analytic-transverse-estimates",
+        "prop:analytic-wing-heat"
+      ],
+      "proposed_file": "HotSpots/WeightedBase.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10581
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    },
+    {
+      "id": "thm:analytic-main-assembly",
+      "kind": "theorem",
+      "dependencies": [
+        "cor:barrel-uniform-heat-discharge",
+        "cor:upper-gaussian-discharge",
+        "lem:finite",
+        "lem:isometry",
+        "lem:representatives",
+        "lem:times",
+        "prop:weak-eigen-bridge",
+        "thm:analytic-finite-base"
+      ],
+      "proposed_file": "HotSpots/Main.lean",
+      "source": {
+        "path": "blueprint/proofs/detailed_proofs.tex",
+        "line": 10716
+      },
+      "prerequisite_packages": [
+        "basic-analysis",
+        "hilbert-spectral"
+      ]
+    }
+  ],
+  "unused_supplement_statements": [
+    "cor:barrel-trace-average-l2",
+    "cor:convex-density-discharge",
+    "cor:core-variance-rate",
+    "cor:upper-talenti-reduction",
+    "lem:ball-dirichlet-coercivity",
+    "lem:ball-exponential-majorant",
+    "lem:ball-poisson-polynomials",
+    "lem:brownian-exit",
+    "lem:coupling-explicit",
+    "lem:doob",
+    "lem:normalization-explicit",
+    "lem:regulator",
+    "lem:tail-order-l2-limit",
+    "lem:upper-barrier-asymptotic",
+    "prop:actual-hot-explicit",
+    "prop:boundary-ou",
+    "prop:cold",
+    "prop:hot",
+    "prop:wing-spectrum",
+    "thm:assembly"
+  ],
+  "instantiation_audit": "blueprint/proofs/dependency-instantiations.json",
+  "kernel_verified": false
+}

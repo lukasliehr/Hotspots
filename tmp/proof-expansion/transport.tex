@@ -1,0 +1,202 @@
+\section{Weak transport reduced to local calculus}
+Unlike a general transport theory, the argument needed here concerns scalar
+Lipschitz functions and a Lipschitz vector field on a fixed ball. The following
+steps provide a proof in that specific setting. Their library ingredients are
+more elementary than the original unexpanded transport input, but their Lean
+composition is still unverified. The full Sobolev and stochastic prerequisites
+elsewhere in the construction remain unaffected.
+
+\begin{lemma}[Lipschitz weak derivatives and mollification]
+\label{lem:lipschitz-mollifier}
+Let $O\subset\R^d$ be open and $F:O\to\R$ be Lipschitz with constant $L_F$.
+It has weak partial derivatives agreeing with its a.e. classical derivative,
+of Euclidean gradient norm at most $L_F$ a.e. Let $\rho\ge0$ be smooth,
+supported in the unit ball, with integral one, and
+$\rho_\delta(h)=\delta^{-d}\rho(h/\delta)$ for $\delta>0$.
+On points at distance greater than $\delta$ from $O^c$, define
+$F_\delta(x)=\int\rho_\delta(h)F(x-h)\dd h$.
+Then $F_\delta$ is smooth,
+$\norm{F_\delta-F}_\infty\le L_F\delta$ on that set, and
+$\nabla F_\delta(x)=\int\rho_\delta(h)\nabla F(x-h)\dd h$.
+\end{lemma}
+\requires{Rademacher's theorem, the fundamental theorem for one-dimensional Lipschitz functions, Fubini, smooth compact bumps, and differentiation of convolution with a compact smooth factor. These are existing basic-analysis ingredients; the local combination is to be formalized.}
+\begin{proof}
+Rademacher supplies differentiability a.e.; the derivative bound follows
+by dividing $|F(x+tv)-F(x)|\le L_F|t||v|$ by $|t|$ and taking a limit.
+For a compact smooth test inside $O$, cover its support by finitely many
+open boxes with closure in $O$ and use a smooth partition of unity to
+reduce integration by parts to one box. On a line parallel to a
+coordinate axis, $F$ is Lipschitz and hence absolutely continuous. The
+one-dimensional integration-by-parts formula, integrated over the other
+coordinates by Fubini, gives $\int F\partial_i\psi=-\int(\partial_iF)\psi$.
+Rademacher and Fubini identify these line derivatives with the classical
+partial derivatives outside a null set. Boundedness of the gradient on
+the compact test support justifies the integrals. The partition sums to
+the original test, giving the weak derivative identity on all of $O$.
+
+Alternatively, a scalar Lipschitz extension of $F$ to $\R^d$ allows use
+of the global Lipschitz integration-by-parts identity in Mathlib directly.
+For nonempty $O$ the extension is
+$\widehat F(x)=\inf_{y\in O}(F(y)+L_F|x-y|)$: choose $y_0\in O$ to bound
+it above, and the Lipschitz inequality and triangle inequality bound it
+below by $F(y_0)-L_F|x-y_0|$. The same triangle inequality proves its
+Lipschitz constant and its agreement on $O$. If $O$ is empty every local
+assertion is vacuous. This gives a route avoiding partition-of-unity
+infrastructure in the formalization.
+
+Smooth convolution is obtained by differentiating the compact smooth
+factor. For a point with the required distance, its convolution kernel
+as a function of the integration variable is a compact test in $O$.
+The weak derivative identity moves the derivative of this kernel onto
+$F$, giving the asserted gradient formula with the positive sign (the
+integration-variable derivative of $\rho_\delta(x-u)$ has a minus sign).
+Finally $\int\rho_\delta=1$ by the dilation change of variables, and
+$|F(x-h)-F(x)|\le L_F\delta$ on its support, proving the uniform estimate.
+The extension, if used, has no effect on these interior convolutions.
+\end{proof}
+
+\begin{lemma}[An explicit transport commutator]
+\label{lem:transport-commutator}
+Let $a:O\to\R^d$ have Lipschitz constant $L_a$, and let $F$ be as above.
+If $a\cdot\nabla F=0$ a.e., then wherever the convolution is interior,
+\[
+ |a(x)\cdot\nabla F_\delta(x)|\le L_aL_F\delta.
+\]
+Consequently $F$ is constant on every $C^1$ integral-curve segment
+$\xi:[u,v]\to O$ with $\xi'=a(\xi)$ whose image is compactly contained
+in $O$.
+\end{lemma}
+\bp{input:transport,lem:wing-flow}
+\requires{Lemma~\ref{lem:lipschitz-mollifier} and the ordinary chain rule only; no restriction of an a.e. equality to a single curve is made.}
+\begin{proof}
+Use the gradient formula and subtract the zero integral of
+$a(x-h)\cdot\nabla F(x-h)$. Translation preserves null sets, so that
+integral is zero for each fixed $x$. The remaining integrand is
+$\rho_\delta(h)[a(x)-a(x-h)]\cdot\nabla F(x-h)$ and has absolute integral
+at most $L_aL_F\delta$.
+For the curve choose $\delta$ smaller than the positive distance of its
+compact image to $O^c$. The classical chain rule for the smooth
+$F_\delta$ gives
+$|F_\delta(\xi(v))-F_\delta(\xi(u))|
+\le(v-u)L_aL_F\delta$.
+Each endpoint differs from $F$ by at most $L_F\delta$.
+Letting $\delta\downarrow0$ proves equality at the endpoints.
+The argument remains valid with Lipschitz constants on a fixed compact
+neighborhood of the curve, which is the version used below.
+\end{proof}
+
+\begin{proposition}[Characteristic formula in the actual ball geometry]
+\label{prop:characteristics-explicit}
+Let $B=B_R(0)\subset\R^n$, $R>0$, $m>0$, $L>0$. Let
+$b:\overline B\to\R^n$ be Lipschitz and satisfy
+$\langle y,b(y)\rangle\ge0$ for every $y\in\overline B$.
+Let $G_s$ denote the flow of $-b$ for $s\ge0$.
+Then it exists on the closed ball for every finite time, is Lipschitz
+in the initial point on each bounded time interval, and preserves the
+open ball as well as its closure.
+For every scalar Lipschitz $q$ on $\overline B$ there is a unique Lipschitz
+$F$ on $[0,L]\times\overline B$ with entrance value $q$ and
+\[
+ \partial_zF+(z/m^2)b(y)\cdot\nabla_yF=0
+ \quad\text{a.e. in }(0,L)\times B.
+\]
+Its formula, at every point of the closed cylinder, is
+$F(z,y)=q(G_{z^2/(2m^2)}y)$.
+The same uniqueness holds for the distributional formulation using weak
+partial derivatives.
+\end{proposition}
+\bp{input:transport,lem:wing-flow}
+\requires{Picard existence/uniqueness and continuation for bounded globally Lipschitz vector fields, Gr\"onwall, and Lemmas~\ref{lem:lipschitz-mollifier}--\ref{lem:transport-commutator}. This is the radial-sign case used by the paper, not a claim about arbitrary boundary flows.}
+\begin{proof}
+Let $P$ be nearest-point projection onto $\overline B$ and extend $b$ by
+$\widehat b(y)=b(P y)$. This is bounded and globally Lipschitz.
+For completeness, projection is nonexpansive: its explicit radial formula
+has $\langle x-Px,z-Px\rangle\le0$ for $z\in\overline B$.
+Use this with $(x,z)=(x,Py)$ and $(y,Px)$ and add to obtain
+$|Px-Py|^2\le\langle Px-Py,x-y\rangle\le|Px-Py||x-y|$.
+For $y$ outside the ball it is a positive scalar multiple of $Py$, so
+$\langle y,\widehat b(y)\rangle\ge0$ also outside.
+The global ODE $G'=-\widehat b(G)$ therefore satisfies
+$(|G|^2)'=-2\langle G,\widehat b(G)\rangle\le0$ everywhere.
+It exists for every finite time by boundedness and the assumed ODE
+continuation theorem. A start of norm less than $R$ stays at most its
+initial norm, and a start on the sphere stays in the closed ball.
+Thus this extension gives the required flow of the original $-b$.
+Gronwall gives $|G_s(y)-G_s(y')|\le e^{L_bs}|y-y'|$;
+bounded speed also gives Lipschitz dependence on time on compact intervals.
+
+For uniqueness, take $0<z_0<L$ and $y_0\in B$. The backward curve
+\[
+ y(z)=G_{(z_0^2-z^2)/(2m^2)}y_0\quad(0\le z\le z_0)
+\]
+satisfies $y'(z)=(z/m^2)b(y(z))$. Its norm is at most $|y_0|<R$.
+For every $0<\varepsilon<z_0$, the spacetime curve $(z,y(z))$ for
+$z\in[\varepsilon,z_0]$ is compactly contained in the open cylinder.
+Apply Lemma~\ref{lem:transport-commutator} to the Lipschitz spacetime
+field $(1,(z/m^2)b(y))$. It proves
+$F(z_0,y_0)=F(\varepsilon,y(\varepsilon))$.
+Let $\varepsilon\downarrow0$ and use the continuous trace to obtain the
+formula. Continuity extends it to $z=0,L$ and $y\in\partial B$ by
+approximating with points of the open cylinder.
+
+For existence define $F$ by that formula. The bounded-speed and Gronwall
+estimates make it Lipschitz on the closed cylinder. At an interior point
+follow the local characteristic with increasing $z$. For nearby
+$z_1<z_2$, uniqueness of the ODE run backwards gives
+$y(z_1)=G_{(z_2^2-z_1^2)/(2m^2)}y(z_2)$.
+The semigroup identity for $G$ then makes
+$G_{z_1^2/(2m^2)}y(z_1)=G_{z_2^2/(2m^2)}y(z_2)$, so the proposed $F$
+is constant along this local characteristic. Wherever $F$ is
+classically differentiable, differentiating this constant composition
+gives exactly the asserted PDE. Rademacher makes these points a.e.;
+Lemma~\ref{lem:lipschitz-mollifier} identifies the derivative with the weak
+one, proving the distributional version. Conversely, if the weak
+expression is zero as a distribution, it is a locally bounded function;
+the fundamental lemma makes it zero a.e., the case already handled.
+Thus existence and uniqueness concern actual functions, not an assumption
+that a solution with the desired formula has already been constructed.
+\end{proof}
+
+\begin{lemma}[Application to the wing field and a quantitative flow limit]
+\label{lem:wing-flow-explicit}
+On the fixed ball put $g=c\sum_i h(y_i)$, $c=-\log(\alpha_*)/2>0$,
+$r_m=1-2g/m^2$, $b_m=\nabla g/r_m$, with $m$ sufficiently large that
+$r_m\ge1/2$ there. Then Proposition~\ref{prop:characteristics-explicit}
+applies, and its formula is the whole-wing limit in the blueprint.
+For $0\le s\le1$, uniformly on that ball,
+\[
+ |G_{m,s}(y)-C_{\alpha_*^s}(y)|\le E_m s e^{L_*s},\qquad
+ E_m=\norm{\nabla g}_\infty\norm{r_m^{-1}-1}_\infty\longrightarrow0,
+\]
+where $L_*$ is one Lipschitz bound for the fields $-b_m$ on the ball.
+\end{lemma}
+\bp{lem:clip-flow,lem:wing-flow,lem:wing-clipping}
+\requires{Elementary logarithm/exponential differentiation, Gr\"onwall and the compactness hypotheses for the existing wing subsequences.}
+\begin{proof}
+The clipping calculus gives $g\in C^{1,1}$,
+$y\cdot\nabla g(y)=2c\sum_i |y_i|(|y_i|-1)_+\ge0$.
+Since $r_m>0$, the same radial sign holds for $b_m$.
+Bounded $g,\nabla g$ on the fixed ball, $r_m\ge1/2$ and
+$\Lip(r_m)\le2\norm{\nabla g}_\infty/m^2$ give a common Lipschitz
+constant for $b_m$, by the quotient difference identity.
+
+The unperturbed coordinate ODE is $v'=-c h'(v)$.
+For initial $|v_0|\le1$ it is constant. For $v_0>1$, its solution is
+$1+(v_0-1)e^{-2cs}$; for $v_0<-1$ it is
+$-1+(v_0+1)e^{-2cs}$. The boundary cases $v_0=\pm1$ agree with the
+constant solution and have zero derivative. Since $e^{-2cs}=\alpha_*^s$,
+these are exactly $C_{\alpha_*^s}$. Their norm does not increase.
+For the perturbed and unperturbed flows with the same initial point,
+the integral equations give
+$D(s)\le L_*\int_0^sD(t)\dd t+E_m s$ for their distance.
+Gronwall gives the stated bound (also when $L_*=0$).
+The factor $E_m$ tends to zero because $g$ is bounded and $r_m\to1$ uniformly.
+The characteristic time is $s=z^2/(2m^2)\in[0,1]$ for
+$0\le z\le\sqrt2m$. Composing the flow estimate with the fixed continuous
+trace $q_n$ gives the uniform wing approximation (with its Lipschitz
+constant if desired). The characteristic formula determines every
+uniform subsequential limit; if full convergence failed, compactness
+would supply a subsequence away from that limit and then a convergent
+further subsequence, a contradiction. The core and the opposite wing
+are determined by the previously proved core convergence and oddness.
+\end{proof}
