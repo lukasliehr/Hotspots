@@ -5,8 +5,8 @@ under the original definitions and pinned Lean/Mathlib versions.
 The theorem is still unfinished. The unweighted and weighted Sobolev graphs,
 variational resolvents, smooth density, Poincaré estimates, compact inclusion,
 ordered Neumann spectra, spectral heat flow, and the simple interval spectra
-with a positive normalized mixed ground state are implemented in `HotSpots`. Current checked coverage is 23 of 204 selected
-proof units (11.3%).
+with a positive normalized mixed ground state are implemented in `HotSpots`. Current checked coverage is 24 of 204 selected
+proof units (11.8%).
 
 Read [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the current
 implemented scope, verification commands, and next dependency checkpoints.

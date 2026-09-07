@@ -215,11 +215,22 @@
         "HotSpots/Foundations/IntervalNormalization.lean"
       ],
       "evidence": "mixedSpectrum and neumannSpectrum construct the actual compact ordered bases from the proved inclusions and infinite-dimensional L2 spaces. Concrete mixed minmax, energy-series and form-domain iff theorems identify the form, and mixedHeat/neumannHeat instantiate the proved spectral heat construction. Both actual spectral eigenspaces have dimension exactly one. The mixed ground eigenvalue is strictly positive; the Neumann zero and first-positive values are identified. Absolute values of C1 interval functions are proved absolutely continuous with unchanged squared derivative a.e.; exists_absolute_mixed_pair builds their actual zero-trace graph element with the same norm and energy. The nonnegative-quadratic discriminant argument proves the Rayleigh-minimizer eigenfunction identity. ODE uniqueness from arbitrary interior or endpoint initial data, followed by the integrated flux identity, proves strict positivity and positive derivative. exists_positive_mixed_ground constructs this witness for the actual ground eigenvalue. normalizedMixedGround constructs a C2 real representative normalized to one at A, with both boundary conditions, the differential equation, strict positivity on (0,A], strict derivative positivity on [0,A), and the all-H1 mixed weak identity. All witness premises are discharged; no spectral or principal-eigenfunction result is postulated."
+    },
+    "lem:weight-minmax": {
+      "files": [
+        "HotSpots/Foundations/FormSpectralComparison.lean",
+        "HotSpots/Foundations/WeightComparison.lean",
+        "HotSpots/Foundations/WeightedGraphChange.lean",
+        "HotSpots/Foundations/IntervalWeightChange.lean",
+        "HotSpots/Foundations/IntervalWeightMinmax.lean"
+      ],
+      "evidence": "formValue_compare maps the finite-dimensional minmax subspaces through a proved linear equivalence and combines the two scalar-norm and energy bounds, giving the exact m/M and M/m factors for every ordered index. Relative density bounds imply actual weighted L2 norm bounds by the density integral identity. changeWeight is the canonical equivalence between the two actual weak graphs and preserves the original distributional data. changeWeight_toBase proves trace invariance, and changeMixedWeight restricts the equivalence to the actual zero-left-trace kernels. mixed_weight_compare and neumann_weight_compare instantiate both sides of the spectral bound for the constructed spectra; continuous-weight bounds are transported to the actual densities. The comparison includes Neumann index zero, so index one compares the positive gaps without fixing a mean-zero subspace. Setting equal lower and upper factors proves mixedValue_scale and neumannValue_scale; both probability-normalization corollaries follow for every index."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:weight-minmax",
+    "lem:root",
+    "lem:interval-classical",
     "prop:interval-uniform",
     "cor:interval-spectral-discharge"
   ],

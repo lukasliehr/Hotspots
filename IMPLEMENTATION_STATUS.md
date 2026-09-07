@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **23 of 204 selected proof units (11.3%)**.
+The current checked coverage is **24 of 204 selected proof units (11.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -144,6 +144,13 @@ The support library contains actual proofs of:
   is constructed with value one at the right endpoint and retains the C²,
   boundary, differential-equation and all-H¹ weak-test conclusions.
 
+- Relative positive weight bounds give the exact m/M and M/m comparisons
+  for every ordered Neumann and mixed eigenvalue. The proof maps min–max
+  subspaces through the canonical equivalence of actual weighted graphs and
+  proves invariance of the mixed trace kernel. The full Neumann space is
+  compared, so no weighted mean-zero space is held fixed. Positive rescaling
+  and probability normalization preserve every ordered eigenvalue.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -157,7 +164,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1394** public and private
+The current support axiom audit passed for all **1448** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -196,8 +203,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove variational weight comparison, the explicit interval baseline, and
-   the uniform perturbation and smoothing estimates. The actual interval
+1. Prove the explicit interval baseline and the uniform perturbation and
+   smoothing estimates. Variational weight comparison is proved. The actual interval
    spectra, simple eigenspaces and positive normalized mixed ground state
    are now constructed. Defer the core/wings and barrel limits until these
    quantitative interval estimates compile.
