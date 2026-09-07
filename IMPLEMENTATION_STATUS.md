@@ -204,6 +204,14 @@ The support library contains actual proofs of:
   weighted Neumann resolvent. Linearity gives order preservation; constants
   are fixed, so every constant interval is preserved and the essential
   supremum contracts. The mixed-cylinder version remains to be constructed.
+- Backward Euler iterations of the actual positive-step resolvent converge
+  strongly to the spectral heat operator. The scalar exponential limit and
+  Parseval's identity give a summable coefficient bound. Almost-everywhere
+  closed constraints pass to Lp limits through a convergent subsequence.
+  Thus the actual weighted convex Neumann heat flow preserves nonnegativity,
+  order and [0,1], contracts the essential supremum, fixes constants, and
+  preserves the weighted integral of every L2 input. The mixed-cylinder heat
+  statement still depends on its trace construction.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -212,13 +220,13 @@ names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 Most of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
 convex domains, and the ordered spectrum and spectral heat semigroup are
-constructed. Pointwise heat positivity and boundary regularity remain
-unproved. Quadratic-form positivity alone does not establish pointwise
-positivity.
+constructed. Neumann heat positivity is now proved almost everywhere;
+mixed-cylinder heat positivity and general boundary regularity remain
+unproved. Continuous boundary representatives require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1975** public and private
+The current support axiom audit passed for all **2015** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -257,9 +265,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Pass the proved positive-step Neumann resolvent order and essential
-   supremum bounds to the spectral heat semigroup by its Euler approximation.
-2. Construct the cylinder trace and mixed domain, then continue the core,
+1. Construct cylinder slices, their endpoint trace maps and the actual mixed
+   domain. Prove truncation stability and extend the resolvent and heat order
+   bounds to that domain using the proved general Euler limit.
+2. Continue the core,
    wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

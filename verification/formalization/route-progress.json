@@ -322,12 +322,26 @@
       ],
       "evidence": "For every positive step, the explicit coercive bilinear form on the actual complete graph supplies its Lax-Milgram solution map, unique variational equation, L2 contraction, self-adjointness and exact eigenvalue action. The constructed weighted graph negative part is an admissible Neumann test; its scalar and energy identities force positivity. Linearity proves order preservation. The actual constant graph eigenvector proves constant preservation. Constant barriers prove all a.e. interval and norm bounds, including essential-L-infinity contraction and membership for every bounded L2 input.",
       "remaining": "Construct the cylinder mixed trace domain and prove its stability under the required truncations; instantiate the same resolvent and order estimates for that actual mixed domain. The full selected proof unit is not yet counted."
+    },
+    "cor:heat-order-explicit": {
+      "files": [
+        "HotSpots/Foundations/SpectralMultiplierLimit.lean",
+        "HotSpots/Foundations/EulerFactors.lean",
+        "HotSpots/Foundations/FormEulerLimit.lean",
+        "HotSpots/Foundations/LpClosedOrder.lean",
+        "HotSpots/Foundations/NeumannHeatOrder.lean",
+        "HotSpots/Foundations/NeumannHeatMass.lean"
+      ],
+      "evidence": "The actual positive-step variational resolvent has the exact basis coefficient and every iterate has the corresponding power. eulerFactor_tendsto proves convergence to the exponential multiplier with positive step count n+1. multiplier_tendsto uses Parseval and domination by four times the summable squared input coefficients to obtain strong convergence. eulerApprox_tendsto identifies the limit as the previously constructed spectral heat operator. Almost-everywhere closed constraints pass to Lp limits using convergence in measure and an a.e. convergent subsequence. neumannHeat is instantiated with the actual compact spectrum on the weighted bounded open convex domain. Its iterates preserve nonnegativity and bounded intervals; the strong limit gives positivity, order, [0,1], essential supremum contraction and L-infinity membership. The actual constant zero eigenvector is fixed, and self-adjointness proves the weighted integral identity for every L2 input.",
+      "remaining": "Prove truncation stability and resolvent order for the actual mixed cylinder trace domain, then use the same proved Euler limit to obtain the mixed heat conclusions. No heat kernel, diffusion identification or continuous boundary representative is asserted."
     }
   },
   "next_dependencies": [
+    "lem:cylinder-slices-explicit",
+    "prop:cylinder-endpoint-trace",
+    "cor:cylinder-mixed-realization",
     "prop:resolvent-order-explicit",
-    "cor:heat-order-explicit",
-    "cor:cylinder-mixed-realization"
+    "cor:heat-order-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
