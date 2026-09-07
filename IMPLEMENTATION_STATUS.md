@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **29 of 204 selected proof units (14.2%)**.
+The current checked coverage is **30 of 204 selected proof units (14.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -191,8 +191,13 @@ The support library contains actual proofs of:
   function. Smooth arctangent regularizations tend uniformly to zero while
   their derivatives tend to the level indicator. Dominated L2 convergence and
   uniqueness of the weak gradient prove the assertion without assuming a
-  pointwise differentiable representative. The truncation unit remains partial:
-  absolute/positive/negative parts and their graph-norm continuity are next.
+  pointwise differentiable representative.
+- Absolute values, positive and negative parts and shifted positive parts have
+  the exact sign/indicator weak gradients. Their actual graph operations are
+  constructed, and absolute/positive/negative parts are continuous in graph
+  norm, including equivalent weighted graphs. The discontinuity of the sign
+  at zero is handled by the proved vanishing of the limiting gradient there.
+  This completes the truncation proof unit.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -207,7 +212,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1821** public and private
+The current support axiom audit passed for all **1917** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -246,10 +251,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Complete the truncation identities and their graph-norm continuity for
-   the actual multidimensional weak graph. The bounded C1 chain rule and
-   vanishing of the gradient on level sets are now proved. These supply
-   admissible tests for resolvent order and pointwise heat positivity.
+1. Construct resolvents for every positive time step and use the proved
+   truncation tests to establish order preservation and essential supremum
+   contraction. Then pass those order bounds to the spectral heat semigroup.
 2. Construct the cylinder trace and mixed domain, then continue the core,
    wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
