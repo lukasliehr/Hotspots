@@ -401,12 +401,24 @@
         "HotSpots/Foundations/NashScalarDecay.lean"
       ],
       "evidence": "For a nonnegative differentiable function on positive times satisfying y-prime <= -c y^(1+alpha), the mean-value theorem first gives antitonicity. If y(t) is positive, it stays positive on every earlier compact interval [s,t]. inverse_power_derivative_lower proves the exact lower derivative bound alpha*c for y^(-alpha), using the derivative of the positive real power and cancellation of its two exponents. The mean-value inequality gives alpha*c*(t-s) <= y(t)^(-alpha)-y(s)^(-alpha). Nonnegativity of the latter earlier power and the right-hand limit s -> 0 give alpha*c*t <= y(t)^(-alpha). Taking the decreasing power -1/alpha yields the exact displayed bound. The zero case is handled separately. No value, derivative, or continuity at time zero is assumed."
+    },
+    "lem:convex-local-volume": {
+      "files": [
+        "HotSpots/Foundations/ConvexLocalVolume.lean"
+      ],
+      "evidence": "exists_inner_outer_balls constructs the inner and outer radii from the actual nonempty bounded open domain. local_inner_ball constructs the explicit homothetic ball inside K intersect ball(x,rho), even for x on the closure. real_volume_ball proves its exact Euclidean volume by Haar scaling. local_volume_lower supplies the stated constant and localVolumeConstant_pos its positivity. The actual bounded density lower bound gives real_measure_lower and weighted_local_volume_lower. normalized_local_volume_lower uses the constructed probability normalization and its actual total mass, yielding precisely m*c0/Z times rho^d."
+    },
+    "lem:convex-voronoi-cells": {
+      "files": [
+        "HotSpots/Foundations/FiniteSeparatedCover.lean",
+        "HotSpots/Foundations/VoronoiGeometry.lean",
+        "HotSpots/Foundations/ConvexVoronoiCells.lean"
+      ],
+      "evidence": "A finite half-scale cover bounds the packing number, so Mathlib maximalSeparatedSet constructs finite centers with mutual distances strictly greater than epsilon and a closed epsilon-cover. These give the same required cell diameter bound. The actual strict nearest-center cells are open convex halfspace intersections and pairwise disjoint. The epsilon/2 ball intersection is contained in each cell. normalized_local_volume_lower and half_radius_mass_constant give the exact b*epsilon^d lower bound, and positivity implies nonemptiness. Each distance tie is identified with a proper affine subspace and has zero Euclidean volume. A finite minimum then proves a.e. coverage, both for restricted volume and for the actual normalized weight. exists_convex_voronoi_cells supplies the constructed finite witness with all required conclusions."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:convex-local-volume",
-    "lem:convex-voronoi-cells",
     "prop:convex-averaging-nash",
     "thm:convex-nash-explicit",
     "prop:heat-one-two-explicit",

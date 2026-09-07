@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **39 of 204 selected proof units (19.1%)**.
+The current checked coverage is **41 of 204 selected proof units (20.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Explicit uniform local volume bounds at every point of a convex domain’s
+  closure, including the normalized weighted lower bound. Finite separated
+  centers construct actual strict Voronoi cells: open, convex, disjoint,
+  nonempty, with diameter at most twice the mesh size and the stated uniform
+  positive mass. Proper affine tie sets are null, giving coverage almost
+  everywhere for both volume and normalized weight.
 
 - Compact-test L² integrability, linearity and a.e. invariance of weak pairs,
   and weak-gradient uniqueness on arbitrary open sets.
@@ -272,7 +279,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2317** public and private
+The current support axiom audit passed for all **2363** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -311,10 +318,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove convex local-volume bounds and construct the finite Voronoi cells
-   with controlled diameter and positive cell mass. Use actual cell averaging
-   to prove the Nash inequality, then apply the checked heat and scalar-decay
-   estimates to obtain smoothing bounds.
+1. Apply the constructed finite Voronoi cells to actual weighted cell
+   averaging and prove the Nash inequality. Then apply the checked heat
+   and scalar-decay estimates to obtain smoothing bounds.
 2. Develop the smooth multiplier and local logarithmic energy estimates needed
    for strict ground-state positivity and simplicity.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
