@@ -247,7 +247,24 @@
       "evidence": "fluxOfGlobal and fluxOfClassical construct the actual exponential weighted flux from global or closed-interval C2 constant-drift solutions. The explicit hyperbolic, affine and oscillatory modes solve the equation; Cauchy uniqueness forces their endpoint residual for every nonzero Neumann solution. positive_neumann_classification excludes the two lower cases and identifies the integer sine zeros. classical_neumann_spectrum_iff gives both directions of the exact a^2/4+(j*pi/A)^2 formula for j>=1 using the same closed-interval within-derivative convention; classical_neumann_zero proves the zero space consists of constants. The explicit positive mixed solution and the constructed positive normalized ground satisfy the all-H1 weak equations; testing them against each other and proving their weighted product integral strictly positive gives mixedValue_eq. ground_eq_phi identifies the normalized representative on the entire closed interval. mixed_classical_eigenvalue_ge_ground proves leastness among every nonzero classical mixed solution via the actual Rayleigh bound, with weighted-square positivity discharged by continuous representative uniqueness. classical_mixed_min, classical_mixed_spanned and phi_classical prove the baseline least eigenvalue and its nonzero one-dimensional classical span."
     }
   },
-  "partial": {},
+  "partial": {
+    "prop:interval-uniform": {
+      "files": [
+        "HotSpots/Foundations/FormStrictSpectrum.lean",
+        "HotSpots/Foundations/IntervalStrictSpectrum.lean",
+        "HotSpots/Foundations/IntervalQuadraticWeight.lean",
+        "HotSpots/Foundations/IntervalEigenvaluePerturbation.lean",
+        "HotSpots/Foundations/IntervalNeumannGap.lean",
+        "HotSpots/Foundations/IntervalODEStability.lean",
+        "HotSpots/Foundations/SecondOrderSystem.lean",
+        "HotSpots/Foundations/IntervalPerturbedGround.lean",
+        "HotSpots/Foundations/IntervalGroundStability.lean",
+        "HotSpots/Foundations/IntervalGroundConvergence.lean"
+      ],
+      "evidence": "The actual full and mixed interval spectral lists are strictly increasing by the proved eigenspace simplicity and orthonormality. Exponential-quadratic densities construct actual bounded weights. Every index obeys the exact exp(-epsilon*A^2) and exp(epsilon*A^2) comparison with the linear potential. Squeezing proves eigenvalue convergence; uniform_mixed_gap constructs positive epsilon0, L and gamma for the actual ground bound and next-level gap. mixed_ground_tendsto identifies the baseline limit as lambda0. linear_neumann_gap applies the classical classification to the actual first-positive weak eigenvector and neumann_gap_lower_bound gives exp(-epsilon*A^2)*(1+pi^2/A^2), uniformly for every a>=2. The actual normalized mixed ground is instantiated with its positive-derivative property. Its weighted flux identity implies the ordinary closed-interval second-order equation. Time-reversed Gronwall gives a quantitative uniform bound for linear systems with the same right-end Cauchy data; the second-order operator and its coefficient-difference bounds are explicit. uniform_groundState_estimate discharges every coefficient bound with the spectral estimates. ground_c1_tendsto_baseline proves uniform convergence of the value/first-derivative pair to the explicit phi and deriv phi on [0,4]; both component convergence theorems are also provided. This replaces the written subsequence/Arzela-Ascoli argument with a direct stability estimate.",
+      "remaining": "Construct a uniform L2-to-continuous smoothing estimate for the actual spectral heat at time one; prove decay on the orthogonal ground complement and the explicit normalized ground projection formula; combine them into both uniform sup-norm heat estimates for bounded data under the probability weights. The proposition remains partial until these heat conclusions are proved."
+    }
+  },
   "next_dependencies": [
     "prop:interval-uniform",
     "cor:interval-spectral-discharge"

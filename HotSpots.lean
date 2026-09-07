@@ -25,3 +25,5 @@ import HotSpots.Foundations.IntervalSpectralSimplicity
 import HotSpots.Foundations.IntervalWeightMinmax
 import HotSpots.Foundations.IntervalBaselineRoot
 import HotSpots.Foundations.IntervalBaselineOrdering
+import HotSpots.Foundations.IntervalGroundConvergence
+import HotSpots.Foundations.IntervalNeumannGap

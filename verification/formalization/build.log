@@ -1,7 +1,5 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [8809/8814] Built HotSpots.Foundations.ConstantDriftClassical (3.1s)
-✔ [8810/8814] Built HotSpots.Foundations.IntervalBaselineOrdering (2.0s)
-✔ [8811/8814] Built HotSpots (2.7s)
-⚠ [8813/8814] Built Showcase (2.8s)
+✔ [8821/8824] Built HotSpots (2.9s)
+⚠ [8823/8824] Built Showcase (2.0s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (8814 jobs).
+Build completed successfully (8824 jobs).

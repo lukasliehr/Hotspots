@@ -166,6 +166,16 @@ The support library contains actual proofs of:
   Cauchy uniqueness prove necessity. Both directions use the same closed
   interval derivative convention. The zero eigenspace consists of constants.
 
+- Partial uniform interval perturbation: the actual ordered eigenvalues obey
+  the exact exponential comparisons and converge to their baseline values.
+  Positive constants give a uniform mixed ground bound and spectral gap. The
+  actual Neumann gap is at least exp(-epsilon*A²)*(1+pi²/A²) for every a >= 2.
+  The normalized mixed ground and its first derivative converge uniformly to
+  the explicit baseline on [0,4]. This follows directly from a proved
+  time-reversed Gronwall estimate and explicit coefficient bounds. The heat
+  smoothing and projection estimates remain, so this unit is not counted
+  as complete.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -179,7 +189,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1556** public and private
+The current support axiom audit passed for all **1631** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -218,11 +228,12 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the uniform interval perturbation and
-   smoothing estimates. Variational weight comparison is proved. The actual interval
-   spectra, simple eigenspaces and positive normalized mixed ground state
-   are now constructed. Defer the core/wings and barrel limits until these
-   quantitative interval estimates compile.
+1. Finish the uniform interval heat smoothing and ground-projection decay
+   estimates. Eigenvalue convergence, the uniform mixed spectral gap, the
+   uniform Neumann lower bound and normalized ground C1 convergence are now
+   proved. Use the actual spectral heat lift and the interval evaluation
+   bounds; then identify the rank-one projection with the normalized ground
+   formula. Defer the core/wings and barrel limits until this unit is complete.
 2. Prove pointwise heat positivity and domain/boundary regularity separately;
    neither follows from the current spectral identities alone.
 
