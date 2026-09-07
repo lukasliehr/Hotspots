@@ -14,3 +14,4 @@ import HotSpots.Foundations.LocalMollification
 import HotSpots.Foundations.ZeroGradient
 import HotSpots.Foundations.WeightedEigenfunctionIdentities
 import HotSpots.Foundations.DomainMollification
+import HotSpots.Foundations.ConvexSmoothDensity

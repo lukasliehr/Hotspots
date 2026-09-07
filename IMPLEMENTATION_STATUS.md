@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **11 of 204 selected proof units (5.4%)**.
+The current checked coverage is **14 of 204 selected proof units (6.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -70,6 +70,13 @@ The support library contains actual proofs of:
 - The convex inner-buffer lemma: the homothety preimage is bounded, open and
   convex and contains the closure plus a uniform closed ball of the exact
   radius `(1-t)r/(2t)`.
+- Exact affine change of variables, L² norm bounds, a.e. representative
+  compatibility, and strong L² continuity for contractions. The weak affine
+  pullback has the exact scaled gradient and converges in both components.
+- Smooth compact ambient functions approximate every weak pair on a nonempty
+  bounded open convex domain, in the actual graph norm and in both component
+  L² norms. The same approximation converges in every bounded positive weighted
+  graph. The smooth supports need not be contained in the domain.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -82,7 +89,7 @@ preservation of pointwise nonnegativity by heat or resolvents.
 
 ## Remote verification
 
-The current support axiom audit passed for all **544** public and private
+The current support axiom audit passed for all **600** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -121,10 +128,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish affine L² continuity, weak affine pullback, convex smooth density,
-   the cell Poincaré estimate, and compact inclusion. The uniform geometric
-   buffer is already proved. Only then apply compact spectral theory to
-   actual convex domains.
+1. Establish the cell Poincaré estimate and compact inclusion. The geometric
+   buffer, affine pullback, and smooth density prerequisites are proved. Only
+   then apply compact spectral theory to actual convex domains.
 2. Develop the ordered spectral basis, energy identities and min–max theorem,
    then interval traces and mixed forms, following the selected route. Defer
    heat regularity, weighted core/wings, and barrel limits until these

@@ -46,4 +46,21 @@ theorem ofHasH1Gradient_tendsto {ι : Type*} {l : Filter ι}
     simpa only [Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using hs.sqrt
   exact tendsto_iff_norm_sub_tendsto_zero.mpr hn
 
+theorem component_errors_tendsto {ι : Type*} {l : Filter ι}
+    {f : ι → Space d → ℝ} {G : ι → Space d → Space d}
+    (hf : ∀ i, HasH1Gradient K (f i) (G i))
+    {g : Space d → ℝ} {H : Space d → Space d} (hg : HasH1Gradient K g H)
+    (ht : Tendsto (fun i => ofHasH1Gradient (hf i)) l (𝓝 (ofHasH1Gradient hg))) :
+    Tendsto (fun i => ∫ x in K, ‖f i x - g x‖ ^ 2) l (𝓝 0) ∧
+      Tendsto (fun i => ∫ x in K, ‖G i x - H x‖ ^ 2) l (𝓝 0) := by
+  have hs : Tendsto (fun i =>
+      (∫ x in K, ‖f i x - g x‖ ^ 2) + (∫ x in K, ‖G i x - H x‖ ^ 2)) l (𝓝 0) := by
+    simpa only [norm_ofHasH1Gradient_sub_sq, zero_pow (by decide : (2 : ℕ) ≠ 0)] using
+      (tendsto_iff_norm_sub_tendsto_zero.mp ht).pow 2
+  constructor
+  · exact squeeze_zero (fun _ => integral_nonneg fun _ => sq_nonneg _)
+      (fun _ => le_add_of_nonneg_right (integral_nonneg fun _ => sq_nonneg _)) hs
+  · exact squeeze_zero (fun _ => integral_nonneg fun _ => sq_nonneg _)
+      (fun _ => le_add_of_nonneg_left (integral_nonneg fun _ => sq_nonneg _)) hs
+
 end HotSpots.Sobolev

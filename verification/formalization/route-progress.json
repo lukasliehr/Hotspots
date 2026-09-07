@@ -86,13 +86,31 @@
         "HotSpots/Foundations/SobolevConvergence.lean"
       ],
       "evidence": "localModulus_tendsto proves the stated supremum estimate on every restricted set. ProbabilityKernel proves L2 convergence for arbitrary shrinking supported probability kernels with values in a complete real Hilbert space. mollify_gradient_eq_convolution gives the exact interior gradient. Bounded zero extensions and scalar mollifications have compact support. DomainMollification proves both component L2 limits, constructs smooth compact approximants on buffered subdomains, and identifies convergence in the actual Sobolev graph."
+    },
+    "lem:affine-l2-continuity": {
+      "files": [
+        "HotSpots/Foundations/AffineMeasure.lean",
+        "HotSpots/Foundations/AffineL2Continuity.lean"
+      ],
+      "evidence": "Exact map_homothety_restrict and integral_homothety_preimage establish the Jacobian on actual Euclidean volume. memLp_homothety and homothety_congr_ae prove membership and representative independence. norm_homothety_le together with sqrt_jacobian gives the stated t^(-d/2) bound. convex_homothety_error_tendsto proves L2 convergence for arbitrary real Hilbert-valued data by bounded-continuous approximation and dominated convergence."
+    },
+    "lem:weak-affine-pullback": {
+      "files": [
+        "HotSpots/Foundations/WeakAffinePullback.lean",
+        "HotSpots/Foundations/AffineSobolevConvergence.lean"
+      ],
+      "evidence": "HasH1Gradient.affine_pullback proves the actual distributional identity on the full homothety preimage, for every nonsingular parameter, with transformed compact tests and the exact t-scaled gradient. Scalar and scaled-gradient squared errors tend to zero, and convex_pullback_sequence_tendsto gives convergence in the constructed graph."
+    },
+    "thm:convex-smooth-density": {
+      "files": [
+        "HotSpots/Foundations/ConvexSmoothDensity.lean",
+        "HotSpots/Foundations/SobolevConvergence.lean"
+      ],
+      "evidence": "Sobolev.exists_smooth_graph_approximation and exists_smooth_approximation construct ambient smooth compact functions approximating any weak pair on a nonempty bounded open convex set. The proof combines actual contraction sequences with buffered mollification and closure. WeightedSobolev.exists_smooth_graph_approximation transports this same approximation through the proved graph equivalence and identifies the exact weighted representatives. Supports are not required to lie in the domain."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:affine-l2-continuity",
-    "lem:weak-affine-pullback",
-    "thm:convex-smooth-density",
     "lem:convex-cell-poincare",
     "thm:convex-compact-inclusion"
   ],
