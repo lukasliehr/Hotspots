@@ -74,19 +74,22 @@
         "HotSpots/Foundations/ZeroGradient.lean"
       ],
       "evidence": "Weighted nonnegativity, zero mean at a nonzero eigenvalue, orthogonality at distinct eigenvalues, zero_iff_constant on connected open domains, and exists_pos_neg. The sign theorem is stronger than the required continuous-representative statement; it holds for every representative. The zero-energy iff also admits the zero constant, as required for the full zero eigenspace."
-    }
-  },
-  "partial": {
+    },
     "lem:local-l2-mollification": {
       "files": [
-        "HotSpots/Foundations/LocalMollification.lean"
+        "HotSpots/Foundations/L2Translation.lean",
+        "HotSpots/Foundations/L2Averaging.lean",
+        "HotSpots/Foundations/ProbabilityKernel.lean",
+        "HotSpots/Foundations/LocalMollification.lean",
+        "HotSpots/Foundations/MollificationGradient.lean",
+        "HotSpots/Foundations/DomainMollification.lean",
+        "HotSpots/Foundations/SobolevConvergence.lean"
       ],
-      "covered": "Scalar zero-extension integrability, smoothness of mollifications, exact interior directional-gradient transfer, support control, and a.e. convergence of a fixed normalized shrinking bump family.",
-      "remaining": "Uniform translation continuity in L2, L2 convergence for the general indicated mollifiers and vector-valued components, and the compact-support conclusion for a bounded zero extension. A.e. convergence is not being counted as L2 convergence."
+      "evidence": "localModulus_tendsto proves the stated supremum estimate on every restricted set. ProbabilityKernel proves L2 convergence for arbitrary shrinking supported probability kernels with values in a complete real Hilbert space. mollify_gradient_eq_convolution gives the exact interior gradient. Bounded zero extensions and scalar mollifications have compact support. DomainMollification proves both component L2 limits, constructs smooth compact approximants on buffered subdomains, and identifies convergence in the actual Sobolev graph."
     }
   },
+  "partial": {},
   "next_dependencies": [
-    "lem:local-l2-mollification",
     "lem:affine-l2-continuity",
     "lem:weak-affine-pullback",
     "thm:convex-smooth-density",

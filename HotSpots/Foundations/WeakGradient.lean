@@ -51,6 +51,26 @@ theorem zero (K : Set (Space d)) :
   intro φ hφ hc hs v
   simp
 
+/-- Restrict a weak pair to an arbitrary smaller domain, keeping all its compact tests. -/
+theorem restrict (hf : HasH1Gradient K f G) {U : Set (Space d)} (hUK : U ⊆ K) :
+    HasH1Gradient U f G := by
+  refine ⟨hf.1.mono_measure (Measure.restrict_mono hUK le_rfl),
+    hf.2.1.mono_measure (Measure.restrict_mono hUK le_rfl), ?_⟩
+  intro φ hφ hcompact hs v
+  have hleft (S : Set (Space d)) (hS : tsupport φ ⊆ S) :
+      (∫ x in S, f x * (fderiv ℝ φ x) v) = ∫ x, f x * (fderiv ℝ φ x) v := by
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro x hx
+    rw [fderiv_of_notMem_tsupport ℝ (fun h => hx (hS h))]
+    simp
+  have hright (S : Set (Space d)) (hS : tsupport φ ⊆ S) :
+      (∫ x in S, inner ℝ (G x) v * φ x) = ∫ x, inner ℝ (G x) v * φ x := by
+    apply setIntegral_eq_integral_of_forall_compl_eq_zero
+    intro x hx
+    rw [image_eq_zero_of_notMem_tsupport (fun h => hx (hS h)), mul_zero]
+  rw [hleft U hs, hright U hs, ← hleft K (hs.trans hUK), ← hright K (hs.trans hUK)]
+  exact hf.2.2 φ hφ hcompact (hs.trans hUK) v
+
 theorem add (hf : HasH1Gradient K f G) (hg : HasH1Gradient K g H) :
     HasH1Gradient K (f + g) (G + H) := by
   refine ⟨hf.1.add hg.1, hf.2.1.add hg.2.1, ?_⟩
