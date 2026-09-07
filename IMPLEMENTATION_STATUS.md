@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **43 of 204 selected proof units (21.1%)**.
+The current checked coverage is **45 of 204 selected proof units (22.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Explicit positive-time L1-to-L2 heat smoothing for the constructed Neumann
+  and mixed cylinder operators, with the exact constant `(d*C_N/4)^(d/4)`.
+  The proof uses the actual form lift, energy derivative, L1 contraction and
+  scalar decay. Self-adjointness and admissible positive-part L2 tests then
+  prove the essential L2-to-L-infinity bound with the same constant. Actual
+  L-infinity membership is proved for every L2 input; continuity is a separate
+  obligation.
 
 - The actual weighted finite averages have an exact squared-norm decomposition.
   Weighted cell Poincare gives the sharp density ratio, and the positive cell
@@ -287,7 +295,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2407** public and private
+The current support axiom audit passed for all **2449** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -326,9 +334,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Combine the checked Nash inequality, heat L1 contraction, energy
-   derivative and scalar decay to prove the explicit L1-to-L2 heat estimate.
-   Use self-adjointness to obtain the essential L2-to-L-infinity bound.
+1. Apply the checked heat smoothing bound to each eigenspace and optimize
+   the time to obtain the explicit eigenfunction essential bound. Prove the
+   equality with the closure maximum when a continuous representative is given.
 2. Develop the smooth multiplier and local logarithmic energy estimates needed
    for strict ground-state positivity and simplicity.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains

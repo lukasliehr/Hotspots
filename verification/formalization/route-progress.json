@@ -431,12 +431,27 @@
         "HotSpots/Foundations/ConvexNash.lean"
       ],
       "evidence": "optimize_averaging constructs epsilon=(2*B*Y/X)^(1/d), proves its exact d-th power, the balanced averaging term X/2, and the squared-scale identity. For epsilon at most s, the actual averaging estimate gives the energy bound; for epsilon greater than s, comparison of the squared scales gives the inhomogeneous norm term. Both cases give exactly (2*B)^(2/d)*max(2*A,s^(-2)). integral_norm_pos proves a nonzero L2 class has strictly positive L1 norm using the actual finite-measure integral and its a.e.-zero characterization. nash_squared applies the constructed averaging operator at every positive scale to the actual normalized weighted graph and handles its zero scalar class separately. Real-power identities yield nash_inequality with the original norm exponents 2+4/d and 4/d. nashConstant_pos proves the displayed explicit constant is positive. Every mixed form space is an actual subspace of this graph, so the same inequality applies to each of its elements without a new analytic premise."
+    },
+    "prop:heat-one-two-explicit": {
+      "files": [
+        "HotSpots/Foundations/NashHeatScalar.lean",
+        "HotSpots/Foundations/FormNashHeat.lean",
+        "HotSpots/Foundations/ConvexHeatOneTwo.lean",
+        "HotSpots/Foundations/CylinderHeatOneTwo.lean"
+      ],
+      "evidence": "damped_nash proves the differential inequality for exp(-2t) times the actual heat squared norm, using the proved Nash inequality and the exact damping power. decay_constant and norm_of_damped_decay establish the full real-power constant after taking the nonnegative square root. heat_one_two_of_nash differentiates the actual spectral heat through its unique form lift; energy plus scalar squared norm equals the form norm squared and is nonnegative. The actual heat L1 contraction bounds the Nash right side, and the checked scalar decay theorem gives the stated smoothing estimate. The zero input is handled by linearity, and the positive L1 norm of every nonzero L2 class is proved. graph_nash_for_heat and subspace_nash_for_heat instantiate Nash on the genuine graph and its actual subspaces. neumannHeat_one_two uses the constructed Neumann spectrum and proved L1 contraction. mixed_nash_for_heat and mixedHeat_one_two do the same for the constructed trace kernel and mixed spectrum. dimension_heat_factor identifies the coefficient exactly as C_H=(d*C_N/4)^(d/4), with exp(t)*t^(-d/4). All inputs are arbitrary L2 classes under the actual normalized weights; no heat kernel or abstract L1 extension is assumed."
+    },
+    "prop:heat-two-infinity-explicit": {
+      "files": [
+        "HotSpots/Foundations/L2IntegralDualBound.lean",
+        "HotSpots/Foundations/HeatTwoInfinity.lean"
+      ],
+      "evidence": "ae_upper_of_pairing constructs the actual L2 positive-part test max(v-K,0). Its pairing minus K times its L1 norm equals its squared L2 norm, so a bound against every L2 test forces this positive part to vanish a.e. Applying this to v and -v proves ae_norm_of_pairing. This gives the same duality conclusion as the written indicator argument, without requiring a pointwise kernel or any L1 dual representation theorem. symmetric_two_infinity uses the actual L2 symmetry, Cauchy-Schwarz, and the established L1-to-L2 bound. neumannHeat_two_infinity and mixedHeat_two_infinity instantiate it with the constructed operators and the same explicit constant. The eLpNorm corollaries give the exact essential supremum inequalities, and the smoothing_memLp_top corollaries prove actual L-infinity membership for every L2 input at positive time. No continuous representative is inferred from these essential bounds."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:heat-one-two-explicit",
-    "prop:heat-two-infinity-explicit",
+    "cor:eigenfunction-essential-bound",
     "lem:smooth-multiplier-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
