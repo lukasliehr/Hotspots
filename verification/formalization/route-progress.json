@@ -447,12 +447,29 @@
         "HotSpots/Foundations/HeatTwoInfinity.lean"
       ],
       "evidence": "ae_upper_of_pairing constructs the actual L2 positive-part test max(v-K,0). Its pairing minus K times its L1 norm equals its squared L2 norm, so a bound against every L2 test forces this positive part to vanish a.e. Applying this to v and -v proves ae_norm_of_pairing. This gives the same duality conclusion as the written indicator argument, without requiring a pointwise kernel or any L1 dual representation theorem. symmetric_two_infinity uses the actual L2 symmetry, Cauchy-Schwarz, and the established L1-to-L2 bound. neumannHeat_two_infinity and mixedHeat_two_infinity instantiate it with the constructed operators and the same explicit constant. The eLpNorm corollaries give the exact essential supremum inequalities, and the smoothing_memLp_top corollaries prove actual L-infinity membership for every L2 input at positive time. No continuous representative is inferred from these essential bounds."
+    },
+    "cor:eigenfunction-essential-bound": {
+      "files": [
+        "HotSpots/Foundations/EigenHeatBound.lean",
+        "HotSpots/Foundations/ClosureEssentialNorm.lean",
+        "HotSpots/Foundations/NeumannEigenBound.lean",
+        "HotSpots/Foundations/CylinderEigenBound.lean"
+      ],
+      "evidence": "eigen_time_pos and eigen_heat_constant prove the exact positive time d/(4*(nu+1)) and the constant (exp(1)*C_N*(nu+1))^(d/4). eigen_ae_norm_bound_of_heat cancels the strictly positive heat eigenfactor at the L2 representative level and uses the proved smoothing bound. neumann_eigen_ae_norm_bound and mixed_eigen_ae_norm_bound instantiate the actual constructed heat operators and the full form-eigenfunction identity, deriving nonnegativity of the eigenvalue from the genuine energy. Their eLpNorm and MemLp corollaries give the essential bound and actual L-infinity membership. The weak Neumann predicate is also connected explicitly through isEigenfunction_iff. There is no simplicity hypothesis. closure_norm_le_of_ae extends an a.e. bound to every closure point by uniqueness of continuous representatives applied to the norm and its minimum with the bound. continuous_closure_essential_norm uses compact attainment, both norm inequalities, and the actual weight null-set equivalence to prove equality between the closure maximum and the essential norm. The Neumann and mixed closure maximum bounds use this same proved principle. A continuous representative is supplied as a hypothesis, never constructed from essential boundedness."
+    },
+    "lem:smooth-multiplier-explicit": {
+      "files": [
+        "HotSpots/Foundations/SmoothMultiplier.lean",
+        "HotSpots/Foundations/CylinderTraceMultiplier.lean"
+      ],
+      "evidence": "HasH1Gradient.smooth_mul proves the exact distributional product rule on arbitrary domains from an ambient smooth multiplier with a.e. bounded value and gradient. Both proposed weak components are L2 by actual bounded-product estimates. The test eta*phi is smooth, compactly supported in the original test support, and the derivative product rule plus justified integral splitting gives every weak identity. smooth_mul_compact_support proves compact support and containment for the actual product representative. The equivalent weighted rule and smoothMultiply construct an actual weighted graph element, with both a.e. component formulas. traceValue_mul_ae identifies the continuous product on almost every actual interval section and evaluates the proved representative at either endpoint. weightedTrace_mul and weightedTrace_smoothMultiply give the endpoint multiplier formula for the constructed trace maps. weightedTrace_smoothMultiply_zero proves that an interior supported multiplier has zero endpoint traces without assuming continuity of the original weak function."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "cor:eigenfunction-essential-bound",
-    "lem:smooth-multiplier-explicit"
+    "lem:log-energy-explicit",
+    "prop:ground-positive-ae",
+    "thm:lowest-simple-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

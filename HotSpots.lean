@@ -42,3 +42,5 @@ import HotSpots.Foundations.NashScalarDecay
 import HotSpots.Foundations.ConvexVoronoiCells
 import HotSpots.Foundations.ConvexNash
 import HotSpots.Foundations.HeatTwoInfinity
+import HotSpots.Foundations.CylinderEigenBound
+import HotSpots.Foundations.CylinderTraceMultiplier

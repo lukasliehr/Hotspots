@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **45 of 204 selected proof units (22.1%)**.
+The current checked coverage is **47 of 204 selected proof units (23.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Every actual Neumann or mixed cylinder eigenfunction satisfies the explicit
+  essential bound `(exp(1)*C_N*(nu+1))^(d/4)` times its L2 norm. The proof
+  optimizes the heat time and uses the full eigenspace identity, with no
+  simplicity assumption. An already supplied continuous closure representative
+  attains a maximum absolute value equal to this essential norm.
+- Smooth bounded multipliers preserve the original weak graph, with the exact
+  product gradient and compact support statement. Actual weighted graph
+  products are constructed. Their cylinder endpoint traces equal the boundary
+  multiplier times the original trace; an interior supported multiplier gives
+  zero traces without requiring a continuous representative of the weak input.
 
 - Explicit positive-time L1-to-L2 heat smoothing for the constructed Neumann
   and mixed cylinder operators, with the exact constant `(d*C_N/4)^(d/4)`.
@@ -295,7 +306,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2449** public and private
+The current support axiom audit passed for all **2483** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -334,11 +345,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Apply the checked heat smoothing bound to each eigenspace and optimize
-   the time to obtain the explicit eigenfunction essential bound. Prove the
-   equality with the closure maximum when a continuous representative is given.
-2. Develop the smooth multiplier and local logarithmic energy estimates needed
-   for strict ground-state positivity and simplicity.
+1. Use the checked smooth multiplier and bounded C1 chain rules to construct
+   the localized reciprocal test and prove its logarithmic energy estimate.
+2. Prove strict ground-state positivity almost everywhere and lowest-eigenvalue
+   simplicity from the local estimate and the constructed nonnegative ground.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
