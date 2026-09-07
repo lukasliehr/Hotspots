@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **25 of 204 selected proof units (12.3%)**.
+The current checked coverage is **26 of 204 selected proof units (12.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -154,8 +154,17 @@ The support library contains actual proofs of:
 - The unique baseline root of 4k + arctan(k) = pi is constructed by the
   intermediate value theorem and strict monotonicity. Explicit differentiation
   proves the normalized mixed solution, its precise eigenvalue bounds, both
-  boundary values, right Neumann condition and strict positivity. Identification
-  with the actual weak ground eigenvalue is the next interval step.
+  boundary values, right Neumann condition and strict positivity.
+- The explicit baseline equals the actual mixed ground eigenvalue; the
+  normalized representatives agree on the whole closed interval. Positivity
+  and the full weak test identities prove the eigenvalue identification. The
+  actual Rayleigh bound proves leastness among all nonzero classical mixed
+  solutions, and Cauchy uniqueness gives their one-dimensional ground span.
+- Every positive classical Neumann eigenvalue for drift a on [0,A] is
+  exactly a²/4 + (j*pi/A)², j >= 1, and every listed value has a constructed
+  smooth solution. Explicit hyperbolic, affine and oscillatory solutions plus
+  Cauchy uniqueness prove necessity. Both directions use the same closed
+  interval derivative convention. The zero eigenspace consists of constants.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -170,7 +179,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1486** public and private
+The current support axiom audit passed for all **1556** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -209,7 +218,7 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Identify the explicit interval baseline with the spectrum and prove uniform perturbation and
+1. Prove the uniform interval perturbation and
    smoothing estimates. Variational weight comparison is proved. The actual interval
    spectra, simple eigenspaces and positive normalized mixed ground state
    are now constructed. Defer the core/wings and barrel limits until these

@@ -232,11 +232,23 @@
         "HotSpots/Foundations/IntervalBaselineRoot.lean"
       ],
       "evidence": "The strictly increasing continuous phase constructs the unique root in (0,pi/4) by the intermediate value theorem. Its bounds prove the exact eigenvalue inequalities. trigMode_hasDerivAt and trigMode_equation prove the constant-drift differential equation by explicit differentiation. phi_formula identifies the normalized function, and the proved root identity gives both boundary values, the right Neumann condition, and strict positivity on (0,4]. This unit does not yet identify the weak spectral ground state."
+    },
+    "lem:interval-classical": {
+      "files": [
+        "HotSpots/Foundations/ConstantDriftFlux.lean",
+        "HotSpots/Foundations/ConstantDriftModes.lean",
+        "HotSpots/Foundations/ConstantDriftNeumann.lean",
+        "HotSpots/Foundations/ConstantDriftClassical.lean",
+        "HotSpots/Foundations/IntervalPositiveEigenvalue.lean",
+        "HotSpots/Foundations/IntervalBaselineGround.lean",
+        "HotSpots/Foundations/IntervalMixedLowerBound.lean",
+        "HotSpots/Foundations/IntervalBaselineOrdering.lean"
+      ],
+      "evidence": "fluxOfGlobal and fluxOfClassical construct the actual exponential weighted flux from global or closed-interval C2 constant-drift solutions. The explicit hyperbolic, affine and oscillatory modes solve the equation; Cauchy uniqueness forces their endpoint residual for every nonzero Neumann solution. positive_neumann_classification excludes the two lower cases and identifies the integer sine zeros. classical_neumann_spectrum_iff gives both directions of the exact a^2/4+(j*pi/A)^2 formula for j>=1 using the same closed-interval within-derivative convention; classical_neumann_zero proves the zero space consists of constants. The explicit positive mixed solution and the constructed positive normalized ground satisfy the all-H1 weak equations; testing them against each other and proving their weighted product integral strictly positive gives mixedValue_eq. ground_eq_phi identifies the normalized representative on the entire closed interval. mixed_classical_eigenvalue_ge_ground proves leastness among every nonzero classical mixed solution via the actual Rayleigh bound, with weighted-square positivity discharged by continuous representative uniqueness. classical_mixed_min, classical_mixed_spanned and phi_classical prove the baseline least eigenvalue and its nonzero one-dimensional classical span."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:interval-classical",
     "prop:interval-uniform",
     "cor:interval-spectral-discharge"
   ],
