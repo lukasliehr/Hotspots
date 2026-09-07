@@ -287,13 +287,31 @@
         "HotSpots/Foundations/IntervalUniform.lean"
       ],
       "evidence": "The preceding interval estimates are proved directly for the constructed mixedSpectrum/neumannSpectrum, actual graph heat lift, actual probabilityWeight, and normalizedMixedGround, so there is no remaining abstract spectral-realization premise to substitute. probability_mixed_ground_tendsto and baseline_ground_convergence_and_shape collect the normalized spectral and shape conclusions. probability_neumann_gap gives the comparison gap for the actual probability-normalized Neumann spectrum. uniform_heat_sup_norm gives the full two uniform estimates for arbitrary L-infinity input, and probability_ground_projection identifies its rank-one ground projection. All required spectral, minmax, weak-energy, trace, regularity and positivity witnesses are supplied by the previously checked constructions. This discharges the variational interval interface only; no stochastic identification is asserted."
+    },
+    "lem:bounded-c1-chain": {
+      "files": [
+        "HotSpots/Foundations/SobolevLimit.lean",
+        "HotSpots/Foundations/BoundedL2Composition.lean",
+        "HotSpots/Foundations/BoundedC1Chain.lean"
+      ],
+      "evidence": "hasH1Gradient_of_integral_tendsto closes the actual weak graph using convergence of both raw L2 components, without assuming that the proposed limit is a weak pair. Scalar L2 convergence supplies an a.e. convergent subsequence. lipschitz_memLp and lipschitz_error_tendsto control the scalar compositions including a nonzero constant F(0) at finite volume. The bounded coefficient product limit splits gradient errors into the changing gradient and a dominated coefficient error. gradient_scalar_comp proves the classical chain rule with the original Euclidean gradient. HasH1Gradient.comp_bounded_c1 applies these results to the proved smooth convex approximation and supplies the full original distributional identity. bounded_chain_gradient_norm gives the pointwise norm bound. HasWeightedH1Gradient.comp_bounded_c1 transfers the same conclusion through the proved equivalence of weighted and unweighted weak pairs. The domain assumptions are exactly those of the bounded nonempty open convex section."
     }
   },
-  "partial": {},
+  "partial": {
+    "lem:level-set-truncations": {
+      "files": [
+        "HotSpots/Foundations/L2DominatedLimit.lean",
+        "HotSpots/Foundations/LevelSetRegularization.lean",
+        "HotSpots/Foundations/WeakGradientLevelSet.lean"
+      ],
+      "evidence": "dominated_limit proves L2 membership and squared-error convergence of a.e. limits under an L2 bound. The smooth scalar regularization delta*arctan((s-c)/delta) is uniformly small; its derivative is delta^2/((s-c)^2+delta^2), lies in [0,1], and converges to the indicator of the level c. HasH1Gradient.zero_on_level applies the proved chain rule and dominated convergence to both actual components. Their limit is a gradient of zero, so weak-gradient uniqueness proves that G vanishes a.e. on {f=c}. The weighted version uses the exact measure equivalence. No differentiability of an arbitrary weak representative or measurability of its literal level set is assumed.",
+      "remaining": "Construct the weak absolute value, positive and negative parts and shifted positive parts with the exact sign/indicator gradients, then prove their continuity in graph norm. The proof unit remains partial until these truncation and continuity conclusions are complete."
+    }
+  },
   "next_dependencies": [
-    "lem:bounded-c1-chain",
     "lem:level-set-truncations",
-    "prop:resolvent-order-explicit"
+    "prop:resolvent-order-explicit",
+    "cor:heat-order-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

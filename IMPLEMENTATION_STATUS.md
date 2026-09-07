@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **28 of 204 selected proof units (13.7%)**.
+The current checked coverage is **29 of 204 selected proof units (14.2%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -182,6 +182,18 @@ The support library contains actual proofs of:
   input data under the actual probability weights. This completes the uniform
   interval proposition and its variational spectral discharge.
 
+- The bounded C1 chain rule is proved for the original weak pairs on every
+  bounded nonempty open convex domain, and for equivalent weighted graphs.
+  Both raw L2 components pass through the closed graph. The scalar composition
+  uses the derivative Lipschitz bound; a dominated coefficient-product estimate
+  controls the gradient limit along a proved a.e. convergent subsequence.
+- A weak gradient vanishes almost everywhere on every level set of its scalar
+  function. Smooth arctangent regularizations tend uniformly to zero while
+  their derivatives tend to the level indicator. Dominated L2 convergence and
+  uniqueness of the weak gradient prove the assertion without assuming a
+  pointwise differentiable representative. The truncation unit remains partial:
+  absolute/positive/negative parts and their graph-norm continuity are next.
+
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
@@ -195,7 +207,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1789** public and private
+The current support axiom audit passed for all **1821** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -234,10 +246,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the bounded C1 chain rule and level-set/truncation identities for
-   the actual multidimensional weak graph, using its established smooth
-   density and closedness. These supply admissible tests for resolvent order
-   and pointwise heat positivity.
+1. Complete the truncation identities and their graph-norm continuity for
+   the actual multidimensional weak graph. The bounded C1 chain rule and
+   vanishing of the gradient on level sets are now proved. These supply
+   admissible tests for resolvent order and pointwise heat positivity.
 2. Construct the cylinder trace and mixed domain, then continue the core,
    wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
