@@ -225,11 +225,17 @@
         "HotSpots/Foundations/IntervalWeightMinmax.lean"
       ],
       "evidence": "formValue_compare maps the finite-dimensional minmax subspaces through a proved linear equivalence and combines the two scalar-norm and energy bounds, giving the exact m/M and M/m factors for every ordered index. Relative density bounds imply actual weighted L2 norm bounds by the density integral identity. changeWeight is the canonical equivalence between the two actual weak graphs and preserves the original distributional data. changeWeight_toBase proves trace invariance, and changeMixedWeight restricts the equivalence to the actual zero-left-trace kernels. mixed_weight_compare and neumann_weight_compare instantiate both sides of the spectral bound for the constructed spectra; continuous-weight bounds are transported to the actual densities. The comparison includes Neumann index zero, so index one compares the positive gaps without fixing a mean-zero subspace. Setting equal lower and upper factors proves mixedValue_scale and neumannValue_scale; both probability-normalization corollaries follow for every index."
+    },
+    "lem:root": {
+      "files": [
+        "HotSpots/Foundations/ConstantDriftTrig.lean",
+        "HotSpots/Foundations/IntervalBaselineRoot.lean"
+      ],
+      "evidence": "The strictly increasing continuous phase constructs the unique root in (0,pi/4) by the intermediate value theorem. Its bounds prove the exact eigenvalue inequalities. trigMode_hasDerivAt and trigMode_equation prove the constant-drift differential equation by explicit differentiation. phi_formula identifies the normalized function, and the proved root identity gives both boundary values, the right Neumann condition, and strict positivity on (0,4]. This unit does not yet identify the weak spectral ground state."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:root",
     "lem:interval-classical",
     "prop:interval-uniform",
     "cor:interval-spectral-discharge"
