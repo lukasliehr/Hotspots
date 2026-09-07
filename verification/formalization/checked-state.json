@@ -1,0 +1,55 @@
+{
+  "checked_at_utc": "2026-09-07T16:36:05.207963+00:00",
+  "server": "lukas@lemma.farm",
+  "directory": "/home/lukas/HotSpots",
+  "original_commit": "fcc72de",
+  "definitions_unchanged": true,
+  "main_type_unchanged": true,
+  "scope": "Implemented support library; the main theorem is audited separately and may remain unfinished.",
+  "checks": [
+    {
+      "label": "build",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "verification/remote_check.py",
+        "build",
+        "HotSpots",
+        "Showcase"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "foundations-axioms",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "verification/remote_check.py",
+        "lean",
+        "verification/formalization/CheckFoundations.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "main-and-statement-audit",
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/python3",
+        "verification/remote_check.py",
+        "lean",
+        "verification/StatementAudit.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
+    "HotSpots.lean": "72d580f1b9b795914b7e9fa13019a802dfeee71e894de2707017e6d47eb99c4a",
+    "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
+    "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
+    "HotSpots/Foundations/Basic.lean": "d5c64b2a52aa6ce8e6f6c7edf8f5e55e6fbdb95750d9f26e372349916548ed17",
+    "HotSpots/Foundations/DomainSobolev.lean": "25c6e091e031dd8bcff68287b1230ccd56e7132e9db9423a9de4ba4aecef1c89",
+    "HotSpots/Foundations/EigenfunctionBridge.lean": "b1b4c8cd77a686513047675d0f6f1995c61f5c588293db5a206a870836f5882a",
+    "HotSpots/Foundations/EigenfunctionIdentities.lean": "aa1deb47317b74f12edbb33c4cd3061b1f6d7876367ac68b703fa87185e8f6e4",
+    "HotSpots/Foundations/NeumannResolvent.lean": "6ee7231d6f0b4c0f14ff430f0a14b62287283abd96f093622ec0e92392806725",
+    "HotSpots/Foundations/SmoothGradient.lean": "b7db7adbf2c5d566a1297cd1efc07df77c35dbb00e64bacb1817cfae66387bd5",
+    "HotSpots/Foundations/WeakGradient.lean": "4fc6b316ce2416c6bc1395b0c8595d7c01f02e50fea8b5382f8272766ff39cc0"
+  }
+}

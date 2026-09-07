@@ -1,0 +1,6 @@
+lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
+✔ [8713/8717] Built HotSpots.Foundations.NeumannResolvent (5.7s)
+✔ [8714/8717] Built HotSpots (2.6s)
+⚠ [8716/8717] Built Showcase (2.8s)
+warning: Showcase.lean:21:8: declaration uses `sorry`
+Build completed successfully (8717 jobs).
