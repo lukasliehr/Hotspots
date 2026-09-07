@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **26 of 204 selected proof units (12.7%)**.
+The current checked coverage is **28 of 204 selected proof units (13.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -166,15 +166,21 @@ The support library contains actual proofs of:
   Cauchy uniqueness prove necessity. Both directions use the same closed
   interval derivative convention. The zero eigenspace consists of constants.
 
-- Partial uniform interval perturbation: the actual ordered eigenvalues obey
+- Uniform interval perturbation: the actual ordered eigenvalues obey
   the exact exponential comparisons and converge to their baseline values.
   Positive constants give a uniform mixed ground bound and spectral gap. The
   actual Neumann gap is at least exp(-epsilon*A²)*(1+pi²/A²) for every a >= 2.
   The normalized mixed ground and its first derivative converge uniformly to
   the explicit baseline on [0,4]. This follows directly from a proved
-  time-reversed Gronwall estimate and explicit coefficient bounds. The heat
-  smoothing and projection estimates remain, so this unit is not counted
-  as complete.
+  time-reversed Gronwall estimate and explicit coefficient bounds.
+- Positive-time mixed heat has a continuous representative on the closed
+  interval. The actual form lift, graph norm estimate and positive normalized
+  density lower bound give uniform L2 smoothing. Spectral orthogonality gives
+  decay on the ground complement; the normalized positive ground gives the
+  exact integral projection formula. Both uniform estimates hold in the
+  supremum norm of continuous functions on [0,A], for arbitrary L-infinity
+  input data under the actual probability weights. This completes the uniform
+  interval proposition and its variational spectral discharge.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -189,7 +195,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1631** public and private
+The current support axiom audit passed for all **1789** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -228,14 +234,13 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Finish the uniform interval heat smoothing and ground-projection decay
-   estimates. Eigenvalue convergence, the uniform mixed spectral gap, the
-   uniform Neumann lower bound and normalized ground C1 convergence are now
-   proved. Use the actual spectral heat lift and the interval evaluation
-   bounds; then identify the rank-one projection with the normalized ground
-   formula. Defer the core/wings and barrel limits until this unit is complete.
-2. Prove pointwise heat positivity and domain/boundary regularity separately;
-   neither follows from the current spectral identities alone.
+1. Prove the bounded C1 chain rule and level-set/truncation identities for
+   the actual multidimensional weak graph, using its established smooth
+   density and closedness. These supply admissible tests for resolvent order
+   and pointwise heat positivity.
+2. Construct the cylinder trace and mixed domain, then continue the core,
+   wings and barrel dependencies. General domain/boundary regularity remains
+   a separate obligation; it does not follow from spectral identities alone.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical
