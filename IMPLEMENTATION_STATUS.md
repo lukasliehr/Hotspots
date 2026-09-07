@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **15 of 204 selected proof units (7.4%)**.
+The current checked coverage is **16 of 204 selected proof units (7.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -82,19 +82,27 @@ The support library contains actual proofs of:
   line-segment calculus, both nonsingular changes of variables, Fubini, the
   exact variance identity, and passage from smooth functions through the
   continuous L² centering operator.
+- Actual finite cell-average operators on L²: their representatives, finite
+  indicator spans, contraction bound, and exact error formula. Euclidean grid
+  cells are open, convex and disjoint; the discarded faces are null and only
+  finitely many cells meet a bounded domain. The mesh error has the stated
+  constant, and operator-norm convergence proves compact scalar inclusion
+  for both unweighted and weighted graphs. Their Neumann resolvents are
+  consequently compact on bounded open convex domains.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
 
-Most of the 204 selected route units remain unimplemented. In particular,
-`resolvent_compact_of_inclusion` is explicitly conditional: compact inclusion
-has **not** been established. Quadratic-form positivity does not assert
-preservation of pointwise nonnegativity by heat or resolvents.
+Most of the 204 selected route units remain unimplemented. The general
+`resolvent_compact_of_inclusion` premise is now discharged for bounded open
+convex domains. The ordered spectral basis, energy-series characterization,
+and min–max formula remain to be constructed. Quadratic-form positivity
+does not assert preservation of pointwise nonnegativity by heat or resolvents.
 
 ## Remote verification
 
-The current support axiom audit passed for all **652** public and private
+The current support axiom audit passed for all **735** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -133,14 +141,17 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish compact inclusion by constructing finite cell averages with
-   the stated mesh error bound. The Poincaré estimate and its approximation
-   prerequisites are proved. Only then apply compact spectral theory to
-   actual convex domains.
-2. Develop the ordered spectral basis, energy identities and min–max theorem,
-   then interval traces and mixed forms, following the selected route. Defer
-   heat regularity, weighted core/wings, and barrel limits until these
-   prerequisites compile.
+1. Construct the ordered compact-form spectral basis, energy-series
+   identities, converse form-domain characterization, and min–max formula.
+   Compact inclusion and compactness of the actual convex Neumann resolvents
+   are now proved.
+2. Combine the spectrum with the existing zero-gradient and eigenfunction
+   bridges to prove convex Neumann realization; then construct its spectral
+   heat semigroup. This does not yet give pointwise heat positivity or boundary
+   regularity.
+3. Establish interval continuous representatives, traces, regularity and mixed
+   forms, following the selected route. Defer the core/wings and barrel limits
+   until these spectral prerequisites compile.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical

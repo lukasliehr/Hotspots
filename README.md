@@ -3,9 +3,9 @@
 The goal is to prove both conclusions of `HotSpots.main` in `Showcase.lean`,
 under the original definitions and pinned Lean/Mathlib versions.
 The theorem is still unfinished. The unweighted and weighted Sobolev graphs,
-variational resolvents, eigenfunction bridges, and initial convex geometry
-have been implemented in the `HotSpots` support library. Current checked
-coverage is 15 of 204 selected proof units (7.4%).
+variational resolvents, eigenfunction bridges, smooth density, Poincaré
+estimates, and compact inclusion on convex domains have been implemented in the `HotSpots` support library. Current checked
+coverage is 16 of 204 selected proof units (7.8%).
 
 Read [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for the current
 implemented scope, verification commands, and next dependency checkpoints.
