@@ -1,0 +1,48 @@
+{
+  "metric": "Percentage of the 204 selected written proof units whose required conclusions are covered by checked Lean results. This is a manual semantic mapping, not a percentage of elapsed effort, theorem difficulty, or proof tokens.",
+  "route": "blueprint/proofs/ready-route.json",
+  "completed": {
+    "lem:weak-test-functionals": {
+      "files": ["HotSpots/Foundations/DomainSobolev.lean", "HotSpots/Foundations/TestFunctionals.lean"],
+      "evidence": "Test.functional, functional_apply, functional_component_bound, functional_basis_iff. The basis reduction is proved for every basis, hence for an orthonormal basis."
+    },
+    "lem:weak-gradient-unique": {
+      "files": ["HotSpots/Foundations/WeakGradient.lean"],
+      "evidence": "HasH1Gradient.congr and HasH1Gradient.unique, for arbitrary open sets."
+    },
+    "prop:weak-gradient-hilbert": {
+      "files": ["HotSpots/Foundations/DomainSobolev.lean"],
+      "evidence": "graph as the closed intersection of compact-test kernels, mem_graph_iff, graph_completeSpace, graph_inner, coordinate norm bounds, and scalarMap_injective."
+    },
+    "lem:weak-gradient-weighted": {
+      "files": ["HotSpots/Foundations/WeightedMeasure.lean", "HotSpots/Foundations/WeightNormalization.lean", "HotSpots/Foundations/WeightedSobolev.lean", "HotSpots/Foundations/WeightedEigenfunction.lean"],
+      "evidence": "Equivalent measures and Lp classes, actual weighted graph and completeness, two-sided squared-norm comparison, unchanged distributional gradient, coordinate contractions and injectivity, continuous symmetric nonnegative energy, and normalization invariance of weak eigenvalues."
+    },
+    "lem:smooth-weak-gradient": {
+      "files": ["HotSpots/Foundations/SmoothGradient.lean", "HotSpots/Foundations/WeightedSobolev.lean"],
+      "evidence": "C1 functions with L2 data, smooth compact tests, and constants at finite volume, including equivalent weighted norms."
+    },
+    "prop:neumann-resolvent": {
+      "files": ["HotSpots/Foundations/VariationalResolvent.lean", "HotSpots/Foundations/NeumannResolvent.lean", "HotSpots/Foundations/WeightedResolvent.lean", "HotSpots/Foundations/MixedResolvent.lean", "HotSpots/Foundations/WeightedEigenfunctionBridge.lean"],
+      "evidence": "The actual adjoint lift and JJ* are constructed. Variational.exists_subspace_resolvent proves the general closed-subspace result; WeightedSobolev.eq_zero_of_test_inner and scalarMap_norm_le_one prove its hypotheses for weighted domains. subspace_variational_energy identifies the form. Both eigenvector directions, eigenvalue bounds, density, injectivity, positivity, and conditional compactness are proved.",
+      "limits": "The proposition itself assumes closedness for mixed subspaces and makes compactness conditional on compact inclusion. Neither domain-specific mixed traces nor compact inclusion is counted as completed here."
+    },
+    "prop:weak-eigen-bridge": {
+      "files": ["HotSpots/Foundations/EigenfunctionBridge.lean"],
+      "evidence": "Exact iff statements for the original eigenfunction, first positive eigenfunction, and a.e. simple first eigenfunction predicates, retaining every original H1 test."
+    },
+    "lem:convex-inner-buffer": {
+      "files": ["HotSpots/Foundations/ConvexInnerBuffer.lean"],
+      "evidence": "Homothety preimages are bounded, open and convex; the contraction preserves the domain; bufferRadius_pos and closure_add_closedBall_subset establish the stated uniform closed buffer with radius (1-t)r/(2t)."
+    }
+  },
+  "partial": {
+    "lem:weak-eigen-identities": {
+      "files": ["HotSpots/Foundations/EigenfunctionIdentities.lean", "HotSpots/Foundations/WeightedEigenfunctionBridge.lean"],
+      "covered": "Unweighted nonnegativity, zero mean, and orthogonality; weighted form eigenvalue nonnegativity.",
+      "remaining": "Weighted mean and orthogonality, zero eigenspace equals constants on connected domains, and both signs of positive-eigenvalue representatives."
+    }
+  },
+  "next_dependencies": ["lem:zero-gradient-constant", "lem:local-l2-mollification", "lem:affine-l2-continuity", "lem:weak-affine-pullback", "thm:convex-smooth-density", "lem:convex-cell-poincare", "thm:convex-compact-inclusion"],
+  "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
+}

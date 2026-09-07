@@ -4,3 +4,9 @@ import HotSpots.Foundations.SmoothGradient
 import HotSpots.Foundations.NeumannResolvent
 import HotSpots.Foundations.EigenfunctionBridge
 import HotSpots.Foundations.EigenfunctionIdentities
+import HotSpots.Foundations.WeightedSobolev
+import HotSpots.Foundations.WeightedEigenfunction
+import HotSpots.Foundations.TestFunctionals
+import HotSpots.Foundations.MixedResolvent
+import HotSpots.Foundations.WeightedEigenfunctionBridge
+import HotSpots.Foundations.ConvexInnerBuffer

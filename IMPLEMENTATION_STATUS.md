@@ -8,7 +8,15 @@ The original definitions have moved, unchanged, to `HotSpots/Definitions.lean`.
 `Showcase.lean` imports the support library and retains the exact original
 theorem type. **Its final proof is still the original `sorry`.**
 
-## First implemented foundation
+## Implemented foundations
+
+The current checked coverage is **8 of 204 selected proof units (3.9%)**.
+This counts complete required conclusions, not helper declarations, time, or
+proof difficulty. The semantic mapping is recorded in
+`verification/formalization/route-progress.json`; unlisted units are not yet
+covered. Run `python3 verification/formalization/progress.py` to report the
+count after verifying that the saved remote audit matches the current sources.
+The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
@@ -29,23 +37,43 @@ The support library contains actual proofs of:
   eigenfunctions, first positive eigenfunctions, and a.e. simple first
   eigenfunctions. These retain all original H¹ tests and ambient representatives.
 - Nonnegativity of weak eigenvalues, zero mean at a nonzero eigenvalue on
-  finite-volume sets, and orthogonality at distinct eigenvalues.
+  finite-volume sets, and orthogonality at distinct eigenvalues, currently
+  unweighted. Weighted form eigenvalue nonnegativity is also proved.
+- The sharper component bound for test functionals, linearity in the direction,
+  and equivalence of all-direction tests with tests in any basis.
+- Bounded positive changes of measure, identical null sets and Lp membership,
+  canonical continuous L² equivalences with squared-norm bounds, and probability
+  normalization. The actual weighted graph has its weighted Hilbert norm,
+  unchanged distributional identity, closedness, completeness, coordinate
+  contractions, injectivity, and continuous symmetric nonnegative energy.
+- Scaling and normalization invariance of weighted weak eigenvalues, and the
+  exact equivalence between weighted raw eigenfunctions and graph form
+  eigenfunctions.
+- The variational resolvent on general complete form spaces, with both
+  directions of the eigenfunction correspondence. For a closed subspace
+  containing all compact test pairs, scalar density is proved without assuming
+  H¹ density. The general subspace resolvent construction applies to these
+  proved weighted data. Concrete mixed trace spaces must still be constructed.
+- The convex inner-buffer lemma: the homothety preimage is bounded, open and
+  convex and contains the closure plus a uniform closed ball of the exact
+  radius `(1-t)r/(2t)`.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
 
-These are supporting results, not 204 completed route units. In particular,
+Most of the 204 selected route units remain unimplemented. In particular,
 `resolvent_compact_of_inclusion` is explicitly conditional: compact inclusion
 has **not** been established. Quadratic-form positivity does not assert
 preservation of pointwise nonnegativity by heat or resolvents.
 
 ## Remote verification
 
-The first checkpoint has 56 new theorem/lemma declarations and the 14 migrated
-lemmas. The support axiom audit passed for all 169 public and private support
-declarations, including definitions and generated declarations. The combined
-build passed with only the expected warning for the unchanged main placeholder.
+The current support axiom audit passed for all **418** public and private
+support declarations, including definitions and generated declarations. The
+combined build passed with only the expected warning for the unchanged main
+placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
+its audit covered 169 support declarations.
 
 All Lean compilation runs via `ssh lukas@lemma.farm`, in `/home/lukas/HotSpots`,
 using `/home/lukas/.elan/bin/lake`, Lean 4.33.0, and Mathlib
@@ -80,15 +108,16 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Add the bounded-positive-weight version of the same weak graph and form.
-   Keep the distributional derivative identity unweighted and prove the
-   measure/representative equivalences explicitly. The present unweighted
-   graph remains the exact final-target interface.
-2. Establish convex-domain smooth density and compact inclusion. Only then
-   instantiate compact self-adjoint spectral theory for the actual domains.
-3. Develop the ordered spectral and energy identities, then interval traces
-   and mixed forms, following the selected route. Defer heat regularity,
-   weighted core/wings, and barrel limits until these prerequisites compile.
+1. Prove local mollification and zero-gradient constancy on connected open
+   domains, then finish the weighted eigenfunction identities and sign claims.
+2. Establish affine L² continuity, weak affine pullback, convex smooth density,
+   the cell Poincaré estimate, and compact inclusion. The uniform geometric
+   buffer is already proved. Only then apply compact spectral theory to
+   actual convex domains.
+3. Develop the ordered spectral basis, energy identities and min–max theorem,
+   then interval traces and mixed forms, following the selected route. Defer
+   heat regularity, weighted core/wings, and barrel limits until these
+   prerequisites compile.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical

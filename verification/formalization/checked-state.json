@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-07T16:36:05.207963+00:00",
+  "checked_at_utc": "2026-09-07T17:29:35.311590+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,15 +41,25 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "72d580f1b9b795914b7e9fa13019a802dfeee71e894de2707017e6d47eb99c4a",
+    "HotSpots.lean": "8519ce249caf3aa0c9335401aed8700ae9437693476d847c3af34731f41764c5",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/Basic.lean": "d5c64b2a52aa6ce8e6f6c7edf8f5e55e6fbdb95750d9f26e372349916548ed17",
+    "HotSpots/Foundations/ConvexInnerBuffer.lean": "a15671300b3329413d6ae2c5f08f0e9413e377f2b802f8f915c7ef28e164a878",
     "HotSpots/Foundations/DomainSobolev.lean": "25c6e091e031dd8bcff68287b1230ccd56e7132e9db9423a9de4ba4aecef1c89",
     "HotSpots/Foundations/EigenfunctionBridge.lean": "b1b4c8cd77a686513047675d0f6f1995c61f5c588293db5a206a870836f5882a",
     "HotSpots/Foundations/EigenfunctionIdentities.lean": "aa1deb47317b74f12edbb33c4cd3061b1f6d7876367ac68b703fa87185e8f6e4",
+    "HotSpots/Foundations/MixedResolvent.lean": "31c42469d6eb085f1e55ba5f3131e31d20f0afa7933e191b74cff6be1650c791",
     "HotSpots/Foundations/NeumannResolvent.lean": "6ee7231d6f0b4c0f14ff430f0a14b62287283abd96f093622ec0e92392806725",
     "HotSpots/Foundations/SmoothGradient.lean": "b7db7adbf2c5d566a1297cd1efc07df77c35dbb00e64bacb1817cfae66387bd5",
-    "HotSpots/Foundations/WeakGradient.lean": "4fc6b316ce2416c6bc1395b0c8595d7c01f02e50fea8b5382f8272766ff39cc0"
+    "HotSpots/Foundations/TestFunctionals.lean": "86098b50a75f551663637d3fe4da9f01965bcac706f20b1cec6b199ac40bb98a",
+    "HotSpots/Foundations/VariationalResolvent.lean": "58538d4e995e4038a2c00c303e6c07ab916d2b8c7a49a177f07b752204da9a25",
+    "HotSpots/Foundations/WeakGradient.lean": "4fc6b316ce2416c6bc1395b0c8595d7c01f02e50fea8b5382f8272766ff39cc0",
+    "HotSpots/Foundations/WeightNormalization.lean": "0f0117d4126145d1b8e922968a4eb3c718377d4d12a44badeff26fd3aeecbce8",
+    "HotSpots/Foundations/WeightedEigenfunction.lean": "14fa780163ef79fb1a35b34323e181fd70631930cc88ff51c5fde4fd808cb797",
+    "HotSpots/Foundations/WeightedEigenfunctionBridge.lean": "286e06739faac365069a719ebd1407dd8c6c478a196f5d0918988fb38ceb8daf",
+    "HotSpots/Foundations/WeightedMeasure.lean": "e348f931b9964fc528c4fa50060413c3ce7b415a727a8e6573426a8e127182e3",
+    "HotSpots/Foundations/WeightedResolvent.lean": "2fcf69e09ff03a1743517efaac84194d79a912100f4f182d5d6ebfc1742925c5",
+    "HotSpots/Foundations/WeightedSobolev.lean": "96cb4d5e9a38197bdff779e3b6b441a8096875aecaa8540afc237c1718452cfa"
   }
 }
