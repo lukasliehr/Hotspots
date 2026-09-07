@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **19 of 204 selected proof units (9.3%)**.
+The current checked coverage is **21 of 204 selected proof units (10.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -108,6 +108,19 @@ The support library contains actual proofs of:
   For positive time the form-domain characterization supplies a unique lift,
   whose energy is bounded by the sharp constant `1/(2*exp(1)*t)` times the
   initial scalar squared norm.
+- The volume-preserving real coordinate of the original Euclidean line,
+  with both directions of the weak-derivative bridge. Actual interval weak
+  pairs have unique continuous, absolutely continuous representatives, with
+  the original derivative a.e.; integration by parts proves the converse.
+  The sharp square-root modulus and supremum estimates use the actual L²
+  norms. Point evaluation, including both endpoint traces, is constructed
+  as a bounded linear map on the existing Sobolev graph.
+- The weighted zero-left-trace space is the kernel of a constructed trace
+  map. It is closed and complete, contains every compact test, excludes
+  nonzero constants, and has dense compact scalar inclusion. Positive
+  continuous interval weights produce actual bounded densities, with an
+  exact integral formula in real coordinates. Compactness is instantiated
+  from the already proved general convex inclusion theorem.
 
 The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
@@ -122,7 +135,7 @@ positivity.
 
 ## Remote verification
 
-The current support axiom audit passed for all **1019** public and private
+The current support axiom audit passed for all **1140** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -161,9 +174,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Establish interval continuous representatives, traces, regularity and mixed
-   forms, following the selected route. Defer the core/wings and barrel limits
-   until these spectral prerequisites compile.
+1. Establish interval weak-to-classical regularity, simplicity, and the
+   positive mixed ground state. The representative, endpoint traces, and
+   closed mixed form space are now constructed. Defer the core/wings and
+   barrel limits until the remaining interval spectral assertions compile.
 2. Prove pointwise heat positivity and domain/boundary regularity separately;
    neither follows from the current spectral identities alone.
 

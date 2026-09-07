@@ -19,3 +19,4 @@ import HotSpots.Foundations.ConvexCellPoincare
 import HotSpots.Foundations.ConvexCompactInclusion
 import HotSpots.Foundations.CompactSubspaceSpectrum
 import HotSpots.Foundations.FormHeat
+import HotSpots.Foundations.IntervalWeight
