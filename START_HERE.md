@@ -1,8 +1,8 @@
 # HotSpots autoformalization handoff
 
-**Current continuation:** Read [CONTINUATION_HANDOFF.md](CONTINUATION_HANDOFF.md)
-first for the 9 September 2026 checkpoint, remote-only compilation instructions,
-and next proof steps. The text below describes the original preparation snapshot;
+**Paused handoff:** Read [CONTINUATION_HANDOFF.md](CONTINUATION_HANDOFF.md)
+first for the 9 September 2026 pause, verified checkpoint 125, unfinished unit
+126, remote-only compilation instructions, and next proof steps. The text below describes the original preparation snapshot;
 its status and machine setup instructions are historical.
 
 This package is for implementing the prepared proof of **`HotSpots.main`** in Lean. It includes the exact target and definitions, the written mathematical proof, its selected dependency route, pinned project configuration, earlier supporting Lean lemmas, audits, source evidence, and PDFs.

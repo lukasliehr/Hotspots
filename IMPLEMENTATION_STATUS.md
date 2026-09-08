@@ -1,5 +1,11 @@
 # Formalization status
 
+Paused at the user’s request on 9 September 2026. See
+[CONTINUATION_HANDOFF.md](CONTINUATION_HANDOFF.md) for the local pause snapshot
+and unfinished unit 126. Its 23 new modules are outside the saved full-audit
+inventory; one has known build errors and one is unchecked. Verified coverage
+remains the checkpoint-125 result below.
+
 Formal implementation began on 7 September 2026. The original handoff is
 preserved in Git commit `fcc72de`. The source of mathematical obligations is
 still `blueprint/proofs/detailed_proofs.tex` and its selected `ready-route.json`.
