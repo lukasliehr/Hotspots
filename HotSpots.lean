@@ -59,3 +59,4 @@ import HotSpots.Foundations.ConditionalKernel
 import HotSpots.Foundations.ConditionalVarianceContinuity
 import HotSpots.Foundations.LocalClassicalGradient
 import HotSpots.Foundations.ConditionalSobolevMap
+import HotSpots.Foundations.SmallLogGradientGap

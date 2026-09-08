@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **55 of 204 selected proof units (27.0%)**.
+The current checked coverage is **57 of 204 selected proof units (27.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,20 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Bounded local C1 multipliers preserve every actual weak pair on a bounded
+  nonempty open convex domain, with the exact product gradient. Local
+  integration by parts, actual smooth graph approximation, both component
+  L2 limits and closedness prove this without an ambient extension. The
+  weighted result and the constant-one specialization are included.
+  A positive normalized C1 density with logarithmic gradient bounded by
+  delta now transfers an actual variance bound C to the constructed
+  changed probability measure. The constant is exactly
+  C*(1+s)/(1-C*delta^2/4*(2+s^(-1))), under positivity of the denominator.
+  The proof constructs the square-root weak pair, proves the orthogonality
+  estimate and product energy bound, and centers by the changed-measure
+  mean. These complete `lem:c1-multiplier-explicit` and
+  `prop:small-log-gradient-gap`.
 
 - The joint and marginal densities now define actual bounded positive
   weights and probability measures. Exact conditional Fubini and equality
@@ -423,7 +437,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3656** public and private
+The current support axiom audit passed for all **3705** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -465,8 +479,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 1. Prove the Gaussian-ball variance estimate through its remaining
    prerequisites: interval curvature, radial gap and moment, polar
    probability, Gaussian Poincare and the sphere gap. The conditional
-   Sobolev map is complete. Prove the local C1 multiplier and small
-   logarithmic-gradient perturbation estimates for the actual marginal.
+   Sobolev map, local C1 multiplier and small logarithmic-gradient
+   perturbation estimates are complete. Use them with the Gaussian-ball
+   bound to prove the actual marginal variance constant.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.

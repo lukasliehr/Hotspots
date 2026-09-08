@@ -623,6 +623,26 @@
       ],
       "evidence": "The actual joint density exp(-norm(y)^2)*exp(-a(y)*x-epsilon*x^2) and marginal density exp(-norm(y)^2)*partition(a(y)) define constructed bounded positive weights. Exact Fubini proves joint_integral_eq_marginal_average and equality of their masses; separate probability normalizations retain probability_integral_eq_marginal_average. conditionalMeasure is the actual finite interval law with density rho, integrates to one and has the same Lp classes as interval volume. Weighted cylinder sections and almost-everywhere transport prove scalar and vector conditional Jensen and representative independence. probabilityAverageMap is the actual conditional-integral continuous linear map on joint/marginal L2, with operator norm at most one. FiniteMean proves probability covariance centering, Cauchy--Schwarz and the variance identity for arbitrary L2 inputs. covariance_sq_le_variance_product retains the exact coordinate variance; covariance_sq_le gives A^2 times the conditional variance. probabilityCovarianceMap constructs the actual scalar conditional-covariance continuous linear map with norm at most A. All covariance products and integrated conditional variances are proved integrable; probability_integral_fiberCovariance_sq_le gives the integrated variance bound. probability_integral_conditionalVariance_lp identifies the integrated conditional variance with norm(F)^2-norm(probabilityAverageMap F)^2, and probability_integral_conditionalVariance_tendsto proves convergence under actual L2 convergence. hasH1Gradient_of_differentiableOn proves that an L2 classical pair on an open domain satisfies the original weak-gradient identity using only differentiability inside that domain. Cylinder.transverse_section_gradient identifies the original Euclidean transverse component with the actual section gradient. L2VectorMultiplier constructs multiplication by an actual bounded measurable vector field. gradientCorrectionMap composes it with the actual covariance map; conditionalAmbient combines this correction with scalar conditional averaging and averaged transverse gradients as a continuous linear map between the original weighted ambient Hilbert spaces. smoothMean_hasH1Gradient proves the original compact-test identity using local differentiability only. conditionalAmbient_ofHasH1Gradient_mem takes an actual ambient smooth approximation from the proved convex-domain density theorem and uses continuity and graph_isClosed to identify the limit. conditionalMeanMap is the resulting continuous linear map on the actual weighted Sobolev graphs. conditionalMeanMap_scalar and conditionalMeanMap_gradient give its exact almost-everywhere representatives; conditionalMean_hasH1Gradient states the raw weak-pair conclusion. meanGradient_energy_bound is proved directly for arbitrary L2 inputs using conditional Jensen, covariance Cauchy--Schwarz and the weighted quadratic triangle inequality, so no extra limit passage is needed for this inequality. conditionalMeanMap_dimension_energy_bound gives exactly (1+s) times the transverse energy plus (1+s^(-1))*A^2*K1^2/n times the integrated conditional variance. marginalDensity_eq_exp_neg_potential identifies the constructed marginal density with exp(-U).",
       "limits": "The actual graph construction is for bounded nonempty open convex transverse domains, including the balls used by this route. Its smooth-density hypothesis is discharged from the previously proved convex-domain theorem; no density result is inferred for arbitrary nonconvex domains. Probability normalizations use the already proved finite and nonzero volume consequences of the domain hypotheses. The parameter need only be C1 on the domain with its stated bounded gradient; no global extension is assumed."
+    },
+    "lem:c1-multiplier-explicit": {
+      "files": [
+        "HotSpots/Foundations/FixedMultiplierLimits.lean",
+        "HotSpots/Foundations/LocalClassicalGradient.lean",
+        "HotSpots/Foundations/LocalC1Multiplier.lean"
+      ],
+      "evidence": "HasH1Gradient.c1_mul proves the exact original weak pair (eta*f, eta*G + f*gradient eta) for every weak pair on a bounded nonempty open convex domain and every C1 multiplier on that domain with bounded value and gradient. local_product_hasH1Gradient obtains the compact-test identity from the local classical gradient theorem. The actual convex smooth approximation, fixed_smul_error_tendsto, fixed_vector_error_tendsto and add_error_tendsto prove both component limits; closedness of the original weak graph identifies their limit. WeightedSobolev.HasWeightedH1Gradient.c1_mul transfers the result through the proved measure equivalence. c1_hasWeightedH1Gradient applies it to the actual constant-one pair. No ambient C1 extension or use of a C1 multiplier as a smooth test is assumed."
+    },
+    "prop:small-log-gradient-gap": {
+      "files": [
+        "HotSpots/Foundations/WeightProduct.lean",
+        "HotSpots/Foundations/DensitySquareRoot.lean",
+        "HotSpots/Foundations/ProbabilityOrthogonality.lean",
+        "HotSpots/Foundations/ChangedDensity.lean",
+        "HotSpots/Foundations/DensityChangeEnergy.lean",
+        "HotSpots/Foundations/ProbabilityVariance.lean",
+        "HotSpots/Foundations/SmallLogGradientGap.lean"
+      ],
+      "evidence": "BoundedWeight.mul and DensityChange.weight construct the actual density h*pi and prove its probability normalization and exact real integral identity. gradient_sqrt_log and the proved local C1 multiplier construct the actual square-root pair and product pair with their exact gradients. probability_orthogonal_variance_lower proves the Hilbert projection/Cauchy--Schwarz estimate for actual L2 representatives. integral_sqrt_sq, integral_sqrt_mul_sq, integral_sqrt_mul_inner and integral_sqrt_smul_norm_sq identify all norm and orthogonality terms under the changed measure. sqrt_gradient_energy_le proves delta^2/4; sqrt_product_energy_le retains the exact factors (1+s) and (1+s^(-1))*delta^2/4. ProbabilityVariance.HasVarianceBound is the original all-weak-pair variance inequality, and hasVarianceBound_iff_graph identifies it with the actual weighted graph formulation. centered_variance_change_bound applies the stated input variance bound separately to sqrt(h) and sqrt(h)*F, combines both delta terms and divides only by the stated positive denominator. small_log_gradient_gap centers F by its actual changed-measure mean and proves the full variance bound with constant C*(1+s)/(1-C*delta^2/4*(2+s^(-1))). No uniform closeness of the density ratio to one is required."
     }
   },
   "partial": {
@@ -648,8 +668,6 @@
     }
   },
   "next_dependencies": [
-    "lem:c1-multiplier-explicit",
-    "prop:small-log-gradient-gap",
     "lem:lipschitz-mollifier",
     "lem:gaussian-ibp-rotation",
     "lem:polar-probability",
