@@ -69,3 +69,4 @@ import HotSpots.Foundations.GaussianRotation
 import HotSpots.Foundations.PolarIntegration
 import HotSpots.Foundations.GaussianPolar
 import HotSpots.Foundations.UniformBallPolar
+import HotSpots.Foundations.GaussianPoincareLipschitz

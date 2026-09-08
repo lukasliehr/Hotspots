@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **63 of 204 selected proof units (30.9%)**.
+The current checked coverage is **65 of 204 selected proof units (31.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,25 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The standard Gaussian variance inequality is proved with exact constant
+  one, first for C1 Lipschitz functions and then for every scalar Lipschitz
+  function. The actual covariance expectation has a proved derivative under
+  a uniform integrable bound. Gaussian rotation followed by integration by
+  parts in the velocity coordinate identifies that derivative without a
+  Hessian. The gradient correlation is bounded by the energy using the two
+  Gaussian marginal laws and the quadratic Young inequality. The fundamental
+  theorem and the integral of sin give the sharp constant. A mean-value
+  argument includes the required C2 functions with bounded derivatives.
+  Actual smooth compact convolution preserves the Lipschitz constant, and
+  its gradient is exactly the convolution of the original gradient.
+  Lebesgue differentiation gives almost-everywhere convergence of those
+  gradients; absolute continuity transfers it to the Gaussian measure.
+  Dominated convergence proves convergence of energies and variances.
+  These complete `lem:gaussian-poincare-smooth` and
+  `lem:gaussian-poincare-lipschitz`. The stronger C1 proof avoids the
+  second-derivative cancellation and bounds in the written proof; see
+  `verification/formalization/GAUSSIAN_VARIANCE_PROOF.md` for the exact variant.
 
 - Normalized polar integration now holds for nonnegative measurable and
   integrable signed functions, with the exact r^(d-1) density and d*v_d
@@ -502,7 +521,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4046** public and private
+The current support axiom audit passed for all **4130** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
