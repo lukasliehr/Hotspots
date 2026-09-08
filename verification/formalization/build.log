@@ -1,12 +1,12 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-⚠ [9346/9492] Replayed HotSpots.Foundations.BarrelRadialScalar
+⚠ [9411/9497] Replayed HotSpots.Foundations.BarrelRadialScalar
 warning: HotSpots/Foundations/BarrelRadialScalar.lean:66:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_norm`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9347/9492] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
+⚠ [9412/9497] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
 warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:21:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.continuous_integral`:
   [NormedSpace ℝ H]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -25,18 +25,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [ProperSpace H] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9348/9492] Replayed HotSpots.Foundations.BarrelPhysicalMean
+⚠ [9413/9497] Replayed HotSpots.Foundations.BarrelPhysicalMean
 warning: HotSpots/Foundations/BarrelPhysicalMean.lean:81:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [9357/9492] Replayed HotSpots.Foundations.BarrelProfileRepresentatives
+⚠ [9422/9497] Replayed HotSpots.Foundations.BarrelProfileRepresentatives
 warning: HotSpots/Foundations/BarrelProfileRepresentatives.lean:73:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.physicalNormalizationEquiv_ae`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9359/9492] Replayed HotSpots.Foundations.BarrelProfileDerivativeMaps
+⚠ [9424/9497] Replayed HotSpots.Foundations.BarrelProfileDerivativeMaps
 warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:26:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlope_bound`:
   [NeZero p]
   [IsProbabilityMeasure (weightedVolume p D R w)]
@@ -54,35 +54,35 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:106:26: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
-⚠ [9363/9492] Replayed HotSpots.Foundations.BarrelRadialReconstruction
+⚠ [9428/9497] Replayed HotSpots.Foundations.BarrelRadialReconstruction
 warning: HotSpots/Foundations/BarrelRadialReconstruction.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_polar`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9364/9492] Replayed HotSpots.Foundations.BarrelGraphProfile
+⚠ [9429/9497] Replayed HotSpots.Foundations.BarrelGraphProfile
 warning: HotSpots/Foundations/BarrelGraphProfile.lean:74:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radial_graph_gradient_fixed`:
   [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9365/9492] Replayed HotSpots.Foundations.BarrelProfileSlab
+⚠ [9430/9497] Replayed HotSpots.Foundations.BarrelProfileSlab
 warning: HotSpots/Foundations/BarrelProfileSlab.lean:41:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlabConstant_ne_top`:
   [NeZero p]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [NeZero p] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9367/9492] Replayed HotSpots.Foundations.BarrelGraphProfileWeak
+⚠ [9432/9497] Replayed HotSpots.Foundations.BarrelGraphProfileWeak
 warning: HotSpots/Foundations/BarrelGraphProfileWeak.lean:23:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.graphProfile_quasiMeasurePreserving`:
   [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9373/9492] Replayed HotSpots.Foundations.CylinderProductTest
+⚠ [9438/9497] Replayed HotSpots.Foundations.CylinderProductTest
 warning: HotSpots/Foundations/CylinderProductTest.lean:43:37: This simp argument is unused:
   mul_zero
 
@@ -91,14 +91,14 @@ Hint: Omit it from the simp argument list.
     map_zero, smul_eq_mul, zero_mul, zero_add, Function.comp_apply, mul_comm]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9379/9492] Replayed HotSpots.Foundations.BarrelUnitRadiusMultiplier
+⚠ [9444/9497] Replayed HotSpots.Foundations.BarrelUnitRadiusMultiplier
 warning: HotSpots/Foundations/BarrelUnitRadiusMultiplier.lean:16:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.unitRadius_bound`:
   [NeZero p]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [NeZero p] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9384/9492] Replayed HotSpots.Foundations.BarrelAverageGraph
+⚠ [9449/9497] Replayed HotSpots.Foundations.BarrelAverageGraph
 warning: HotSpots/Foundations/BarrelAverageGraph.lean:57:2: Try this: 
   letI̵
 
@@ -107,7 +107,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [9388/9492] Replayed HotSpots.Foundations.BarrelEigenAverage
+⚠ [9453/9497] Replayed HotSpots.Foundations.BarrelEigenAverage
 warning: HotSpots/Foundations/BarrelEigenAverage.lean:42:6: Try this: 
   letI̵
 
@@ -116,7 +116,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [9392/9492] Replayed HotSpots.Foundations.ChangingGraphCompactness
+⚠ [9457/9497] Replayed HotSpots.Foundations.ChangingGraphCompactness
 warning: HotSpots/Foundations/ChangingGraphCompactness.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.WeightedSobolev.changing_graph_scalar_bound`:
   [IsProbabilityMeasure (BoundedWeight.measure W)]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -129,7 +129,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [IsProbabilityMeasure (BoundedWeight.measure W)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9397/9492] Replayed HotSpots.Foundations.BarrelSpectralFamily
+⚠ [9462/9497] Replayed HotSpots.Foundations.BarrelSpectralFamily
 warning: HotSpots/Foundations/BarrelSpectralFamily.lean:116:2: Try this: 
   letI̵
 
@@ -138,7 +138,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [9401/9492] Replayed HotSpots.Foundations.BarrelUniformWeight
+⚠ [9466/9497] Replayed HotSpots.Foundations.BarrelUniformWeight
 warning: HotSpots/Foundations/BarrelUniformWeight.lean:51:2: Try this: 
   letI̵
 
@@ -147,7 +147,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [9402/9492] Replayed HotSpots.Foundations.BarrelPolynomialGeometry
+⚠ [9467/9497] Replayed HotSpots.Foundations.BarrelPolynomialGeometry
 warning: HotSpots/Foundations/BarrelPolynomialGeometry.lean:53:2: Try this: 
   letI̵
 
@@ -170,7 +170,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit hT in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9410/9492] Replayed HotSpots.Foundations.BarrelActualSpectralLimit
+⚠ [9475/9497] Replayed HotSpots.Foundations.BarrelActualSpectralLimit
 warning: HotSpots/Foundations/BarrelActualSpectralLimit.lean:37:2: Try this: 
   letI̵
 
@@ -179,79 +179,76 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [9420/9492] Replayed HotSpots.Foundations.InnerDomainLipschitzLimit
+⚠ [9485/9497] Replayed HotSpots.Foundations.InnerDomainLipschitzLimit
 warning: HotSpots/Foundations/InnerDomainLipschitzLimit.lean:109:9: Variable name `S` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _S
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [9424/9492] Built HotSpots.Foundations.QuadraticPerspective (3.3s)
-✔ [9425/9492] Built HotSpots.Foundations.CoreConvexExtension (3.4s)
-✔ [9426/9492] Built HotSpots.Foundations.EvenConvexMonotone (3.2s)
-✔ [9427/9492] Built HotSpots.Foundations.WingRadialData (3.4s)
-✔ [9428/9492] Built HotSpots.Foundations.WingAxialHeight (3.1s)
-✔ [9429/9492] Built HotSpots.Foundations.WingQuadraticBarrier (3.3s)
-✔ [9430/9492] Built HotSpots.Foundations.WingPotentialBasics (3.1s)
-✔ [9431/9492] Built HotSpots.Foundations.WingProductRegularity (2.9s)
-✔ [9432/9492] Built HotSpots.Foundations.WingDomain (3.1s)
-✔ [9433/9492] Built HotSpots.Foundations.WingPureThreshold (3.2s)
-✔ [9434/9492] Built HotSpots.Foundations.WingPotentialGeometry (3.1s)
-✔ [9435/9492] Built HotSpots.Foundations.WingShiftedExtension (2.9s)
-✔ [9436/9492] Built HotSpots.Foundations.WingGeometry (2.0s)
-✔ [9437/9492] Built HotSpots.Foundations.GaussianWingTail (3.1s)
-✔ [9438/9492] Built HotSpots.Foundations.WingDensity (3.2s)
-✔ [9439/9492] Built HotSpots.Foundations.GaussianTailSquare (4.0s)
-✔ [9440/9492] Built HotSpots.Foundations.WingMassDecomposition (3.5s)
-✔ [9441/9492] Built HotSpots.Foundations.WingScaledCoreMoments (4.4s)
-✔ [9442/9492] Built HotSpots.Foundations.WingFiberMass (4.2s)
-✔ [9443/9492] Built HotSpots.Foundations.WingGaussianGap (5.2s)
-✔ [9444/9492] Built HotSpots.Foundations.WingRightMassBound (3.6s)
-✔ [9445/9492] Built HotSpots.Foundations.WingActualGaussianGap (4.7s)
-✔ [9446/9492] Built HotSpots.Foundations.WingMassAsymptotics (3.5s)
-✔ [9447/9492] Built HotSpots.Foundations.WingMassTraces (8.4s)
-✔ [9448/9492] Built HotSpots.Foundations.WingReflection (12s)
-✔ [9449/9492] Built HotSpots.Foundations.SlabWingMass (7.8s)
-✔ [9450/9492] Built HotSpots.Foundations.WingMass (3.4s)
-✔ [9451/9492] Built HotSpots.Foundations.WingOuterDomain (3.5s)
-✔ [9452/9492] Built HotSpots.Foundations.WingProbability (3.5s)
-✔ [9453/9492] Built HotSpots.Foundations.WingMixedComparison (8.1s)
-✔ [9454/9492] Built HotSpots.Foundations.WingFixedMoments (4.5s)
-✔ [9455/9492] Built HotSpots.Foundations.WingRightMass (7.5s)
-✔ [9456/9492] Built HotSpots.Foundations.WingMassReflection (8.6s)
-✔ [9457/9492] Built HotSpots.Foundations.WingSmoothRayleigh (4.7s)
-✔ [9458/9492] Built HotSpots.Foundations.WingMassEnergy (6.7s)
-✔ [9459/9492] Built HotSpots.Foundations.WingRightBarrier (12s)
-✔ [9460/9492] Built HotSpots.Foundations.WingOddRayleigh (5.7s)
-✔ [9461/9492] Built HotSpots.Foundations.WingMassMonotonicity (4.2s)
-✔ [9462/9492] Built HotSpots.Foundations.WingActualOddRayleigh (3.4s)
-✔ [9463/9492] Built HotSpots.Foundations.WingMassVanishing (4.5s)
-✔ [9464/9492] Built HotSpots.Foundations.WingBarrier (6.2s)
-✔ [9465/9492] Built HotSpots.Foundations.WingActualMassEnergy (5.4s)
-✔ [9466/9492] Built HotSpots.Foundations.WingCoreRestriction (5.4s)
-✔ [9467/9492] Built HotSpots.Foundations.WingActualBarrier (5.7s)
-✔ [9468/9492] Built HotSpots.Foundations.WingOuterPairings (6.5s)
-✔ [9469/9492] Built HotSpots.Foundations.WingEigenProbability (4.5s)
-✔ [9470/9492] Built HotSpots.Foundations.WingCoreReflection (6.6s)
-✔ [9471/9492] Built HotSpots.Foundations.WingCorePairings (6.7s)
-✔ [9472/9492] Built HotSpots.Foundations.WingCoreCompactnessBasic (8.5s)
-✔ [9473/9492] Built HotSpots.Foundations.WingZeroExtensionDistance (9.2s)
-✔ [9474/9492] Built HotSpots.Foundations.WingCorePairingLimits (10s)
-✔ [9475/9492] Built HotSpots.Foundations.WingZeroExtensionLimit (3.8s)
-✔ [9476/9492] Built HotSpots.Foundations.WingCoreCompactness (15s)
-✔ [9477/9492] Built HotSpots.Foundations.WingActualCoreCompactness (7.1s)
-✔ [9478/9492] Built HotSpots.Foundations.WingEigenCluster (10s)
-✔ [9479/9492] Built HotSpots.Foundations.WingSpectralLimit (5.3s)
-✔ [9480/9492] Built HotSpots.Foundations.WingActualSpectralLimit (11s)
-✔ [9481/9492] Built HotSpots.Foundations.WingSimplicity (7.1s)
-✔ [9482/9492] Built HotSpots.Foundations.WingEventualOddness (7.7s)
-✔ [9483/9492] Built HotSpots.Foundations.WingOrientedEigenfunction (5.3s)
-✔ [9484/9492] Built HotSpots.Foundations.WingCoreCorrelation (5.6s)
-✔ [9485/9492] Built HotSpots.Foundations.WingOrientedCoreLimit (4.8s)
-✔ [9486/9492] Built HotSpots.Foundations.WingOrientedFamily (6.1s)
-✔ [9487/9492] Built HotSpots.Foundations.WingOrientedLimit (7.2s)
-✔ [9488/9492] Built HotSpots.Foundations.WingActualOrientedLimit (9.9s)
-✔ [9489/9492] Built HotSpots (2.8s)
-⚠ [9491/9492] Built Showcase (3.1s)
+⚠ [9489/9497] Replayed HotSpots.Foundations.HilbertRationalDensity
+warning: HotSpots/Foundations/HilbertRationalDensity.lean:17:0: automatically included section variable(s) unused in theorem `HotSpots.HilbertWeak.rational_span_dense`:
+  [CompleteSpace H]
+  [Countable ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] [Countable ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/HilbertRationalDensity.lean:47:0: automatically included section variable(s) unused in theorem `HotSpots.HilbertWeak.rational_span_countable`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9490/9497] Replayed HotSpots.Foundations.HilbertWeakSubsequence
+warning: HotSpots/Foundations/HilbertWeakSubsequence.lean:21:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: HotSpots/Foundations/HilbertWeakSubsequence.lean:69:0: automatically included section variable(s) unused in theorem `HotSpots.HilbertWeak.tendsto_of_weak_and_norm`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9491/9497] Replayed HotSpots.Foundations.HilbertProductBasis
+warning: HotSpots/Foundations/HilbertProductBasis.lean:14:0: automatically included section variable(s) unused in theorem `HotSpots.HilbertWeak.eq_zero_of_basis_inner`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/HilbertProductBasis.lean:24:0: automatically included section variable(s) unused in theorem `HotSpots.HilbertWeak.productFamily_orthonormal`:
+  [CompleteSpace E]
+  [CompleteSpace F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] [CompleteSpace F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9492/9497] Replayed HotSpots.Foundations.L2CoordinateBasis
+warning: HotSpots/Foundations/L2CoordinateBasis.lean:25:0: automatically included section variable(s) unused in theorem `HotSpots.L2Coordinates.lift_ae`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/L2CoordinateBasis.lean:28:0: automatically included section variable(s) unused in theorem `HotSpots.L2Coordinates.coordinate_ae`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/L2CoordinateBasis.lean:32:0: automatically included section variable(s) unused in theorem `HotSpots.L2Coordinates.lift_inner`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9494/9497] Built HotSpots (2.8s)
+⚠ [9496/9497] Built Showcase (2.8s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9492 jobs).
+Build completed successfully (9497 jobs).

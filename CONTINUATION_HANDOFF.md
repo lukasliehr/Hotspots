@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 54.9% — 112 of 204 selected proof units verified.**
+**Progress: 55.4% — 113 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:smooth-convex-potential`; previous unit is `lem:inner-lipschitz-limit`.
+- Latest complete unit: `lem:hilbert-weak-subsequence`; previous unit is `lem:smooth-convex-potential`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T16:48:41.039160+00:00`.
-- `lake build HotSpots Showcase` passed (9,492 jobs).
-- All 7,625 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T16:58:55.619339+00:00`.
+- `lake build HotSpots Showcase` passed (9,497 jobs).
+- All 7,678 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -130,43 +130,36 @@ Lipschitz and convexity inequalities for the actual probability kernel.
 canonical radius-epsilon smooth approximant with exact L*epsilon global
 error and exp(L*epsilon)-1 relative weight error, which tends to zero.
 
-Continue with `lem:hilbert-weak-subsequence`, then `prop:inner-domain-resolvent`,
-then `lem:smooth-convex-exhaustion`. No Lean source for the next unit has yet
-been written. Its acceptance requires finite rational basis combinations
-for separability, sequential weak-star compactness in one fixed dual ball,
-Riesz identification, norm liminf by testing against the limit vector,
-weak-plus-norm strong convergence, and a countable basis of the actual
-scalar/vector L2 direct sum using the scalar spectrum and Euclidean basis.
+The weak-subsequence unit is complete in five modules listed in the ledger.
+`HilbertRationalDensity` constructs the countable dense rational span.
+`HilbertWeakSubsequence` proves weak extraction through Riesz and one fixed
+sequentially compact dual ball, norm liminf and weak-plus-norm convergence.
+`L2CoordinateBasis` proves the exact lift/projection identities and the
+orthonormality and completeness of scalar basis times coordinate vectors.
+`HilbertProductBasis` takes the union in the two orthogonal factors.
+`WeightedAmbientWeakCompactness.ambientBasis` uses the actual scalar spectrum;
+`scaled_weak_subsequence` handles sqrt(h) gradient scaling.
 
-Useful remotely read Mathlib APIs:
-- `Finsupp` has a Countable instance for `Submodule.span R (Set.range b)`
-  when R and the index are countable, proved via finite supported sums.
-- Build the closure of the rational span as a real submodule: scalar
-  closure follows by `Rat.denseRange_cast.induction_on`, continuity of
-  scalar multiplication, and `Rat.cast_smul_eq_qsmul`. The real Hilbert
-  basis dense span then makes the rational span dense. This explicitly
-  provides the finite rational combination separability argument.
-- `WeakDual.isSeqCompact_closedBall` gives sequential compactness of
-  `WeakDual.toStrongDual` preimage of a fixed strong-dual closed ball,
-  under SeparableSpace. Apply it to Riesz images of the bounded sequence.
-- `tendsto_iff_forall_eval_tendsto_topDualPairing` identifies weak-dual
-  convergence pointwise. `InnerProductSpace.toDual_apply_apply` and
-  `toDual_symm_apply` supply Riesz evaluation and its inverse.
-- `banach_steinhaus` turns pointwise boundedness into a uniform norm bound;
-  use it for arbitrary weakly convergent sequences before real liminf.
-  `Metric.isBounded_range_of_tendsto` provides each pointwise bound.
-- `le_liminf_iff` / `_iff'` take cobounded-above and bounded-below data;
-  `IsBoundedUnder.isCoboundedUnder_ge` transfers the upper bound.
-  Test against z/||z||, with z=0 separate. `norm_sub_sq_real` and sqrt
-  give strong convergence from weak convergence and norm convergence.
-- For the actual L2 vector basis, use scalar eigenbasis times the finite
-  Euclidean coordinate basis. `L2InnerMultiplier.multiplication_inner`
-  and `L2VectorMultiplier.map` provide exact projection/lift adjunctions.
-  Prove orthonormality and completeness coordinatewise, then combine the
-  scalar and vector bases in `WithLp 2 (ScalarL2 W x VectorL2 W)`.
-  `HilbertBasis.mkOfOrthogonalEqBot`, `orthonormal_iff_ite`, and
-  `WithLp.prod_inner_apply` are available. The actual scalar basis is
-  `(WeightedSobolev.convexSpectrum W hd ho hb hc hn).basis`.
+Continue with `prop:inner-domain-resolvent`, then `lem:smooth-convex-exhaustion`.
+No Lean source for the next unit was present at this checkpoint.
+The resolvent unit must zero-extend both components only in L2, pass compact
+weak tests using eventual support containment, restrict every actual full
+graph test, identify the full variational limit, and obtain strong convergence
+by self-testing and the just-proved weak-plus-norm lemma. Apply to every
+subsequence for full convergence; do not assume nestedness.
+
+Useful existing APIs:
+- `BoundedWeight.restrictDomain hUD` and `measure_restrictDomain hUD hU`.
+- `WeightedSobolev.restrictTo W V hUD`, `_scalar`, `_gradient`.
+- `Variational.stepLift`, `stepLift_variational`, `stepLift_unique`,
+  `stepResolvent_norm_le`; `WeightedSobolev.variational_energy`.
+- `Sobolev.Test.functional` and `functional_apply` give the exact compact
+  gradient identity as a bounded linear functional on the unweighted ambient.
+- `BoundedWeight.toBase`, `_ae`, `fromBase`, `_ae`, `integral_density`.
+- `BoundedWeight.l2_norm_sq_integral` and `Sobolev.norm_toLp_sq`.
+- `tendsto_of_subseq_tendsto` is already used in `WingSpectralLimit`.
+- Generic L2 restriction/zero-extension can be built with MemLp.toLp;
+  `memLp_indicator_iff_restrict` and `integral_indicator` give the identities.
 
 ## Publication
 
@@ -174,9 +167,9 @@ The user authorized publication to `https://github.com/lukasliehr/Hotspots`
 on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
-The 102-unit checkpoint was published and its remote SHA verified:
-`cc829db35f984b83e641836231e7264587178738`.
-The next publication threshold is **113/204 (55.4%)**. The verified HTTPS workaround is:
+The 113-unit checkpoint is published on main; use the checkpoint commit from
+`git log` and `git ls-remote origin refs/heads/main` to identify its SHA.
+The next publication threshold is **124/204 (60.8%)**. The verified HTTPS workaround is:
 
 ```sh
 git -c http.version=HTTP/1.1 -c http.postBuffer=157286400 push -u origin HEAD:main
@@ -188,9 +181,8 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:hilbert-weak-subsequence`
-2. `prop:inner-domain-resolvent`
-3. `lem:smooth-convex-exhaustion`
+1. `prop:inner-domain-resolvent`
+2. `lem:smooth-convex-exhaustion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

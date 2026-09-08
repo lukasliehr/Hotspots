@@ -1370,11 +1370,20 @@
         "HotSpots/Foundations/SmoothConvexPotential.lean"
       ],
       "evidence": "ConvexPotential.exists_smooth_convex_approximation constructs a convex globally L-Lipschitz extension agreeing with the potential on the domain, and canonical smooth convex globally L-Lipschitz approximants for every positive radius epsilon. GlobalConvexExtension obtains the unique continuous closure values, passes the convex inequality using closedness on the product closure, and uses the actual attained compact-minimum extension. CompactLipschitzExtension now imports only original definitions and Mathlib, removing an unnecessary application dependency. ConvexMollification proves probability-translate integrability and integrates the two-point Lipschitz and convexity inequalities. Smoothness uses the proved compact-kernel convolution differentiation, and the exact global error is L*epsilon including L=0. radiusBump is the actual normalized nonnegative smooth kernel supported in the radius-epsilon ball. relative_exp_error gives the exact uniform relative weight bound exp(L*epsilon)-1, and relative_error_tendsto proves that bound tends to zero. All 7625 support declarations passed the full pinned remote audit at 2026-09-08T16:48:41.039160+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:hilbert-weak-subsequence": {
+      "files": [
+        "HotSpots/Foundations/HilbertRationalDensity.lean",
+        "HotSpots/Foundations/HilbertWeakSubsequence.lean",
+        "HotSpots/Foundations/HilbertProductBasis.lean",
+        "HotSpots/Foundations/L2CoordinateBasis.lean",
+        "HotSpots/Foundations/WeightedAmbientWeakCompactness.lean"
+      ],
+      "evidence": "HilbertWeak.rational_span_dense and rational_span_countable establish separability through finite rational combinations of the countable Hilbert basis. The rational span closure is proved to be a real submodule by density of rational scalars and continuity; the real basis dense span makes it all of H. exists_weak_subsequence sends the bounded sequence by the norm-preserving Riesz equivalence into one fixed closed dual ball, applies sequential weak-star compactness under the constructed separability, and identifies the pointwise functional limit by inverse Riesz. weak_norm_bounded supplies the bounds needed for real liminf; norm_le_liminf tests against the limit vector and treats zero separately. tendsto_of_weak_and_norm uses the squared-distance identity and square-root continuity. L2Coordinates.basis explicitly multiplies the scalar Hilbert basis by each finite Euclidean coordinate vector; exact lift/projection pairings prove orthonormality and coordinatewise completeness. productBasis takes their union in the orthogonal scalar/vector factors. WeightedSobolev.ambientBasis uses the actual convex Neumann scalar spectrum, and scaled_weak_subsequence handles the actual fixed weighted ambient space with the positive sqrt(h) gradient scaling. All 7678 support declarations passed the full pinned remote audit at 2026-09-08T16:58:55.619339+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:hilbert-weak-subsequence",
     "prop:inner-domain-resolvent",
     "lem:smooth-convex-exhaustion"
   ],

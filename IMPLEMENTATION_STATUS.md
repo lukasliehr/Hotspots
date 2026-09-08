@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **112 of 204 selected proof units (54.9%)**.
+The current checked coverage is **113 of 204 selected proof units (55.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Weak subsequences now exist in the actual scalar/vector weighted L2 space.
+  Finite rational basis combinations establish separability; Riesz and one
+  fixed sequentially compact dual ball give the limit. Testing against the
+  limit vector proves the norm lower bound, and weak plus norm convergence
+  is strong. The actual scalar spectrum and finite coordinate basis supply
+  the ambient basis, including positive gradient scaling. This completes
+  `lem:hilbert-weak-subsequence`.
 
 - Convex Lipschitz potentials now have a convex global extension and
   canonical smooth convex approximants with the same Lipschitz constant.
