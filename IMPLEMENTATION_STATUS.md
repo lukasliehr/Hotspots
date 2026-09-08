@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **124 of 204 selected proof units (60.8%)**.
+The current checked coverage is **125 of 204 selected proof units (61.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Every finite-order weighted Neumann elliptic estimate is now constructed
+  from the actual all-tests equation, with both the H^(m+2) source estimate
+  and the H^(2r) finite spectral-power estimate. Tangential differentiation,
+  normal recovery, actual smooth charts, compact ellipticity and finite
+  partition assembly prove the global result. The positive smooth weight
+  need only be defined on a neighborhood of the closure. This completes
+  `prop:neumann-elliptic-finite-regularity`, audited in 67 new modules.
 
 - The full-test boundary H2 estimate is proved for general bounded C1 uniformly
   elliptic coefficients and H1 vector data. Actual cutoff quotient tests,
@@ -1025,12 +1033,12 @@ Eighty of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
 convex domains, and the ordered spectrum and spectral heat semigroup are
 constructed. Neumann and mixed-cylinder heat positivity are now proved
-almost everywhere. Higher-order boundary regularity and continuous boundary
+almost everywhere. Finite-order boundary elliptic regularity is proved. Continuous boundary
 heat representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **10109** public and private
+The current support axiom audit passed for all **10661** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -1069,11 +1077,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove finite-order elliptic regularity for the actual smooth weighted
-   Neumann form, including local higher-order boundary estimates, chart
-   transport and finite spectral-power bounds.
-2. Construct the actual finite-smooth boundary realization of spectral heat,
-   then discharge the existing smooth heat premise and continue the route.
+1. Construct the actual finite-smooth boundary realization of spectral heat.
+2. Discharge the existing smooth heat premise and sharp gradient estimate,
+   then continue the selected route.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical
