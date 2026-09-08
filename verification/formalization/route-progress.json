@@ -969,13 +969,30 @@
         "HotSpots/Foundations/CoreConvexExtension.lean"
       ],
       "evidence": "CompactExtension.minimum_exists proves attainment of v(a)+L*norm(z-a) on the actual nonempty compact set; minimizer and extension construct the minimum as a real-valued function. extension_le, extension_eq and extension_lipschitz prove the exact minimization inequality, agreement on the original set and the global original Lipschitz constant. extension_convex uses actual minimizing points, the convex combination in K and the norm triangle inequality to prove global convexity. extension_isometry_le and extension_reflection prove invariance under any involutive linear isometry preserving K and v. extension_shift_bound supplies an additive constant giving the lower bound one on every prescribed bounded set. CorePotential.reflection_core_closure proves preservation of the closed actual core; potential_reflection proves exact symmetry of the actual potential. core_extension verifies compactness, nonemptiness and convexity of the closed core and restricts the proved neighborhood convexity and Lipschitz bound to it, then applies the constructed minimum extension. eventual_core_extension supplies the application in every sufficiently large natural dimension by the finite K2 threshold, for the exact K1 diffusion condition. No extension existence or regularity is assumed."
+    },
+    "lem:wing-geometry-explicit": {
+      "files": [
+        "HotSpots/Foundations/QuadraticPerspective.lean",
+        "HotSpots/Foundations/WingRadialData.lean",
+        "HotSpots/Foundations/WingAxialHeight.lean",
+        "HotSpots/Foundations/WingQuadraticBarrier.lean",
+        "HotSpots/Foundations/EvenConvexMonotone.lean",
+        "HotSpots/Foundations/WingPotentialBasics.lean",
+        "HotSpots/Foundations/WingProductRegularity.lean",
+        "HotSpots/Foundations/WingPureThreshold.lean",
+        "HotSpots/Foundations/WingDomain.lean",
+        "HotSpots/Foundations/WingPotentialGeometry.lean",
+        "HotSpots/Foundations/WingShiftedExtension.lean",
+        "HotSpots/Foundations/WingGeometry.lean"
+      ],
+      "evidence": "Wing.actual_geometry proves the full original wing geometry conclusion for the actual core extension in the original Euclidean coordinates. excessSum is exactly c times the sum of the scalar excess; its nonnegativity, C1 regularity, convexity and bound by c*norm(y)^2 are proved. exists_length supplies a positive admissible m, and radial_bounds proves 1/2<=1-(2/m^2)*g<=1 throughout the larger ball. QuadraticPerspective proves the exact square-completion minorant and its attained value; convex proves convexity of a nonnegative convex height squared over a positive concave denominator. Wing.height is exactly max(abs(x)-4,0); its square is C1 as the sum of the two shifted positive squares, including both axial junctions. The actual barrier is convex and C1 on the larger compact product; compact derivative bounds give its finite Lipschitz constant. Taking the actual maximum with the globally constructed core extension preserves convexity and Lipschitz regularity. Wing.domain is (-4-sqrt(2)*m,4+sqrt(2)*m) times B(0,2*sqrt(n)), and Wing.neighborhood is the corresponding larger open convex cylinder; closure containment is proved in the original coordinates. shifted_core_extension constructs the actual global extension shifted above one on that neighborhood, retains its exact shifted core values, and proves its symmetry. potential_formula identifies the exact requested maximum potential. potential_core proves equality with the shifted core potential on the whole closed core. EvenConvexMonotone proves that an even convex axial fiber is nondecreasing on the nonnegative axis, giving all wing fiber monotonicity and the ell*z^2/2 lower bound. pure_threshold constructs a single positive C from the continuous extension bound on a fixed compact product, independent of ell; square comparison proves both exact quadratic wing formulas for every ell>0 and z in [C/sqrt(ell),sqrt(2)*m], including the entrance. actual_geometry combines all these verified witnesses and bounds for every admissible fixed core dimension and m. No wing geometry or extension property is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:wing-geometry-explicit",
     "lem:wing-gaussian-tail",
-    "lem:wing-gaussian-gap"
+    "lem:wing-gaussian-gap",
+    "prop:wing-mass-energy"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

@@ -90,3 +90,4 @@ import HotSpots.Foundations.CoreMixedDetector
 import HotSpots.Foundations.CoreParityGap
 import HotSpots.Foundations.CoreSpectralDischarge
 import HotSpots.Foundations.CoreConvexExtension
+import HotSpots.Foundations.WingGeometry

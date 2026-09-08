@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **84 of 204 selected proof units (41.2%)**.
+The current checked coverage is **85 of 204 selected proof units (41.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,18 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual wing potential max(E,ell*height^2/(2*r_m)) is now constructed
+  from the proved core extension, shifted above one on an open convex
+  neighborhood of the closed wing cylinder. Its convexity, Lipschitz
+  continuity, reflection symmetry and exact shifted core agreement are
+  proved. The actual radial denominator lies in [1/2,1] on the larger
+  ball, and an admissible positive m exists. Square completion proves
+  convexity of the quadratic barrier, including its axial junctions.
+  Every wing fiber is nondecreasing and bounded below by ell*z^2/2.
+  A fixed positive C, independent of ell, makes both wings exactly
+  quadratic on [C/sqrt(ell),sqrt(2)*m]. This completes
+  `lem:wing-geometry-explicit`.
 
 - Compact minimization constructs a finite global convex Lipschitz extension
   of the actual core potential, with its original Lipschitz constant and
@@ -709,7 +721,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5341** public and private
+The current support axiom audit passed for all **5440** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -748,9 +760,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the actual wing potential from the completed even convex
-   core extension, prove its geometric bounds, then establish the
-   Gaussian wing mass and anchored mixed gap.
+1. Prove the Gaussian wing mass estimate and anchored mixed gap for
+   the actual wing weights, then combine them with the completed
+   cylinder traces to control wing mass by core trace and energy.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
