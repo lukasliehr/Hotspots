@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 50.5% — 103 of 204 selected proof units verified.**
+**Progress: 51.0% — 104 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:spherical-projection-explicit`; previous unit is `lem:weights`.
+- Latest complete unit: `lem:angular-exclusion-explicit`; previous unit is `prop:spherical-projection-explicit`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T11:58:47.221955+00:00`.
-- `lake build HotSpots Showcase` passed (9,401 jobs).
-- All 6,649 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T12:06:55.469728+00:00`.
+- `lake build HotSpots Showcase` passed (9,406 jobs).
+- All 6,693 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -75,9 +75,8 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:angular-exclusion-explicit`
-2. `prop:radial-pullback-explicit`
-3. `lem:radial-density-estimates`
+1. `prop:radial-pullback-explicit`
+2. `lem:radial-density-estimates`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -194,11 +193,27 @@ the sphere Poincare, physical-radius integration and actual L2 steps.
 `BaseWeight.normalized` constructs the actual probability normalization;
 `smoothGraphDensity_transfer` transfers density between bounded positive weights.
 
-Next prove angular exclusion and commutation with all weak eigenfunction tests.
-Use the remainder as a test, and both L2 and energy orthogonality to identify
-its energy with lambda times its scalar squared norm. The strict angular
-gap forces it to vanish. Then prove the explicit threshold (p-1)/(2*T*p)
-and its eventual separation from a limiting eigenvalue with 2*T*lambda<1.
+Angular exclusion is complete in `FormProjectionEigen`, `BarrelAngularExclusion`,
+`BarrelAngularThreshold`, `BarrelRadiusConvex`, and `BarrelEventualRadiality`.
+The actual remainder is an unrestricted weak test; its energy identity and
+strict gap force it to vanish. Both graph and distributional eigenfunction
+versions, including commutation, are proved. `angularThreshold_eventual_separation`
+gives d=1/(2*T)-lambda>0 and the positive d/3 margin. Real limsup results
+retain the mathematically necessary bounded-under condition; the extended
+nonnegative limsup versions have no additional boundedness hypothesis.
+The actual polynomial radius supplies concavity, positivity, upper scale
+and convex smooth density. `eventual_radial_eigenspace` quantifies over every
+eigenfunction at each family eigenvalue, without assuming simplicity.
+
+Next construct the radial profile L2 isometry for (x,s) with s=|w|/R(x),
+prove both probability normalizations and the exact gradient energy identity.
+Use projected ambient smooth approximants and Rademacher for the Lipschitz
+radius. Identify limiting local weak derivatives away from s=0 by closedness.
+Existing physical polar measure is `weightedPhysicalMeasure`; beta is
+`Barrel.beta p` with the exact p*s^(p-1) density. Fixed real scaling can use
+`Real.smul_map_volume_mul_left` / `Real.map_volume_mul_left`; general
+fiberwise change of variables may be proved using product integration.
+Do not evaluate arbitrary L2 representatives on a fixed angle.
 
 ## Recent verified modules
 

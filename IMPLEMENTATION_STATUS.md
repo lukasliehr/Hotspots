@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **103 of 204 selected proof units (50.5%)**.
+The current checked coverage is **104 of 204 selected proof units (51.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Every weak eigenfunction below the strict angular threshold is radial.
+  Projection commutes with the full weak eigenfunction equation. For the
+  actual polynomial barrels, convexity and smooth density are discharged,
+  and the limsup bound gives an explicit positive eventual margin below
+  (p-1)/(2*T*p). The result applies to the whole eigenspace without assuming
+  simplicity. This completes `lem:angular-exclusion-explicit`.
 
 - The actual spherical average is a bounded orthogonal L2 and H1 projection.
   Its weak gradient has the exact base and radial average components, including

@@ -1,2 +1,2 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake env lean verification/formalization/CheckFoundations.lean
-Checked 6649 HotSpots support declarations: only propext, Classical.choice, Quot.sound.
+Checked 6693 HotSpots support declarations: only propext, Classical.choice, Quot.sound.

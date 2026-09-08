@@ -113,3 +113,4 @@ import HotSpots.Foundations.BarrelAngularLipschitz
 import HotSpots.Foundations.BarrelDenseFormGap
 import HotSpots.Foundations.BarrelFormGap
 import HotSpots.Foundations.BarrelWeightNormalization
+import HotSpots.Foundations.BarrelEventualRadiality
