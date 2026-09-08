@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **85 of 204 selected proof units (41.7%)**.
+The current checked coverage is **86 of 204 selected proof units (42.2%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,16 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual Gaussian wing densities have positive finite normalizers and
+  satisfy 0<=Z_ell-Z_0<=6*volume(B_n)/sqrt(ell), with Z_ell tending to Z_0.
+  The scalar tail estimate retains the exact entrance exponential factor
+  and constant three. The actual bounded weights are constructed and their
+  real densities and total masses are identified. Exact slab splitting
+  handles the attaching interfaces, and volume-preserving reflection makes
+  the wing masses equal. Fubini and the Gaussian majorant bound the right
+  wing. The complete result is instantiated with the constructed shifted
+  core extension. This completes `lem:wing-gaussian-tail`.
 
 - The actual wing potential max(E,ell*height^2/(2*r_m)) is now constructed
   from the proved core extension, shifted above one on an open convex
@@ -721,7 +731,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5440** public and private
+The current support axiom audit passed for all **5516** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -760,9 +770,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the Gaussian wing mass estimate and anchored mixed gap for
-   the actual wing weights, then combine them with the completed
-   cylinder traces to control wing mass by core trace and energy.
+1. Prove the anchored Gaussian mixed gap for the actual pure-wing
+   interval and cylinder forms. Then combine it with the completed
+   Gaussian mass estimate and cylinder traces to control wing mass
+   by core trace and energy.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

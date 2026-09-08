@@ -986,11 +986,22 @@
         "HotSpots/Foundations/WingGeometry.lean"
       ],
       "evidence": "Wing.actual_geometry proves the full original wing geometry conclusion for the actual core extension in the original Euclidean coordinates. excessSum is exactly c times the sum of the scalar excess; its nonnegativity, C1 regularity, convexity and bound by c*norm(y)^2 are proved. exists_length supplies a positive admissible m, and radial_bounds proves 1/2<=1-(2/m^2)*g<=1 throughout the larger ball. QuadraticPerspective proves the exact square-completion minorant and its attained value; convex proves convexity of a nonnegative convex height squared over a positive concave denominator. Wing.height is exactly max(abs(x)-4,0); its square is C1 as the sum of the two shifted positive squares, including both axial junctions. The actual barrier is convex and C1 on the larger compact product; compact derivative bounds give its finite Lipschitz constant. Taking the actual maximum with the globally constructed core extension preserves convexity and Lipschitz regularity. Wing.domain is (-4-sqrt(2)*m,4+sqrt(2)*m) times B(0,2*sqrt(n)), and Wing.neighborhood is the corresponding larger open convex cylinder; closure containment is proved in the original coordinates. shifted_core_extension constructs the actual global extension shifted above one on that neighborhood, retains its exact shifted core values, and proves its symmetry. potential_formula identifies the exact requested maximum potential. potential_core proves equality with the shifted core potential on the whole closed core. EvenConvexMonotone proves that an even convex axial fiber is nondecreasing on the nonnegative axis, giving all wing fiber monotonicity and the ell*z^2/2 lower bound. pure_threshold constructs a single positive C from the continuous extension bound on a fixed compact product, independent of ell; square comparison proves both exact quadratic wing formulas for every ell>0 and z in [C/sqrt(ell),sqrt(2)*m], including the entrance. actual_geometry combines all these verified witnesses and bounds for every admissible fixed core dimension and m. No wing geometry or extension property is assumed."
+    },
+    "lem:wing-gaussian-tail": {
+      "files": [
+        "HotSpots/Foundations/GaussianWingTail.lean",
+        "HotSpots/Foundations/CompactPositiveWeight.lean",
+        "HotSpots/Foundations/WingDensity.lean",
+        "HotSpots/Foundations/WingMassDecomposition.lean",
+        "HotSpots/Foundations/WingRightMassBound.lean",
+        "HotSpots/Foundations/WingMassAsymptotics.lean",
+        "HotSpots/Foundations/WingMass.lean"
+      ],
+      "evidence": "Wing.gaussian_tail_bound proves the stated scalar estimate on every finite interval (a,L): the shifted-square comparison retains exp(-ell*a^2/(2*r)), and the shifted full Gaussian integral is bounded by 3/sqrt(ell) using the actual Gaussian integral and pi<4. Integrability and the translation identity are proved; this direct argument gives the same constant without the written split at one. CompactPositiveWeight constructs actual bounded positive weights from positive densities continuous on compact closures. Wing.density is exactly exp(-Wing.potential), coreDensity is exp(-E), and their domain integrability and positive normalizers are proved. weight_density identifies the constructed weight with the exact real density and weight_mass identifies its total measure with normalization. The existing SlabMeasureSplit theorem is reused to handle the null attaching interfaces. integral_domain_split proves the exact three-part integral; density_core identifies the core contribution and leftMass_eq_right uses the actual volume-preserving reflection. normalization_sub_core_eq_twice therefore proves Z_ell-Z_0=2 times the actual right wing mass. density_right_gaussian and the established slab Fubini formula give rightMass_bound<=3*volume(B_n)/sqrt(ell), using actual almost-everywhere integrable fibers. normalization_error proves 0<=Z_ell-Z_0<=6*volume(B_n)/sqrt(ell) for every ell>0, and normalization_tendsto proves convergence to Z_0 along the full real stiffness parameter. actual_mass instantiates these results with the constructed shifted core extension, retains its exact shifted core values and symmetry, and proves Z_0>0 and Z_ell>0. All positivity, integrability, symmetry and core-agreement premises are discharged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:wing-gaussian-tail",
     "lem:wing-gaussian-gap",
     "prop:wing-mass-energy"
   ],
