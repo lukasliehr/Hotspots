@@ -1,5 +1,37 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [9403/9406] Built HotSpots (2.6s)
-⚠ [9405/9406] Built Showcase (2.8s)
+⚠ [9273/9423] Replayed HotSpots.Foundations.BarrelRadialScalar
+warning: HotSpots/Foundations/BarrelRadialScalar.lean:66:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_norm`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9274/9423] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
+warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:21:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.continuous_integral`:
+  [NormedSpace ℝ H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:37:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.baseDerivative_continuous`:
+  [ProperSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ProperSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:42:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.baseDerivative_hasFDerivAt`:
+  [ProperSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ProperSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9275/9423] Replayed HotSpots.Foundations.BarrelPhysicalMean
+warning: HotSpots/Foundations/BarrelPhysicalMean.lean:81:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [9282/9423] Built HotSpots.Foundations.CompactParameterIntegral (1.4s)
+✔ [9419/9423] Built HotSpots.Foundations.BarrelProfileWeight (3.2s)
+✔ [9420/9423] Built HotSpots (2.7s)
+⚠ [9422/9423] Built Showcase (2.8s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9406 jobs).
+Build completed successfully (9423 jobs).

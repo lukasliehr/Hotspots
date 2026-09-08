@@ -18,6 +18,12 @@ covered. Run `python3 verification/formalization/progress.py` to report the
 count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
+Audited partial work toward `prop:radial-pullback-explicit` now includes
+the exact normalized radial measure, scalar L2 isometry and inverse,
+smoothness of ambient profiles, and their actual weak derivative formulas.
+The general H1 limiting energy and reconstruction remain to be proved;
+this partial work does not increase the percentage.
+
 The support library contains actual proofs of:
 
 - Every weak eigenfunction below the strict angular threshold is radial.

@@ -9,9 +9,9 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 - Latest complete unit: `lem:angular-exclusion-explicit`; previous unit is `prop:spherical-projection-explicit`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T12:06:55.469728+00:00`.
-- `lake build HotSpots Showcase` passed (9,406 jobs).
-- All 6,693 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T12:34:31.588995+00:00`.
+- `lake build HotSpots Showcase` passed (9,423 jobs).
+- All 6,878 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -54,6 +54,31 @@ original definitions and target, and audits all imported support declarations.
   count. Update ledger, minimal README, and implementation status together.
 - Search existing APIs before adding helpers. All current support modules
   live under `HotSpots/Foundations/` and are imported through `HotSpots.lean`.
+
+## Audited partial radial-pullback work
+
+The 17 new modules listed under `partial` in the ledger are now fully
+remotely audited. They add no completed proof unit: coverage stays 104/204.
+`BarrelProfileWeight` proves both positive finite base normalization and the
+exact W R^p / integral(W R^p) density. `BarrelRadialScalar` constructs the
+actual radial scalar map, inverse, contraction, and norm equality on radial
+functions. `BarrelSmoothProfileWeak` identifies the exact smooth-profile A
+and B as weak derivatives on `Cylinder.domain 1 D`, via Rademacher and
+Lipschitz weak calculus. `BarrelPhysicalMean` proves smoothness in s on the
+whole real line. Original `CompactParameterIntegral.lean` is preserved;
+the new general smooth integration theorem is in
+`CompactSmoothParameterIntegral.lean` under `HotSpots.CompactParameter`.
+
+Next prove representative formulas for `physicalProfileEquiv`, then form
+bounded base and radial gradient-coefficient maps using
+`ProductGradient.baseAverage`, `ProductGradient.radialAverage` and the
+physical profile isometry. Define A = base + s*radial*gradient R and
+B = R*radial with the existing L2 multipliers. Use projected smooth density
+and local weak-gradient closedness on positive-radius subcylinders to
+identify the limits. The exact energy is the squared norms of the two
+coefficient maps, by `ProductGradient.projection_inner`. Means and the
+full a.e. reconstruction must also be supplied. This is still the same
+active request to reach the complete original theorem.
 
 ## Publication
 

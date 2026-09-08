@@ -1243,7 +1243,31 @@
       "evidence": "WeightedSobolev.projection_weak_equation and projection_eigenfunction prove commutation with every actual unrestricted weak form test using the two orthogonality identities. projection_remainder_energy tests with the actual graph remainder and proves its energy equals the eigenvalue times its scalar squared norm. projection_exclusion uses the strict gap and actual scalar-map injectivity to force the entire remainder to zero. Barrel.angular_exclusion_form and angular_exclusion_radial instantiate the constructed angular form projection, gap, and exact L2 range; angular_exclusion_weak and angular_projection_weak_eigen transfer to the full original distributional weighted eigenfunction predicate through the proved graph bridge. angularThreshold_sqrt gives exactly (p-1)/(2*T*p), angularThreshold_tendsto proves its limit, and angularThreshold_eventual_separation provides d=1/(2*T)-lambda>0 with the explicit d/3 bounds and positive margin mu_p+d/3<threshold. Real limsup has its necessary bounded-under hypothesis; the extended ENNReal limsup version has no extra boundedness premise and includes every finite nonnegative eigenvalue limit. radius_concave, radius_le_scale and radius_smoothGraphDensity discharge the actual polynomial barrel geometry and convex density hypotheses. eventual_radial_eigenspace and both limsup corollaries apply to every eigenfunction at the family eigenvalue, including arbitrary multiplicity; no simplicity assumption is used. Full pinned remote audit 2026-09-08T12:06:55.469728+00:00 passed for all support declarations; original definitions and final theorem type remain unchanged."
     }
   },
-  "partial": {},
+  "partial": {
+    "prop:radial-pullback-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelMeasurableRadius.lean",
+        "HotSpots/Foundations/BarrelPhysicalMean.lean",
+        "HotSpots/Foundations/BarrelPhysicalMeanDerivative.lean",
+        "HotSpots/Foundations/BarrelPhysicalMeanLipschitz.lean",
+        "HotSpots/Foundations/BarrelPhysicalRadius.lean",
+        "HotSpots/Foundations/BarrelProfileChainRule.lean",
+        "HotSpots/Foundations/BarrelProfileLipschitz.lean",
+        "HotSpots/Foundations/BarrelProfileMeasure.lean",
+        "HotSpots/Foundations/BarrelProfileTransport.lean",
+        "HotSpots/Foundations/BarrelProfileWeight.lean",
+        "HotSpots/Foundations/BarrelRadialScalar.lean",
+        "HotSpots/Foundations/BarrelSmoothProfileWeak.lean",
+        "HotSpots/Foundations/CompactSmoothParameterIntegral.lean",
+        "HotSpots/Foundations/FiberwiseRadialDensity.lean",
+        "HotSpots/Foundations/FiberwiseScaling.lean",
+        "HotSpots/Foundations/FiberwiseScalingLipschitz.lean",
+        "HotSpots/Foundations/MeasureProbabilityNormalize.lean"
+      ],
+      "evidence": "Actual variable-radius power Jacobian and positive-radius embedding; normalized profile base-times-beta transport; positive finite normalization and exact W R^p/integral(W R^p) base density; scalar radial isometry with inverse; compact-parameter integration preserves all finite smoothness orders; smooth profiles are smooth in s on the entire real line; exact A and B chain rule and cancellation identities; actual weak partial derivatives on the profile cylinder from Lipschitz regularity and Rademacher. Fully audited at 2026-09-08T12:34:31.588995+00:00.",
+      "remaining": "Almost-everywhere profile formulas for transported scalar and gradient classes; bounded profile derivative maps; exact general H1 energy and means; projected smooth approximation and local weak-gradient closedness away from s=0. This partial work contributes zero additional completed proof units."
+    }
+  },
   "next_dependencies": [
     "prop:radial-pullback-explicit",
     "lem:radial-density-estimates"
