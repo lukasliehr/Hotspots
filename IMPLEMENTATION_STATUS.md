@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **73 of 204 selected proof units (35.8%)**.
+The current checked coverage is **74 of 204 selected proof units (36.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual excess function is convex and C1, including at both breakpoints,
+  with its exact three-piece derivative, sharp Lipschitz constant two,
+  first-derivative growth bound, and exact second derivatives on the open
+  pieces. The actual empirical averages have proved gradient and second
+  partial formulas, explicit diagonal Hessians, and the sharp dimension
+  bounds L/sqrt(n) and M/n. For the square and excess statistics the
+  specified ball gradient bound is 4/sqrt(n), and the Hessian bound is 2/n.
+  Existence of the excess Hessian is proved off the null coordinate break
+  hyperplanes. Its empirical gradient is globally 2/n-Lipschitz, including
+  across those hyperplanes. This completes `lem:hcalc`.
 
 - The scalar clipping map is identified exactly with the three-piece
   definition. Its absolute-value formula, two-sided bounds, contraction,
@@ -588,7 +599,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4526** public and private
+The current support axiom audit passed for all **4621** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -627,9 +638,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the scalar and empirical statistic derivative estimates, then
-   apply the completed clipping estimates and smooth cutoff construction
-   to obtain the core parameter derivative bounds. Construct the detector
+1. Apply the completed statistic derivative estimates and smooth cutoff
+   construction to obtain the actual core parameter derivative bounds,
+   including every affine line and its constant break coordinates. Construct the detector
    and prove the uniform centered exponential-moment and Gaussian-statistic
    concentration bounds required by the actual core exceptional-mass estimate.
 2. Prove the exceptional-mass and mixed comparison estimates, establish

@@ -76,3 +76,4 @@ import HotSpots.Foundations.CoreMarginalGap
 import HotSpots.Foundations.CoreVarianceGap
 import HotSpots.Foundations.CoreCutoff
 import HotSpots.Foundations.VectorClipping
+import HotSpots.Foundations.EmpiricalStatistics

@@ -809,6 +809,19 @@
         "HotSpots/Foundations/VectorClipping.lean"
       ],
       "evidence": "Clipping.vector is the actual coordinatewise scalar map in the original Euclidean Space n. Squaring and summing the scalar inequalities proves norm_sub_le and both inequalities in norm_bounds; vector_lipschitz records the dimension-independent contraction. preserves_closedBall applies this norm bound to every centered closed ball. excess_nonneg and excess_le_sq prove 0<=h(r)<=r^2. excessAverage is the literal finite sum divided by n. excessAverage_vector proves its exact a^2 scaling and excessAverage_le bounds it by norm(y)^2/n. terminal_excess_bound gives the strict d/3 bound from norm(y)^2/n<=4 and 4*a^2<d/3. The results include all n>=1 from the statement; the norm and ball statements also cover n=0, and the totalized average statements happen to remain valid in that dimension."
+    },
+    "lem:hcalc": {
+      "files": [
+        "HotSpots/Foundations/PositiveSquare.lean",
+        "HotSpots/Foundations/ExcessRegularity.lean",
+        "HotSpots/Foundations/EmpiricalDerivatives.lean",
+        "HotSpots/Foundations/EmpiricalGradientBounds.lean",
+        "HotSpots/Foundations/EmpiricalHessian.lean",
+        "HotSpots/Foundations/EmpiricalExcessHessian.lean",
+        "HotSpots/Foundations/EmpiricalGradientLipschitz.lean",
+        "HotSpots/Foundations/EmpiricalStatistics.lean"
+      ],
+      "evidence": "positiveSquare_hasDerivAt_zero joins the actual one-sided derivatives on Iic 0 and Ici 0; positiveSquare_hasDerivAt and positiveSquare_contDiff cover every real input. excess_eq_positiveSquare identifies the original max(abs(r)-1,0)^2 with two translated positive squares. excess_hasDerivAt and excess_deriv identify its derivative with 2*(r-scalar(0,r)). excessSlope_left, excessSlope_middle and excessSlope_right prove the exact three formulas, including both breakpoints. The monotone clipping map and its sharp contraction give excessSlope_increment, excess_deriv_lipschitz with constant 2, and the bound abs(h_prime(r))<=2*abs(r). excess_contDiff and excess_convex prove global C1 regularity and convexity. excess_second_left, middle and right give the exact second derivatives on the three open intervals. Empirical.average is the literal finite coordinate sum multiplied by 1/n; average_excess identifies the earlier actual empirical excess. average_hasFDerivAt constructs its actual Frechet derivative by finite sums and coordinate chain rules, and the Riesz identity gives gradient_average_apply. diagonal is an explicit Euclidean continuous linear map. gradient_hasFDerivAt differentiates the actual gradient, hessian_apply and hessian_matrix give its diagonal action, and second_partial proves the actual derivative of the i-th gradient coordinate in the j-th coordinate direction. The sharp norm bound follows by squaring and summing coordinate estimates, not by assuming a Hessian package. gradient_bound gives L/sqrt(n); smooth_hessian_bound gives M/n. smooth_statistics combines the full C2 conclusion, deriving nonnegativity of L and M from the given absolute bounds. gradient_ball_bound proves the more general C*R/sqrt(n) estimate, and square_excess_ball_bounds specializes exactly to 4/sqrt(n). square_hessian_bound gives 2/n everywhere. excess_hasHessian and excess_hessian_bound hold away from the coordinate break hyperplanes; ae_away_breaks uses the previously proved null-coordinate result, and excess_ae_hessian_bound explicitly includes differentiability. The empirical gradient of any function with L-Lipschitz derivative is L/n-Lipschitz; in particular the actual excess gradient is globally 2/n-Lipschitz, including across the break hyperplanes. excess_hessian_norm_bound therefore also bounds the Hessian at every point where it exists. square_excess_hessian_bounds records both required square and excess conclusions. No second differentiability at the scalar breakpoints is assumed."
     }
   },
   "partial": {
@@ -834,7 +847,6 @@
     }
   },
   "next_dependencies": [
-    "lem:hcalc",
     "lem:core-cutoff-bounds",
     "lem:detector",
     "lem:mgf",
