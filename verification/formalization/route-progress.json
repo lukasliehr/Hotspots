@@ -1107,11 +1107,37 @@
         "HotSpots/Foundations/WingSpectralLimit.lean"
       ],
       "evidence": "Variational.rayleigh_equality_eigen subtracts the scalar Parseval series times the candidate eigenvalue from the actual energy series. Every remaining coefficient-energy term is nonnegative after the lower coefficients vanish; their zero sum forces every coefficient at a different eigenvalue to vanish. eigenfunction_of_coefficient_support then proves the resolvent identity in the constructed scalar eigenbasis and recovers the exact weak form identity using injectivity and the adjoint variational identity. WeightedSobolev.first_rayleigh_equality_eigen removes the zero coefficient via the actual constant mode and zero weighted mean. WeightedProbabilityEigen constructs probability-unit actual graph eigenfunctions and proves their zero means and energy identities by the original weak eigenfunction tests, with exact probability scaling. Wing.probability_unit_first_exists uses index one of the actual full spectrum. core_energy_le_probability gives the exact Z_ell/a times full probability energy upper bound for each actual core restriction. eigenvalue_cluster_core uses compactness, the original energy lower limit, Z_ell/a tending to one and the actual core Rayleigh inequality to put every finite wing eigenvalue cluster limit above the core first value. firstValue_tendsto_core uses the proved upper trial bound, bounded real subsequences and this lower bound to identify every cluster limit; Filter.tendsto_of_subseq_tendsto rules out failure along any real stiffness tail by a sequence of counterexamples escaping every tail. Variational.unit_eigen_eq_or_neg proves that two unit eigenvectors in an actual finrank-one form eigenspace differ only by sign. eigenvalue_cluster_signed applies the coefficient-based equality proof and this simplicity result to the actual core limit. signed_core_limit covers every sequence of probability-unit full first eigenfunctions without requiring boundary regularity. SpectralLimit packages the actual eigenvalue convergence and the two signed subsequential limits. shifted_wing_spectral_limit supplies the proved density scale and odd smooth upper bound for the actual core probability and any valid shifted extension. actual_wing_spectral_l2 discharges eventual core firstness and simplicity using core_spectral_discharge, chooses the actual probability-unit odd core eigenfunction with positive and negative almost-everywhere half signs, and constructs the shifted extension. Its quantifiers fix sufficiently large dimension first, then admissible wing parameters, then let all real stiffness values tend to infinity. No convergence, simplicity, classical gradient estimate, or closure regularity is assumed as an unfinished premise."
+    },
+    "cor:wing-simple-odd": {
+      "files": [
+        "HotSpots/Foundations/CylinderOddFirstGround.lean",
+        "HotSpots/Foundations/CylinderSignedPairing.lean",
+        "HotSpots/Foundations/FormInvolutionParity.lean",
+        "HotSpots/Foundations/FormOrthogonalEigenpair.lean",
+        "HotSpots/Foundations/ProbabilityEigenSigns.lean",
+        "HotSpots/Foundations/ProbabilityEigenUniqueness.lean",
+        "HotSpots/Foundations/SymmetricFirstOrientation.lean",
+        "HotSpots/Foundations/WeightedL2ZeroExtension.lean",
+        "HotSpots/Foundations/WingActualOrientedLimit.lean",
+        "HotSpots/Foundations/WingCoreCorrelation.lean",
+        "HotSpots/Foundations/WingCoreReflection.lean",
+        "HotSpots/Foundations/WingEventualOddness.lean",
+        "HotSpots/Foundations/WingOrientedCoreLimit.lean",
+        "HotSpots/Foundations/WingOrientedEigenfunction.lean",
+        "HotSpots/Foundations/WingOrientedFamily.lean",
+        "HotSpots/Foundations/WingOrientedLimit.lean",
+        "HotSpots/Foundations/WingSimplicity.lean",
+        "HotSpots/Foundations/WingZeroExtensionDistance.lean",
+        "HotSpots/Foundations/WingZeroExtensionLimit.lean"
+      ],
+      "evidence": "Wing.actual_wing_simple_odd constructs the actual shifted convex symmetric extension and probability-unit odd core ground, and an actual full first-eigenfunction family satisfying OrientedLimit. FormOrthogonalEigenpair constructs probability-orthonormal actual eigenfunctions when the eigenspace is not one-dimensional. Wing.eventually_simple combines their common-subsequence compactness with SpectralLimit.strong_limit_sign: two orthogonal unit limits cannot both equal the signed core ground. simple_involution_parity uses the actual one-dimensional eigenspace and reflection squared equal to identity. Wing.coreRestriction_reflect identifies the actual reflected restrictions, and scalarReflection is a continuous L2 isometry; eventually_no_even excludes every-tail even choices by their nonzero odd core limits. Cylinder.odd_first_ground_exists identifies the actual odd restriction eigenvalue with the lowest actual mixed value, using mixed spectral minimality in one direction and full firstness of the positive odd ground extension in the other. Its strictly positive and negative almost-everywhere halves survive positive probability normalization. Wing.oriented_first_unique uses actual simplicity, equal probability norms and positive-half nonnullity to prove uniqueness. Cylinder.inner_pos_of_half_signs and Wing.core_pairing_positive prove positive core correlation from the actual almost-everywhere signs. oriented_core_tendsto excludes the negative signed limit by continuity of this inner product and proves full-family strong core L2 convergence. WeightedSobolev.scalarZeroExtension is only a measurable L2 comparison; scalarZeroError_core_square identifies the exact restricted error. Wing.zeroExtensionDistance_square splits the actual varying-probability squared error into a/Z_ell times the core squared error and the full outer squared norm. zeroExtensionDistance_tendsto combines the positive normalization limit, strong core convergence and proved wing confinement. OrientedLimit packages actual eigenfunctions and unit norms for all stiffness values and eventual simplicity, oddness, half signs and unique orientation, together with both full-family L2 limits. No H1 regularity of the zero extension, pointwise positivity, boundary continuity, supremum bound, uniform convergence or maximum normalization is assumed or asserted."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "cor:wing-simple-odd"
+    "lem:changing",
+    "prop:spherical-projection-explicit",
+    "lem:angular-exclusion"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

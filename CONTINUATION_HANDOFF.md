@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 46.1% — 94 of 204 selected proof units verified.**
+**Progress: 46.6% — 95 of 204 selected proof units verified.**
 
-- Latest complete unit: `thm:wing-spectral-l2`.
-- Full remote audit: `2026-09-08T10:17:02.730792+00:00`.
-- `lake build HotSpots Showcase` passed (9,321 jobs).
-- All 5,932 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `cor:wing-simple-odd`.
+- Full remote audit: `2026-09-08T10:33:50.671104+00:00`.
+- `lake build HotSpots Showcase` passed (9,340 jobs).
+- All 6,030 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +61,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 94-unit checkpoint is local.
+pushed and verified against GitHub main. This 95-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,7 +74,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `cor:wing-simple-odd`
+1. `lem:changing`
+2. `prop:spherical-projection-explicit`
+3. `lem:angular-exclusion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -106,20 +108,23 @@ shifted extension and core spectral data in the required parameter order.
 `Variational.rayleigh_equality_eigen` uses coefficient-energy series;
 `unit_eigen_eq_or_neg` uses the actual finrank-one eigenspace.
 
-Next, eventual simplicity should use two probability-orthonormal full first
-eigenfunctions and `core_compactness_orthogonal`. Each existing strong core
-limit is one of the signed unit grounds by `SpectralLimit.signed` and limit
-uniqueness after a further subsequence. This avoids needing a new energy
-lower-semicontinuity argument for arbitrary existing limits. For parity,
-`Wing.reflectGraph_eigen` and `reflectGraph_involutive` are already proved.
-`Cylinder.weightedGraphReflection` is the corresponding core graph map;
-`Lp.compMeasurePreservingₗᵢ` supplies its continuous scalar L2 reflection.
-Use restriction and reflection of actual representatives to transfer parity.
-`GroundSimpleApplications.mixed_ground_positive_simple` and
-`CylinderParityEigenRestriction.weightedOddRestriction_eigen` supply the
-actual mixed ground orientation after proving its eigenvalue is first.
-The last L2 comparison must explicitly split the core error and wing norm;
-the zero extension is only an L2 function, never assumed to be H1.
+Eventual wing simplicity, oddness and orientation are now complete.
+`WingActualOrientedLimit.actual_wing_simple_odd` discharges the actual
+parameters and constructs `Wing.OrientedLimit`: eigenfunctions, probability
+unit norms, eventual simplicity/oddness, strict a.e. half signs, unique positive
+orientation, full-family core L2 convergence and varying-probability L2
+convergence to the scalar zero extension. See the ledger for all 19 modules.
+`WingCoreReflection` supplies a scalar L2 reflection and its compatibility
+with actual core restriction. `CylinderOddFirstGround` identifies the lowest
+mixed eigenvalue from full firstness and constructs the signed ground.
+`WingZeroExtensionDistance.zeroExtensionDistance_square` proves the exact
+core-error plus outer squared norm identity. The zero extension is only L2.
+
+Next, the changing-density unit must include convergence of means, norms
+and pairings, eventual norm comparability, and weak lower semicontinuity
+with an extended-real lower limit (including infinity). The separate
+spherical projection unit must construct the actual form projection and
+angular gap before angular exclusion; smooth-density discharge is available.
 
 ## Recent verified modules
 

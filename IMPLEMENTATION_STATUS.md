@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **94 of 204 selected proof units (46.1%)**.
+The current checked coverage is **95 of 204 selected proof units (46.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual wing first eigenvalues are eventually simple and all first
+  eigenfunctions are odd. The actual lowest mixed state supplies strict
+  almost-everywhere half signs and a unique probability-unit orientation.
+  Positive core correlation gives full-family strong core L2 convergence.
+  An exact core-error plus wing-mass identity proves varying-probability
+  L2 convergence to the measurable zero extension of the core ground.
+  This completes `cor:wing-simple-odd`; it asserts no H1 regularity of the
+  zero extension or uniform boundary convergence.
 
 - Actual wing first eigenvalues converge to the actual core odd eigenvalue
   for every sufficiently large fixed dimension and admissible fixed wing
@@ -808,7 +817,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5932** public and private
+The current support axiom audit passed for all **6030** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -847,9 +856,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove eventual wing simplicity and oddness, orient the unit eigenfunction
-   by positive-half positivity, then obtain the full-family core and varying
-   probability L2 limits.
+1. Prove the changing-density estimates and spherical form projection
+   needed by the barrel spectral limit.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
