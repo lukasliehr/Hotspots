@@ -82,3 +82,4 @@ import HotSpots.Foundations.CorePotentialRegularity
 import HotSpots.Foundations.CenteredConcentration
 import HotSpots.Foundations.GaussianExcessMean
 import HotSpots.Foundations.GaussianStatisticConcentration
+import HotSpots.Foundations.Detector

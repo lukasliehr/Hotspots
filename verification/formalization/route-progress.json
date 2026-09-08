@@ -873,6 +873,21 @@
         "HotSpots/Foundations/GaussianStatisticConcentration.lean"
       ],
       "evidence": "GaussianStatistics.square_exponential_integrable, square_exponential_integral and square_exponential_bound prove the actual density computation E exp(G_v^2/4)=1/sqrt(1-v/2)<=sqrt(2). The excess is bounded by the square, and a bounded measurable detector has exponential bound exp(M/4); statistic_moments supplies a common a=1/4 and B=max(sqrt(2),exp(M/4)), independent of variance. statistic_moments_of_law and statistic_mean_of_law transfer the proved integrals to random variables with the actual Gaussian law. empirical_statistic_deviation proves the exact two-sided 2*exp(-c*n) estimate, uniformly for independent coordinates whose variances lie in [1/2,1], centered by the actual Gaussian expectations. The statistic indices here are square, excess, detector. excess_integrable proves finiteness, baselineExcess_pos proves strict positivity at variance 1/2 from a continuous nonnegative density product nonzero at 2, and scaled_baseline_law together with excess_scale_mono proves excess_mean_ge_baseline throughout the required variance range."
+    },
+    "lem:detector": {
+      "files": [
+        "HotSpots/Foundations/DetectorBump.lean",
+        "HotSpots/Foundations/DetectorClipping.lean",
+        "HotSpots/Foundations/DetectorIntegral.lean",
+        "HotSpots/Foundations/DetectorLowerBound.lean",
+        "HotSpots/Foundations/DetectorGaussian.lean",
+        "HotSpots/Foundations/GaussianUniformSlope.lean",
+        "HotSpots/Foundations/GaussianMixtureLowerBound.lean",
+        "HotSpots/Foundations/GaussianMixtureRegularity.lean",
+        "HotSpots/Foundations/DetectorMixtures.lean",
+        "HotSpots/Foundations/Detector.lean"
+      ],
+      "evidence": "Detector.quantitative_detector proves the full original detector obligation for the actual OU mixtures. ouMeans is exp(-t/4)*y_i and ouVariance_eq identifies the variance as 4*(1-exp(-t/2)); ouMeans_energy and ouVariance_bounds discharge all uniform mixture hypotheses for norm(y)^2=4*n and t in [delta,1/2]. A proved exponential tangent inequality and the mean-energy bound give mixtureFloor=exp(-5/vmin)/sqrt(8*pi)>0. Actual Gaussian and mixture derivatives exist everywhere and satisfy the explicit uniform slopeBound=9/(vmin*sqrt(2*pi*vmin)); the corresponding Lipschitz bound is proved. The constructed normalized nonnegative smooth bump has integral one and topological support in [a/4,3*a/4]. Its reflected difference is nonzero, smooth, compactly supported strictly inside (1-a,1+a). Exact pointwise clipping identities, affine changes of variables and proved integrability yield the clipped expectation >= mixtureFloor/6 with the explicit small positive radius. For every variance in [1/2,1], the Gaussian reflection identity gives a uniform positive density gap throughout the bump support; gaussianMargin=exp(-(1+3*a/4)^2)*a/(2*sqrt(2*pi)) is strictly positive and bounds the actual expectation above by its negative. This direct uniform bound replaces the written compactness argument without changing any conclusion. testFunction and all constants are explicit and available for the core-family application."
     }
   },
   "partial": {
@@ -894,11 +909,10 @@
         "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The detector, exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The actual detector and its full uniform mixture and Gaussian expectation bounds are now proved in Detector.quantitative_detector. The exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:detector",
     "lem:core-mass-explicit",
     "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"

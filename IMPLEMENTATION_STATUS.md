@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **78 of 204 selected proof units (38.2%)**.
+The current checked coverage is **79 of 204 selected proof units (38.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,19 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The full quantitative detector is constructed for the actual mixtures:
+  the means are exp(-t/4)*y_i and the variance is exactly
+  4*(1-exp(-t/2)). Uniform positive density and derivative bounds follow
+  from the proved mean-energy bound and an exponential tangent estimate.
+  A normalized smooth bump strictly inside (0,a) and its reflected
+  difference give a nonzero compactly supported smooth detector near 1.
+  Exact clipping and change-of-variables identities give its uniformly
+  positive clipped-mixture expectation. An explicit Gaussian reflection
+  bound gives a uniform strictly negative Gaussian expectation throughout
+  the variance interval [1/2,1]. All constants and the actual testFunction
+  are defined, with no remaining mixture or expectation assumptions.
+  This completes `lem:detector`.
 
 - The actual Gaussian square exponential moment is 1/sqrt(1-v/2), bounded
   by sqrt(2) for the required variance range. The excess and any bounded
@@ -60,8 +73,8 @@ The support library contains actual proofs of:
   sharp directional bounds proved on its smooth pieces. Coordinates fixed
   at either breakpoint contribute zero excess and zero first and second
   derivatives. This completes `lem:core-cutoff-bounds` for every fixed
-  smooth compactly supported detector; constructing the required detector
-  remains a separate unit.
+  smooth compactly supported detector. The required detector is now
+  constructed in the separately completed `lem:detector`.
 
 - The actual excess function is convex and C1, including at both breakpoints,
   with its exact three-piece derivative, sharp Lipschitz constant two,
@@ -642,7 +655,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4871** public and private
+The current support axiom audit passed for all **4982** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -681,12 +694,12 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the detector required by the actual core exceptional-mass
-   estimate, using the completed clipping and Gaussian-statistic packages.
-2. Prove the exceptional-mass and mixed comparison estimates, establish
-   eventual strict gap separation using the completed anisotropic variance
-   constants, and apply the completed general parity deduction to the
-   actual core family.
+1. Prove the actual core exceptional-mass estimate by combining the
+   completed detector, Gaussian-statistic concentration and cutoff packages,
+   then identify the conditioned Gaussian law with the normalized ball density.
+2. Prove the mixed comparison estimate, establish eventual strict gap
+   separation using the completed anisotropic variance constants, and apply
+   the completed general parity deduction to the actual core family.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
