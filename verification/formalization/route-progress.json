@@ -1157,13 +1157,23 @@
         "HotSpots/Foundations/BarrelGeometry.lean"
       ],
       "evidence": "Barrel.openBarrel and closedBarrel are the actual variable-radius sets over the base. openBarrel_nonempty, openBarrel_isOpen, openBarrel_bounded and openBarrel_convex prove their domain properties from a nonempty bounded open convex base and continuous positive concave radius. radius_bounds obtains the positive minimum and finite maximum by compactness of the closed base. closedBarrel_isClosed proves closedness using relative continuity; openBarrel_subset_closedBarrel gives one closure inclusion. closedBarrel_subset_closure chooses actual base points tending to each closed-base point, rescales the target fiber vector by the ratio of the positive radii and a proved contraction factor tending to one, and proves strict interior membership and convergence. openBarrel_closure identifies the entire closure. openBarrel_frontier uses openness and the closed-set identity to prove the exact union of the outer fiber spheres over the closed base and full closed fibers over the base frontier, including their intersection. coordinates is the actual Mathlib EuclideanSpace.finAddEquivProd continuous linear equivalence. domain is its pullback, preserving the original Euclidean ambient space. domain_isBoundedConvexDomain proves all original domain predicates. domain_closure and domain_frontier transport the exact complete closure and boundary formulas to these original Euclidean coordinates. The results hold for every finite fiber dimension, in particular the requested p>=1; no differentiability of the radius, smooth boundary or omitted corner set is assumed."
+    },
+    "lem:radial": {
+      "files": [
+        "HotSpots/Foundations/BarrelRadialRestriction.lean",
+        "HotSpots/Foundations/BarrelRadialGreen.lean",
+        "HotSpots/Foundations/BarrelRadialFiniteBound.lean",
+        "HotSpots/Foundations/BarrelRadialLimit.lean"
+      ],
+      "evidence": "Barrel.beta_restrict_density and beta_setIntegral identify the actual radial probability restricted away from zero; beta_ae_mem and beta_restrict_self identify its full support up to null endpoints. radial_green_finite proves the exact integration-by-parts identity on every finite [a,1] for an actual AC function vanishing at one and its identified derivative. It retains the term -a^p*H(a)^2 explicitly. radial_green_beta converts both integrals to the actual radial measure with cross-term coefficient 2/p. FiniteMean.integral_mul_sq_le supplies Hilbert Cauchy-Schwarz in that restricted measure. square_bound_of_cross keeps the nonnegative endpoint square, treats zero mass separately, and derives the exact bound; radial_finite_bound gives coefficient 4/p^2. beta_truncated_integral_tendsto uses the proved dominated endpoint convergence and exact density formula. radial_anchored_bound passes the finite bounds to the full weighted integrals with no trace or boundary-term limit at zero. variance_le_anchor and radial_variance_bound subtract the value at one and restore the original probability variance. radial_derivative_variance_bound covers locally absolutely continuous functions with L2 scalar and weighted derivative data; radial_variance_of_integrable_energy states the result directly under the requested integrability of s^2*abs(deriv f)^2. radial_variance_of_representative transfers the result to original L2 data after its actual local AC representative and derivative have been identified. The proof is the written exponential integration-by-parts argument expressed directly in the original radial variable, with the same finite endpoint term and exact constant. No endpoint regularity at zero or unproved vanishing terminal term is used."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:radial",
+    "lem:rayleigh-equality",
     "prop:spherical-projection-explicit",
-    "lem:angular-exclusion"
+    "lem:angular-exclusion",
+    "lem:weights"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T10:55:07.593296+00:00",
+  "checked_at_utc": "2026-09-08T11:00:37.408546+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "fb5ec4f2b31a64e23dd1aebe59b58a883083fed1dd57d9e063c7b4905480aa44",
+    "HotSpots.lean": "d8825b44a1011d755fb2a42a31573812f1c0011d1173ddd6a95132b9799e561f",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -56,7 +56,11 @@
     "HotSpots/Foundations/BarrelEnergy.lean": "94e6674b0aa0a94070145c3e672433802080b8dccff8cd0995532c65680a365e",
     "HotSpots/Foundations/BarrelGeometry.lean": "ce167302258ec63058392232c7261b62f807bf2a08a72c288d18f9d0e1d8b105",
     "HotSpots/Foundations/BarrelGeometryBasic.lean": "7fc7dd842fbf194ba986297696a070ea8b2655ed4f0855b0b1ecc4bddb3fc8ab",
+    "HotSpots/Foundations/BarrelRadialFiniteBound.lean": "c091ee549832311a0b808607acc7d895a986adfac73ac26685cde9af7ad64b6d",
+    "HotSpots/Foundations/BarrelRadialGreen.lean": "16f8c5d61caefceef320d26196842e806cd852a14527d05e97fe00159c33c37d",
+    "HotSpots/Foundations/BarrelRadialLimit.lean": "add257aca4b36cab0433c3243f1586bac49222d120f5fb9ca9b67fabbf4b07a8",
     "HotSpots/Foundations/BarrelRadialMoments.lean": "b487fab9a24097982920a587d43ee950eb63cc2c9232bb4c8ce1c0ac0319fd3a",
+    "HotSpots/Foundations/BarrelRadialRestriction.lean": "15afe3ebc048f0f95bb1b8c7de7eef483fae06e493a5acea380cee517b6af064",
     "HotSpots/Foundations/Basic.lean": "d5c64b2a52aa6ce8e6f6c7edf8f5e55e6fbdb95750d9f26e372349916548ed17",
     "HotSpots/Foundations/BoundedC1Chain.lean": "efe26627cebfb7cb357ef28a3a7cc71fff11d56772b7b80a974759bbcf2a54c8",
     "HotSpots/Foundations/BoundedC2.lean": "b682942b400be696a7f91e1403dc31c48be5e9cac7608145e0f30f8fe56d4bf5",

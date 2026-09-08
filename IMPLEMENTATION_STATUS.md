@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **98 of 204 selected proof units (48.0%)**.
+The current checked coverage is **99 of 204 selected proof units (48.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual radial probability satisfies the variance inequality with
+  exact constant 4/p^2 for locally absolutely continuous functions and
+  integrable weighted derivative energy. The finite-interval integration
+  by parts retains -a^p*H(a)^2, and integrable endpoint convergence passes
+  the bound to the full interval without a trace at zero. Actual AC
+  representatives transfer the bound to original L2 data. This completes
+  `lem:radial`.
 
 - The actual barrel is a nonempty bounded open convex domain in the
   original Euclidean space. Its closure consists of all closed fibers over
@@ -837,7 +845,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **6123** public and private
+The current support axiom audit passed for all **6145** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -876,8 +884,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the radial inequality, then the spherical form projection and
-   angular gap
+1. Prove mean-zero Rayleigh equality, the spherical form projection,
+   angular gap and normalized barrel weights
    needed by the barrel spectral limit.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.

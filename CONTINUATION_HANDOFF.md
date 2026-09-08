@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 48.0% — 98 of 204 selected proof units verified.**
+**Progress: 48.5% — 99 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:geometry`.
-- Full remote audit: `2026-09-08T10:55:07.593296+00:00`.
-- `lake build HotSpots Showcase` passed (9,351 jobs).
-- All 6,123 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `lem:radial`.
+- Full remote audit: `2026-09-08T11:00:37.408546+00:00`.
+- `lake build HotSpots Showcase` passed (9,355 jobs).
+- All 6,145 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +61,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 98-unit checkpoint is local.
+pushed and verified against GitHub main. This 99-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,9 +74,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:radial`
+1. `lem:rayleigh-equality`
 2. `prop:spherical-projection-explicit`
 3. `lem:angular-exclusion`
+4. `lem:weights`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -142,18 +143,23 @@ moment 1/(p+1). Barrel geometry is now complete in `BarrelGeometryBasic`,
 bounded convex domain predicates and exact entire closure/frontier formulas.
 The product helpers use a relative continuous positive concave radius.
 
-For the radial inequality, retain the finite-endpoint term. An equivalent
-implementation of the written exponential integration-by-parts proof can
-work directly on [a,1] with H=g-g(1) and antiderivative s^p: the boundary
-term is -a^p*H(a)^2. The identity is I_a = that term minus
-2*integral(s^p*H*Hprime), giving the exact 4/p^2 bound by Cauchy-Schwarz.
-Let a decrease to zero after keeping its term nonpositive. `beta` is the
-actual measure from the preceding unit. `AbsolutelyContinuousOnInterval`
-provides `fun_mul`, `integral_mul_deriv_eq_deriv_mul`, and
-`ae_differentiableAt` (the latter is volume-a.e. with a uIcc membership
-implication). `FiniteMean.inner_toLp_eq_integral_mul` and
-`norm_toLp_sq_real` in `ProbabilityOrthogonality` give actual Cauchy-Schwarz
-in the restricted measure. This radial work has not yet been implemented.
+The radial inequality is complete in `BarrelRadialRestriction`,
+`BarrelRadialGreen`, `BarrelRadialFiniteBound`, and `BarrelRadialLimit`.
+The exact finite identity retains -a^p*H(a)^2, then Cauchy-Schwarz and
+integrable endpoint convergence give 4/p^2. `radial_variance_of_integrable_energy`
+uses only local AC away from zero, scalar L2 and the required weighted
+energy integrability. `radial_variance_of_representative` transfers the
+result through an actual AC representative and identified derivative.
+`RealLine.endpointSequence` and `integral_Ioo_endpoint_tendsto` were reused.
+
+Next `lem:rayleigh-equality` must work for a general symmetric form with
+zero constant mode and a mean-zero Rayleigh bound; no compact spectrum may
+be added as a hypothesis. `FormGroundState.eigenfunction_of_attains_lower_bound`
+already proves the quadratic variation argument for a global lower bound.
+Center arbitrary tests to restore their constant part. The earlier
+`FormRayleighEquality` instead uses a compact spectrum and does not by
+itself cover this general selected unit. `WeightedGraphMean.meanMap` and
+its probability integral identity are available for the actual application.
 The separate
 spherical projection must construct the actual form projection and angular
 gap; convex smooth-density discharge is already available.
