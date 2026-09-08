@@ -1281,11 +1281,27 @@
         "HotSpots/Foundations/MeasureProbabilityNormalize.lean"
       ],
       "evidence": "Barrel.radial_pullback constructs the actual L2 profile and both weighted L2 weak partials, with the a.e. reconstruction, squared norm, mean, and exact H1 energy identities. radial_projected_approximation uses the actual angular form projection of ambient compact smooth approximants; the profiles are smooth in s on all of R and all three profile classes converge strongly. profileAMap_difference_bound and profileBMap_difference_bound give the explicit weighted difference bounds. graphProfile_hasWeakPartials identifies the limit in the existing closed weak graph on every positive-radius slab, using actual measure domination and the exact normalized W R^p density. profileDerivative_energy_tendsto proves stability of the full energy integral under strong gradient convergence. BaseWeight.normalized_profile_hypotheses supplies both actual probability normalizations, invariance of the base probability under normalization, and convex smooth-density discharge. The general result retains the stated SmoothGraphDensity premise. All support declarations were remotely audited at 2026-09-08T13:05:09.130087+00:00."
+    },
+    "lem:radial-density-estimates": {
+      "files": [
+        "HotSpots/Foundations/BarrelGraphProfileAverage.lean",
+        "HotSpots/Foundations/BarrelGraphProfileVariance.lean",
+        "HotSpots/Foundations/BarrelProfileAverageWeak.lean",
+        "HotSpots/Foundations/BarrelProfileCoercivity.lean",
+        "HotSpots/Foundations/BarrelProfileSlabIntegral.lean",
+        "HotSpots/Foundations/BarrelProfileVariance.lean",
+        "HotSpots/Foundations/BarrelProfileWeakTest.lean",
+        "HotSpots/Foundations/BarrelRadialDensityEstimates.lean",
+        "HotSpots/Foundations/BarrelUnitRadiusMultiplier.lean",
+        "HotSpots/Foundations/CylinderProductTest.lean",
+        "HotSpots/Foundations/CylinderTransverseTestExtension.lean",
+        "HotSpots/Foundations/ProductProfileVariance.lean"
+      ],
+      "evidence": "Barrel.graphProfile_average_weak constructs the actual ordinary H1 average with weak gradient equal to the beta average of graphProfileAMap. CylinderProductTest and CylinderTransverseTestExtension supply compact smooth transverse tests on bounded slabs; profile_weak_test_truncated uses the exact p*s^(p-1) density, and profile_slab_integral_tendsto removes the lower radial endpoint by dominated convergence. Positive bounded density comparison and Fubini justify both averaged weak integrals. graphProfile_average_jensen proves the exact gradient Jensen estimate. graphProfile_variance passes the scalar 4/p^2 inequality through compact smooth graph approximation and the bounded s multiplier; graphProfile_variance_integral identifies its actual centered product integral. profile_energy_coercive applies the exact elementary decoupling to the actual A and radial component. graphProfile_A_energy gives energy/(1-Lip(R)) for every radial graph class, using the proved fixed gradient projection. graphProfile_variance_energy gives exactly 8*T*energy/(p*(1-Lip(R))) when Rstar^2<=2*T*p. All 7123 support declarations passed the full pinned remote audit at 2026-09-08T13:20:28.357650+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:radial-density-estimates",
     "prop:barrel-spectrum",
     "cor:actual-barrel-spectral-discharge"
   ],

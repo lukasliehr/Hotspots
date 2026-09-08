@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **105 of 204 selected proof units (51.5%)**.
+The current checked coverage is **106 of 204 selected proof units (52.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual radial average has its ordinary H1 weak gradient and Jensen
+  bound. Compact smooth approximation proves the exact 4/p^2 radial
+  variance inequality, and the exact energy identity gives the
+  1/(1-Lip(R)) and 8*T/(p*(1-Lip(R))) estimates. This completes
+  `lem:radial-density-estimates`.
 
 - The actual radial pullback has its a.e. reconstruction, weighted L2 weak
   derivatives, exact norm, mean, and energy identities. Projected compact

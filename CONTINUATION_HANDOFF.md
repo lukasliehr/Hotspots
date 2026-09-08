@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 51.5% — 105 of 204 selected proof units verified.**
+**Progress: 52.0% — 106 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:radial-pullback-explicit`; previous unit is `lem:angular-exclusion-explicit`.
+- Latest complete unit: `lem:radial-density-estimates`; previous unit is `prop:radial-pullback-explicit`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T13:05:09.130087+00:00`.
-- `lake build HotSpots Showcase` passed (9,440 jobs).
-- All 7,069 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T13:20:28.357650+00:00`.
+- `lake build HotSpots Showcase` passed (9,452 jobs).
+- All 7,123 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -67,17 +67,22 @@ their profiles are smooth in s on all of R and all three classes converge.
 normalization, base-probability invariance, and convex density discharge.
 The ledger lists all 35 supporting modules. All are fully audited.
 
-Continue with `lem:radial-density-estimates`. Use the actual graphProfileMap,
-graphProfileAMap, and graphProfileBMap and the projected approximation theorem.
-For radial variance, apply the existing radial_variance_bound to the smooth
-sections and pass in L2 using ProductAverage.projection and a bounded multiplier
-s*B. For averaged weak derivatives, use Cylinder.slab_transverse_test: its
-existing smooth axial cutoffs allow tests to touch the two axial faces. A
-compact smooth test equal to ψ(x)*p*s^(p-1) on the bounded profile cylinder
-then gives the truncated averaged derivative. Let ε decrease to zero using
-weighted L2 domination. ProductAverage.averageMap gives Jensen and bounded
-averaging. The existing energy_decoupling then gives the 1/(1-a) and 8T/p
-bounds. See detailed_proofs.tex at the next unit for every required conclusion.
+The radial density estimates are now complete in twelve new modules, listed
+in the ledger. `graphProfile_average_weak` and `_jensen` give the actual H1
+average and its gradient bound. `graphProfile_variance_integral` gives the
+exact 4/p^2 integral estimate. `graphProfile_A_energy` and
+`graphProfile_variance_energy` give the exact energy/(1-a) and 8*T/p bounds
+for radial graph classes. The proof uses compact smooth approximation,
+actual transverse weak tests with axial cutoffs, dominated endpoint limits,
+and the exact energy coercivity. No assumed regularity of limit sections.
+
+Continue with `prop:barrel-spectrum`, followed by the actual barrel discharge.
+The spectral proof needs compactness of the fixed base averages, preservation
+of mean/unit norm and asymptotic orthogonality under changing densities,
+the lower eigenvalue bound, signed cluster limits, eventual simplicity and
+oriented full convergence. Existing `CompactFormSubsequence`,
+`ChangingDensityLimits`, `FormOrthogonalEigenpair`, `FormRayleighEquality`
+and the wing spectral modules supply reusable arguments and APIs.
 
 ## Publication
 
@@ -99,9 +104,8 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:radial-density-estimates`
-2. `prop:barrel-spectrum`
-3. `cor:actual-barrel-spectral-discharge`
+1. `prop:barrel-spectrum`
+2. `cor:actual-barrel-spectral-discharge`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
