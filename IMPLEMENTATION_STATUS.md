@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **58 of 204 selected proof units (28.4%)**.
+The current checked coverage is **59 of 204 selected proof units (28.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -30,9 +30,18 @@ The support library contains actual proofs of:
   -w*p*q^2. Together with the energy identity and the actual C2 flux
   representative, it proves rho<=mu for every positive Neumann form
   eigenvalue of exp(-U) on (0,A), hence for the constructed first positive
-  value. This is partial progress on `lem:interval-curvature-gap`: the
-  all-weak-pair variance conclusion and general interval translation
-  remain. The identity requires no third derivative of the eigenfunction.
+  value. The spectral expansion now proves the bound on every mean-zero
+  graph element. Exact probability normalization and centering give the
+  variance inequality for every original weak pair. Translation transports
+  arbitrary interval endpoints, the two within derivatives of the potential
+  and all normalized integrals. This completes `lem:interval-curvature-gap`.
+  The identity requires no third derivative of the eigenfunction.
+  For the radial potential r^2-(n-1)*log(r), the two actual derivatives give
+  curvature 2+(n-1)/r^2>=2 on each positive truncated interval. The constructed
+  normalized radial law on (epsilon,R) therefore satisfies the variance
+  bound with constant 1/2 for all its ordinary weak pairs. The local-AC
+  bridge and passage to the singular endpoint remain, so
+  `lem:gaussian-radial-gap` is recorded only as partial progress.
 
 - Bounded local C1 multipliers preserve every actual weak pair on a bounded
   nonempty open convex domain, with the exact product gradient. Local
@@ -451,7 +460,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3749** public and private
+The current support axiom audit passed for all **3811** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -491,10 +500,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: the full interval curvature variance bound, radial gap,
-   polar probability, Gaussian Poincare and the sphere gap. The radial
-   moment is complete; the actual interval spectral curvature bound is
-   proved and still needs the all-function variance and translation steps. The conditional
+   prerequisites: the singular radial gap, polar probability, Gaussian
+   Poincare and the sphere gap. The full interval curvature variance bound
+   and radial moment are complete. The actual truncated radial variance
+   bound is proved; next pass its normalized moments to the zero endpoint
+   under the stated local-AC and weighted L2 assumptions. The conditional
    Sobolev map, local C1 multiplier and small logarithmic-gradient
    perturbation estimates are complete. Use them with the Gaussian-ball
    bound to prove the actual marginal variance constant.

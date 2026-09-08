@@ -651,6 +651,20 @@
       ],
       "evidence": "RadialGaussian.density is exactly r^(n-1)*exp(-r^2), and mass is its real integral over (0,R). density_integrable and mass_pos prove finite positive normalization for R>0. probability constructs the actual withDensity measure; normalizedDensity_integral proves its mass is one, and probability_integral gives the exact normalized weighted integral for every real normed-space-valued integrand. boundary_hasDerivAt differentiates r^n*exp(-r^2) for every integer n>=1, including n=1. second_moment_identity applies the fundamental theorem and the zero boundary value at r=0. second_moment proves the exact identity integral(r^2)=n/2-R^n*exp(-R^2)/(2*mass), and second_moment_le proves the upper bound n/2.",
       "limits": "This unit uses only the normalization part of the preceding radial-gap lemma, which is constructed here. No radial variance inequality or condition at the singular endpoint is assumed or counted complete."
+    },
+    "lem:interval-curvature-gap": {
+      "files": [
+        "HotSpots/Foundations/IntervalBochnerIdentity.lean",
+        "HotSpots/Foundations/IntervalCurvatureEigenvalue.lean",
+        "HotSpots/Foundations/IntervalFluxCurvature.lean",
+        "HotSpots/Foundations/IntervalPotentialCurvature.lean",
+        "HotSpots/Foundations/SpectralVariance.lean",
+        "HotSpots/Foundations/ContinuousIntervalProbability.lean",
+        "HotSpots/Foundations/IntervalPotentialVariance.lean",
+        "HotSpots/Foundations/IntervalTranslation.lean",
+        "HotSpots/Foundations/IntervalCurvatureGap.lean"
+      ],
+      "evidence": "IntervalCurvature.weighted_square_identity proves integral(w*(q-prime-p*q)^2)=integral(w*q-prime^2)+integral(w*p-prime*q^2) from the first derivatives of w,p,q and the two zero endpoint values of q. It applies the fundamental theorem to -w*p*q^2, so the proof needs no C3 upgrade of the eigenfunction. neumann_energy_identity applies it to w*u*q. classical_eigenvalue_lower_bound combines the identities with positive eigenvalue and scalar norm. ClassicalFlux.curvature_lower_bound applies the result to the actual slope flux/w of the constructed C2 representative, obtaining its derivative directly from the existing flux equation. potentialWeight constructs exp(-U); potential_eigenvalue_lower_bound proves rho<=mu for every actual positive Neumann form eigenfunction on (0,A), under the stated C2 potential and second-derivative bound. potential_first_value_lower_bound specializes to index one of the constructed interval spectrum. WeightedSobolev.first_energy_of_integral_zero proves the first spectral lower bound on every actual mean-zero graph element: the constructed zero mode is an actual constant, so its coefficient vanishes. first_raw_energy_of_integral_zero transfers the inequality to original weak-pair representatives. normalized_variance_of_first_lower_bound centers by the actual probability mean and uses exact integral scaling; it assumes no endpoint condition on the input function. ContinuousInterval constructs bounded positive real interval weights and their actual probability normalization, with exact mass, integral and Lp identities. potential_real_variance proves the desired normalized real variance inequality on (0,A). RealLine.HasWeakDerivative.translate_interval translates every original weak pair through the proved Euclidean translation theorem. derivWithin_add_interval and second_derivWithin_add_interval transport both endpoint-inclusive potential derivative hypotheses. ContinuousInterval.probability_integral_shift proves exact translation of the normalizing and weighted integrals. interval_curvature_gap combines these results to prove the complete inequality Var(f)<=rho^(-1)*integral(g^2) for arbitrary a<b and every actual interval weak pair, under precisely the C2 potential and positive curvature assumptions."
     }
   },
   "partial": {
@@ -674,19 +688,17 @@
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
       "remaining": "The unit also requires the actual core-family application. Construct and prove the specialized variance coefficients, exceptional-mass bound and mixed-eigenvalue comparison; instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. Those hypotheses are not yet discharged, so this unit is not counted complete."
     },
-    "lem:interval-curvature-gap": {
+    "lem:gaussian-radial-gap": {
       "files": [
-        "HotSpots/Foundations/IntervalBochnerIdentity.lean",
-        "HotSpots/Foundations/IntervalCurvatureEigenvalue.lean",
-        "HotSpots/Foundations/IntervalFluxCurvature.lean",
-        "HotSpots/Foundations/IntervalPotentialCurvature.lean"
+        "HotSpots/Foundations/RadialGaussianMeasure.lean",
+        "HotSpots/Foundations/RadialGaussianPotential.lean",
+        "HotSpots/Foundations/RadialGaussianTruncation.lean"
       ],
-      "evidence": "IntervalCurvature.weighted_square_identity proves integral(w*(q-prime-p*q)^2)=integral(w*q-prime^2)+integral(w*p-prime*q^2) from the first derivatives of w,p,q and the two zero endpoint values of q. It applies the fundamental theorem to -w*p*q^2, so the proof needs no C3 upgrade of the eigenfunction. neumann_energy_identity applies it to w*u*q. classical_eigenvalue_lower_bound combines the identities with positive eigenvalue and scalar norm. ClassicalFlux.curvature_lower_bound applies the result to the actual slope flux/w of the constructed C2 representative, obtaining its derivative directly from the existing flux equation. potentialWeight constructs exp(-U); potential_eigenvalue_lower_bound proves rho<=mu for every actual positive Neumann form eigenfunction on (0,A), under the stated C2 potential and second-derivative bound. potential_first_value_lower_bound specializes to index one of the constructed interval spectrum.",
-      "remaining": "Use the actual spectral expansion/first-mode lower bound to prove the normalized variance inequality for every original weak pair, with no endpoint condition on the input. Translate the potential and arbitrary weak pairs to cover general intervals (a,b). These steps are not yet proved, so the full interval-curvature unit is not counted complete."
+      "evidence": "The full radial probability already has a constructed finite positive normalization. potential is exactly r^2-(n-1)*log(r), and density_eq_exp_potential proves equality with r^(n-1)*exp(-r^2) on positive arguments. potential_hasDerivAt and potentialSlope_hasDerivAt prove both derivatives. potential_contDiffOn and potential_second_derivWithin include both endpoints of each positive truncated interval; potential_curvature proves the second derivative is 2+(n-1)/r^2>=2. truncatedProbability constructs the actual normalized density on (epsilon,R), with its exact weighted integral formula. ContinuousInterval.probability_congr identifies this actual law with the potential probability. truncated_probability_variance applies the completed interval curvature theorem to every original weak pair on (epsilon,R), with exact constant 1/2.",
+      "remaining": "From the stated local absolute continuity and full radial weighted L2 assumptions, obtain an ordinary weak pair on every positive truncated interval. Prove convergence of the normalizing, first, second and derivative-square moments as epsilon decreases to zero, and pass the normalized variance inequality to the full constructed radial probability. No regularity or boundary value at zero may be introduced. The endpoint limit and local-AC bridge are not yet proved, so the full unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:interval-curvature-gap",
     "lem:gaussian-radial-gap",
     "lem:lipschitz-mollifier",
     "lem:gaussian-ibp-rotation",
