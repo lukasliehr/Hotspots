@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **65 of 204 selected proof units (31.9%)**.
+The current checked coverage is **67 of 204 selected proof units (32.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,23 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual homogeneous extension from the unit sphere is globally
+  Lipschitz, including at the origin, with bound M+2*L. Norm and normalization
+  derivatives give its exact gradient f(u)*u plus the projected tangential
+  gradient, and the two components have the stated squared-norm sum.
+  Equality of the homogeneous functions for any two ambient extensions
+  proves independence of the tangential gradient. This completes
+  `lem:sphere-homogeneous`.
+  Actual Gaussian polar laws give the homogeneous mean, the second moment
+  d times the angular second moment, and energy equal to the angular second
+  moment plus tangential energy. The Gaussian-null origin is handled
+  explicitly. The checked Lipschitz Gaussian inequality and centering by
+  the actual sphere mean give the exact spherical constant 1/(d-1).
+  All angular measurability and L2 conditions are derived. The theorem
+  includes the specified C1-neighborhood case and every smooth ambient
+  restriction; the latter's sphere Lipschitz bound is also proved. This
+  completes `prop:sphere-gap-explicit` without spherical spectral theory.
 
 - The standard Gaussian variance inequality is proved with exact constant
   one, first for C1 Lipschitz functions and then for every scalar Lipschitz
@@ -521,7 +538,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4130** public and private
+The current support axiom audit passed for all **4206** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;

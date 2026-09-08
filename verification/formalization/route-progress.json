@@ -730,6 +730,25 @@
         "HotSpots/Foundations/GaussianPoincareLipschitz.lean"
       ],
       "evidence": "approximationKernel constructs actual normalized smooth compact bump kernels with outer radii 2^(-n). approximation_contDiff and approximation_lipschitz prove that the actual scalar convolution is smooth and retains the original Lipschitz constant. approximation_error proves the global error bound L*2^(-n), approximation_tendsto its pointwise limit, and approximation_bound supplies an integrable dominating function. approximation_gradient_convolution proves exact equality with convolution of the actual locally integrable weak/classical gradient. The pinned ContDiffBump almost-everywhere convolution theorem, based on Lebesgue differentiation, gives ae_approximation_gradient_tendsto_volume. probability_absolutelyContinuous transfers that limit to the actual standard Gaussian. Dominated convergence with the bound L squared proves convergence of Gaussian gradient energies. Separate dominated-convergence arguments prove convergence of first and second moments and hence variances, with L2 and integrable polynomial domination discharged. poincare_lipschitz passes the exact constant one from the checked C1 inequality to every scalar Lipschitz function; poincare_centered_lipschitz gives the centered-integral formulation. gradient_zero_of_not_differentiable verifies the specified zero convention for the gradient. Neither a Hessian bound for approximants nor uniform convergence of gradients is assumed; both are unnecessary for the stronger checked C1 starting inequality and the proved almost-everywhere gradient limit."
+    },
+    "lem:sphere-homogeneous": {
+      "files": [
+        "HotSpots/Foundations/SphereNormalization.lean",
+        "HotSpots/Foundations/TangentProjection.lean",
+        "HotSpots/Foundations/SphereNormalizationDerivative.lean",
+        "HotSpots/Foundations/HomogeneousGradient.lean",
+        "HotSpots/Foundations/HomogeneousLipschitz.lean"
+      ],
+      "evidence": "normalize is the actual inverse-norm scalar multiple, with zero value, sphere membership, reconstruction and positive-scaling identities. normalize_scaled_distance proves norm(x)*norm(normalize(x)-normalize(y)) <= 2*norm(x-y). norm_hasFDerivAt follows from the checked squared-norm derivative and square-root chain rule. tangentProjection is the continuous linear map v -> v-inner(u,v) smul u; orthogonality, symmetry and the radial-plus-tangent norm identity are proved. norm_hasFDerivAt_pos_smul and normalize_hasFDerivAt_pos_smul give the exact derivatives at r*u for every r>0 and sphere point u. homogeneous is exactly norm(x)*f(normalize(x)), with value zero at the origin and value r*f(u) at r*u. homogeneous_fderiv and homogeneous_gradient prove the stated formula from merely differentiability of the ambient extension at u, and homogeneous_gradient_norm_sq proves the exact squared-norm sum. homogeneous_congr proves equality of homogeneous extensions whenever the ambient functions agree on the sphere. tangentialGradient_congr then compares their actual homogeneous derivatives at radius one, proving independence of the ambient extension without a separate tangent-curve construction. norm_homogeneous_le and homogeneous_lipschitz_bound prove the bound M+2*L, including both cases where one point is the origin. Compactness of the actual sphere derives M from the given Lipschitz restriction in homogeneous_lipschitz. Thus the full unit holds for its specified C1-neighborhood extensions and ambient sphere Lipschitz condition, with stronger pointwise differentiability hypotheses sufficient for the gradient identities."
+    },
+    "prop:sphere-gap-explicit": {
+      "files": [
+        "HotSpots/Foundations/SphereFunctionData.lean",
+        "HotSpots/Foundations/GaussianHomogeneousMoments.lean",
+        "HotSpots/Foundations/GaussianHomogeneousEnergy.lean",
+        "HotSpots/Foundations/SpherePoincare.lean"
+      ],
+      "evidence": "The sphere restriction is continuous and L2 under its actual normalized probability law. tangentialGradient_measurable proves measurability of the actual projected gradient; norm_tangentialGradient_le derives its bound from the proved homogeneous gradient identity and the global Lipschitz extension. This discharges angular energy integrability without assuming an extra bound. gaussian_polar_integral and gaussian_direction_integral apply the previously checked actual Gaussian pushforward laws. homogeneous_integral and homogeneous_second_moment prove the exact mean factorization and dimension-times-angular-second-moment identity, using actual product integration and the checked radial second moment. homogeneous_gradient_norm_direction identifies the pointwise energy away from zero; gaussian_ae_ne_zero removes the actual Gaussian-null origin. homogeneous_energy proves that its Gaussian energy is the angular second moment plus tangential energy. poincare_mean_zero combines the completed Gaussian Lipschitz variance inequality with these identities and divides by d-1>0. poincare centers by the actual sphere mean, proves unchanged tangential gradient, and obtains the full variance inequality with exactly 1/(d-1). poincare_on_neighborhood supplies precisely the specified C1-neighborhood and sphere Lipschitz hypotheses. sphere_lipschitz_of_contDiff derives the Lipschitz restriction of any globally C1 ambient function by a derivative bound on the compact convex unit ball; poincare_contDiff therefore includes every smooth ambient restriction used later. No spherical Laplacian, spherical eigenbasis, or spherical Sobolev-space axiom is used."
     }
   },
   "partial": {
@@ -755,8 +774,6 @@
     }
   },
   "next_dependencies": [
-    "lem:sphere-homogeneous",
-    "prop:sphere-gap-explicit",
     "prop:gaussian-ball-gap",
     "prop:core-marginal-direct",
     "prop:core-variance-explicit",
