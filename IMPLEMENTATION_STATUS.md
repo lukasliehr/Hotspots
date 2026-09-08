@@ -20,6 +20,13 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- The actual barrel angular L2 projection is constructed, with orthogonality,
+  its angular-constant range, the actual physical polar measure and an
+  almost-everywhere representative formula. Angular averaging preserves
+  global Lipschitz bounds and the original function's value on the fiber axis.
+  These audited helpers are partial work on `prop:spherical-projection-explicit`;
+  derivatives, form energy and the angular gap remain, so the count is unchanged.
+
 - Actual uniform barrel volume pushes forward to the normalized polynomial
   density. The exact positive finite fiber-volume factor cancels, and both
   normalized densities satisfy the exponential comparison bounds and converge

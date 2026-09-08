@@ -9,9 +9,9 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 - Latest complete unit: `lem:weights`; previous units are `lem:rayleigh-equality` and `lem:limits`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T11:18:28.907969+00:00`.
-- `lake build HotSpots Showcase` passed (9,368 jobs).
-- All 6,242 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T11:31:43.182996+00:00`.
+- `lake build HotSpots Showcase` passed (9,378 jobs).
+- All 6,367 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,8 +61,8 @@ The user authorized publication to `https://github.com/lukasliehr/Hotspots`
 on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
-The 102-unit checkpoint is the current publication checkpoint. Push it
-to main and verify the remote SHA against the local checkpoint commit.
+The 102-unit checkpoint was published and its remote SHA verified:
+`cc829db35f984b83e641836231e7264587178738`.
 The next publication threshold is **113/204 (55.4%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -177,13 +177,17 @@ Euclidean block coordinates. `domain_fiber_volume` is the actual Euclidean
 ball-volume pushforward, and `uniform_radius_marginal` cancels the scale in
 actual normalized barrel volume, obtaining exactly w_p/integral(w_p).
 
-The spherical projection must construct the actual angular average and
-its form derivative, energy orthogonality and angular gap. Start with a
-generic probability-fiber product L2 averaging operator. Existing
-`ConditionalL2Bound` and `ConditionalAverageMap` show a reusable pattern:
-fiber Jensen (`L2Translation.norm_integral_sq_le`), integrable squared norm,
-MemLp.toLp, AE linearity, and norm contraction. Actual spherical polar
-measure and convex smooth-density discharge are already available.
+The spherical projection is partially implemented and remotely audited in
+`ProductL2Average`, `ProductL2Projection`, `LpEmbeddingEquivalence`,
+`BarrelPolarAssembly`, `BarrelPolarMeasure`, `BarrelAngularL2`,
+`BarrelCoordinateHilbert`, `BarrelSphericalSample`, `BarrelAngularFormula`,
+and `BarrelAngularLipschitz`. These construct the actual L2 orthogonal
+projection, its angular-constant range, physical polar measure, almost-everywhere
+representative formula, global Lipschitz bound and correct axis value.
+They do not complete the selected unit or increase the percentage.
+Next prove the derivative formula away from the axis, the weak gradient,
+energy contraction and orthogonality, the angular gap, and passage through
+actual convex smooth density to all H1 functions.
 
 ## Recent verified modules
 

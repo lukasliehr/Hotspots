@@ -1195,7 +1195,23 @@
       "evidence": "Barrel.log_one_sub_error proves the exact 0<=-log(1-z)-z<=z^2 on [0,1/2] using the nonnegative derivative of z^2+log(1-z)+z and the logarithmic tangent bound. polynomial_log_error and polynomial_density_ratio give exp(-M^2/p)<=w_p/w<=1 with no asymptotic remainder. CompactProbabilityDensity constructs actual bounded weights, proves finite strictly positive normalizing integrals, and identifies their normalized density measures. DensityComparison.normalized_integral_ratio integrates the original comparison before dividing the positive masses; normalized_weight_ratio_bounds gives exp(-M^2/p)<=normalized ratio<=exp(M^2/p) at every point of the closed base. normalized_densities_probability proves both are probability measures, and normalized_weight_ratio_uniform proves actual TendstoUniformlyOn convergence to one, including a pointwise uniform error bound. Barrel.radius_lipschitzOn gives exactly sqrt(2*T/p)*L for the Lipschitz radius on any subset; radius_scale_quotient proves the exact scale identity. coordinates_preserving proves volume preservation of the existing original Euclidean block coordinates. openBarrel_fiber_volume integrates actual product-volume sections, with each nonempty section the Euclidean ball of radius R(x); domain_fiber_volume pulls the exact unitBallVolume(p)*R(x)^p density back to the original Euclidean barrel. radius_fiber_volume_scaled factors the actual polynomial radius, and MeasureProbability.map_normalized_of_scaled cancels the positive finite constant against the actual full volume. uniform_radius_marginal identifies the pushforward of actual uniform barrel probability with the polynomial density divided by its actual integral. All geometric openness, boundedness, nonemptiness and positivity premises are discharged from the stated base, potential and parameter bounds. No unproved marginal formula, probability normalization or uniform comparison is assumed."
     }
   },
-  "partial": {},
+  "partial": {
+    "prop:spherical-projection-explicit": {
+      "files": [
+        "HotSpots/Foundations/ProductL2Average.lean",
+        "HotSpots/Foundations/ProductL2Projection.lean",
+        "HotSpots/Foundations/LpEmbeddingEquivalence.lean",
+        "HotSpots/Foundations/BarrelPolarAssembly.lean",
+        "HotSpots/Foundations/BarrelPolarMeasure.lean",
+        "HotSpots/Foundations/BarrelAngularL2.lean",
+        "HotSpots/Foundations/BarrelCoordinateHilbert.lean",
+        "HotSpots/Foundations/BarrelSphericalSample.lean",
+        "HotSpots/Foundations/BarrelAngularFormula.lean",
+        "HotSpots/Foundations/BarrelAngularLipschitz.lean"
+      ],
+      "evidence": "Actual probability-fiber L2 orthogonal projection, physical polar measure transport for the original Euclidean barrel and base weight, exact angular-constant range and AE representative formula. Spherical sampling is globally nonexpanding; angularIntegral preserves every global Lipschitz bound and has the correct axis value. Full remote audit 2026-09-08T11:31:43.182996+00:00 passed. Derivative formulas, H1 extension, energy contraction and orthogonality, and angular gap remain; this partial entry contributes zero completed units."
+    }
+  },
   "next_dependencies": [
     "prop:spherical-projection-explicit",
     "lem:angular-exclusion-explicit",
