@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 59.3% — 121 of 204 selected proof units verified.**
+**Progress: 59.8% — 122 of 204 selected proof units verified.**
 
-- Latest complete unit: `cor:gradient-smooth-reduction`; previous unit is `thm:actual-heat-stability`.
+- Latest complete unit: `lem:local-weak-difference-quotients`; previous unit is `cor:gradient-smooth-reduction`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T18:33:55.197134+00:00`.
-- `lake build HotSpots Showcase` passed (9,577 jobs).
-- All 8,314 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T19:34:52.666239+00:00`.
+- `lake build HotSpots Showcase` passed (9,638 jobs).
+- All 8,843 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -23,6 +23,18 @@ Read `AGENTS.md`, `IMPLEMENTATION_STATUS.md`, and
 `verification/formalization/route-progress.json`. The canonical proof and
 exact acceptance conditions are in `blueprint/proofs/detailed_proofs.tex`
 and `blueprint/proofs/proof-step-plan.json` (records use `id`).
+
+## Current continuation
+
+Unit 122 is now complete and fully audited in 61 new modules. The exact
+semantic receipt is in `verification/formalization/route-progress.json`.
+`verification/formalization/LOCAL_WEAK_WORK.md` records the resulting APIs.
+The next unit is `lem:finite-box-extension-embedding`, beginning with positive
+normal translation and interior mollification of all finite weak derivatives.
+It also requires finite reflection coefficients and matching jets, repeated
+coordinate fundamental theorems for the high-order bound, and finite chart
+partitions. No part of this next unit is counted yet. Continue until both
+original conclusions of `HotSpots.main` are fully verified.
 
 ## Working rules
 
@@ -252,7 +264,8 @@ constant by `actual_neumann_zero_constant`. No smooth existence is asserted.
 
 Continue with `lem:local-weak-difference-quotients`, then the finite-box
 extension/embedding, boundary H2 and finite elliptic regularity units.
-No unverified Lean experiment is pending. The next unit requires finite
+Work on this unit is now in progress; see `verification/formalization/LOCAL_WEAK_WORK.md`.
+The unit requires finite
 arrays of distributional coordinate derivatives, closed test identities,
 completeness/uniqueness/commutation and the order-one graph identification;
 AC slices, difference bounds/convergence and their weak-subsequence converse;

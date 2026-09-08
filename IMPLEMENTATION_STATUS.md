@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **121 of 204 selected proof units (59.3%)**.
+The current checked coverage is **122 of 204 selected proof units (59.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,16 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Finite arrays of actual distributional derivatives are complete and unique,
+  commute, and agree exactly with the original H1 graph and norm at order one.
+  AC slices, Fubini, Jensen and translation continuity give the exact literal
+  half-box and full-box difference estimates and strong limits. Weak Hilbert
+  subsequences give the converse and exhaustion patching with the same bounds.
+  Actual interior mollification proves triangular weak coordinate transport;
+  iteration gives bounded finite-order pullbacks and cutoff maps. Half-box H1
+  tests may reach the physical flat face and extend across artificial chart
+  edges after pushforward. This completes `lem:local-weak-difference-quotients`.
 
 - The exact finite-C4 smooth heat realization premise implies the sharp
   closure Lipschitz and actual essential gradient bounds on every bounded

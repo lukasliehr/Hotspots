@@ -136,3 +136,12 @@ import HotSpots.Foundations.WeightResolventBound
 import HotSpots.Foundations.InnerHeatStability
 import HotSpots.Foundations.WeightHeatStability
 import HotSpots.Foundations.EigenHeatLipschitz
+import HotSpots.Foundations.BoxDerivativePatching
+import HotSpots.Foundations.BoxDifferenceRepresentatives
+import HotSpots.Foundations.CylinderDomainDifference
+import HotSpots.Foundations.FiniteCutoffOperator
+import HotSpots.Foundations.FirstWeakArrayNorm
+import HotSpots.Foundations.GraphShearOperator
+import HotSpots.Foundations.HalfBoxChartTest
+import HotSpots.Foundations.LocalSmoothCoefficient
+import HotSpots.Foundations.WeakArrayDistributions
