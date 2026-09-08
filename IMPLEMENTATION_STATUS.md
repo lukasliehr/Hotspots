@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **88 of 204 selected proof units (43.1%)**.
+The current checked coverage is **89 of 204 selected proof units (43.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Mixed comparison is proved on the actual pure Gaussian wing. Continuous
+  scalar compositions commute with the arbitrary-slab and weighted traces.
+  A nonnegative entrance trace makes the actual negative part a zero-entrance
+  test; exact energy and scalar identities and the strict gap force its norm
+  to vanish. The conclusion holds for the original volume measure. The
+  actual core extension is constructed, with one pure-wing threshold fixed
+  before ell varies. This completes `prop:wing-comparison-explicit`.
 
 - Zero extension through an interior cylinder face is constructed by the
   actual weak gluing theorem, for every raw weak pair with zero entrance
@@ -754,7 +762,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5610** public and private
+The current support axiom audit passed for all **5620** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -793,7 +801,7 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove mixed comparison and the weak wing barrier using the completed
+1. Prove the weak wing barrier using the completed mixed comparison,
    Gaussian gap and zero-extension test identity. Combine the Gaussian
    gap, mass estimate and cylinder traces to control wing mass by core
    trace and energy.
