@@ -923,9 +923,7 @@
         "HotSpots/Foundations/CoreMixedDetector.lean"
       ],
       "evidence": "CoreMixed.mixed_ground_ge_baseline proves the lower comparison for the actual cylinder mixed value with any bounded measurable drift in [2,b] and the actual joint density. The interval ground is lifted to the original H1 graph with its exact gradient and actual zero endpoint trace. mixed_all_fiber_green removes both boundary terms for all AC tests on a common full-measure set. flux_derivative gives the exact reaction coefficient; integrated_flux_identity uses proved reaction integrability and actual weighted Fubini. The strictly positive test pairing with a nonnegative nonzero actual mixed ground allows division. measurableJointWeight constructs the actual weight from merely measurable transverse drift. CoreMixedMoments proves the positive interval profile mass, drift comparison of quadratic moments and exact baseline energy identity. CoreMixed.ballValue_comparison now proves both exact inequalities lambda_epsilon <= lambda_n <= lambda_epsilon/(1-p_n) for the actual bounded measurable-drift weight on every positive-radius centered ball in positive dimension. The quadratic Fubini formulas identify the actual test energy and scalar norm. moment_le_baseline bounds the numerator; plateau_mass identifies the denominator contribution with the positive Gaussian normalization times 1-p_n, using null measurability rather than a hidden continuity assumption. The actual interval weak eigenfunction equation proves baseline_moment_energy, and its positive profile moment cancels from the genuine mixed Rayleigh inequality. comparison_error gives the exact eventual bound 2*lambda_epsilon*p_n. baselineSequence_tendsto uses the proved perturbed interval convergence; eigenvalue_exponential_error and eigenvalue_tendsto give the exponential error and limit. sequenceValue constructs the actual D/n mixed eigenvalue sequence on B(0,2*sqrt(n)); sequence_asymptotics proves the stated conditional asymptotic contract. core_comparison and parameterFamily_mass identify the actual cutoff and the completed exceptional mass, and detectorValue_asymptotics discharges every premise with the actual constructed detector. This completes the selected unit."
-    }
-  },
-  "partial": {
+    },
     "cor:core-parity-gap-explicit": {
       "files": [
         "HotSpots/Foundations/WeightedSubsetRepresentatives.lean",
@@ -941,14 +939,25 @@
         "HotSpots/Foundations/CylinderOddGroundExtension.lean",
         "HotSpots/Foundations/CylinderOddGroundSimplicity.lean",
         "HotSpots/Foundations/CylinderParityGapSimplicity.lean",
-        "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
+        "HotSpots/Foundations/CylinderParityGapSpectrum.lean",
+        "HotSpots/Foundations/CylinderMixedWeightChange.lean",
+        "HotSpots/Foundations/CylinderMixedNormalization.lean",
+        "HotSpots/Foundations/CoreParityConstants.lean",
+        "HotSpots/Foundations/FullConditionalWeight.lean",
+        "HotSpots/Foundations/EqualWeightMeasures.lean",
+        "HotSpots/Foundations/FullConditionalHalf.lean",
+        "HotSpots/Foundations/CoreParityWeights.lean",
+        "HotSpots/Foundations/CylinderAnisotropicFormGap.lean",
+        "HotSpots/Foundations/CoreParityVariance.lean",
+        "HotSpots/Foundations/CoreParitySpectrum.lean",
+        "HotSpots/Foundations/CoreParityGap.lean"
       ],
-      "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The actual variance coefficients and their limits, cutoff derivative contract, detector, exceptional mass, mixed comparison and exponential mixed-eigenvalue convergence are now proved. Connect the completed mixed comparison with the normalized positive-half core weight, instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, intersect the eventual dimension tails, and apply the general parity and simplicity results to the actual full core weight. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+      "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities. CoreParity.detector_simple_odd_first now discharges the full actual-core application for all sufficiently large natural dimensions. FullConditionalWeight constructs the actual full exp(-V_n) density, proves its bounds and reflection symmetry, and CoreParity.fullWeight_density identifies it exactly with the actual core potential. EqualWeightMeasures, FullConditionalHalf and CoreParityWeights identify the normalized positive-half law with the proved core variance law. CylinderMixedWeightChange constructs the true equivalence of trace kernels under equivalent bounded weights; mixedValue_normalize and half_mixedValue prove exact invariance of the constructed mixed spectrum under normalization. CylinderAnisotropicFormGap combines the actual axial and transverse energy integrals with the centered L2 variance norm. CoreParity.half_form_gap supplies the precise graph-form gap with gamma_n=1/max(Cx_n,Cy_n), and gap_tendsto proves its limit is min(Lambda0,2), strictly above the actual limiting mixed eigenvalue. eventual_gap_conditions intersects all positive-denominator, positive-gap, dimension and strict-separation tails using the completed core mixed convergence. firstValue_eq_core and ground_finrank identify index one of the actual full Neumann spectrum and its one-dimensional eigenspace. odd_ground_exists supplies the actual odd eigenfunction with strict a.e. signs on both halves. eventually_simple_odd_first combines these results, and detector_simple_odd_first substitutes the actual smooth compact detector, its positive margin and proved Gaussian expectation. No continuity or pointwise normalization is inferred."
     }
   },
+  "partial": {},
   "next_dependencies": [
-    "cor:core-parity-gap-explicit"
+    "cor:core-spectral-discharge"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

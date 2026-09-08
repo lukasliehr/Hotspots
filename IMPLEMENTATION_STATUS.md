@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **81 of 204 selected proof units (39.7%)**.
+The current checked coverage is **82 of 204 selected proof units (40.2%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual core mixed value is eventually the simple first positive
+  eigenvalue of the full Neumann form. The full exp(-V_n) weight is
+  constructed and its normalized positive-half law is identified with
+  the variance law. Exact invariance under weight normalization connects
+  the mixed value. The centered L2 form has gap 1/max(Cx_n,Cy_n), whose
+  limit min(Lambda0,2) strictly exceeds the mixed limit. Intersecting the
+  dimension tails supplies every hypothesis of the general parity theorem.
+  The actual constructed detector therefore has an odd eigenfunction with
+  strict a.e. signs on the two halves, and the full eigenspace has dimension
+  one. This completes `cor:core-parity-gap-explicit`.
 
 - The actual measurable-drift mixed cylinder ground satisfies both exact
   bounds: lambda_epsilon <= lambda_n <= lambda_epsilon/(1-p_n). The
@@ -680,7 +691,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5204** public and private
+The current support axiom audit passed for all **5305** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -719,10 +730,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Connect the mixed comparison with the normalized positive-half core
-   weight, and establish eventual strict gap separation using the completed anisotropic
-   variance constants, and apply the completed general parity deduction to
-   the actual core family.
+1. Assemble the actual core spectral discharge: add weighted L2
+   normalization, mixed eigenvalue convergence, and eventual convexity
+   and Lipschitz regularity of the potential around the closed core.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
