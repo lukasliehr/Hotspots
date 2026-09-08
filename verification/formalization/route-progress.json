@@ -822,6 +822,27 @@
         "HotSpots/Foundations/EmpiricalStatistics.lean"
       ],
       "evidence": "positiveSquare_hasDerivAt_zero joins the actual one-sided derivatives on Iic 0 and Ici 0; positiveSquare_hasDerivAt and positiveSquare_contDiff cover every real input. excess_eq_positiveSquare identifies the original max(abs(r)-1,0)^2 with two translated positive squares. excess_hasDerivAt and excess_deriv identify its derivative with 2*(r-scalar(0,r)). excessSlope_left, excessSlope_middle and excessSlope_right prove the exact three formulas, including both breakpoints. The monotone clipping map and its sharp contraction give excessSlope_increment, excess_deriv_lipschitz with constant 2, and the bound abs(h_prime(r))<=2*abs(r). excess_contDiff and excess_convex prove global C1 regularity and convexity. excess_second_left, middle and right give the exact second derivatives on the three open intervals. Empirical.average is the literal finite coordinate sum multiplied by 1/n; average_excess identifies the earlier actual empirical excess. average_hasFDerivAt constructs its actual Frechet derivative by finite sums and coordinate chain rules, and the Riesz identity gives gradient_average_apply. diagonal is an explicit Euclidean continuous linear map. gradient_hasFDerivAt differentiates the actual gradient, hessian_apply and hessian_matrix give its diagonal action, and second_partial proves the actual derivative of the i-th gradient coordinate in the j-th coordinate direction. The sharp norm bound follows by squaring and summing coordinate estimates, not by assuming a Hessian package. gradient_bound gives L/sqrt(n); smooth_hessian_bound gives M/n. smooth_statistics combines the full C2 conclusion, deriving nonnegativity of L and M from the given absolute bounds. gradient_ball_bound proves the more general C*R/sqrt(n) estimate, and square_excess_ball_bounds specializes exactly to 4/sqrt(n). square_hessian_bound gives 2/n everywhere. excess_hasHessian and excess_hessian_bound hold away from the coordinate break hyperplanes; ae_away_breaks uses the previously proved null-coordinate result, and excess_ae_hessian_bound explicitly includes differentiability. The empirical gradient of any function with L-Lipschitz derivative is L/n-Lipschitz; in particular the actual excess gradient is globally 2/n-Lipschitz, including across the break hyperplanes. excess_hessian_norm_bound therefore also bounds the Hessian at every point where it exists. square_excess_hessian_bounds records both required square and excess conclusions. No second differentiability at the scalar breakpoints is assumed."
+    },
+    "lem:core-cutoff-bounds": {
+      "files": [
+        "HotSpots/Foundations/GradientDerivativeTransport.lean",
+        "HotSpots/Foundations/EuclideanAssembly.lean",
+        "HotSpots/Foundations/CoreStatistics.lean",
+        "HotSpots/Foundations/CoreStatisticsBounds.lean",
+        "HotSpots/Foundations/CoreParameter.lean",
+        "HotSpots/Foundations/SecondComposition.lean",
+        "HotSpots/Foundations/CoreParameterHessian.lean",
+        "HotSpots/Foundations/BoundedLipschitzComposition.lean",
+        "HotSpots/Foundations/CoreParameterC11.lean",
+        "HotSpots/Foundations/ExcessSmoothPieces.lean",
+        "HotSpots/Foundations/CoreStatisticLines.lean",
+        "HotSpots/Foundations/CoreStatisticLineBounds.lean",
+        "HotSpots/Foundations/SecondCurveComposition.lean",
+        "HotSpots/Foundations/CoreParameterLines.lean",
+        "HotSpots/Foundations/CoreDerivativeSuprema.lean",
+        "HotSpots/Foundations/CoreCutoffBounds.lean"
+      ],
+      "evidence": "The actual parameter 2+(b-2)*Theta(M_n,F_n,H_n) is C1 with Lipschitz derivative on every bounded ball, has range [2,b], and satisfies the exact K1/sqrt(n) gradient and K2/n almost-everywhere second derivative bounds. The actual assembled statistic derivative is globally sqrt(8+Mf^2)/n-Lipschitz, so Rademacher supplies existence of the ambient second derivative. CoreParameter.cutoff_bounds and cutoff_line_bounds use the exact finite suprema identified by suprema_eq for every smooth compactly supported detector. Every affine line is smooth off the explicitly finite badTimes; the exact first and second bounds hold there, with direction norm factors. constant_break_excess and constant_break_derivatives prove zero excess and both zero derivatives for coordinates fixed at either breakpoint. The line estimates are proved independently of ambient almost-everywhere differentiation. No detector-existence premise is claimed discharged by this unit."
     }
   },
   "partial": {
@@ -843,11 +864,10 @@
         "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are now proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter family, its derivative estimates, exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. The detector, Gaussian concentration, exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:core-cutoff-bounds",
     "lem:detector",
     "lem:mgf",
     "lem:gaussstats",
