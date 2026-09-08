@@ -53,3 +53,4 @@ import HotSpots.Foundations.CylinderParityProjections
 import HotSpots.Foundations.CylinderParityEquivalences
 import HotSpots.Foundations.CylinderNormalizedParityIsometries
 import HotSpots.Foundations.CylinderParityEigenRestriction
+import HotSpots.Foundations.CylinderParityGapSpectrum

@@ -20,6 +20,17 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- The general strict half-gap deduction for a symmetric weighted cylinder.
+  An actual half variance inequality with a constant strictly above the
+  constructed mixed ground value identifies that value with index one of
+  the constructed full Neumann spectrum. Every full eigenfunction there is
+  odd, the eigenspace has dimension one, and a witness is strictly positive
+  a.e. on the positive half and negative a.e. on the negative half. The proof
+  includes preservation of normalized means, zero mean at a positive
+  eigenvalue, and separate even and odd Rayleigh lower bounds. This is
+  recorded as partial progress on `cor:core-parity-gap-explicit`: the actual
+  core variance and comparison hypotheses still have to be proved.
+
 - The actual half/full eigenfunction correspondence for both cylinder
   parities, in both directions and with both normalized and unnormalized
   weights. Every full test splits into a half extension of matching parity
@@ -370,7 +381,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3056** public and private
+The current support axiom audit passed for all **3266** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -409,10 +420,12 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the spectral consequence of the half-core gap, using the actual
-   mixed ground state and the completed parity eigenfunction correspondence.
-2. Construct and discharge the specialized core variance and comparison
-   hypotheses needed for the actual core family.
+1. Construct the conditional kernel and weak conditional mean map, then
+   the Gaussian-ball and marginal estimates needed for the actual core
+   variance inequality.
+2. Construct the exceptional-mass and mixed comparison estimates, prove
+   eventual strict gap separation, and apply the completed general parity
+   deduction to the actual core family.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

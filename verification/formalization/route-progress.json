@@ -568,8 +568,37 @@
       "evidence": "The variational extension transport lemmas prove preservation of the scalar nonzero condition and the eigenidentity when scalar and energy pairings have the same nonzero scaling. The function-level WeakForm transport proves the same algebra without additional structure on the underlying form-domain types; its actual scalar maps and energies are supplied explicitly in the mixed application. weightedEvenExtension_onto_even and weightedOddExtension_onto_odd use the constructed continuous linear equivalences to represent every matching-parity full test as an actual half extension. weighted_opposite_scalar and weighted_opposite_energy instantiate reflection invariance, and the four extension/opposite-test pairing lemmas establish zero cross pairings separately. CylinderParityFormPairings converts the proved extension identities to the actual Variational.energy of scalarMap and mixedInclusion; there is no substituted form or assumed spectral record. weightedEvenExtension_eigen_iff and weightedOddExtension_eigen_iff establish both directions for the unnormalized weights, using factor two. normalizedEvenExtension_eigen_iff and normalizedOddExtension_eigen_iff establish both directions for the separately normalized actual measures, using factor one and the proved symmetry of the normalized density. The forward proofs split every full graph test into its actual two parity projections, recover the matching component from the entire half graph or existing mixedSpace, apply the half identity to that admissible test and eliminate the opposite component. The reverse proofs extend every admissible half test and cancel the common pairing factor. The four Restriction_eigen theorems apply this to an arbitrary full eigenfunction in the corresponding actual parity space. The even conclusion uses weightedRestrictPositive directly; the odd conclusion uses the proved inverse equivalence into the existing mixedSpace, whose value is already proved equal to weightedRestrictPositive. Both nonzero eigenfunctions and the eigenvalue are preserved, with all tests quantified and no flux, classical derivative, simplicity or pointwise regularity assumption."
     }
   },
-  "partial": {},
+  "partial": {
+    "cor:core-parity-gap-explicit": {
+      "files": [
+        "HotSpots/Foundations/WeightedSubsetRepresentatives.lean",
+        "HotSpots/Foundations/CylinderWeightedExtensionRepresentatives.lean",
+        "HotSpots/Foundations/WeightedGraphMean.lean",
+        "HotSpots/Foundations/InvolutionMean.lean",
+        "HotSpots/Foundations/CylinderParityMean.lean",
+        "HotSpots/Foundations/CylinderParityHalfTests.lean",
+        "HotSpots/Foundations/CylinderParityRayleigh.lean",
+        "HotSpots/Foundations/ParityGapAlgebra.lean",
+        "HotSpots/Foundations/WeightedEigenEnergy.lean",
+        "HotSpots/Foundations/CylinderStrictParityGap.lean",
+        "HotSpots/Foundations/CylinderOddGroundExtension.lean",
+        "HotSpots/Foundations/CylinderOddGroundSimplicity.lean",
+        "HotSpots/Foundations/CylinderParityGapSimplicity.lean",
+        "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
+      ],
+      "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
+      "remaining": "The unit also requires the actual core-family application. Construct and prove the specialized variance coefficients, exceptional-mass bound and mixed-eigenvalue comparison; instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. Those hypotheses are not yet discharged, so this unit is not counted complete."
+    }
+  },
   "next_dependencies": [
+    "lem:conditional-kernel",
+    "prop:conditional-weak",
+    "prop:gaussian-ball-gap",
+    "prop:small-log-gradient-gap",
+    "prop:core-marginal-direct",
+    "prop:core-variance-explicit",
+    "lem:core-mass-explicit",
+    "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
