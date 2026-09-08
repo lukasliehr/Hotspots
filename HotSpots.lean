@@ -98,3 +98,4 @@ import HotSpots.Foundations.WingMixedComparison
 import HotSpots.Foundations.WingActualBarrier
 import HotSpots.Foundations.WingActualMassEnergy
 import HotSpots.Foundations.WingActualOddRayleigh
+import HotSpots.Foundations.WingActualCoreCompactness

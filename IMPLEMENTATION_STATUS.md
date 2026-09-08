@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **92 of 204 selected proof units (45.1%)**.
+The current checked coverage is **93 of 204 selected proof units (45.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual core restrictions are compact in scalar L2 for every sequence of
+  bounded full probability norms and energies. Finite spectral energy sums
+  recover an actual graph limit and the lower-semicontinuity bound along
+  a subsequence realizing the original energy lower limit. Wing confinement
+  preserves unit norm and zero mean. Two families with vanishing full inner
+  products have orthogonal unit core limits on a common subsequence.
+  The actual constructed shifted extension discharges all premises.
+  This completes `prop:wing-core-compactness`.
 
 - The actual first wing eigenvalues have upper limit at most the actual
   core odd eigenvalue, and are eventually bounded by that value plus one.
@@ -790,7 +799,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5830** public and private
+The current support axiom audit passed for all **5878** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -829,9 +838,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove wing mass-energy confinement with the exact K and J constants,
-   the attaching core trace estimate, and the vanishing normalized wing norm.
-   Then continue the odd smooth Rayleigh upper limit and core compactness.
+1. Prove convergence of the actual wing first eigenvalues and the two signed
+   core L2 limits, then eventual wing simplicity and oddness.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

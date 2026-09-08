@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 45.1% — 92 of 204 selected proof units verified.**
+**Progress: 45.6% — 93 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:wing-odd-rayleigh`.
-- Full remote audit: `2026-09-08T09:53:49.843194+00:00`.
-- `lake build HotSpots Showcase` passed (9,304 jobs).
-- All 5,830 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `prop:wing-core-compactness`.
+- Full remote audit: `2026-09-08T10:08:59.128801+00:00`.
+- `lake build HotSpots Showcase` passed (9,314 jobs).
+- All 5,878 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +61,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 92-unit checkpoint is local.
+pushed and verified against GitHub main. This 93-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,44 +74,36 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:wing-core-compactness` (near line 5700)
-2. `thm:wing-spectral-l2`
+1. `thm:wing-spectral-l2`
+2. `cor:wing-simple-odd`
 
-The upper-limit unit is complete. Its seven new modules are
-`CylinderOddSmoothDensity`, `WingFixedMoments`, `WingSmoothRayleigh`,
-`WeightedRayleighContinuity`, `WingScaledCoreMoments`, `WingOddRayleigh`,
-and `WingActualOddRayleigh`. See the precise ledger evidence and signatures.
-`Wing.firstValue` is index one of the actual constructed full spectrum.
-`actual_wing_odd_rayleigh` gives both the upper limit and eventual bound.
+Core compactness is complete. See the ledger for exact semantic evidence.
+New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
+`WingCoreRestriction`, `WingCoreCompactnessBasic`, `WeightedSubsetIntegrals`,
+`WingOuterPairings`, `WingCorePairings`, `WingCorePairingLimits`,
+`WingCoreCompactness`, `WingActualCoreCompactness`.
+`WingMassVanishing.wing_mass_vanishing_along` now supports independent graph
+families along arbitrary stiffness filters. The original theorem is preserved.
+`Wing.CoreCompactness` packages compactness, unit/mean preservation and common
+subsequence orthogonality. `shifted_core_compactness` and
+`actual_wing_core_compactness` supply the actual core and shifted extension.
 
-For core compactness, follow the spectral-series argument in the selected
-proof. A bounded core graph sequence has a scalar L2 convergent subsequence
-by compact inclusion. Finite eigenvalue-weighted coefficient sums converge
-and are bounded by the lower limit of the energies; summability then recovers
-actual graph membership and lower semicontinuity. Finally prove unit norm,
-zero mean and orthogonality of the core limits using wing confinement and
-exact integral splitting, on a common subsequence for two families.
+`Wing.core_compactness_unit` returns the actual graph limit, a strictly
+increasing subsequence, strong scalar convergence, energy convergence to the
+original full sequence of core energies' liminf, the energy lower bound, unit
+scalar norm and mean zero. It assumes a uniform nonnegative probability norm
+and gradient energy bound. `core_compactness_orthogonal` extracts twice to
+preserve both scalar limits on the same subsequence; full pairings need only
+tend to zero. It does not assert simultaneous realization of both families'
+original energy liminfs, which need not be possible.
 
-Useful APIs inspected for this next unit:
-
-- `CompactFormSpectrum`: `energy_series`, `norm_series`, `form_domain_iff`,
-  `formValue_nonneg` for the actual ordered spectrum.
-- `ConvexCompactInclusion`: `WeightedSobolev.scalarMap_isCompactOperator`.
-- Mathlib `IsCompactOperator.isCompact_closure_image_of_bounded` and
-  `IsCompact.tendsto_subseq` give subsequences of bounded graph images.
-- Mathlib `summable_of_sum_le` handles nonnegative finite sum bounds;
-  `Filter.liminf_le_liminf` and `Tendsto.liminf_eq` pass finite coefficient
-  inequalities to a lower limit. An upper energy bound supplies the needed
-  coboundedness, and coefficient sums are nonnegative.
-- `WingMassVanishing.wing_mass_vanishing` is currently stated for a family
-  indexed by the full real stiffness parameter. Add the corresponding
-  along-filter or sequence version for independent F_j at ell_j->infinity;
-  do not silently assume an injective stiffness sequence.
-- `WingScaledCoreMoments` transports moments to any actual fixed core weight
-  with a proved positive density scale. For a probability core weight that
-  scale equals `coreNormalization E` by integration of the constant one.
-- `L2Covariance`: `FiniteMean.integral_mul_sq_le` bounds wing means and cross
-  integrals using actual L2 data.
+For eigenvalue convergence, follow the selected coefficient argument to
+identify equality in the core Rayleigh inequality, then core simplicity
+makes each unit limit one of the two signed odd grounds. Combine exact
+core/full energy comparison with compactness and the proved upper limit.
+Inspect `FormSpectralClassification`, `FormEigenspaces`, `FormMinMaxBounds`,
+`SpectralVariance`, and `WingSmoothRayleigh` before adding APIs. The actual
+full eigenvalues are `Wing.firstValue`, index one of `Wing.spectrum`.
 
 ## Recent verified modules
 

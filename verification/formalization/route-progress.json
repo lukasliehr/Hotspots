@@ -1079,12 +1079,28 @@
         "HotSpots/Foundations/WingSmoothRayleigh.lean"
       ],
       "evidence": "Cylinder.exists_odd_smooth_approximation constructs ambient smooth compact odd functions converging to every actual odd weighted core graph element. oddSmooth_graph identifies these functions with the bounded odd graph projection, using actual reflection and scalar representatives. Wing.fixed_nonnegative_moment_tendsto proves convergence of each fixed continuous nonnegative full moment to its actual core moment: exact core-plus-wing splitting and a compact supremum bound control the outer contribution by the already proved vanishing geometric mass. Wing.spectrum constructs the actual full weighted Neumann spectrum, and firstValue selects its strictly positive index-one value. odd_mean_zero uses the actual density-preserving reflection. firstValue_le_odd_rayleigh applies the original all-weak-test variational bound to each ambient smooth compact odd test, with exact weighted integral formulas. smooth_rayleigh_tendsto proves convergence of each fixed full Rayleigh quotient to its core quotient, and firstValue_eventually_lt_test gives the resulting eventual trial bound. WeightedSobolev.rayleigh_tendsto proves continuity at every actual nonzero form eigenfunction. Wing.core_scaled_integral, core_scaled_square, core_scaled_energy and core_scaled_rayleigh identify the original core moments after a positive constant density change. CoreParity.shifted_core_density_scale proves that the constructed shifted potential differs from the actual normalized core probability by exactly a positive constant; the normalization and density equality are proved, not assumed. firstValue_eventually_lt_core first chooses one sufficiently close odd smooth core approximant, then takes the stiffness limit for that fixed test. It gives the eventual strict lambda+epsilon bound for every epsilon>0. odd_rayleigh_upper concludes limsup<=lambda and the eventual bound lambda+1 using actual positivity of the wing spectrum. core_odd_rayleigh supplies the previously constructed unit odd core eigenfunction. actual_wing_odd_rayleigh instantiates the complete upper-limit and boundedness conclusion with the actual constructed shifted core extension, retaining convexity, symmetry, exact shifted core agreement and positivity. No H1 regularity of an attaching trace or interchange of the two limits is used."
+    },
+    "prop:wing-core-compactness": {
+      "files": [
+        "HotSpots/Foundations/CompactFormSubsequence.lean",
+        "HotSpots/Foundations/FormEnergyLowerSemicontinuity.lean",
+        "HotSpots/Foundations/WeightedSubsetIntegrals.lean",
+        "HotSpots/Foundations/WingActualCoreCompactness.lean",
+        "HotSpots/Foundations/WingCoreCompactness.lean",
+        "HotSpots/Foundations/WingCoreCompactnessBasic.lean",
+        "HotSpots/Foundations/WingCorePairingLimits.lean",
+        "HotSpots/Foundations/WingCorePairings.lean",
+        "HotSpots/Foundations/WingCoreRestriction.lean",
+        "HotSpots/Foundations/WingMassVanishing.lean",
+        "HotSpots/Foundations/WingOuterPairings.lean"
+      ],
+      "evidence": "Variational.finite_energy_le bounds every finite coefficient energy sum by the actual form energy. scalar_limit_energy passes these sums to the strong scalar limit, proves summability by their uniform bound, and uses the constructed spectral form-domain characterization to recover an actual graph element with the limiting energy bound. compact_scalar_subsequence first realizes the original energy liminf, extracts a strictly increasing subsequence, then applies actual compact inclusion and the spectral lower-semicontinuity result. WeightedSobolev.restriction_scalar_norm_sq and restriction_energy identify the scalar and gradient of actual core restrictions. Wing.coreRestriction_norm_bound and coreRestrictions_bounded use exact density agreement, positivity and the actual normalization limit to bound all core graph norms. core_compactness gives an actual core graph limit, strong scalar L2 convergence, convergence of the extracted energies to the original sequence liminf and the lower-semicontinuity inequality. wing_mass_vanishing_along generalizes confinement to independent graph families along arbitrary stiffness sequences, without an injectivity assumption on the stiffness parameters. unnormalized_wing_mass_vanishing converts probability confinement using the actual finite positive normalization limit. BoundedWeight.setIntegral_real_density and Wing.core_pairing_split/core_mean_split give exact full-minus-wing formulas for actual representatives. outer_cross_square_bound and outer_mean_square_bound apply Cauchy-Schwarz to restricted actual L2 data; the vanishing wing norms imply vanishing cross integrals and means. core_scale_eq_normalization identifies the positive density factor as Z_0 for the actual probability core. core_limit_pairing, core_limit_mean and core_limit_unit preserve limiting probability pairings, means and unit norm. core_compactness_unit combines all single-family conclusions. core_compactness_orthogonal extracts first for one family and then the other, retaining strong convergence, unit norm and zero mean on the same strictly increasing subsequence; even merely tending-to-zero full pairings give exactly orthogonal core limits. CoreCompactness packages precisely these proved conclusions; shifted_core_compactness supplies the actual core probability density, and actual_wing_core_compactness constructs the shifted extension and discharges every geometric and scaling premise. No classical derivative convergence, independent boundary representative, or unproved compactness/spectral witness is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:wing-core-compactness",
-    "thm:wing-spectral-l2"
+    "thm:wing-spectral-l2",
+    "cor:wing-simple-odd"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
