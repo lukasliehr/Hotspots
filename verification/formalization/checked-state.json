@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T02:02:31.526834+00:00",
+  "checked_at_utc": "2026-09-08T02:13:25.318661+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "93e8de7d78a66089177e8d4dd185e21cb2c56118150fdcbe50a1c94d17813ca0",
+    "HotSpots.lean": "128e21739086b208cf9d03221391f724f529066b191a00b7aec9b95f05c0bea5",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -63,6 +63,7 @@
     "HotSpots/Foundations/CompactParameterIntegral.lean": "487c27f2da0df18052facdb6de4463be5c85e7e281353569cf02eed36b2deaf2",
     "HotSpots/Foundations/CompactSpectralLevels.lean": "35a299153695fa4c55051d63ebeecc886f657df9699f13ca31d1e98e477c3cdb",
     "HotSpots/Foundations/CompactSubspaceSpectrum.lean": "77a4508b0c16866abad29db41d8a43a4a58d2f876c9bdeff1e6510b322c5a15b",
+    "HotSpots/Foundations/ConditionalAmbientMap.lean": "fd3c382b7af2ad622ee1e33941a0c872103b8d6c0874ca46e35e39f063388756",
     "HotSpots/Foundations/ConditionalAverage.lean": "c468371f109f2537937a2f2d6bd0bf1087d8085a00d97c9ee91908799ffad08c",
     "HotSpots/Foundations/ConditionalAverageLinearity.lean": "e6da8549edc785afd159e9b6f02e58935eb7f38335b588228788e6325cb61679",
     "HotSpots/Foundations/ConditionalAverageMap.lean": "777c6fca2c6d11385360849617921c868a53b76e66b1f6b31dbebead54d35293",
@@ -73,6 +74,9 @@
     "HotSpots/Foundations/ConditionalCovarianceMap.lean": "86204f2803b85d50e85e11df74ff6b6fbf0c4f7e8a1d876ae6e0c9da4f2dfcdf",
     "HotSpots/Foundations/ConditionalDensities.lean": "99982d51c7ff9f5d6a9e5e4a12089c47a9a8a5ec0bd65bdc2f0af87328e36303",
     "HotSpots/Foundations/ConditionalFubini.lean": "76fbeb5f239ee82e52a7eeadddd242eeb684c274f143a4777c74422cf906ed39",
+    "HotSpots/Foundations/ConditionalGradientData.lean": "dade546eef824547383eb998947deb287ac6de30bc50874dc055c2160f78a823",
+    "HotSpots/Foundations/ConditionalGradientEnergy.lean": "62a5e0ae02b3555aff77fd7407a57ef9d55a1b19bdecd001632daa7aa1a398ad",
+    "HotSpots/Foundations/ConditionalGraphClosure.lean": "221f6234a70906d2188a9e26b7c3db65f81c53ece525ae3b3dd699c5d49e3a8d",
     "HotSpots/Foundations/ConditionalHessianAE.lean": "60857a650576eaad852f3a3f2aa6501aadc95d7393a1530cdbb681def8267796",
     "HotSpots/Foundations/ConditionalHessianBound.lean": "83e8a2b6e9a457ef7477db41c2402ae68308af804c40d408a6c2136a91aa341b",
     "HotSpots/Foundations/ConditionalIntegrand.lean": "0dbe809e7e8bc4ea0e971577ca6f6d5b6b658faaeb403861fc8b39bd827143e1",
@@ -86,7 +90,9 @@
     "HotSpots/Foundations/ConditionalParameterGradients.lean": "4761b23d7038f98980e29a8bd77f01157197d2eb59a1e546b40f3f9dfadd8111",
     "HotSpots/Foundations/ConditionalPartition.lean": "d91269b9103a569d09db312ba5a2b84b70c0d851d09c985244a518f382b584af",
     "HotSpots/Foundations/ConditionalProbabilityWeights.lean": "ae212a87fe6abe2d49bedf7c15f13df6d9b99f6f1904046a28e6365dd550bb91",
+    "HotSpots/Foundations/ConditionalSmoothMean.lean": "cc09818b34b692fa9657842a148ad0c06065b099028fc1808aec0a03ae58a448",
     "HotSpots/Foundations/ConditionalSmoothTests.lean": "928b20a96a2be5f4df60c1a35690899393603021551aebeb8aad5349413a9f45",
+    "HotSpots/Foundations/ConditionalSobolevMap.lean": "0f68ddf14319403b5e924d5109402ad72eaed016bcd4094aa29020d576e29aac",
     "HotSpots/Foundations/ConditionalVarianceContinuity.lean": "315011263248f5d7debff05fa364d0a530b02cd9743f1c6261180af40cac105d",
     "HotSpots/Foundations/ConditionalWeights.lean": "cea300989647bb1629c4fc5d33ba7f9db9c541b08d6d9b63028f57316ddd01ab",
     "HotSpots/Foundations/ConstantDriftClassical.lean": "24c76debe920426464294dca17ec6dc586276a91b174a16b8955e57700dab58d",
@@ -155,6 +161,7 @@
     "HotSpots/Foundations/CylinderTraceMap.lean": "ee1ffeff348f660c9719f8ec00ef63fc23666214ead37f25f6a8372350e51dac",
     "HotSpots/Foundations/CylinderTraceMultiplier.lean": "6fcf365db9c03ea2a8547d8520e14951ccfbed81aa0b7f168d175fbd0ffa6996",
     "HotSpots/Foundations/CylinderTraceValues.lean": "cff443ae3d15bd1b347bc8e3ccf007e7e9b092feb799f5e6a9a1cbe899f21680",
+    "HotSpots/Foundations/CylinderTransverseDerivative.lean": "77944b6b9d26a8b7360c3f326c544b37f1aada34343bc054623eb60381de717f",
     "HotSpots/Foundations/CylinderWeightNormalization.lean": "908870183b853f8ae497ddf00f46ecfe8e10bc3f5d9c80a1a076cd1fb28307aa",
     "HotSpots/Foundations/CylinderWeightedExtensionPairings.lean": "daaa7ae3e647275006e918afdaa37453008dba9f6d33a4b63524a5bf64bc9176",
     "HotSpots/Foundations/CylinderWeightedExtensionParity.lean": "992183c794a391244d89891d4b571f97826eba7c7f698d327ed1e76f4cad5564",
@@ -266,6 +273,7 @@
     "HotSpots/Foundations/L2IntegralDualBound.lean": "375506fe22bbeb5e50785e374ab8c4e7c9a1ca71e37f70473f574090ba368f81",
     "HotSpots/Foundations/L2Sections.lean": "3ca3fc9a2ca858b077024da43751d3f11fbf78e29c57657555639d6565b06f8f",
     "HotSpots/Foundations/L2Translation.lean": "7b9f1be61510986b3d36b4f91fe43f325c20ce1b028817cfd41ceba2438046d8",
+    "HotSpots/Foundations/L2VectorMultiplier.lean": "34089b3a91969c3867c1a0a4529ee2eeead5ad519d18f418d989e9e601f01328",
     "HotSpots/Foundations/LevelSetRegularization.lean": "cb80fac81fc0c591909f2c6f65642c7e24dbd8e11523420b22bce2817d6d6626",
     "HotSpots/Foundations/LocalAEDichotomy.lean": "b3891fb74c3451508ceef51f5e53c0c0531e117722bee0a5b105f27e808b4b25",
     "HotSpots/Foundations/LocalClassicalGradient.lean": "4989009f6ea83fbddddbe5bfa8b07edfdf9337c1d2336ee56fc08a6ff589e728",
@@ -376,6 +384,7 @@
     "HotSpots/Foundations/WeightedSobolev.lean": "96cb4d5e9a38197bdff779e3b6b441a8096875aecaa8540afc237c1718452cfa",
     "HotSpots/Foundations/WeightedSubsetRepresentatives.lean": "50df2610eec8322d926c85d3bc5e957cc59ee7f2f2f6ab3851e33a4700edfac1",
     "HotSpots/Foundations/WeightedTruncation.lean": "cae8f028680583a41b129b4bb01adfd513b634ba9ec2a8122589f83b6a29f64e",
+    "HotSpots/Foundations/WeightedYoung.lean": "a3e8042a9553f1fb28fc33f97b11ebe33e2c514694def49ca84d051a91e85c2e",
     "HotSpots/Foundations/ZeroGradient.lean": "a861f6ce22482c880853caf2a48704d5edbd58661343e3b30dc0ea8cec25d42d"
   }
 }

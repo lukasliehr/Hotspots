@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **54 of 204 selected proof units (26.5%)**.
+The current checked coverage is **55 of 204 selected proof units (27.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -33,9 +33,16 @@ The support library contains actual proofs of:
   this proves its continuity under L2 convergence. The new local classical
   gradient lemma proves the original weak identity from differentiability
   inside the open domain and L2 data, without a global extension assumption.
-  These are recorded as partial progress on `prop:conditional-weak`; the
-  actual conditional Sobolev map, its weak-gradient formula and stated
-  gradient-energy inequality remain to be assembled.
+  The actual conditional Sobolev map is now constructed as a continuous
+  linear map. Its scalar and gradient representatives are the original
+  conditional integral and mean-transverse-gradient minus covariance
+  correction. Ambient smooth approximation on the actual convex cylinder
+  and closedness of the marginal weak graph establish the formula for
+  every weak pair. The exact energy inequality has coefficients (1+s)
+  and (1+s^(-1))*A^2*K1^2/n and retains the integrated conditional variance.
+  This completes `prop:conditional-weak` on the actual convex domains of
+  the route. No global parameter extension or nonconvex density result
+  is assumed.
 
 - The actual finite conditional kernel is constructed and differentiated.
   Its partition integral has the stated positive lower and finite upper
@@ -52,8 +59,8 @@ The support library contains actual proofs of:
   marginal Hessian identity almost everywhere for locally C1,1 parameters.
   The negative rank-one variance term yields the exact lower coefficient
   `2 - (A*K2 + A^2*K1^2)/n`, whose limit is proved with constants fixed in
-  advance. The extension of the conditional gradient to actual Sobolev graph
-  functions remains the separate weak conditional-mean unit.
+  advance. The conditional Sobolev construction above now extends this
+  gradient formula to the actual weak graph.
 
 - The general strict half-gap deduction for a symmetric weighted cylinder.
   An actual half variance inequality with a constant strictly above the
@@ -416,7 +423,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3560** public and private
+The current support axiom audit passed for all **3656** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -455,12 +462,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the weak conditional mean map on the actual weighted graph,
-   using the constructed averaging and covariance L2 maps, completed kernel
-   derivative formula, local classical-to-weak lemma, smooth graph density
-   and weak-gradient closedness. Prove the stated gradient-energy bound,
-   then continue with the Gaussian-ball and marginal
-   estimates for the actual core variance inequality.
+1. Prove the Gaussian-ball variance estimate through its remaining
+   prerequisites: interval curvature, radial gap and moment, polar
+   probability, Gaussian Poincare and the sphere gap. The conditional
+   Sobolev map is complete. Prove the local C1 multiplier and small
+   logarithmic-gradient perturbation estimates for the actual marginal.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.
