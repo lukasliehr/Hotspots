@@ -1342,12 +1342,24 @@
         "HotSpots/Foundations/IntervalZeroDerivative.lean"
       ],
       "evidence": "RealLine.locallyIntegrable_eq_const_of_zero_derivative proves that every locally integrable real function on any open convex interval with zero distributional derivative is almost everywhere constant. compact_zero_test_primitive constructs a smooth compact primitive of every zero-integral compact test, proves it vanishes outside the compact hull of the test support, and places its entire closed support strictly inside the interval. interval_unit_test supplies a normalized interior test; locallyIntegrable_mul_test establishes integrability only after localization. The open-set fundamental lemma applies to the locally integrable difference from the resulting constant, with no global integrability assumption. All 7570 support declarations passed the full pinned remote audit at 2026-09-08T14:10:17.592978+00:00; original definitions and final theorem type are unchanged."
+    },
+    "prop:bounded-gradient-representative": {
+      "files": [
+        "HotSpots/Foundations/MollificationGradientBound.lean",
+        "HotSpots/Foundations/MollificationCutoff.lean",
+        "HotSpots/Foundations/BoundedGradientApproximation.lean",
+        "HotSpots/Foundations/ConvexUniformCauchy.lean",
+        "HotSpots/Foundations/UniformL2Limit.lean",
+        "HotSpots/Foundations/BoundedGradientRepresentative.lean"
+      ],
+      "evidence": "Sobolev.bounded_gradient_representative constructs the unique continuous closure representative of every actual weak pair on a bounded nonempty open convex Euclidean domain with an a.e. gradient bound L, proves its exact L-Lipschitz bound, and identifies its maximum absolute value with the unweighted and every bounded-positive-weight essential norm. MollificationCutoff constructs a smooth compact cutoff with closed support inside each expanded domain, identically one on a fixed thickening of the closure; eventually_mollify_cutoff_eq_nhds proves neighborhood equality of the actual localized convolutions with the original interior mollifiers. BoundedGradientApproximation uses these localized convolutions of the actual inward pullback and proves actual graph convergence while retaining t*L<=L at every closure point. Segment integration gives the common Lipschitz bound. ConvexUniformCauchy.norm_lt_of_l2_small proves the quantitative local-volume contradiction and uniformCauchySeqOn_of_l2_cauchy constructs uniform Cauchy convergence. Completeness supplies the Lipschitz limit; UniformL2Limit proves finite-volume uniform-to-L2 convergence and uniqueness of the L2 limit identifies the scalar class. Closure uniqueness uses positive measure of open subsets; all weighted null-set and essential-norm identities are proved. All 7601 support declarations passed the full pinned remote audit at 2026-09-08T14:22:37.726599+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:bounded-gradient-representative",
-    "lem:inner-lipschitz-limit"
+    "lem:inner-lipschitz-limit",
+    "lem:smooth-convex-potential",
+    "lem:hilbert-weak-subsequence"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 53.4% — 109 of 204 selected proof units verified.**
+**Progress: 53.9% — 110 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:interval-zero`; previous unit is `cor:actual-barrel-spectral-discharge`.
+- Latest complete unit: `prop:bounded-gradient-representative`; previous unit is `lem:interval-zero`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T14:10:17.592978+00:00`.
-- `lake build HotSpots Showcase` passed (9,481 jobs).
-- All 7,570 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T14:22:37.726599+00:00`.
+- `lake build HotSpots Showcase` passed (9,487 jobs).
+- All 7,601 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -104,15 +104,27 @@ entire closed support of the primitive inside the interval, and
 `locallyIntegrable_eq_const_of_zero_derivative` uses arbitrary locally
 integrable data and the open-set fundamental lemma.
 
-Continue with `prop:bounded-gradient-representative`, then
-`lem:inner-lipschitz-limit`. The first needs actual inward affine pullback,
-nonnegative convolution preserving the exact t*L gradient bound, graph
-approximation, segment integration on the closure, and a uniform Cauchy
-argument using the proved local volume lower bound. Existing relevant APIs
-are `ConvexSmoothDensity`, `DomainMollification`, `MollificationGradient`,
-`ProbabilityKernel`, `AffineMeasure`, `ConvexLocalVolume`, and
-`ClosureEssentialNorm`. Do not assume a Lipschitz scalar representative.
-No source for this next unit has yet been written.
+The bounded-gradient representative unit is complete in six modules listed
+in the ledger. `Sobolev.bounded_gradient_representative` gives exact L-Lipschitz
+closure existence, a.e. identification, continuous closure uniqueness, and
+unweighted/all bounded-positive-weight essential norm identities. Its
+approximation actually uses compact smooth cutoffs, equal to one on a fixed
+thickening; `eventually_mollify_cutoff_eq_nhds` gives local equality with the
+original mollifiers, including gradient equality. Graph convergence retains
+t*L<=L. `ConvexUniformCauchy` proves the local-volume contradiction and
+uniform Cauchy convergence, and `UniformL2Limit` proves the actual L2 limit.
+
+Continue with `lem:inner-lipschitz-limit`, then `lem:smooth-convex-potential`,
+then `lem:hilbert-weak-subsequence`. No source for the next unit has yet been
+written. It requires an eventually common interior ball, pointwise Cauchy
+limits, bounded dominated convergence, exact Lipschitz extension to closure,
+and weighted identification. Use scalar zero extensions only, never their
+weak gradients. Existing `ConvexUniformCauchy.norm_lt_of_l2_small` can supply
+the local-ball contradiction. `L2Composition.dominated_limit` gives actual
+L2 membership and error convergence. `LipschitzOnWith.extend_real` gives an
+exact global extension, and `StatementAudit.continuous_representatives_agree`
+gives closure uniqueness. `BoundedWeight.eLpNorm_top_eq` preserves essential
+norms under equivalent weights. All these modules are fully audited.
 
 ## Publication
 
@@ -134,8 +146,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:bounded-gradient-representative`
-2. `lem:inner-lipschitz-limit`
+1. `lem:inner-lipschitz-limit`
+2. `lem:smooth-convex-potential`
+3. `lem:hilbert-weak-subsequence`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

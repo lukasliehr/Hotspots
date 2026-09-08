@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **109 of 204 selected proof units (53.4%)**.
+The current checked coverage is **110 of 204 selected proof units (53.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- An actual essentially bounded weak gradient now gives a unique continuous
+  closure representative with the exact Lipschitz bound. Localized inward
+  convolutions retain the gradient bound and converge in the graph norm.
+  The local volume estimate proves uniform Cauchy convergence; the scalar
+  class and all equivalent-weight essential norms are identified. This
+  completes `prop:bounded-gradient-representative`.
 
 - Every locally integrable function on an open interval with zero weak
   derivative is a.e. constant. The zero-integral test primitive has its

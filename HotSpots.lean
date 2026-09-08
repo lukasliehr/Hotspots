@@ -123,3 +123,4 @@ import HotSpots.Foundations.BarrelRadialDensityEstimates
 import HotSpots.Foundations.BarrelSpectrum
 import HotSpots.Foundations.BarrelActualSpectralLimit
 import HotSpots.Foundations.IntervalZeroDerivative
+import HotSpots.Foundations.BoundedGradientRepresentative
