@@ -64,3 +64,4 @@ import HotSpots.Foundations.RadialGaussianMoment
 import HotSpots.Foundations.IntervalPotentialCurvature
 import HotSpots.Foundations.RadialGaussianTruncation
 import HotSpots.Foundations.RadialGaussianGap
+import HotSpots.Foundations.InteriorLipschitzMollifier

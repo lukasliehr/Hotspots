@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **60 of 204 selected proof units (29.4%)**.
+The current checked coverage is **61 of 204 selected proof units (29.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -20,6 +20,21 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- Scalar Lipschitz functions have the actual classical gradient as their weak
+  gradient on every open domain. Rademacher and differentiation under the
+  integral with an integrable Lipschitz bound prove a global integration by
+  parts identity; scalar Lipschitz extension transfers it to compact interior
+  tests. The Euclidean gradient norm is bounded by the Lipschitz constant.
+  All L2 hypotheses follow on bounded open subdomains. Smooth convolution
+  has the exact vector gradient formula and uniform error at most L*delta.
+  The actual rescaled kernel has mass one by the dilation Jacobian, smoothness
+  and support in the radius-delta ball. The distance-defined interior is open,
+  and equality of the integrands proves independence from extensions there.
+  The resulting theorem applies to arbitrary open domains, including unbounded
+  domains and functions that are not globally L2. This completes
+  `lem:lipschitz-mollifier`. The global Lipschitz integration by parts identity
+  is proved in this support library; the pinned Mathlib smooth identity alone
+  does not apply to functions that are differentiable only almost everywhere.
 - The truncated radial Gaussian law is constructed from its actual density
   r^(n-1)*exp(-r^2) on (0,R), with finite positive normalization and the
   exact weighted integral formula. The fundamental theorem proves its
@@ -467,7 +482,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3841** public and private
+The current support axiom audit passed for all **3894** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -507,10 +522,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: Lipschitz weak derivatives and mollification, polar
-   probability, Gaussian integration by parts and Poincare, and the sphere
-   gap. The full interval curvature variance bound, singular radial gap
-   and radial moment are complete. The conditional
+   prerequisites: polar probability, Gaussian integration by parts and Poincare,
+   and the sphere gap. Lipschitz weak derivatives and mollification, the full
+   interval curvature variance bound, singular radial gap and radial moment
+   are complete. The conditional
    Sobolev map, local C1 multiplier and small logarithmic-gradient
    perturbation estimates are complete. Use them with the Gaussian-ball
    bound to prove the actual marginal variance constant.
