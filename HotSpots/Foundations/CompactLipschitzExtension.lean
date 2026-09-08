@@ -1,4 +1,4 @@
-import HotSpots.Foundations.CorePotentialRegularity
+import HotSpots.Definitions
 
 /-! The attained infimum extension from a nonempty compact set. -/
 

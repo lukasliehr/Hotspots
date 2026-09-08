@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 54.4% — 111 of 204 selected proof units verified.**
+**Progress: 54.9% — 112 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:inner-lipschitz-limit`; previous unit is `prop:bounded-gradient-representative`.
+- Latest complete unit: `lem:smooth-convex-potential`; previous unit is `lem:inner-lipschitz-limit`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T14:26:40.975686+00:00`.
-- `lake build HotSpots Showcase` passed (9,489 jobs).
-- All 7,609 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T16:48:41.039160+00:00`.
+- `lake build HotSpots Showcase` passed (9,492 jobs).
+- All 7,625 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -121,20 +121,52 @@ The local-ball contradiction proves pointwise Cauchy convergence, then
 bounded dominated convergence identifies the class. No weak gradient of a
 zero extension is used. Fixed-domain variants include raw representatives.
 
-Continue with `lem:smooth-convex-potential`, then `lem:hilbert-weak-subsequence`,
-then `prop:inner-domain-resolvent`. No source for the next unit has yet been
-written. Useful APIs: `CompactConvexExtension` proves convexity of the actual
-attained compact-minimum extension, and `CompactLipschitzExtension` proves
-its exact Lipschitz bound and agreement. Its import currently unnecessarily
-names `CorePotentialRegularity`; replace that import by `HotSpots.Definitions`
-so the new foundational potential proof remains independent of application
-modules. `LipschitzMollification` provides smoothness and exact kernel-radius
-error; `ScaledMollifier` supplies actual scaled probability kernels. Convexity
-and Lipschitz preservation under convolution still need integral proofs.
-A global Lipschitz extension gives the unique continuous closure values;
-prove convexity on the closure by closedness of the two-point inequality
-in D x D, then apply the compact-minimum extension. Relative exponential
-errors follow from the exact additive bound, including L=0.
+The smooth convex potential unit is complete. `GlobalConvexExtension`
+uses the compact-minimum extension and a closed two-point inequality to
+extend convexity to the closure. `CompactLipschitzExtension` now imports
+only original definitions/Mathlib. `ConvexMollification` integrates the
+Lipschitz and convexity inequalities for the actual probability kernel.
+`SmoothConvexPotential.exists_smooth_convex_approximation` constructs the
+canonical radius-epsilon smooth approximant with exact L*epsilon global
+error and exp(L*epsilon)-1 relative weight error, which tends to zero.
+
+Continue with `lem:hilbert-weak-subsequence`, then `prop:inner-domain-resolvent`,
+then `lem:smooth-convex-exhaustion`. No Lean source for the next unit has yet
+been written. Its acceptance requires finite rational basis combinations
+for separability, sequential weak-star compactness in one fixed dual ball,
+Riesz identification, norm liminf by testing against the limit vector,
+weak-plus-norm strong convergence, and a countable basis of the actual
+scalar/vector L2 direct sum using the scalar spectrum and Euclidean basis.
+
+Useful remotely read Mathlib APIs:
+- `Finsupp` has a Countable instance for `Submodule.span R (Set.range b)`
+  when R and the index are countable, proved via finite supported sums.
+- Build the closure of the rational span as a real submodule: scalar
+  closure follows by `Rat.denseRange_cast.induction_on`, continuity of
+  scalar multiplication, and `Rat.cast_smul_eq_qsmul`. The real Hilbert
+  basis dense span then makes the rational span dense. This explicitly
+  provides the finite rational combination separability argument.
+- `WeakDual.isSeqCompact_closedBall` gives sequential compactness of
+  `WeakDual.toStrongDual` preimage of a fixed strong-dual closed ball,
+  under SeparableSpace. Apply it to Riesz images of the bounded sequence.
+- `tendsto_iff_forall_eval_tendsto_topDualPairing` identifies weak-dual
+  convergence pointwise. `InnerProductSpace.toDual_apply_apply` and
+  `toDual_symm_apply` supply Riesz evaluation and its inverse.
+- `banach_steinhaus` turns pointwise boundedness into a uniform norm bound;
+  use it for arbitrary weakly convergent sequences before real liminf.
+  `Metric.isBounded_range_of_tendsto` provides each pointwise bound.
+- `le_liminf_iff` / `_iff'` take cobounded-above and bounded-below data;
+  `IsBoundedUnder.isCoboundedUnder_ge` transfers the upper bound.
+  Test against z/||z||, with z=0 separate. `norm_sub_sq_real` and sqrt
+  give strong convergence from weak convergence and norm convergence.
+- For the actual L2 vector basis, use scalar eigenbasis times the finite
+  Euclidean coordinate basis. `L2InnerMultiplier.multiplication_inner`
+  and `L2VectorMultiplier.map` provide exact projection/lift adjunctions.
+  Prove orthonormality and completeness coordinatewise, then combine the
+  scalar and vector bases in `WithLp 2 (ScalarL2 W x VectorL2 W)`.
+  `HilbertBasis.mkOfOrthogonalEqBot`, `orthonormal_iff_ite`, and
+  `WithLp.prod_inner_apply` are available. The actual scalar basis is
+  `(WeightedSobolev.convexSpectrum W hd ho hb hc hn).basis`.
 
 ## Publication
 
@@ -156,9 +188,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:smooth-convex-potential`
-2. `lem:hilbert-weak-subsequence`
-3. `prop:inner-domain-resolvent`
+1. `lem:hilbert-weak-subsequence`
+2. `prop:inner-domain-resolvent`
+3. `lem:smooth-convex-exhaustion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

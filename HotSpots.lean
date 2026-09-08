@@ -125,3 +125,4 @@ import HotSpots.Foundations.BarrelActualSpectralLimit
 import HotSpots.Foundations.IntervalZeroDerivative
 import HotSpots.Foundations.BoundedGradientRepresentative
 import HotSpots.Foundations.InnerDomainLipschitzLimit
+import HotSpots.Foundations.SmoothConvexPotential

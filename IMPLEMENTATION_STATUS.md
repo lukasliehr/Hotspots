@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **111 of 204 selected proof units (54.4%)**.
+The current checked coverage is **112 of 204 selected proof units (54.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Convex Lipschitz potentials now have a convex global extension and
+  canonical smooth convex approximants with the same Lipschitz constant.
+  The exact global error is L*epsilon and the relative exponential weight
+  error is exp(L*epsilon)-1, including L=0. The compact-minimum construction
+  is independent of application modules. This completes
+  `lem:smooth-convex-potential`.
 
 - Inner-domain scalar zero extensions with common Lipschitz and absolute
   bounds retain those exact bounds in their L2 limit. Common interior

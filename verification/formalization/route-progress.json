@@ -1360,13 +1360,23 @@
         "HotSpots/Foundations/InnerDomainLipschitzLimit.lean"
       ],
       "evidence": "InnerDomain.weighted_lipschitz_limit proves the exact common L-Lipschitz and M absolute bounds for the unique continuous closure representative of a scalar L2 limit of inner-domain zero extensions, assuming eventual containment of every compact subset. pointwise_cauchy_of_local_ball uses an eventually common interior ball and the proved local-volume lower bound: a pointwise discrepancy forces a positive squared L2 distance, contradicting Cauchy convergence. inner_zero_pointwise_cauchy constructs limits at every interior point. lipschitz_limit passes the two-point Lipschitz inequality, then uses bounded dominated convergence to identify the actual scalar L2 class. The exact Lipschitz extension and continuous closure uniqueness use density and positive measure of open subsets. weighted_lipschitz_limit proves the measure-equivalence transfer through actual Lp classes; fixed_lipschitz_limit and fixed_lipschitz_limit_raw specialize to a fixed domain with either indicator or raw scalar representatives. No derivative of a zero extension is used. Full pinned remote support audit passed at 2026-09-08T14:26:40.975686+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:smooth-convex-potential": {
+      "files": [
+        "HotSpots/Foundations/CompactLipschitzExtension.lean",
+        "HotSpots/Foundations/CompactConvexExtension.lean",
+        "HotSpots/Foundations/GlobalConvexExtension.lean",
+        "HotSpots/Foundations/ConvexMollification.lean",
+        "HotSpots/Foundations/SmoothConvexPotential.lean"
+      ],
+      "evidence": "ConvexPotential.exists_smooth_convex_approximation constructs a convex globally L-Lipschitz extension agreeing with the potential on the domain, and canonical smooth convex globally L-Lipschitz approximants for every positive radius epsilon. GlobalConvexExtension obtains the unique continuous closure values, passes the convex inequality using closedness on the product closure, and uses the actual attained compact-minimum extension. CompactLipschitzExtension now imports only original definitions and Mathlib, removing an unnecessary application dependency. ConvexMollification proves probability-translate integrability and integrates the two-point Lipschitz and convexity inequalities. Smoothness uses the proved compact-kernel convolution differentiation, and the exact global error is L*epsilon including L=0. radiusBump is the actual normalized nonnegative smooth kernel supported in the radius-epsilon ball. relative_exp_error gives the exact uniform relative weight bound exp(L*epsilon)-1, and relative_error_tendsto proves that bound tends to zero. All 7625 support declarations passed the full pinned remote audit at 2026-09-08T16:48:41.039160+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:smooth-convex-potential",
     "lem:hilbert-weak-subsequence",
-    "prop:inner-domain-resolvent"
+    "prop:inner-domain-resolvent",
+    "lem:smooth-convex-exhaustion"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
