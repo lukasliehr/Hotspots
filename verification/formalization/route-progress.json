@@ -921,6 +921,23 @@
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
       "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The actual detector and its full uniform mixture and Gaussian expectation bounds are now proved in Detector.quantitative_detector. The actual exceptional-mass estimate and identification of its conditioned Gaussian law are now proved in CoreExceptionalMass. The mixed-eigenvalue comparison remains to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+    },
+    "lem:core-mixed-explicit": {
+      "files": [
+        "HotSpots/Foundations/CylinderAxialLift.lean",
+        "HotSpots/Foundations/CylinderAxialTest.lean",
+        "HotSpots/Foundations/CylinderMixedFiberGreen.lean",
+        "HotSpots/Foundations/IntervalGroundFluxComparison.lean",
+        "HotSpots/Foundations/MeasurableConditionalWeight.lean",
+        "HotSpots/Foundations/CylinderWeightedFubini.lean",
+        "HotSpots/Foundations/CoreMixedTest.lean",
+        "HotSpots/Foundations/CoreMixedReaction.lean",
+        "HotSpots/Foundations/CoreMixedFluxIdentity.lean",
+        "HotSpots/Foundations/CoreMixedLowerBound.lean",
+        "HotSpots/Foundations/CoreMixedMoments.lean"
+      ],
+      "evidence": "CoreMixed.mixed_ground_ge_baseline proves the lower comparison for the actual cylinder mixed value with any bounded measurable drift in [2,b] and the actual joint density. The interval ground is lifted to the original H1 graph with its exact gradient and actual zero endpoint trace. mixed_all_fiber_green removes both boundary terms for all AC tests on a common full-measure set. flux_derivative gives the exact reaction coefficient; integrated_flux_identity uses proved reaction integrability and actual weighted Fubini. The strictly positive test pairing with a nonnegative nonzero actual mixed ground allows division. measurableJointWeight constructs the actual weight from merely measurable transverse drift. CoreMixedMoments proves the positive interval profile mass, drift comparison of quadratic moments and exact baseline energy identity.",
+      "remaining": "Prove the cylinder Rayleigh upper bound lambda_n <= lambda_epsilon/(1-p_n), identify the exceptional mass with the actual normalized Gaussian ball measure, and prove the exponential eigenvalue error and convergence for epsilon=D/n. The partial lower comparison is not counted as a complete selected proof unit."
     }
   },
   "next_dependencies": [

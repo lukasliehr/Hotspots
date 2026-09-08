@@ -20,6 +20,17 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- The actual measurable-drift mixed cylinder ground is at least the
+  baseline interval ground. The lifted interval profile has its explicit
+  weak gradient and zero left trace. Fiber integration by parts uses the
+  actual mixed trace and right Neumann value, and all reaction terms are
+  proved integrable. Fubini gives the exact energy identity; pairing with
+  a nonnegative, nonzero actual ground state is strictly positive and
+  yields the comparison. The interval quadratic moments, their drift
+  comparison, positive profile mass and exact baseline energy identity
+  are also proved. The upper comparison and asymptotic application remain;
+  `lem:core-mixed-explicit` is therefore partial and is not counted.
+
 - The actual core exceptional mass is bounded by (48/7)*exp(-c*n),
   with a fixed positive rate. Failure of the actual hot plateau is contained
   in three empirical deviation events, whose union has the proved uniform
@@ -666,7 +677,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5042** public and private
+The current support axiom audit passed for all **5134** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -707,6 +718,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 1. Prove the mixed core eigenvalue comparison, using the actual interval
    ground state, cylinder endpoint trace and completed exceptional-mass bound.
+   The lower bound is proved; the Rayleigh upper bound and asymptotic
+   conclusions remain.
 2. Establish eventual strict gap separation using the completed anisotropic
    variance constants, and apply the completed general parity deduction to
    the actual core family.

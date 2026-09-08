@@ -84,3 +84,5 @@ import HotSpots.Foundations.GaussianExcessMean
 import HotSpots.Foundations.GaussianStatisticConcentration
 import HotSpots.Foundations.Detector
 import HotSpots.Foundations.CoreExceptionalMass
+import HotSpots.Foundations.CoreMixedLowerBound
+import HotSpots.Foundations.CoreMixedMoments

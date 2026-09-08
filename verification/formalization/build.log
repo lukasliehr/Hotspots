@@ -1,5 +1,5 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [9195/9198] Built HotSpots (2.6s)
-⚠ [9197/9198] Built Showcase (2.8s)
+✔ [9206/9209] Built HotSpots (2.6s)
+⚠ [9208/9209] Built Showcase (2.7s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9198 jobs).
+Build completed successfully (9209 jobs).

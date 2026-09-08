@@ -6,6 +6,7 @@ review. This script validates that bookkeeping; it does not prove the mapping.
 """
 import hashlib
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,6 +37,15 @@ def main():
     print(f"{100 * count / total:.1f}%: {count}/{total} selected proof units covered.")
     print(f"Remote audit: {checked['checked_at_utc']} in {checked['server']}:{checked['directory']}")
     print("Manual semantic coverage; units differ in difficulty. The main theorem is still unfinished.")
+    publication = json.loads((OUT / "publication.json").read_text())
+    threshold = math.ceil(publication["last_published_completed"] +
+                          publication["minimum_percentage_point_gain"] * total / 100)
+    threshold = min(threshold, total)
+    assert threshold == publication["next_completed_threshold"]
+    if count >= threshold:
+        print("GitHub checkpoint due: update README and publication.json, commit, and push HEAD:main.")
+    else:
+        print(f"Next GitHub checkpoint: {threshold}/{total} units ({100 * threshold / total:.1f}%).")
 
 
 if __name__ == "__main__":
