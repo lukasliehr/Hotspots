@@ -42,6 +42,11 @@ def profileBaseProbability {k : ℕ} (p : ℕ) (D : Set (Space k)) (R : Space k 
 
 def profileCoefficient (p : ℕ) : ℝ≥0∞ := Polar.surfaceMass p * (ENNReal.ofReal (p : ℝ))⁻¹
 
+instance profileBaseProbability_sFinite {k : ℕ} (p : ℕ) (D : Set (Space k)) (R : Space k → ℝ)
+    (w : Space k → ℝ≥0∞) : SFinite (profileBaseProbability p D R w) := by
+  unfold profileBaseProbability
+  infer_instance
+
 theorem profileCoefficient_ne_zero {p : ℕ} (hp : 0 < p) : profileCoefficient p ≠ 0 := by
   exact mul_ne_zero (Polar.surfaceMass_ne_zero hp) (ENNReal.inv_ne_zero.mpr ENNReal.ofReal_ne_top)
 

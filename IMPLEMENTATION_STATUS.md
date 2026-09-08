@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **104 of 204 selected proof units (51.0%)**.
+The current checked coverage is **105 of 204 selected proof units (51.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -18,13 +18,15 @@ covered. Run `python3 verification/formalization/progress.py` to report the
 count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
-Audited partial work toward `prop:radial-pullback-explicit` now includes
-the exact normalized radial measure, scalar L2 isometry and inverse,
-smoothness of ambient profiles, and their actual weak derivative formulas.
-The general H1 limiting energy and reconstruction remain to be proved;
-this partial work does not increase the percentage.
-
 The support library contains actual proofs of:
+
+- The actual radial pullback has its a.e. reconstruction, weighted L2 weak
+  derivatives, exact norm, mean, and energy identities. Projected compact
+  smooth approximants have profiles smooth in the radial variable, and all
+  three profiles converge strongly. Local measure comparison closes the
+  genuine weak-gradient graph away from radius zero. Both probability
+  normalizations and convex density discharge are proved. This completes
+  `prop:radial-pullback-explicit`.
 
 - Every weak eigenfunction below the strict angular threshold is radial.
   Projection commutes with the full weak eigenfunction equation. For the

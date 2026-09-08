@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 51.0% — 104 of 204 selected proof units verified.**
+**Progress: 51.5% — 105 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:angular-exclusion-explicit`; previous unit is `prop:spherical-projection-explicit`.
+- Latest complete unit: `prop:radial-pullback-explicit`; previous unit is `lem:angular-exclusion-explicit`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T12:34:31.588995+00:00`.
-- `lake build HotSpots Showcase` passed (9,423 jobs).
-- All 6,878 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T13:05:09.130087+00:00`.
+- `lake build HotSpots Showcase` passed (9,440 jobs).
+- All 7,069 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -55,30 +55,29 @@ original definitions and target, and audits all imported support declarations.
 - Search existing APIs before adding helpers. All current support modules
   live under `HotSpots/Foundations/` and are imported through `HotSpots.lean`.
 
-## Audited partial radial-pullback work
+## Completed radial pullback and next work
 
-The 17 new modules listed under `partial` in the ledger are now fully
-remotely audited. They add no completed proof unit: coverage stays 104/204.
-`BarrelProfileWeight` proves both positive finite base normalization and the
-exact W R^p / integral(W R^p) density. `BarrelRadialScalar` constructs the
-actual radial scalar map, inverse, contraction, and norm equality on radial
-functions. `BarrelSmoothProfileWeak` identifies the exact smooth-profile A
-and B as weak derivatives on `Cylinder.domain 1 D`, via Rademacher and
-Lipschitz weak calculus. `BarrelPhysicalMean` proves smoothness in s on the
-whole real line. Original `CompactParameterIntegral.lean` is preserved;
-the new general smooth integration theorem is in
-`CompactSmoothParameterIntegral.lean` under `HotSpots.CompactParameter`.
+`Barrel.radial_pullback` constructs g, A, and B on the actual normalized
+profile measure, proves local weak derivatives on every slab ε<s<1, and
+proves a.e. reconstruction, squared norm, mean, and exact energy identities.
+`radial_projected_approximation` projects ambient compact smooth approximants;
+their profiles are smooth in s on all of R and all three classes converge.
+`profileDerivative_energy_tendsto` supplies strong-limit energy stability.
+`BaseWeight.normalized_profile_hypotheses` supplies actual probability
+normalization, base-probability invariance, and convex density discharge.
+The ledger lists all 35 supporting modules. All are fully audited.
 
-Next prove representative formulas for `physicalProfileEquiv`, then form
-bounded base and radial gradient-coefficient maps using
-`ProductGradient.baseAverage`, `ProductGradient.radialAverage` and the
-physical profile isometry. Define A = base + s*radial*gradient R and
-B = R*radial with the existing L2 multipliers. Use projected smooth density
-and local weak-gradient closedness on positive-radius subcylinders to
-identify the limits. The exact energy is the squared norms of the two
-coefficient maps, by `ProductGradient.projection_inner`. Means and the
-full a.e. reconstruction must also be supplied. This is still the same
-active request to reach the complete original theorem.
+Continue with `lem:radial-density-estimates`. Use the actual graphProfileMap,
+graphProfileAMap, and graphProfileBMap and the projected approximation theorem.
+For radial variance, apply the existing radial_variance_bound to the smooth
+sections and pass in L2 using ProductAverage.projection and a bounded multiplier
+s*B. For averaged weak derivatives, use Cylinder.slab_transverse_test: its
+existing smooth axial cutoffs allow tests to touch the two axial faces. A
+compact smooth test equal to ψ(x)*p*s^(p-1) on the bounded profile cylinder
+then gives the truncated averaged derivative. Let ε decrease to zero using
+weighted L2 domination. ProductAverage.averageMap gives Jensen and bounded
+averaging. The existing energy_decoupling then gives the 1/(1-a) and 8T/p
+bounds. See detailed_proofs.tex at the next unit for every required conclusion.
 
 ## Publication
 
@@ -100,8 +99,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:radial-pullback-explicit`
-2. `lem:radial-density-estimates`
+1. `lem:radial-density-estimates`
+2. `prop:barrel-spectrum`
+3. `cor:actual-barrel-spectral-discharge`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

@@ -1,12 +1,12 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-⚠ [9273/9423] Replayed HotSpots.Foundations.BarrelRadialScalar
+⚠ [9308/9440] Replayed HotSpots.Foundations.BarrelRadialScalar
 warning: HotSpots/Foundations/BarrelRadialScalar.lean:66:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_norm`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9274/9423] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
+⚠ [9309/9440] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
 warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:21:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.continuous_integral`:
   [NormedSpace ℝ H]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -25,13 +25,162 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [ProperSpace H] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9275/9423] Replayed HotSpots.Foundations.BarrelPhysicalMean
+⚠ [9310/9440] Replayed HotSpots.Foundations.BarrelPhysicalMean
 warning: HotSpots/Foundations/BarrelPhysicalMean.lean:81:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [9282/9423] Built HotSpots.Foundations.CompactParameterIntegral (1.4s)
-✔ [9419/9423] Built HotSpots.Foundations.BarrelProfileWeight (3.2s)
-✔ [9420/9423] Built HotSpots (2.7s)
-⚠ [9422/9423] Built Showcase (2.8s)
+⚠ [9319/9440] Replayed HotSpots.Foundations.BarrelProfileRepresentatives
+warning: HotSpots/Foundations/BarrelProfileRepresentatives.lean:73:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.physicalNormalizationEquiv_ae`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9321/9440] Replayed HotSpots.Foundations.BarrelProfileDerivativeMaps
+warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:26:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlope_bound`:
+  [NeZero p]
+  [IsProbabilityMeasure (weightedVolume p D R w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] [IsProbabilityMeasure (weightedVolume p D R w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:36:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileRadius_bound`:
+  [NeZero p]
+  [IsProbabilityMeasure (weightedVolume p D R w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] [IsProbabilityMeasure (weightedVolume p D R w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:106:26: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+⚠ [9325/9440] Replayed HotSpots.Foundations.BarrelRadialReconstruction
+warning: HotSpots/Foundations/BarrelRadialReconstruction.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_polar`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9326/9440] Replayed HotSpots.Foundations.BarrelGraphProfile
+warning: HotSpots/Foundations/BarrelGraphProfile.lean:74:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radial_graph_gradient_fixed`:
+  [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9327/9440] Replayed HotSpots.Foundations.BarrelProfileSlab
+warning: HotSpots/Foundations/BarrelProfileSlab.lean:41:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlabConstant_ne_top`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9329/9440] Replayed HotSpots.Foundations.BarrelGraphProfileWeak
+warning: HotSpots/Foundations/BarrelGraphProfileWeak.lean:23:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.graphProfile_quasiMeasurePreserving`:
+  [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9339/9440] Built HotSpots.Foundations.BarrelRadiusConvex (3.0s)
+✔ [9340/9440] Built HotSpots.Foundations.FixedMultiplierLimits (3.4s)
+✔ [9341/9440] Built HotSpots.Foundations.BarrelSliceGap (3.6s)
+✔ [9342/9440] Built HotSpots.Foundations.ConditionalGradientData (4.1s)
+✔ [9343/9440] Built HotSpots.Foundations.BarrelIntegratedGap (3.4s)
+✔ [9344/9440] Built HotSpots.Foundations.LocalC1Multiplier (3.9s)
+✔ [9345/9440] Built HotSpots.Foundations.ConditionalSmoothMean (3.6s)
+✔ [9346/9440] Built HotSpots.Foundations.ConditionalGradientEnergy (3.9s)
+✔ [9347/9440] Built HotSpots.Foundations.ConditionalAmbientMap (6.1s)
+✔ [9348/9440] Built HotSpots.Foundations.DensitySquareRoot (3.3s)
+✔ [9349/9440] Built HotSpots.Foundations.BarrelSmoothAngularGap (3.7s)
+✔ [9350/9440] Built HotSpots.Foundations.DensityChangeEnergy (3.0s)
+✔ [9351/9440] Built HotSpots.Foundations.ConditionalGraphClosure (4.8s)
+✔ [9352/9440] Built HotSpots.Foundations.SmallLogGradientGap (4.1s)
+✔ [9353/9440] Built HotSpots.Foundations.BarrelDenseFormGap (9.3s)
+✔ [9354/9440] Built HotSpots.Foundations.BarrelFormGap (9.7s)
+✔ [9355/9440] Built HotSpots.Foundations.GaussianBallPartitionRatio (3.7s)
+✔ [9356/9440] Built HotSpots.Foundations.ConditionalSobolevMap (8.0s)
+✔ [9357/9440] Built HotSpots.Foundations.GaussianBallMarginalMeasure (3.5s)
+✔ [9358/9440] Built HotSpots.Foundations.ConditionalVarianceGap (3.4s)
+✔ [9359/9440] Built HotSpots.Foundations.BarrelAngularExclusion (6.8s)
+✔ [9360/9440] Built HotSpots.Foundations.GaussianBallMarginalGap (3.7s)
+✔ [9361/9440] Built HotSpots.Foundations.ConditionalAnisotropicGap (3.8s)
+✔ [9362/9440] Built HotSpots.Foundations.BarrelEventualRadiality (4.1s)
+✔ [9363/9440] Built HotSpots.Foundations.CoreMarginalGap (3.3s)
+✔ [9364/9440] Built HotSpots.Foundations.CoreVarianceGap (3.5s)
+✔ [9365/9440] Built HotSpots.Foundations.CoreParityWeights (3.4s)
+✔ [9366/9440] Built HotSpots.Foundations.CoreVarianceRate (3.8s)
+✔ [9367/9440] Built HotSpots.Foundations.CoreParityVariance (4.0s)
+✔ [9368/9440] Built HotSpots.Foundations.CoreParitySpectrum (10s)
+✔ [9369/9440] Built HotSpots.Foundations.CoreParityGap (11s)
+✔ [9370/9440] Built HotSpots.Foundations.CoreSpectralNormalization (8.1s)
+✔ [9371/9440] Built HotSpots.Foundations.CoreSpectralDischarge (12s)
+✔ [9372/9440] Built HotSpots.Foundations.CoreConvexExtension (3.3s)
+✔ [9373/9440] Built HotSpots.Foundations.CoreRayleighEquality (4.4s)
+✔ [9374/9440] Built HotSpots.Foundations.WingRadialData (3.4s)
+✔ [9375/9440] Built HotSpots.Foundations.ProbabilityEigenUniqueness (4.5s)
+✔ [9376/9440] Built HotSpots.Foundations.WingAxialHeight (3.2s)
+✔ [9377/9440] Built HotSpots.Foundations.WingQuadraticBarrier (3.3s)
+✔ [9378/9440] Built HotSpots.Foundations.WingPotentialBasics (3.3s)
+✔ [9379/9440] Built HotSpots.Foundations.WingProductRegularity (3.1s)
+✔ [9380/9440] Built HotSpots.Foundations.WingDomain (3.2s)
+✔ [9381/9440] Built HotSpots.Foundations.WingPureThreshold (3.4s)
+✔ [9382/9440] Built HotSpots.Foundations.WingPotentialGeometry (3.2s)
+✔ [9383/9440] Built HotSpots.Foundations.WingShiftedExtension (3.1s)
+✔ [9384/9440] Built HotSpots.Foundations.WingGeometry (3.2s)
+✔ [9385/9440] Built HotSpots.Foundations.GaussianWingTail (3.3s)
+✔ [9386/9440] Built HotSpots.Foundations.WingDensity (3.2s)
+✔ [9387/9440] Built HotSpots.Foundations.GaussianTailSquare (3.0s)
+✔ [9388/9440] Built HotSpots.Foundations.WingMassDecomposition (3.5s)
+✔ [9389/9440] Built HotSpots.Foundations.WingScaledCoreMoments (4.6s)
+✔ [9390/9440] Built HotSpots.Foundations.WingFiberMass (4.2s)
+✔ [9391/9440] Built HotSpots.Foundations.WingGaussianGap (5.1s)
+✔ [9392/9440] Built HotSpots.Foundations.WingRightMassBound (3.7s)
+✔ [9393/9440] Built HotSpots.Foundations.WingActualGaussianGap (4.5s)
+✔ [9394/9440] Built HotSpots.Foundations.WingMassAsymptotics (3.2s)
+✔ [9395/9440] Built HotSpots.Foundations.WingMassTraces (8.1s)
+✔ [9396/9440] Built HotSpots.Foundations.WingReflection (11s)
+✔ [9397/9440] Built HotSpots.Foundations.SlabWingMass (7.2s)
+✔ [9398/9440] Built HotSpots.Foundations.WingMass (3.3s)
+✔ [9399/9440] Built HotSpots.Foundations.WingOuterDomain (3.4s)
+✔ [9400/9440] Built HotSpots.Foundations.WingProbability (3.4s)
+✔ [9401/9440] Built HotSpots.Foundations.WingMixedComparison (7.8s)
+✔ [9402/9440] Built HotSpots.Foundations.WingFixedMoments (4.1s)
+✔ [9403/9440] Built HotSpots.Foundations.WingRightMass (7.1s)
+✔ [9404/9440] Built HotSpots.Foundations.WingMassReflection (8.2s)
+✔ [9405/9440] Built HotSpots.Foundations.WingSmoothRayleigh (4.6s)
+✔ [9406/9440] Built HotSpots.Foundations.WingMassEnergy (6.6s)
+✔ [9407/9440] Built HotSpots.Foundations.WingRightBarrier (11s)
+✔ [9408/9440] Built HotSpots.Foundations.WingOddRayleigh (5.8s)
+✔ [9409/9440] Built HotSpots.Foundations.WingMassMonotonicity (4.3s)
+✔ [9410/9440] Built HotSpots.Foundations.WingActualOddRayleigh (3.3s)
+✔ [9411/9440] Built HotSpots.Foundations.WingMassVanishing (4.6s)
+✔ [9412/9440] Built HotSpots.Foundations.WingBarrier (6.2s)
+✔ [9413/9440] Built HotSpots.Foundations.WingActualMassEnergy (5.5s)
+✔ [9414/9440] Built HotSpots.Foundations.WingActualBarrier (5.6s)
+✔ [9415/9440] Built HotSpots.Foundations.WingCoreRestriction (5.7s)
+✔ [9416/9440] Built HotSpots.Foundations.WingOuterPairings (6.6s)
+✔ [9417/9440] Built HotSpots.Foundations.WingEigenProbability (4.8s)
+✔ [9418/9440] Built HotSpots.Foundations.WingCoreReflection (6.6s)
+✔ [9419/9440] Built HotSpots.Foundations.WingCorePairings (6.9s)
+✔ [9420/9440] Built HotSpots.Foundations.WingCoreCompactnessBasic (8.7s)
+✔ [9421/9440] Built HotSpots.Foundations.WingZeroExtensionDistance (9.3s)
+✔ [9422/9440] Built HotSpots.Foundations.WingCorePairingLimits (10s)
+✔ [9423/9440] Built HotSpots.Foundations.WingZeroExtensionLimit (3.9s)
+✔ [9424/9440] Built HotSpots.Foundations.WingCoreCompactness (15s)
+✔ [9425/9440] Built HotSpots.Foundations.WingActualCoreCompactness (7.4s)
+✔ [9426/9440] Built HotSpots.Foundations.WingEigenCluster (11s)
+✔ [9427/9440] Built HotSpots.Foundations.WingSpectralLimit (5.7s)
+✔ [9428/9440] Built HotSpots.Foundations.WingActualSpectralLimit (12s)
+✔ [9429/9440] Built HotSpots.Foundations.WingSimplicity (7.6s)
+✔ [9430/9440] Built HotSpots.Foundations.WingEventualOddness (8.0s)
+✔ [9431/9440] Built HotSpots.Foundations.WingOrientedEigenfunction (5.4s)
+✔ [9432/9440] Built HotSpots.Foundations.WingCoreCorrelation (5.6s)
+✔ [9433/9440] Built HotSpots.Foundations.WingOrientedCoreLimit (4.9s)
+✔ [9434/9440] Built HotSpots.Foundations.WingOrientedFamily (6.5s)
+✔ [9435/9440] Built HotSpots.Foundations.WingOrientedLimit (7.7s)
+✔ [9436/9440] Built HotSpots.Foundations.WingActualOrientedLimit (10s)
+✔ [9437/9440] Built HotSpots (2.9s)
+⚠ [9439/9440] Built Showcase (3.0s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9423 jobs).
+Build completed successfully (9440 jobs).

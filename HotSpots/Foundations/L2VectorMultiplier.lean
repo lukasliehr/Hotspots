@@ -64,4 +64,7 @@ def map : Lp ℝ 2 μ →L[ℝ] Lp E 2 μ :=
 
 theorem map_ae (f : Lp ℝ 2 μ) : map D hD hC hb f =ᵐ[μ] (fun x => f x • D x) := value_ae D hD hb f
 
+theorem map_norm_le (f : Lp ℝ 2 μ) : ‖map D hD hC hb f‖ ≤ C * ‖f‖ :=
+  value_norm_le D hD hC hb f
+
 end HotSpots.L2VectorMultiplier

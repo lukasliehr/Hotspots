@@ -117,3 +117,5 @@ import HotSpots.Foundations.BarrelEventualRadiality
 import HotSpots.Foundations.BarrelProfileWeight
 import HotSpots.Foundations.BarrelRadialScalar
 import HotSpots.Foundations.BarrelSmoothProfileWeak
+import HotSpots.Foundations.BarrelRadialPullback
+import HotSpots.Foundations.BarrelProfileNormalization
