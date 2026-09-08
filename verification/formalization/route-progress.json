@@ -1131,11 +1131,24 @@
         "HotSpots/Foundations/WingZeroExtensionLimit.lean"
       ],
       "evidence": "Wing.actual_wing_simple_odd constructs the actual shifted convex symmetric extension and probability-unit odd core ground, and an actual full first-eigenfunction family satisfying OrientedLimit. FormOrthogonalEigenpair constructs probability-orthonormal actual eigenfunctions when the eigenspace is not one-dimensional. Wing.eventually_simple combines their common-subsequence compactness with SpectralLimit.strong_limit_sign: two orthogonal unit limits cannot both equal the signed core ground. simple_involution_parity uses the actual one-dimensional eigenspace and reflection squared equal to identity. Wing.coreRestriction_reflect identifies the actual reflected restrictions, and scalarReflection is a continuous L2 isometry; eventually_no_even excludes every-tail even choices by their nonzero odd core limits. Cylinder.odd_first_ground_exists identifies the actual odd restriction eigenvalue with the lowest actual mixed value, using mixed spectral minimality in one direction and full firstness of the positive odd ground extension in the other. Its strictly positive and negative almost-everywhere halves survive positive probability normalization. Wing.oriented_first_unique uses actual simplicity, equal probability norms and positive-half nonnullity to prove uniqueness. Cylinder.inner_pos_of_half_signs and Wing.core_pairing_positive prove positive core correlation from the actual almost-everywhere signs. oriented_core_tendsto excludes the negative signed limit by continuity of this inner product and proves full-family strong core L2 convergence. WeightedSobolev.scalarZeroExtension is only a measurable L2 comparison; scalarZeroError_core_square identifies the exact restricted error. Wing.zeroExtensionDistance_square splits the actual varying-probability squared error into a/Z_ell times the core squared error and the full outer squared norm. zeroExtensionDistance_tendsto combines the positive normalization limit, strong core convergence and proved wing confinement. OrientedLimit packages actual eigenfunctions and unit norms for all stiffness values and eventual simplicity, oddness, half signs and unique orientation, together with both full-family L2 limits. No H1 regularity of the zero extension, pointwise positivity, boundary continuity, supremum bound, uniform convergence or maximum normalization is assumed or asserted."
+    },
+    "lem:changing": {
+      "files": [
+        "HotSpots/Foundations/ChangingDensityComparability.lean",
+        "HotSpots/Foundations/ChangingDensityLimits.lean",
+        "HotSpots/Foundations/DensityPerturbation.lean",
+        "HotSpots/Foundations/L2IntegralEstimates.lean",
+        "HotSpots/Foundations/VaryingDensities.lean",
+        "HotSpots/Foundations/WeakEnergyLowerLimit.lean"
+      ],
+      "evidence": "DensityPerturbation.uniformError is the actual extended L-infinity seminorm of the density minus one. uniformError_toReal_tendsto and uniformError_eventual_bound derive a finite nonnegative real error tending to zero and its actual almost-everywhere bound, with no boundedness or strict positivity assumption at early indices. uniform_strong_limits proves convergence of both means, both squared norms and pairings under the actual withDensity measures for strongly convergent fixed-measure L2 functions. L2Estimates proves the exact integral norm and product bounds via actual L2 representatives and Hilbert Cauchy-Schwarz; DensityPerturbation.mean_error and pairing_error retain the exact error times L2-norm constants. comparableWeight constructs the actual density as a bounded positive weight on the eventual tail. uniform_comparability proves the density bounds one half and three halves, the L2 membership equivalence and both quantitative squared-norm inequalities. uniform_boundedness transfers eventual changing-space squared-norm bounds to the original space with factor two. HilbertLimit.lower_energy uses the affine supporting inequality 2 inner(u,z)-norm(u)^2 <= norm(z)^2 and the factor one minus the density error. Its supporting functions converge to the limiting squared norm; monotonicity of the extended-real liminf proves weak lower semicontinuity without a finite-liminf restriction. weaklyTendsto_of_weakSpace obtains all inner-product tests from convergence in the actual Mathlib weak topology. uniform_weak_energy states the result using actual nonnegative Lebesgue energy integrals and an ENNReal lower limit, including infinity. The statements apply to arbitrary measurable nonnegative densities and general Hilbert-valued gradients; the probability hypothesis is needed only for means. No differentiability of the densities, assumed convergence of changing means or assumed energy boundedness is used."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:changing",
+    "lem:energy",
+    "lem:geometry",
+    "lem:radial",
     "prop:spherical-projection-explicit",
     "lem:angular-exclusion"
   ],

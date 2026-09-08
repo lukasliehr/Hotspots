@@ -101,3 +101,4 @@ import HotSpots.Foundations.WingActualOddRayleigh
 import HotSpots.Foundations.WingActualCoreCompactness
 import HotSpots.Foundations.WingActualSpectralLimit
 import HotSpots.Foundations.WingActualOrientedLimit
+import HotSpots.Foundations.VaryingDensities

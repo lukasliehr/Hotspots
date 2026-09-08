@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 46.6% — 95 of 204 selected proof units verified.**
+**Progress: 47.1% — 96 of 204 selected proof units verified.**
 
-- Latest complete unit: `cor:wing-simple-odd`.
-- Full remote audit: `2026-09-08T10:33:50.671104+00:00`.
-- `lake build HotSpots Showcase` passed (9,340 jobs).
-- All 6,030 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `lem:changing`.
+- Full remote audit: `2026-09-08T10:46:43.451022+00:00`.
+- `lake build HotSpots Showcase` passed (9,346 jobs).
+- All 6,084 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +61,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 95-unit checkpoint is local.
+pushed and verified against GitHub main. This 96-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,9 +74,11 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:changing`
-2. `prop:spherical-projection-explicit`
-3. `lem:angular-exclusion`
+1. `lem:energy`
+2. `lem:geometry`
+3. `lem:radial`
+4. `prop:spherical-projection-explicit`
+5. `lem:angular-exclusion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -120,11 +122,25 @@ mixed eigenvalue from full firstness and constructs the signed ground.
 `WingZeroExtensionDistance.zeroExtensionDistance_square` proves the exact
 core-error plus outer squared norm identity. The zero extension is only L2.
 
-Next, the changing-density unit must include convergence of means, norms
-and pairings, eventual norm comparability, and weak lower semicontinuity
-with an extended-real lower limit (including infinity). The separate
-spherical projection unit must construct the actual form projection and
-angular gap before angular exclusion; smooth-density discharge is available.
+The changing-density unit is complete. Six modules are
+`L2IntegralEstimates`, `DensityPerturbation`, `ChangingDensityComparability`,
+`ChangingDensityLimits`, `WeakEnergyLowerLimit`, and `VaryingDensities`.
+`DensityPerturbation.uniform_strong_limits` gives both changing means,
+both squared norms and pairings directly from the actual L-infinity error.
+`uniform_comparability` gives eventual density bounds 1/2 and 3/2, membership
+equivalence and norm bounds. `uniform_boundedness` transfers boundedness.
+`uniform_weak_energy` uses the actual Mathlib weak topology and nonnegative
+Lebesgue energy integrals with an ENNReal liminf, including infinity.
+`HilbertLimit.lower_energy` uses the affine supporting squared-norm bound
+and a density error tending to zero, avoiding a finite-liminf assumption.
+
+Next barrel energy and radial moments can reuse the actual
+`Polar.ballRadialProbability p 1` and `Polar.ballRadial_density` from
+`UniformBallPolar`. Barrel geometry must prove the entire closure and
+boundary, including their intersecting pieces. The radial inequality must
+retain the finite-endpoint term before the infinite limit. The separate
+spherical projection must construct the actual form projection and angular
+gap; convex smooth-density discharge is already available.
 
 ## Recent verified modules
 
