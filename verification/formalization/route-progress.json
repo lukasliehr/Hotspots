@@ -494,13 +494,35 @@
         "HotSpots/Foundations/GroundSimpleApplications.lean"
       ],
       "evidence": "weak_supported_mem_mixedSpace proves that every supported actual weak cylinder pair has zero left trace, using its almost-everywhere AC sections and continuity at the endpoint. No continuity of the weak input is assumed. subspace_eigen_local_identity supplies every compactly supported weak test in the local eigenidentity; subspace_eigen_positive, neumann_eigen_positive and mixed_eigen_positive instantiate the proved strict positivity theorem on the actual spaces. lowest_eigen_strict_sign tests an eigenfunction against its actual negative part. If that part is nonzero, the exact negative-part energy and inner-product identities show that it attains the global Rayleigh lower bound, and quadratic variation makes it an eigenfunction. Strict positivity of this part forces the original function to be strictly negative a.e. The zero-part case gives strict positivity. This proves the sign conclusion under negative-part stability alone, a weaker hypothesis than the written two-truncation stability. StrictSignInner proves nonvanishing of the integral pairing for strictly signed nonzero L2 classes. proportional_of_strict_sign subtracts the orthogonal projection and uses the linear eigenspace identity to exclude a nonzero remainder. attained_lowest_simple proves nonnegativity, existence of a strictly positive eigenfunction and graph-level proportionality for every closed subspace satisfying the written compact-test condition. Attainment is expressed by the global energy lower bound and equality at a vector with nonzero scalar class, the exact minimum characterization of the stated Rayleigh infimum. The concrete neumann_ground_positive_simple and mixed_ground_positive_simple discharge these conclusions for the already constructed spectra. Both ground eigenspaces are also proved to have finrank exactly one. The full Neumann argument concerns its constant zero mode, not its first positive eigenvalue or the mean-zero subspace."
+    },
+    "lem:cylinder-gluing-explicit": {
+      "files": [
+        "HotSpots/Foundations/WeakTranslation.lean",
+        "HotSpots/Foundations/SobolevTranslation.lean",
+        "HotSpots/Foundations/CylinderSlab.lean",
+        "HotSpots/Foundations/SlabTrace.lean",
+        "HotSpots/Foundations/SobolevRestriction.lean",
+        "HotSpots/Foundations/SlabInterfaceNecessity.lean",
+        "HotSpots/Foundations/CylinderFiberGreen.lean",
+        "HotSpots/Foundations/SlabFiberGreen.lean",
+        "HotSpots/Foundations/SlabIntegration.lean",
+        "HotSpots/Foundations/SlabAxialGreen.lean",
+        "HotSpots/Foundations/AxialCutoff.lean",
+        "HotSpots/Foundations/SlabTransverseTest.lean",
+        "HotSpots/Foundations/SlabMeasureSplit.lean",
+        "HotSpots/Foundations/DirectionalWeakTest.lean",
+        "HotSpots/Foundations/SlabGluingTests.lean",
+        "HotSpots/Foundations/SlabGluing.lean",
+        "HotSpots/Foundations/CylinderPiecewiseGluing.lean"
+      ],
+      "evidence": "Actual translation isometries transport the canonical cylinder graph and endpoint traces to arbitrary slabs (a,b) times B. The restriction map is a contraction on both actual weak components. slab_interface_traces applies smooth graph density on the full slab and continuity of the two restricted trace maps, proving equality of the actual interface traces for every full weak pair. The fiber Green identity is strengthened to one common full-measure set on which every C1 axial test is valid; it can therefore be applied to cylinder tests depending on the transverse point. Exact product change of variables and L2 integrability justify its integration. Smooth axial cutoffs with values in [0,1] have zero derivative in every transverse direction and are eventually one at each interior point. Their actual compact tests and dominated convergence prove the transverse weak identities without interface terms. The exact restricted-volume splitting at the null interface gives L2 membership and the sum of both half integrals. slab_glued_axial_test cancels the matching trace terms and the vanishing outer-endpoint tests. Linearity of the weak-test defect combines the axial and transverse identities for every constant direction. hasH1Gradient_glue_iff proves both directions for a common pair of representatives, and joinAt_hasH1Gradient_iff gives the full criterion for arbitrary separate weak pairs with completely arbitrary function and gradient values on the interface. The corresponding weighted iff theorems use the already proved equivalence of actual bounded positive weighted and unweighted weak graphs. Arbitrary a<c<b is stronger than the symmetric interval required by the unit."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:cylinder-gluing-explicit",
     "prop:cylinder-parity-explicit",
-    "lem:parity-eigen-explicit"
+    "lem:parity-eigen-explicit",
+    "cor:core-parity-gap-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

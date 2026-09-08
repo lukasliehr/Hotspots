@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **50 of 204 selected proof units (24.5%)**.
+The current checked coverage is **51 of 204 selected proof units (25.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Two actual weak pairs on adjacent cylinder slabs glue precisely when their
+  interface traces agree. Translation constructs the slab traces, and smooth
+  graph density proves necessity. Integrated fiber Green identities cancel
+  the common-face term; smooth axial cutoffs and dominated convergence give
+  all transverse identities. The criterion allows arbitrary values of both
+  piecewise components on the null interface, arbitrary interval endpoints,
+  and bounded positive weights.
 
 - An attained lowest form value on a closed weighted Sobolev subspace is
   nonnegative, has a strictly positive a.e. eigenfunction, and is simple.
@@ -332,7 +340,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2566** public and private
+The current support axiom audit passed for all **2719** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -371,10 +379,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the cylinder gluing criterion: the actual two half-domain weak pairs
-   glue precisely when their interface traces agree.
-2. Construct even and odd graph extensions, their orthogonal splitting and
-   the full weak eigenfunction correspondence with the half-domain forms.
+1. Construct even and odd graph extensions and their orthogonal splitting.
+2. Prove the full weak eigenfunction correspondence with the half-domain
+   forms and the spectral consequence of the half-core gap.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
