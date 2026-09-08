@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **101 of 204 selected proof units (49.5%)**.
+The current checked coverage is **102 of 204 selected proof units (50.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual uniform barrel volume pushes forward to the normalized polynomial
+  density. The exact positive finite fiber-volume factor cancels, and both
+  normalized densities satisfy the exponential comparison bounds and converge
+  uniformly in ratio. The radius has the exact sqrt(2*T/p) Lipschitz factor.
+  This completes `lem:weights`.
 
 - Equality in a mean-zero Rayleigh bound gives the full weak eigenfunction
   identity for a general symmetric form, without a compact-spectrum

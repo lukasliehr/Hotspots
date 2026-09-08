@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 49.5% — 101 of 204 selected proof units verified.**
+**Progress: 50.0% — 102 of 204 selected proof units verified.**
 
-- Latest complete units: `lem:rayleigh-equality` and `lem:limits`.
+- Latest complete unit: `lem:weights`; previous units are `lem:rayleigh-equality` and `lem:limits`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T11:08:36.244103+00:00`.
-- `lake build HotSpots Showcase` passed (9,359 jobs).
-- All 6,168 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T11:18:28.907969+00:00`.
+- `lake build HotSpots Showcase` passed (9,368 jobs).
+- All 6,242 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,9 +61,9 @@ The user authorized publication to `https://github.com/lukasliehr/Hotspots`
 on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
-The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 101-unit checkpoint is local.
-The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
+The 102-unit checkpoint is the current publication checkpoint. Push it
+to main and verify the remote SHA against the local checkpoint commit.
+The next publication threshold is **113/204 (55.4%)**. The verified HTTPS workaround is:
 
 ```sh
 git -c http.version=HTTP/1.1 -c http.postBuffer=157286400 push -u origin HEAD:main
@@ -77,7 +77,8 @@ completion even if the final interval is below five percentage points.
 
 1. `prop:spherical-projection-explicit`
 2. `lem:angular-exclusion-explicit`
-3. `lem:weights`
+3. `prop:radial-pullback-explicit`
+4. `lem:radial-density-estimates`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -164,6 +165,17 @@ convergence with the explicit quantitative estimate. `CoreVarianceRate`
 proves the exact C_*/sqrt(n) common error for the actual anisotropic
 coefficients, using A=4 and L=16*K^2 in the core construction. The rate
 corollary is not in ready-route.json and must not increase its 204-unit count.
+
+The barrel weights unit is complete in nine modules: `BarrelLogBounds`,
+`NormalizedRatioBounds`, `CompactProbabilityDensity`, `BarrelWeights`,
+`BarrelRadius`, `BarrelCoordinates`, `BarrelFiberVolume`, `MeasureProbabilityMap`,
+and `BarrelMarginal`. `normalized_weight_ratio_uniform` is actual uniform
+convergence on the closed base; `normalized_densities_probability` verifies
+both positive probability normalizations. `radius_lipschitzOn` gives the exact
+factor. `coordinates_preserving` proves volume preservation of the existing
+Euclidean block coordinates. `domain_fiber_volume` is the actual Euclidean
+ball-volume pushforward, and `uniform_radius_marginal` cancels the scale in
+actual normalized barrel volume, obtaining exactly w_p/integral(w_p).
 
 The spherical projection must construct the actual angular average and
 its form derivative, energy orthogonality and angular gap. Start with a
