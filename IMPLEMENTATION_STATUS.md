@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **110 of 204 selected proof units (53.9%)**.
+The current checked coverage is **111 of 204 selected proof units (54.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Inner-domain scalar zero extensions with common Lipschitz and absolute
+  bounds retain those exact bounds in their L2 limit. Common interior
+  balls give pointwise Cauchy limits, bounded dominated convergence
+  identifies the class, and continuity gives the unique closure extension.
+  Weighted and raw fixed-domain variants complete `lem:inner-lipschitz-limit`.
 
 - An actual essentially bounded weak gradient now gives a unique continuous
   closure representative with the exact Lipschitz bound. Localized inward

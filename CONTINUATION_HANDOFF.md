@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 53.9% — 110 of 204 selected proof units verified.**
+**Progress: 54.4% — 111 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:bounded-gradient-representative`; previous unit is `lem:interval-zero`.
+- Latest complete unit: `lem:inner-lipschitz-limit`; previous unit is `prop:bounded-gradient-representative`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T14:22:37.726599+00:00`.
-- `lake build HotSpots Showcase` passed (9,487 jobs).
-- All 7,601 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T14:26:40.975686+00:00`.
+- `lake build HotSpots Showcase` passed (9,489 jobs).
+- All 7,609 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -114,17 +114,27 @@ original mollifiers, including gradient equality. Graph convergence retains
 t*L<=L. `ConvexUniformCauchy` proves the local-volume contradiction and
 uniform Cauchy convergence, and `UniformL2Limit` proves the actual L2 limit.
 
-Continue with `lem:inner-lipschitz-limit`, then `lem:smooth-convex-potential`,
-then `lem:hilbert-weak-subsequence`. No source for the next unit has yet been
-written. It requires an eventually common interior ball, pointwise Cauchy
-limits, bounded dominated convergence, exact Lipschitz extension to closure,
-and weighted identification. Use scalar zero extensions only, never their
-weak gradients. Existing `ConvexUniformCauchy.norm_lt_of_l2_small` can supply
-the local-ball contradiction. `L2Composition.dominated_limit` gives actual
-L2 membership and error convergence. `LipschitzOnWith.extend_real` gives an
-exact global extension, and `StatementAudit.continuous_representatives_agree`
-gives closure uniqueness. `BoundedWeight.eLpNorm_top_eq` preserves essential
-norms under equivalent weights. All these modules are fully audited.
+The inner-domain limit unit is complete in `InnerDomainPointwiseLimit` and
+`InnerDomainLipschitzLimit`. `weighted_lipschitz_limit` gives exact L and M
+bounds and unique closure identification from zero-extension L2 convergence.
+The local-ball contradiction proves pointwise Cauchy convergence, then
+bounded dominated convergence identifies the class. No weak gradient of a
+zero extension is used. Fixed-domain variants include raw representatives.
+
+Continue with `lem:smooth-convex-potential`, then `lem:hilbert-weak-subsequence`,
+then `prop:inner-domain-resolvent`. No source for the next unit has yet been
+written. Useful APIs: `CompactConvexExtension` proves convexity of the actual
+attained compact-minimum extension, and `CompactLipschitzExtension` proves
+its exact Lipschitz bound and agreement. Its import currently unnecessarily
+names `CorePotentialRegularity`; replace that import by `HotSpots.Definitions`
+so the new foundational potential proof remains independent of application
+modules. `LipschitzMollification` provides smoothness and exact kernel-radius
+error; `ScaledMollifier` supplies actual scaled probability kernels. Convexity
+and Lipschitz preservation under convolution still need integral proofs.
+A global Lipschitz extension gives the unique continuous closure values;
+prove convexity on the closure by closedness of the two-point inequality
+in D x D, then apply the compact-minimum extension. Relative exponential
+errors follow from the exact additive bound, including L=0.
 
 ## Publication
 
@@ -146,9 +156,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:inner-lipschitz-limit`
-2. `lem:smooth-convex-potential`
-3. `lem:hilbert-weak-subsequence`
+1. `lem:smooth-convex-potential`
+2. `lem:hilbert-weak-subsequence`
+3. `prop:inner-domain-resolvent`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
