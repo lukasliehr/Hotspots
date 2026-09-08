@@ -1298,11 +1298,30 @@
         "HotSpots/Foundations/ProductProfileVariance.lean"
       ],
       "evidence": "Barrel.graphProfile_average_weak constructs the actual ordinary H1 average with weak gradient equal to the beta average of graphProfileAMap. CylinderProductTest and CylinderTransverseTestExtension supply compact smooth transverse tests on bounded slabs; profile_weak_test_truncated uses the exact p*s^(p-1) density, and profile_slab_integral_tendsto removes the lower radial endpoint by dominated convergence. Positive bounded density comparison and Fubini justify both averaged weak integrals. graphProfile_average_jensen proves the exact gradient Jensen estimate. graphProfile_variance passes the scalar 4/p^2 inequality through compact smooth graph approximation and the bounded s multiplier; graphProfile_variance_integral identifies its actual centered product integral. profile_energy_coercive applies the exact elementary decoupling to the actual A and radial component. graphProfile_A_energy gives energy/(1-Lip(R)) for every radial graph class, using the proved fixed gradient projection. graphProfile_variance_energy gives exactly 8*T*energy/(p*(1-Lip(R))) when Rstar^2<=2*T*p. All 7123 support declarations passed the full pinned remote audit at 2026-09-08T13:20:28.357650+00:00; original definitions and final theorem type are unchanged."
+    },
+    "prop:barrel-spectrum": {
+      "files": [
+        "HotSpots/Foundations/WeightedCompactUnitLimit.lean",
+        "HotSpots/Foundations/ChangingGraphCompactness.lean",
+        "HotSpots/Foundations/BarrelAverageGraph.lean",
+        "HotSpots/Foundations/ProductAveragePairings.lean",
+        "HotSpots/Foundations/BarrelRadialPairings.lean",
+        "HotSpots/Foundations/BarrelAverageMoments.lean",
+        "HotSpots/Foundations/ChangingSpectralReduction.lean",
+        "HotSpots/Foundations/ChangingSpectralSigns.lean",
+        "HotSpots/Foundations/ChangingSpectralSimplicity.lean",
+        "HotSpots/Foundations/BarrelSpectralRates.lean",
+        "HotSpots/Foundations/ChangingSpectralOrientation.lean",
+        "HotSpots/Foundations/BarrelAverageNeg.lean",
+        "HotSpots/Foundations/BarrelEigenAverage.lean",
+        "HotSpots/Foundations/BarrelSpectralFamily.lean",
+        "HotSpots/Foundations/BarrelSpectrum.lean"
+      ],
+      "evidence": "Barrel.RadialSpectralFamily.spectral_limit proves eigenvalue convergence, eventual finrank-one simplicity and existence of an oriented unit eigenfunction family whose actual radial averages converge in both fixed weighted and ordinary L2. oriented_average_tendsto proves the full limit for every positively oriented unit family. RadialSpectralFamily retains the stated geometry, probability, density, angular gap and variational upper-bound premises; radiality and all average estimates are derived from the actual barrel graph and angular projection. WeightedCompactUnitLimit constructs compact graph limits with energy lower bounds; ChangingGraphCompactness transfers changing norms, means and energies. AverageSpectralData.eigenvalues_tendsto proves the lower bound from compact limits and combines it with the supplied upper bound. signed_cluster identifies every limit using Rayleigh equality and the actual simple eigenspace. eventually_simple extracts common subsequences of an actual orthonormal pair and contradicts their signed unit limits using proved changing pairings. eventually_correlation_nonzero and exists_oriented_limit construct a consistent orientation. All 7304 support declarations passed the full pinned remote audit at 2026-09-08T13:40:53.770558+00:00; original definitions and final theorem type are unchanged. Actual polynomial family and lifted Rayleigh upper bound are reserved for the following discharge corollary."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:barrel-spectrum",
     "cor:actual-barrel-spectral-discharge"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 52.0% — 106 of 204 selected proof units verified.**
+**Progress: 52.5% — 107 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:radial-density-estimates`; previous unit is `prop:radial-pullback-explicit`.
+- Latest complete unit: `prop:barrel-spectrum`; previous unit is `lem:radial-density-estimates`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T13:20:28.357650+00:00`.
-- `lake build HotSpots Showcase` passed (9,452 jobs).
-- All 7,123 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T13:40:53.770558+00:00`.
+- `lake build HotSpots Showcase` passed (9,467 jobs).
+- All 7,304 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -76,13 +76,25 @@ for radial graph classes. The proof uses compact smooth approximation,
 actual transverse weak tests with axial cutoffs, dominated endpoint limits,
 and the exact energy coercivity. No assumed regularity of limit sections.
 
-Continue with `prop:barrel-spectrum`, followed by the actual barrel discharge.
-The spectral proof needs compactness of the fixed base averages, preservation
-of mean/unit norm and asymptotic orthogonality under changing densities,
-the lower eigenvalue bound, signed cluster limits, eventual simplicity and
-oriented full convergence. Existing `CompactFormSubsequence`,
-`ChangingDensityLimits`, `FormOrthogonalEigenpair`, `FormRayleighEquality`
-and the wing spectral modules supply reusable arguments and APIs.
+The conditional spectral argument is complete in fifteen new modules listed
+in the ledger. `Barrel.RadialSpectralFamily.spectral_limit` gives eigenvalue
+convergence, eventual simplicity, and existence of an oriented unit family
+with weighted and ordinary L2 convergence. Its actual averages and all
+estimates are constructed; radiality is deduced from the angular gap.
+`oriented_average_tendsto` handles every oriented unit family. Compactness,
+signed limits, common subsequences, changing pairings, and eventual nonzero
+correlation are proved without assuming their conclusions.
+
+Continue with `cor:actual-barrel-spectral-discharge`. Construct the actual
+constant unweighted probability barrel and its first positive spectral data.
+Lift a base graph function by compact smooth approximation, the actual
+base-coordinate measure-preserving marginal, and closedness of the barrel
+graph. The lift has gradient (base gradient, 0); center it by its changing
+mean. Density convergence gives denominator -> 1 and energy -> lambda,
+proving the required Rayleigh upper bound. Then restrict to a dimension tail
+where density error <= 1/2, Lip(R) < 1, and the angular gap is strict, and
+instantiate RadialSpectralFamily. Its dimension is plain Nat with p_pos;
+do not replace it with PNat (coercion diamonds caused expensive failures).
 
 ## Publication
 
@@ -104,8 +116,7 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:barrel-spectrum`
-2. `cor:actual-barrel-spectral-discharge`
+1. `cor:actual-barrel-spectral-discharge`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

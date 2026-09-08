@@ -1,12 +1,12 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-⚠ [9052/9452] Replayed HotSpots.Foundations.BarrelRadialScalar
+⚠ [9411/9467] Replayed HotSpots.Foundations.BarrelRadialScalar
 warning: HotSpots/Foundations/BarrelRadialScalar.lean:66:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_norm`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9053/9452] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
+⚠ [9412/9467] Replayed HotSpots.Foundations.CompactSmoothParameterIntegral
 warning: HotSpots/Foundations/CompactSmoothParameterIntegral.lean:21:0: automatically included section variable(s) unused in theorem `HotSpots.CompactParameter.continuous_integral`:
   [NormedSpace ℝ H]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -25,41 +25,18 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [ProperSpace H] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9057/9452] Replayed HotSpots.Foundations.BarrelProfileRepresentatives
+⚠ [9413/9467] Replayed HotSpots.Foundations.BarrelPhysicalMean
+warning: HotSpots/Foundations/BarrelPhysicalMean.lean:81:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9422/9467] Replayed HotSpots.Foundations.BarrelProfileRepresentatives
 warning: HotSpots/Foundations/BarrelProfileRepresentatives.lean:73:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.physicalNormalizationEquiv_ae`:
   [CompleteSpace E]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [CompleteSpace E] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9059/9452] Replayed HotSpots.Foundations.BarrelRadialReconstruction
-warning: HotSpots/Foundations/BarrelRadialReconstruction.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_polar`:
-  [CompleteSpace E]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [CompleteSpace E] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9061/9452] Replayed HotSpots.Foundations.CylinderProductTest
-warning: HotSpots/Foundations/CylinderProductTest.lean:43:37: This simp argument is unused:
-  mul_zero
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [add_apply, smul_apply, ContinuousLinearMap.comp_apply, axial_transverseLift, transverse_lift,
-    map_zero, smul_eq_mul, zero_mul, zero_add, Function.comp_apply, mul_comm]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [9063/9452] Replayed HotSpots.Foundations.BarrelUnitRadiusMultiplier
-warning: HotSpots/Foundations/BarrelUnitRadiusMultiplier.lean:16:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.unitRadius_bound`:
-  [NeZero p]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NeZero p] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9423/9452] Replayed HotSpots.Foundations.BarrelPhysicalMean
-warning: HotSpots/Foundations/BarrelPhysicalMean.lean:81:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [9430/9452] Replayed HotSpots.Foundations.BarrelProfileDerivativeMaps
+⚠ [9424/9467] Replayed HotSpots.Foundations.BarrelProfileDerivativeMaps
 warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:26:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlope_bound`:
   [NeZero p]
   [IsProbabilityMeasure (weightedVolume p D R w)]
@@ -77,28 +54,91 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: HotSpots/Foundations/BarrelProfileDerivativeMaps.lean:106:26: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
 
 Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
-⚠ [9433/9452] Replayed HotSpots.Foundations.BarrelGraphProfile
+⚠ [9428/9467] Replayed HotSpots.Foundations.BarrelRadialReconstruction
+warning: HotSpots/Foundations/BarrelRadialReconstruction.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radialScalarInverse_polar`:
+  [CompleteSpace E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9429/9467] Replayed HotSpots.Foundations.BarrelGraphProfile
 warning: HotSpots/Foundations/BarrelGraphProfile.lean:74:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.radial_graph_gradient_fixed`:
   [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9434/9452] Replayed HotSpots.Foundations.BarrelProfileSlab
+⚠ [9430/9467] Replayed HotSpots.Foundations.BarrelProfileSlab
 warning: HotSpots/Foundations/BarrelProfileSlab.lean:41:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.profileSlabConstant_ne_top`:
   [NeZero p]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [NeZero p] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [9436/9452] Replayed HotSpots.Foundations.BarrelGraphProfileWeak
+⚠ [9432/9467] Replayed HotSpots.Foundations.BarrelGraphProfileWeak
 warning: HotSpots/Foundations/BarrelGraphProfileWeak.lean:23:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.graphProfile_quasiMeasurePreserving`:
   [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [IsProbabilityMeasure (weightedVolume p D R W.ennDensity)] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [9449/9452] Built HotSpots (2.9s)
-⚠ [9451/9452] Built Showcase (3.4s)
+⚠ [9438/9467] Replayed HotSpots.Foundations.CylinderProductTest
+warning: HotSpots/Foundations/CylinderProductTest.lean:43:37: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [add_apply, smul_apply, ContinuousLinearMap.comp_apply, axial_transverseLift, transverse_lift,
+    map_zero, smul_eq_mul, zero_mul, zero_add, Function.comp_apply, mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9444/9467] Replayed HotSpots.Foundations.BarrelUnitRadiusMultiplier
+warning: HotSpots/Foundations/BarrelUnitRadiusMultiplier.lean:16:0: automatically included section variable(s) unused in theorem `HotSpots.Barrel.unitRadius_bound`:
+  [NeZero p]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero p] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9449/9467] Replayed HotSpots.Foundations.BarrelAverageGraph
+warning: HotSpots/Foundations/BarrelAverageGraph.lean:57:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9453/9467] Replayed HotSpots.Foundations.BarrelEigenAverage
+warning: HotSpots/Foundations/BarrelEigenAverage.lean:42:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9457/9467] Replayed HotSpots.Foundations.ChangingGraphCompactness
+warning: HotSpots/Foundations/ChangingGraphCompactness.lean:22:0: automatically included section variable(s) unused in theorem `HotSpots.WeightedSobolev.changing_graph_scalar_bound`:
+  [IsProbabilityMeasure (BoundedWeight.measure W)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (BoundedWeight.measure W)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HotSpots/Foundations/ChangingGraphCompactness.lean:73:0: automatically included section variable(s) unused in theorem `HotSpots.WeightedSobolev.changing_graph_energy_bound`:
+  [IsProbabilityMeasure (BoundedWeight.measure W)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsProbabilityMeasure (BoundedWeight.measure W)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9462/9467] Replayed HotSpots.Foundations.BarrelSpectralFamily
+warning: HotSpots/Foundations/BarrelSpectralFamily.lean:116:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [9464/9467] Built HotSpots (2.9s)
+⚠ [9466/9467] Built Showcase (3.1s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9452 jobs).
+Build completed successfully (9467 jobs).

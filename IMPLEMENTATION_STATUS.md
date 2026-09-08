@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **106 of 204 selected proof units (52.0%)**.
+The current checked coverage is **107 of 204 selected proof units (52.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The conditional barrel spectral argument gives eigenvalue convergence,
+  eventual simplicity and oriented convergence of actual radial averages
+  in weighted and ordinary L2. Compact graph limits, changing pairings,
+  joint subsequences and nonzero limiting correlation are proved. The
+  actual polynomial family and lifted Rayleigh test remain for the next
+  discharge corollary. This completes `prop:barrel-spectrum`.
 
 - The actual radial average has its ordinary H1 weak gradient and Jensen
   bound. Compact smooth approximation proves the exact 4/p^2 radial
