@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **90 of 204 selected proof units (44.1%)**.
+The current checked coverage is **91 of 204 selected proof units (44.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,16 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Wing mass is bounded by the actual core attaching traces and axial wing
+  energy, with the exact constants `K=2*C+12` and `J=C^2+12*C+2`.
+  Actual AC fibers and agreeing restriction traces justify both attaching
+  values. Reflection adds the two wings. The core trace estimate retains
+  `2/A`, `8*A`, and the exact upper/lower weight ratio. The positive
+  normalization limit converts bounded probability norms and energies into
+  uniform unnormalized bounds, proving that the actual wing squared norm
+  tends to zero. All conclusions hold for the constructed shifted core
+  extension. This completes `prop:wing-mass-energy`.
 
 - The weak affine barrier holds on both actual pure wings, with the exact
   positive coefficient bound two. Actual fiber integration by parts retains
@@ -771,7 +781,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5697** public and private
+The current support axiom audit passed for all **5786** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;

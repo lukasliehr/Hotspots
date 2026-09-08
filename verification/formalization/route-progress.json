@@ -1044,13 +1044,36 @@
         "HotSpots/Foundations/WingActualBarrier.lean"
       ],
       "evidence": "Cylinder.weightedSlabTrace_all_fiber_green transfers the actual base-graph integration identity to the original weighted scalar and gradient representatives on a common full-measure set of fibers. affineSlabGraph constructs the smooth axial barrier in the actual graph and identifies its gradient and trace. Wing.gaussianSlab_green proves the Gaussian integration identity with both actual endpoint terms and all coefficient and trace integrability. gaussian_affine_residual retains the terminal term, proves it nonnegative using actual trace order, and compares the interior integrals. barrier_coefficient proves the exact lower bound two under the stated beta, C, L and stiffness conditions. Cylinder.slab_barrier_upper and slab_barrier_abs apply the proved mixed comparison to H times the actual barrier minus and plus the restricted eigenfunction. pureRight_barrier uses the original full eigenidentity through the constructed zero-extension test theorem, with no entrance condition on F. rightEntranceTrace is the trace of the actual graph restriction; rightEntranceTrace_of_continuous_rep identifies the actual entrance values. Wing.reflectGraph is constructed from the actual Euclidean reflection and the exact symmetry of the bounded density. It is involutive, preserves scalar pairing and energy, and transports the full weak eigenfunction equation. pureLeft_barrier applies the right theorem to that reflected full graph and transports its a.e. bound to the actual left wing. StatementAudit.closure_le_of_ae and wing_barrier_closure prove both closure bounds for every continuous full-domain representative. uniform_wing_barrier fixes one geometry threshold before ell varies and packages both wings and their closure conclusions. actual_wing_barrier supplies the constructed shifted core extension, retaining its convexity, symmetry, exact core agreement and positive shift. No boundary normal, classical eigenfunction derivative, or divergence theorem is assumed."
+    },
+    "prop:wing-mass-energy": {
+      "files": [
+        "HotSpots/Foundations/ContinuousWeightSquare.lean",
+        "HotSpots/Foundations/GaussianTailSquare.lean",
+        "HotSpots/Foundations/SlabTraceEstimates.lean",
+        "HotSpots/Foundations/SlabWeightedTraceBound.lean",
+        "HotSpots/Foundations/SlabWingMass.lean",
+        "HotSpots/Foundations/SymmetricSlabTrace.lean",
+        "HotSpots/Foundations/WeightedIntervalEntrance.lean",
+        "HotSpots/Foundations/WeightedSlabSections.lean",
+        "HotSpots/Foundations/WingActualMassEnergy.lean",
+        "HotSpots/Foundations/WingFiberMass.lean",
+        "HotSpots/Foundations/WingMassEnergy.lean",
+        "HotSpots/Foundations/WingMassMonotonicity.lean",
+        "HotSpots/Foundations/WingMassReflection.lean",
+        "HotSpots/Foundations/WingMassTraces.lean",
+        "HotSpots/Foundations/WingMassVanishing.lean",
+        "HotSpots/Foundations/WingOuterDomain.lean",
+        "HotSpots/Foundations/WingProbability.lean",
+        "HotSpots/Foundations/WingRightMass.lean"
+      ],
+      "evidence": "Wing.actual_wing_mass_energy proves all three required conclusions for the constructed shifted core extension and every actual full weighted graph function. RealLine.monotone_weight_mass proves the transition estimate with the exact a^2 energy coefficient and monotone_weight_pointwise controls the actual entrance value. Wing.gaussian_tail_square subtracts that value only in the scalar AC fiber, using the proved anchored gap and relative Gaussian tail estimate without any transverse derivative of the trace. fiber_mass_exact_constants tracks K=2*C+12 and J=C^2+12*C+2. Cylinder.weightedSlab_sections constructs common AC representatives with both actual endpoint traces. slab_wing_mass integrates the exact fiber inequality using actual weighted integrability and slab Fubini. restricted_weighted_trace_eq and rightGraph_trace identify the attaching value with the core restriction of the same full graph, through the proved density of ambient smooth pairs. right_wing_mass discharges monotonicity, radial bounds, density identification and the actual pure-tail formula. WingMassReflection proves reflection of the actual core restrictions, traces, attaching masses, scalar wing masses and axial energies. outerDomain_eq identifies D minus the closed core with the disjoint open wings. wing_mass_energy combines both wings with the exact requested constants. Cylinder.slab_weighted_trace_bound proves both endpoint bounds with 2/A and 8*A after summation and the exact weight ratio; core_trace_bound transfers the result to the original full graph representatives. Wing.probabilityWeight constructs the actual normalized weight; probability_integral and probability_setIntegral identify its exact full and restricted integrals. wing_mass_vanishing uses the existing normalization limit Z_ell to positive Z_0 to obtain uniform unnormalized norm and energy bounds, applies the trace and mass-energy estimates, and then divides by the positive normalization limit. It proves vanishing squared norm on the actual outer domain for every family with eventually bounded probability norm and gradient energy. uniform_wing_mass_energy fixes the geometry threshold independently of ell. actual_wing_mass_energy instantiates the complete result with the constructed shifted extension, retaining convexity, symmetry, exact core agreement and positivity. No regularity of an independently chosen boundary representative, bounded supremum of the family, or unfinished spectral premise is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:wing-mass-energy",
     "lem:wing-odd-rayleigh",
-    "prop:wing-core-compactness"
+    "prop:wing-core-compactness",
+    "thm:wing-spectral-l2"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

@@ -1,8 +1,8 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [9273/9279] Built HotSpots.Foundations.WingRightBarrier (10s)
-✔ [9274/9279] Built HotSpots.Foundations.WingBarrier (5.8s)
-✔ [9275/9279] Built HotSpots.Foundations.WingActualBarrier (5.0s)
-✔ [9276/9279] Built HotSpots (2.6s)
-⚠ [9278/9279] Built Showcase (2.9s)
+✔ [9291/9297] Built HotSpots.Foundations.WingProbability (2.0s)
+✔ [9292/9297] Built HotSpots.Foundations.WingMassVanishing (3.0s)
+✔ [9293/9297] Built HotSpots.Foundations.WingActualMassEnergy (4.0s)
+✔ [9294/9297] Built HotSpots (2.6s)
+⚠ [9296/9297] Built Showcase (2.8s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9279 jobs).
+Build completed successfully (9297 jobs).

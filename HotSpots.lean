@@ -96,3 +96,4 @@ import HotSpots.Foundations.WingActualGaussianGap
 import HotSpots.Foundations.SlabEntranceZero
 import HotSpots.Foundations.WingMixedComparison
 import HotSpots.Foundations.WingActualBarrier
+import HotSpots.Foundations.WingActualMassEnergy
