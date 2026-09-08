@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T07:12:11.213630+00:00",
+  "checked_at_utc": "2026-09-08T07:15:58.852889+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "fbb1b669cfc5cbc071b998ef6f5046f5f55bcb10cdcec02defe584d6a92acbb4",
+    "HotSpots.lean": "c4283ca0755f988bb3d50aba397c5f0541eb3044a035775ed5b35bd5bf598ec0",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -155,6 +155,8 @@
     "HotSpots/Foundations/CorePotentialConvexity.lean": "54232120aca89a1eded63e8f0aaa58460e20de8c6af00821db61df3e34c8a9d9",
     "HotSpots/Foundations/CorePotentialCurves.lean": "a37a33734bc748bf9347cc59aa630cdd774e56262374035775648c15ae862234",
     "HotSpots/Foundations/CorePotentialRegularity.lean": "d92566ce55d1174ad0000bf21fa7d92f251f3f401e3a3989f98297322b4ecf75",
+    "HotSpots/Foundations/CoreSpectralDischarge.lean": "0cabe7a466b2044af9211ebadf387db5051d95aa59d800dbcf42e0e170232413",
+    "HotSpots/Foundations/CoreSpectralNormalization.lean": "b74fbb126c10fd8926b0553396670d508a3a1c1084c2b7c84da3172047c5faef",
     "HotSpots/Foundations/CoreStatisticLineBounds.lean": "607bc68e72341b403e2a17d0dfeb2701a4a840db5738d1dd139a63ad3e4f8281",
     "HotSpots/Foundations/CoreStatisticLines.lean": "110b621988467171802def4853a368d8eeaf54d646e54bec1ac7a3976a678370",
     "HotSpots/Foundations/CoreStatistics.lean": "34099c33c643daa1590b92187d766c132e744caa85c4989fef617984cb3bd495",
@@ -546,6 +548,7 @@
     "HotSpots/Foundations/WeightedCellPoincare.lean": "b850452da483ce4b86ead646df9f232c5e21c7fe9f1445b629c16dbd2d202f9e",
     "HotSpots/Foundations/WeightedCylinderSections.lean": "fad9508ba8892a9d4393757937865f266531185f12325afdf11418308ee9d60b",
     "HotSpots/Foundations/WeightedEigenEnergy.lean": "e5908ee598185f8c322e243baddac84424e7d874f8bfa7f865c67450f8713adf",
+    "HotSpots/Foundations/WeightedEigenNormalization.lean": "80dfc311eafe5e907808ec4d47a12fa5f043aed469484f52104c9a919a988851",
     "HotSpots/Foundations/WeightedEigenfunction.lean": "14fa780163ef79fb1a35b34323e181fd70631930cc88ff51c5fde4fd808cb797",
     "HotSpots/Foundations/WeightedEigenfunctionBridge.lean": "286e06739faac365069a719ebd1407dd8c6c478a196f5d0918988fb38ceb8daf",
     "HotSpots/Foundations/WeightedEigenfunctionIdentities.lean": "cda97d9948549c95572f24b59c008d58992b187ad8aa2e1b3eb31b7d0f18560a",

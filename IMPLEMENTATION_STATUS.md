@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **82 of 204 selected proof units (40.2%)**.
+The current checked coverage is **83 of 204 selected proof units (40.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual core spectral package now combines convergence to the baseline,
+  firstness, a.e. simplicity and an odd weighted L2-normalized eigenfunction
+  with strict signs on both halves. Positive rescaling preserves the true
+  eigenfunction equation and the a.e. signs. The finite K2 dimension bound
+  is intersected with the spectral tail, giving convexity and Lipschitz
+  continuity of the actual potential on an open convex neighborhood of the
+  closed core. The complete result is instantiated with the constructed
+  detector under D>K1^2/2. This completes `cor:core-spectral-discharge`.
 
 - The actual core mixed value is eventually the simple first positive
   eigenvalue of the full Neumann form. The full exp(-V_n) weight is
@@ -691,7 +700,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5305** public and private
+The current support axiom audit passed for all **5320** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -730,9 +739,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Assemble the actual core spectral discharge: add weighted L2
-   normalization, mixed eigenvalue convergence, and eventual convexity
-   and Lipschitz regularity of the potential around the closed core.
+1. Construct the global even convex Lipschitz extension of the core
+   potential by compact minimization, then the actual wing potential
+   and its geometric bounds.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

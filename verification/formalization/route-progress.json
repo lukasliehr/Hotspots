@@ -953,11 +953,20 @@
         "HotSpots/Foundations/CoreParityGap.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities. CoreParity.detector_simple_odd_first now discharges the full actual-core application for all sufficiently large natural dimensions. FullConditionalWeight constructs the actual full exp(-V_n) density, proves its bounds and reflection symmetry, and CoreParity.fullWeight_density identifies it exactly with the actual core potential. EqualWeightMeasures, FullConditionalHalf and CoreParityWeights identify the normalized positive-half law with the proved core variance law. CylinderMixedWeightChange constructs the true equivalence of trace kernels under equivalent bounded weights; mixedValue_normalize and half_mixedValue prove exact invariance of the constructed mixed spectrum under normalization. CylinderAnisotropicFormGap combines the actual axial and transverse energy integrals with the centered L2 variance norm. CoreParity.half_form_gap supplies the precise graph-form gap with gamma_n=1/max(Cx_n,Cy_n), and gap_tendsto proves its limit is min(Lambda0,2), strictly above the actual limiting mixed eigenvalue. eventual_gap_conditions intersects all positive-denominator, positive-gap, dimension and strict-separation tails using the completed core mixed convergence. firstValue_eq_core and ground_finrank identify index one of the actual full Neumann spectrum and its one-dimensional eigenspace. odd_ground_exists supplies the actual odd eigenfunction with strict a.e. signs on both halves. eventually_simple_odd_first combines these results, and detector_simple_odd_first substitutes the actual smooth compact detector, its positive margin and proved Gaussian expectation. No continuity or pointwise normalization is inferred."
+    },
+    "cor:core-spectral-discharge": {
+      "files": [
+        "HotSpots/Foundations/WeightedEigenNormalization.lean",
+        "HotSpots/Foundations/CoreSpectralNormalization.lean",
+        "HotSpots/Foundations/CoreSpectralDischarge.lean"
+      ],
+      "evidence": "CoreParity.detector_core_spectral_discharge proves the full stated actual-core package for the constructed detector and its positive Gaussian margin, under precisely the diffusion lower bound K1^2/2<D (which itself implies D>0). The mixed sequence converges to the actual baseline eigenvalue. For every sufficiently large natural dimension its value is index one of the constructed full Neumann spectrum, the full form eigenspace has finrank one, and an actual weighted graph eigenfunction has scalar L2 norm one, is odd under the actual reflection, and has the strict a.e. signs on both halves. WeightedEigenNormalization proves scaling preserves the actual variational eigenspace and computes the norm; scalar_normalizeEigen_ae transfers the positive coefficient to the original volume measure, so no pointwise representative of an Lp class is assumed. The finite K2 dimension threshold is intersected with the established parity tail. CorePotential.core_contract then supplies the open convex neighborhood containing the closed core, and convexity and Lipschitz continuity of the actual potential there. The general core_spectral_discharge is instantiated with the actual detector smoothness, compact support, positive margin and proved negative Gaussian expectation. Closure continuity of the eigenfunction and pointwise maximum normalization remain separate obligations."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "cor:core-spectral-discharge"
+    "lem:core-extension-explicit",
+    "lem:wing-geometry-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
