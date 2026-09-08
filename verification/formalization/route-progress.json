@@ -843,6 +843,17 @@
         "HotSpots/Foundations/CoreCutoffBounds.lean"
       ],
       "evidence": "The actual parameter 2+(b-2)*Theta(M_n,F_n,H_n) is C1 with Lipschitz derivative on every bounded ball, has range [2,b], and satisfies the exact K1/sqrt(n) gradient and K2/n almost-everywhere second derivative bounds. The actual assembled statistic derivative is globally sqrt(8+Mf^2)/n-Lipschitz, so Rademacher supplies existence of the ambient second derivative. CoreParameter.cutoff_bounds and cutoff_line_bounds use the exact finite suprema identified by suprema_eq for every smooth compactly supported detector. Every affine line is smooth off the explicitly finite badTimes; the exact first and second bounds hold there, with direction norm factors. constant_break_excess and constant_break_derivatives prove zero excess and both zero derivatives for coordinates fixed at either breakpoint. The line estimates are proved independently of ambient almost-everywhere differentiation. No detector-existence premise is claimed discharged by this unit."
+    },
+    "lem:core-convex-explicit": {
+      "files": [
+        "HotSpots/Foundations/FiniteExceptionConvexity.lean",
+        "HotSpots/Foundations/ConvexityFromLines.lean",
+        "HotSpots/Foundations/CorePotentialCurves.lean",
+        "HotSpots/Foundations/CoreCurvatureAlgebra.lean",
+        "HotSpots/Foundations/CorePotentialConvexity.lean",
+        "HotSpots/Foundations/CorePotentialRegularity.lean"
+      ],
+      "evidence": "CorePotential.core_contract proves the full actual-potential conclusion on the original Euclidean coordinates: axial evenness, convexity, Lipschitz continuity, and an open convex neighborhood (-5,5) x B(0,3*sqrt(n)) containing the closure of the actual core (-4,4) x B(0,2*sqrt(n)). The hypotheses are n>0, D>K1^2/2, n>=5*K2 and the fixed smooth compactly supported detector; K1 and K2 are the exact finite suprema from CoreCutoffBounds. Both signed branches epsilon*a(y)*x+D/n*x^2+norm(y)^2, for abs(epsilon)<=1, are proved convex by exact line derivatives, the complete cutoff line estimates, square completion, and a proved finite-exception monotonicity lemma. The actual potential is their maximum for epsilon=+1,-1 because a>=2, which handles the axial corner and all constant-break lines without invoking ambient almost-everywhere Hessians. Each branch is C1 on the compact convex closed neighborhood, hence Lipschitz there; the maximum and coordinate map give the asserted Lipschitz bound. This proves the original conclusions by an equivalent two-branch argument."
     }
   },
   "partial": {

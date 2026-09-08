@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **75 of 204 selected proof units (36.8%)**.
+The current checked coverage is **76 of 204 selected proof units (37.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual core potential a_n(y)*abs(x)+(D/n)*x^2+norm(y)^2 is even
+  in x, convex and Lipschitz on (-5,5) times B(0,3*sqrt(n)), which is proved
+  open, convex and to contain the closure of the core. The hypotheses use
+  the exact K1,K2 constants, D>K1^2/2 and n>=5*K2. Both signed branches
+  are convex by the sharp line estimates and square completion. A proved
+  finite-exception monotonicity lemma combines their smooth pieces; the
+  actual potential is their maximum because a_n>=2. This also handles the
+  axial corner and constant transverse break coordinates. Compact convex
+  bounds on each C1 branch give Lipschitz continuity. This completes
+  `lem:core-convex-explicit`.
 
 - The actual core parameter 2+(b-2)*Theta(M_n,F_n,H_n) has range [2,b],
   is C1 with a Lipschitz derivative on each bounded ball, and has the exact
@@ -612,7 +623,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4755** public and private
+The current support axiom audit passed for all **4800** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
