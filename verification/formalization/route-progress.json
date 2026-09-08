@@ -518,7 +518,25 @@
       "evidence": "Actual translation isometries transport the canonical cylinder graph and endpoint traces to arbitrary slabs (a,b) times B. The restriction map is a contraction on both actual weak components. slab_interface_traces applies smooth graph density on the full slab and continuity of the two restricted trace maps, proving equality of the actual interface traces for every full weak pair. The fiber Green identity is strengthened to one common full-measure set on which every C1 axial test is valid; it can therefore be applied to cylinder tests depending on the transverse point. Exact product change of variables and L2 integrability justify its integration. Smooth axial cutoffs with values in [0,1] have zero derivative in every transverse direction and are eventually one at each interior point. Their actual compact tests and dominated convergence prove the transverse weak identities without interface terms. The exact restricted-volume splitting at the null interface gives L2 membership and the sum of both half integrals. slab_glued_axial_test cancels the matching trace terms and the vanishing outer-endpoint tests. Linearity of the weak-test defect combines the axial and transverse identities for every constant direction. hasH1Gradient_glue_iff proves both directions for a common pair of representatives, and joinAt_hasH1Gradient_iff gives the full criterion for arbitrary separate weak pairs with completely arbitrary function and gradient values on the interface. The corresponding weighted iff theorems use the already proved equivalence of actual bounded positive weighted and unweighted weak graphs. Arbitrary a<c<b is stronger than the symmetric interval required by the unit."
     }
   },
-  "partial": {},
+  "partial": {
+    "prop:cylinder-parity-explicit": {
+      "files": [
+        "HotSpots/Foundations/WeakOrthogonalPullback.lean",
+        "HotSpots/Foundations/CylinderReflection.lean",
+        "HotSpots/Foundations/SobolevOrthogonal.lean",
+        "HotSpots/Foundations/SlabReflectionTrace.lean",
+        "HotSpots/Foundations/InvolutivePullback.lean",
+        "HotSpots/Foundations/CylinderGraphReflection.lean",
+        "HotSpots/Foundations/WeightTransport.lean",
+        "HotSpots/Foundations/WeightedOrthogonal.lean",
+        "HotSpots/Foundations/OrthogonalInvolution.lean",
+        "HotSpots/Foundations/CylinderWeightedReflection.lean",
+        "HotSpots/Foundations/CylinderParityProjections.lean"
+      ],
+      "evidence": "orthogonal_pullback proves the original distributional identity on arbitrary orthogonal preimages, with the inverse isometry acting on the gradient. The actual Sobolev orthogonal map preserves the full graph norm, scalar L2 inner product and energy. reflection is the Euclidean linear isometry changing only the axial sign; it exchanges reflected slabs and preserves symmetric cylinders. slabTrace_reflect proves the exact reflected endpoint formula for every graph element by smooth graph density. InvolutivePullback.twice_ae transports all exceptional sets and supplies actual involutivity. preserving_of_density constructs weighted measure preservation from the proved base change of measure and actual a.e. density symmetry; WeightedSobolev.orthogonal constructs the weighted graph isometry. weightedGraphReflection supplies the actual involution and preserves the two pairings separately. The even and odd continuous linear projections are constructed as (I+J)/2 and (I-J)/2. Their reflection signs, idempotence, decomposition, cross orthogonality in scalar L2 and energy, and exact squared-norm and energy splittings are all proved. No desired reflection, spectral or heat record is assumed.",
+      "remaining": "Construct even and odd half-cylinder extensions using the checked gluing criterion. Identify the odd admissible half graph with the existing zero-trace mixed space, prove that restriction and extension are inverse on the parity spaces, and prove the factor-two unnormalized norm and energy identities and the exact normalized isometries. The full parity unit is not counted as complete."
+    }
+  },
   "next_dependencies": [
     "prop:cylinder-parity-explicit",
     "lem:parity-eigen-explicit",

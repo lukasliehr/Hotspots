@@ -20,6 +20,16 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- Orthogonal changes of variables preserve actual weak pairs and Sobolev
+  graphs, with the exact transformed gradient, norm and energy. Axial
+  reflection exchanges cylinder halves and transports their endpoint traces.
+  The actual weighted reflection is an involution whenever the bounded
+  density is symmetric a.e. Its even and odd continuous linear projections
+  are idempotent and decompose every graph element, with separate scalar L2
+  and energy orthogonality and exact squared-norm and energy splittings.
+  The parity unit remains partial: the half-cylinder extension and inverse
+  restriction maps and their normalization identities are still required.
+
 - Two actual weak pairs on adjacent cylinder slabs glue precisely when their
   interface traces agree. Translation constructs the slab traces, and smooth
   graph density proves necessity. Integrated fiber Green identities cancel
@@ -340,7 +350,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **2719** public and private
+The current support axiom audit passed for all **2863** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -379,7 +389,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct even and odd graph extensions and their orthogonal splitting.
+1. Construct the even and odd half-cylinder extension maps, prove their
+   inverse restriction identities and the exact normalized norm and energy
+   identities. Reflection, trace transport and orthogonal splitting are
+   already proved.
 2. Prove the full weak eigenfunction correspondence with the half-domain
    forms and the spectral consequence of the half-core gap.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains

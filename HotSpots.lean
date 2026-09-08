@@ -48,3 +48,5 @@ import HotSpots.Foundations.LocalLogEnergy
 import HotSpots.Foundations.InteriorPositiveAE
 import HotSpots.Foundations.GroundSimpleApplications
 import HotSpots.Foundations.CylinderPiecewiseGluing
+import HotSpots.Foundations.SlabReflectionTrace
+import HotSpots.Foundations.CylinderParityProjections
