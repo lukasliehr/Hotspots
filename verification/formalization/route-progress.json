@@ -765,6 +765,17 @@
         "HotSpots/Foundations/GaussianBallGap.lean"
       ],
       "evidence": "The Gaussian ball weight is constructed from exp(-norm(x)^2) on the actual ball. Its polar pushforward equals the product of the normalized sphere measure and the completed truncated radial Gaussian probability; mass one and equality of the normalization with the actual volume integral follow. All ball and radial L2 conditions are derived from compact bounds and the proved support laws. The actual radial average is differentiated under an integrable uniform bound, its gradient is the integral of r times the gradient, and projection gives the exact tangential formula. Vector integral Cauchy-Schwarz is proved from the two L2 hypotheses, including Bochner integrability, by pairing with the normalized integral. The ray derivative, full radial variance bound and radial second moment n/2 give the two component estimates. Actual product variance decomposition, spherical variance and orthogonal radial/tangential energy yield the constant n/(2*(n-1)) for C1 Lipschitz functions. Compact C1 functions are proved globally Lipschitz. hasVarianceBound_of_smooth passes the estimate through the already constructed weighted smooth graph approximation, using continuity of L2 centering and gradient norms. Thus hasVarianceBound and poincare apply to every original HasH1Gradient pair, with no boundary, axis or extra regularity condition. poincare_centered identifies the centered integral. gapConstant_eq and gapConstant_tendsto prove convergence to one half. The constant is independent of R. No spherical spectral result or unproved variance premise is assumed."
+    },
+    "prop:core-marginal-direct": {
+      "files": [
+        "HotSpots/Foundations/PartitionRegularity.lean",
+        "HotSpots/Foundations/GaussianBallPartitionRatio.lean",
+        "HotSpots/Foundations/GaussianBallMarginalMeasure.lean",
+        "HotSpots/Foundations/GaussianBallMarginalGap.lean",
+        "HotSpots/Foundations/CoreMarginalConstants.lean",
+        "HotSpots/Foundations/CoreMarginalGap.lean"
+      ],
+      "evidence": "partition_contDiff proves C1 regularity of the actual finite partition integral using its checked derivative and continuous first moment. partitionAverage is the literal expectation of that partition under the proved Gaussian ball probability. Its explicit positive lower and finite upper bounds give a positive normalization. partitionRatio has integral one, positive lower and finite upper bounds, and C1 regularity on the ball. Its logarithmic gradient is exactly the partition logarithmic gradient, hence bounded by A times the given parameter-gradient bound. partitionWeight constructs the resulting density change. Its volume integral formula is proved, and partitionWeight_measure_eq identifies it with the already constructed ConditionalKernel.marginalProbability, including its actual normalization. marginal_variance_gap applies the completed small-log-gradient theorem and Gaussian ball inequality, with every premise discharged, then transports the result through that measure equality. CoreMarginal.probability specializes to radius 2*sqrt(n), A=4 and epsilon=D/n; probability_integral gives the exact normalized exp(-norm(y)^2)*Z_n(y) density. parameter_denominator proves equality with the specified d_n for L1=16*K1^2, and variance_bound and poincare give the m_n inequality for every original weak H1 pair whenever d_n is positive. Only C1 regularity on the open ball and the first-gradient bound are used. CoreMarginalConstants proves d_n>=1/2, 1/2<=m_n<=3 and 0<=m_n-1/2<=(3+L1)/sqrt(n) under n>=4 and sqrt(n)>=L1. The eventual dimension bounds and squeeze theorem prove eventual positivity and m_n tending to one half for every fixed nonnegative L1. No Hessian bound or unproved marginal normalization is assumed."
     }
   },
   "partial": {
@@ -790,7 +801,6 @@
     }
   },
   "next_dependencies": [
-    "prop:core-marginal-direct",
     "prop:core-variance-explicit",
     "lem:core-mass-explicit",
     "lem:core-mixed-explicit",

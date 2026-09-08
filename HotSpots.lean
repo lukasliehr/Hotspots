@@ -72,3 +72,4 @@ import HotSpots.Foundations.UniformBallPolar
 import HotSpots.Foundations.GaussianPoincareLipschitz
 import HotSpots.Foundations.SpherePoincare
 import HotSpots.Foundations.GaussianBallGap
+import HotSpots.Foundations.CoreMarginalGap

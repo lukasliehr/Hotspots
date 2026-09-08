@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **68 of 204 selected proof units (33.3%)**.
+The current checked coverage is **69 of 204 selected proof units (33.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual core marginal density exp(-norm(y)^2)*Z_n(y) is identified
+  with the proved Gaussian ball probability multiplied by the normalized
+  partition ratio. The ratio has proved mass one, positive lower and finite
+  upper bounds, C1 regularity and logarithmic gradient at most
+  A*K1/sqrt(n). Applying the checked density perturbation theorem gives
+  exactly d_n and m_n for every original weak H1 pair. The bounds
+  d_n>=1/2, 1/2<=m_n<=3 and
+  0<=m_n-1/2<=(3+L1)/sqrt(n) are proved on the stated dimension tail,
+  together with m_n tending to 1/2. This completes
+  `prop:core-marginal-direct`, using only the first-gradient bound.
 
 - The normalized Gaussian law on every ball has the exact polar product
   law and a proved volume normalization. Differentiation of the radial
@@ -549,7 +560,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4312** public and private
+The current support axiom audit passed for all **4382** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -588,12 +599,12 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the actual core marginal variance constant using the completed
-   Gaussian ball estimate, finite conditional partition derivatives and
-   small logarithmic-gradient perturbation estimate. Identify its actual
-   normalized marginal measure and prove the quantitative dimension bounds.
-   Then combine it with the completed conditional Sobolev map to obtain
-   the core anisotropic variance coefficients.
+1. Prove the core anisotropic variance inequality. Use the completed
+   perturbed interval Neumann gap for the conditional axial variance,
+   pass the slice estimate through weighted smooth graph approximation,
+   and combine it with the completed actual marginal bound and conditional
+   Sobolev gradient estimate. Prove the two coefficient limits and the
+   common nonnegative error on the eventual dimension tail.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.
