@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T10:08:59.128801+00:00",
+  "checked_at_utc": "2026-09-08T10:17:02.730792+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "ae4baac86c07c9c2d70efdd6b2e60c7283b73fc63603ea6f875269b72e6877b0",
+    "HotSpots.lean": "5b4c850904754f6f2f67745c327fc136de69ea1b2658e91905239d41ef2ecefc",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -162,6 +162,7 @@
     "HotSpots/Foundations/CorePotentialConvexity.lean": "54232120aca89a1eded63e8f0aaa58460e20de8c6af00821db61df3e34c8a9d9",
     "HotSpots/Foundations/CorePotentialCurves.lean": "a37a33734bc748bf9347cc59aa630cdd774e56262374035775648c15ae862234",
     "HotSpots/Foundations/CorePotentialRegularity.lean": "d92566ce55d1174ad0000bf21fa7d92f251f3f401e3a3989f98297322b4ecf75",
+    "HotSpots/Foundations/CoreRayleighEquality.lean": "d0d01cf4a27dc9ea719b068538d5c17f7c7b4fbaaad71dee897f84772780b06d",
     "HotSpots/Foundations/CoreSpectralDischarge.lean": "0cabe7a466b2044af9211ebadf387db5051d95aa59d800dbcf42e0e170232413",
     "HotSpots/Foundations/CoreSpectralNormalization.lean": "b74fbb126c10fd8926b0553396670d508a3a1c1084c2b7c84da3172047c5faef",
     "HotSpots/Foundations/CoreStatisticLineBounds.lean": "607bc68e72341b403e2a17d0dfeb2701a4a840db5738d1dd139a63ad3e4f8281",
@@ -287,6 +288,7 @@
     "HotSpots/Foundations/FormMinMaxBounds.lean": "26ee6d62a118ce180b8c6c70533dc74877954eca25f2994bdca9d2277d22c7d5",
     "HotSpots/Foundations/FormNashHeat.lean": "ecf280f21762913cacec3a181a53dcffc567cf127fd9e558954c87e0294e2774",
     "HotSpots/Foundations/FormNonnegativeGround.lean": "2468578581a8029c44bcc1f45fdb9209fa24b061885c06ac32b84fcd12082235",
+    "HotSpots/Foundations/FormRayleighEquality.lean": "fdebcb9345f3914508f4f434db7b748db4ca38c7f13df883535fea415799eb66",
     "HotSpots/Foundations/FormSignSimplicity.lean": "e9a4bb7adb9564f11ddc7c44acb67a688c022e2ac67417f5310f398c7b6efa02",
     "HotSpots/Foundations/FormSimpleEigenspace.lean": "1045f6137ccc92f28b68a556d464f464fabd8bd7e04c0c3b7ae7df4834b8748d",
     "HotSpots/Foundations/FormSpectralClassification.lean": "1cce77ba1adacecbb073e534b71aac0053761bf9119f90832f6ab789d7f0020e",
@@ -591,6 +593,7 @@
     "HotSpots/Foundations/WeightedMeasure.lean": "e348f931b9964fc528c4fa50060413c3ce7b415a727a8e6573426a8e127182e3",
     "HotSpots/Foundations/WeightedOrthogonal.lean": "420506ae7b4b6d691eae220178c4bec94446899966251d6a2bd0b48985a728e9",
     "HotSpots/Foundations/WeightedPairingTransfer.lean": "c2fd261ebfe351c8009bb4a2b8f875620adb3faed938c0cb44b25cd49fb5d415",
+    "HotSpots/Foundations/WeightedProbabilityEigen.lean": "c11b180e4cf9eca65c19a1086a33ff1c779db5bdbce9848997474a85a4ef5cd4",
     "HotSpots/Foundations/WeightedRayleighContinuity.lean": "5c9d214eef67215bea484b9f552e64963a61087dee65dc919bce79b0b1d547c5",
     "HotSpots/Foundations/WeightedResolvent.lean": "2fcf69e09ff03a1743517efaac84194d79a912100f4f182d5d6ebfc1742925c5",
     "HotSpots/Foundations/WeightedSlabFiberGreen.lean": "4ae66db8b979030b3642c09fe82a15bb677776facfe7afd66608965d49fcb467",
@@ -607,6 +610,7 @@
     "HotSpots/Foundations/WingActualGaussianGap.lean": "f17fadf61e4746b433ef9526cc2db5f737bff282f0a3e4febd61cc19f4ad3825",
     "HotSpots/Foundations/WingActualMassEnergy.lean": "20714abe10e3248563c7645f981d5acbe08139b42c229ab096469664e126677e",
     "HotSpots/Foundations/WingActualOddRayleigh.lean": "1950104e45dfe4009985a87095f54039a1cdc9d346980c8fb9b798a6d6c67243",
+    "HotSpots/Foundations/WingActualSpectralLimit.lean": "776caed76fac4dc3992d4e48ccc2afc7f9f704d99420430708d533a19e8c241e",
     "HotSpots/Foundations/WingAxialHeight.lean": "fad514e5de689f4bdd72b1c72fc21c6cd4e235a755df7d91b897e01986212fcc",
     "HotSpots/Foundations/WingBarrier.lean": "29022ff99cba273487397ad12738600769ad742a17e7e3b5d70d23323b58e218",
     "HotSpots/Foundations/WingBarrierCoefficient.lean": "e22bd5daab5c1a90ee1b12b0890281d6f621b58e1d2cbe67ec5cea658a78965a",
@@ -617,6 +621,8 @@
     "HotSpots/Foundations/WingCoreRestriction.lean": "89c706248bfb0495bdde4ed99f5a5290853ecf73e6945871a647561329c25a97",
     "HotSpots/Foundations/WingDensity.lean": "3f5794a54da0b840189e6e8abe8f39f82b56c8976c13ff43c2f00ac235d87383",
     "HotSpots/Foundations/WingDomain.lean": "aa0dd74f9642a947ce9c355b63751c06453083f8a65e19c638b0ed33cd4809fd",
+    "HotSpots/Foundations/WingEigenCluster.lean": "f8ca52e036b4213855e58e213794715765384c19546c9420cb675454a8cd11e1",
+    "HotSpots/Foundations/WingEigenProbability.lean": "80b7e514a4ab194c1f6975e373b600e27b995933aaf924fc6bb5860a4c49ce5a",
     "HotSpots/Foundations/WingFiberMass.lean": "a934baf9bb9a52d83c1d85030a9beebd653a9ab86ee1fa1941582b9029063447",
     "HotSpots/Foundations/WingFixedMoments.lean": "36d4df4bfb81754774176c5e64df004cc1d46b80ce356cbe0bf52a087f54aa1a",
     "HotSpots/Foundations/WingGaussianGap.lean": "f7271e5103142c9deb1c90e856be90e49461207e667a4b992efa995e5da3d242",
@@ -647,6 +653,7 @@
     "HotSpots/Foundations/WingScaledCoreMoments.lean": "7b5f275747e301400cd7812208badc4567969258ff4af5d079fde47465ad568d",
     "HotSpots/Foundations/WingShiftedExtension.lean": "350a45c5605cb0b3ab69403fbf8d615e0df345c8e7a98a1e6bba03ea0a0c7f85",
     "HotSpots/Foundations/WingSmoothRayleigh.lean": "a8964f8935e8dd1ac6c1ebecbefac86e1ed44976df028b9d44cbf7266b27520f",
+    "HotSpots/Foundations/WingSpectralLimit.lean": "0b5b6f1ef51cf063b21ca3885f118bcb496851231862171b0df27c1739f414d8",
     "HotSpots/Foundations/ZeroGradient.lean": "a861f6ce22482c880853caf2a48704d5edbd58661343e3b30dc0ea8cec25d42d"
   }
 }

@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **93 of 204 selected proof units (45.6%)**.
+The current checked coverage is **94 of 204 selected proof units (46.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual wing first eigenvalues converge to the actual core odd eigenvalue
+  for every sufficiently large fixed dimension and admissible fixed wing
+  parameters. Every sequence of probability-unit first eigenfunctions has
+  a core L2 subsequence converging to one of the two signed unit odd grounds.
+  Equality in the core Rayleigh inequality is proved through its spectral
+  coefficients, and the real-tail convergence criterion rules out escaping
+  sequences of counterexamples. No boundary regularity is assumed.
+  This completes `thm:wing-spectral-l2`.
 
 - Actual core restrictions are compact in scalar L2 for every sequence of
   bounded full probability norms and energies. Finite spectral energy sums
@@ -799,7 +808,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5878** public and private
+The current support axiom audit passed for all **5932** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -838,8 +847,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove convergence of the actual wing first eigenvalues and the two signed
-   core L2 limits, then eventual wing simplicity and oddness.
+1. Prove eventual wing simplicity and oddness, orient the unit eigenfunction
+   by positive-half positivity, then obtain the full-family core and varying
+   probability L2 limits.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

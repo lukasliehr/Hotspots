@@ -99,3 +99,4 @@ import HotSpots.Foundations.WingActualBarrier
 import HotSpots.Foundations.WingActualMassEnergy
 import HotSpots.Foundations.WingActualOddRayleigh
 import HotSpots.Foundations.WingActualCoreCompactness
+import HotSpots.Foundations.WingActualSpectralLimit
