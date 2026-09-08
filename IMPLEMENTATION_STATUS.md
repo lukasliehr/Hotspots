@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **115 of 204 selected proof units (56.4%)**.
+The current checked coverage is **116 of 204 selected proof units (56.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The convex Neumann parabolic comparison is proved directly by the explicit
+  quadratic strict barrier and compact maxima. Inward normal curves exclude
+  boundary maxima; interior maxima retain the correct left time derivative
+  at the terminal time. Sending epsilon to zero proves the full closed-cylinder
+  bound, with one-sided endpoint derivatives. This completes
+  `lem:convex-parabolic-comparison`.
 
 - Every bounded open convex domain now has the explicit smooth convex
   exhaustion from the proof plan. Gauge smoothing and the quadratic term

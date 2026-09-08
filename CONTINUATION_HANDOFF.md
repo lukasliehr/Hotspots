@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 56.4% — 115 of 204 selected proof units verified.**
+**Progress: 56.9% — 116 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:smooth-convex-exhaustion`; previous unit is `prop:inner-domain-resolvent`.
+- Latest complete unit: `lem:convex-parabolic-comparison`; previous unit is `lem:smooth-convex-exhaustion`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T17:21:18.266978+00:00`.
-- `lake build HotSpots Showcase` passed (9,516 jobs).
-- All 7,900 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T17:35:07.807322+00:00`.
+- `lake build HotSpots Showcase` passed (9,524 jobs).
+- All 7,950 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -165,17 +165,33 @@ partial of `joint` is gradient norm. `regular_level_graph` applies the smooth
 implicit function theorem. `SmoothInnerExhaustion.local_graph` applies at
 every boundary point. Translation back is fully proved.
 
-Continue with `lem:convex-parabolic-comparison`, then `lem:smooth-neumann-bernstein`,
-then `lem:uniform-euler-heat` and `lem:weight-resolvent-bound`.
-No Lean source for the next unit was present at this checkpoint.
-The comparison unit is a direct strict-barrier argument, not an imported
-parabolic maximum principle. Use an inner ball B(a,r) and outer R, prove
-inner(x-a,normal)>=r on the boundary via supporting_gradient. The barrier
-H-epsilon*(norm(x-a)^2+(2*d+2*K*R+1)*(time-s)) has strictly negative residual
-and outward derivative. At a boundary maximum use the inward normal curve;
-at an interior spatial maximum the gradient is zero and Laplacian nonpositive.
-Keep the nonnegative left time derivative when the maximum is at terminal T.
-Then send epsilon to zero.
+The convex parabolic comparison unit is complete in eight modules listed in
+its ledger entry. `ClassicalPDE.convex_parabolic_comparison` proves the full
+closed-cylinder bound for bounded nonempty smooth convex regular sublevels.
+It uses the actual Mathlib Laplacian, `open Laplacian` for notation Delta.
+`CylinderRegularity` consists of cylinder continuity, spatial C2 at each point,
+and `HasDerivWithinAt` in time on the closed interval. Thus one-sided endpoint
+derivatives suffice. `terminal_max_time_nonneg` keeps the left derivative.
+`ScalarExtremum` proves secant tests and the second-derivative test by MVT.
+`SpatialExtremum.line_second_derivative` identifies actual Hessian evaluations;
+`maximum_gradient_zero` and `maximum_laplacian_nonpos` give the spatial tests.
+`ConvexNormalGeometry` proves the supporting normal, exact inner-ball lower
+bound, actual inward normal derivative/curve and boundary maximum sign.
+`QuadraticParabolicBarrier` computes exact radius-square and barrier derivatives.
+`ParabolicStrictification.strictify_residual` gives <=-epsilon for C=2d+2KR+1;
+`strictify_normal` gives the negative outward sign. The compact maximum proof
+and epsilon limit are complete. `ConvexSublevelGeometry` generalizes closure
+and frontier identities to an arbitrary interior point, and the final wrapper
+constructs the needed balls. No parabolic maximum principle is imported.
+
+Continue with `lem:smooth-neumann-bernstein`, then `lem:uniform-euler-heat`
+and `lem:weight-resolvent-bound`. No Lean source for Bernstein was present at
+this checkpoint. Its exact acceptance conditions are in proof-step-plan.json.
+Derive coordinate product identities and mixed-partial commutation, convex
+Hessian nonnegativity from the centered second difference, the Neumann
+boundary sign from a tangent level curve and differentiated unit normal,
+then use H=(time-s)*norm(gradient v)^2+v^2/2 and let s decrease to zero.
+The smooth solution is explicitly supplied; do not claim its existence.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -221,10 +237,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:convex-parabolic-comparison`
-2. `lem:smooth-neumann-bernstein`
-3. `lem:uniform-euler-heat`
-4. `lem:weight-resolvent-bound`
+1. `lem:smooth-neumann-bernstein`
+2. `lem:uniform-euler-heat`
+3. `lem:weight-resolvent-bound`
+4. `thm:actual-heat-stability`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

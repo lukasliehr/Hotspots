@@ -1409,14 +1409,27 @@
         "HotSpots/Foundations/SmoothConvexExhaustion.lean"
       ],
       "evidence": "ConvexExhaustion.exists_canonical_smooth_exhaustion constructs SmoothInnerExhaustion for every bounded nonempty open convex Euclidean domain. exists_centered constructs the translated inner/outer ball geometry. ConvexGauge proves absorbency, convexity, both norm bounds, the exact strict gauge sublevel identity and the inverse-inner-radius Lipschitz bound without any symmetry premise. The actual scale is 1/(8*(j+1)); smoothedGauge uses the radius r*scale probability convolution, defining adds scale*norm^2, and level is 1-2*scale. SmoothConvexSublevels proves smoothness, convexity, nonemptiness, compact closure contained in the domain, and eventual containment of every compact subset without nestedness. supporting_gradient uses the segment secant inequality and its one-sided derivative limit; this yields nonzero gradient on the entire level. ConvexSublevelBoundary proves the exact closure and frontier identities by inward convex combinations. NormalCoordinates constructs the actual tangent-kernel times real continuous linear equivalence and its explicit inverse. RegularLevelGraph computes the normal partial derivative as the gradient norm, constructs the scalar continuous linear equivalence with reciprocal inverse, and applies the smooth implicit function theorem to obtain the full local level graph. Translation back preserves every property. SmoothInnerExhaustion.local_graph applies the constructed graph theorem at every boundary point. All 7900 support declarations passed the full pinned remote audit at 2026-09-08T17:21:18.266978+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:convex-parabolic-comparison": {
+      "files": [
+        "HotSpots/Foundations/ScalarExtremum.lean",
+        "HotSpots/Foundations/ConvexNormalGeometry.lean",
+        "HotSpots/Foundations/SpatialExtremum.lean",
+        "HotSpots/Foundations/QuadraticParabolicBarrier.lean",
+        "HotSpots/Foundations/StrictParabolicComparison.lean",
+        "HotSpots/Foundations/ParabolicStrictification.lean",
+        "HotSpots/Foundations/ConvexSublevelGeometry.lean",
+        "HotSpots/Foundations/ConvexParabolicComparison.lean"
+      ],
+      "evidence": "ClassicalPDE.convex_parabolic_comparison proves H<=B on the full closed cylinder of every bounded nonempty smooth convex regular sublevel, using the actual Mathlib Euclidean Laplacian and the original gradient. CylinderRegularity allows time derivatives within the closed interval, so endpoint derivatives are one-sided. normal_support and normal_inner_ball prove the supporting halfspace and exact inner-ball normal lower bound; closure of the ball supplies the limiting radial point. inward_normal_derivative and inward_normal_inside construct the inward curve, and boundary_max_normal_nonneg derives its first-derivative sign. ScalarExtremum proves the one-sided secant tests and the second-derivative maximum sign by secant limits and the mean value theorem; SpatialExtremum applies every coordinate line and sums the actual Hessian trace. strict_parabolic_comparison uses compact attainment, excludes the initial time, and retains the nonnegative left time derivative at the terminal time. radiusSquare and barrier have exact gradient, Hessian, Laplacian and time derivatives. strictify subtracts epsilon*(norm(x-a)^2+(2*d+2*K*R+1)*(t-s)); strictify_residual proves residual<=-epsilon and strictify_normal proves strictly negative outward derivative. comparison_with_inner_ball excludes every excessive compact maximum and passes epsilon down to zero. ConvexSublevelGeometry identifies arbitrary-centered closure and frontier, and the final theorem constructs inner/outer balls. No imported parabolic maximum principle, existence assumption, or new mathematical premise is used. All 7950 support declarations passed the full pinned remote audit at 2026-09-08T17:35:07.807322+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:convex-parabolic-comparison",
     "lem:smooth-neumann-bernstein",
     "lem:uniform-euler-heat",
-    "lem:weight-resolvent-bound"
+    "lem:weight-resolvent-bound",
+    "thm:actual-heat-stability"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
