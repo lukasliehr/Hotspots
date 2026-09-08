@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **53 of 204 selected proof units (26.0%)**.
+The current checked coverage is **54 of 204 selected proof units (26.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -20,18 +20,23 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
-- The actual conditional partition integral has positive lower and finite
-  upper bounds and equals the existing interval weight mass. Every polynomial
-  moment can be differentiated using a compact-rectangle integrable
-  dominator. The normalized kernel integrates to one and agrees with the
-  existing probability density. Its mean lies in [0,A], its variance lies
-  in [0,A^2], and the parameter derivative of its mean is minus its variance.
-  Actual parameter gradients give the marginal gradient and the negative
-  rank-one variance term in its Hessian. Wherever the parameter gradient is
-  differentiable, the actual marginal Hessian has the written lower bound
-  `2 - (A*K2 + A^2*K1^2)/n`. This is partial progress on
-  `lem:conditional-kernel`: the general conditional-mean covariance formula
-  and the a.e. justification for locally C1,1 inputs remain to be supplied.
+- The actual finite conditional kernel is constructed and differentiated.
+  Its partition integral has the stated positive lower and finite upper
+  bounds and equals the existing interval weight mass. The normalized kernel
+  integrates to one and agrees with the existing probability density. Its
+  actual conditional mean lies in [0,A], its variance lies in [0,A^2], and
+  the parameter derivative of its mean is minus its variance. Every C1 test
+  on a neighborhood of the closed integration cylinder has the conditional
+  gradient equal to the mean of its parameter gradient minus its covariance
+  with the axial coordinate times the parameter gradient. Compact parameter
+  neighborhoods provide actual integrable differentiation bounds; all partial
+  derivative regularity assumptions are discharged from the C1 test.
+  Local Rademacher and countable local-a.e. gluing establish the actual
+  marginal Hessian identity almost everywhere for locally C1,1 parameters.
+  The negative rank-one variance term yields the exact lower coefficient
+  `2 - (A*K2 + A^2*K1^2)/n`, whose limit is proved with constants fixed in
+  advance. The extension of the conditional gradient to actual Sobolev graph
+  functions remains the separate weak conditional-mean unit.
 
 - The general strict half-gap deduction for a symmetric weighted cylinder.
   An actual half variance inequality with a constant strictly above the
@@ -394,7 +399,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3351** public and private
+The current support axiom audit passed for all **3391** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -433,10 +438,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Complete the conditional-mean covariance formula and a.e. C1,1 kernel
-   conclusions, then construct the weak conditional mean map. Continue with
-   the Gaussian-ball and marginal estimates for the actual core variance
-   inequality.
+1. Construct the weak conditional mean map on the actual weighted graph,
+   using the completed kernel derivative formula, smooth graph density and
+   weak-gradient closedness. Continue with the Gaussian-ball and marginal
+   estimates for the actual core variance inequality.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.

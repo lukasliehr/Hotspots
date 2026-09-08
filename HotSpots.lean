@@ -55,3 +55,4 @@ import HotSpots.Foundations.CylinderNormalizedParityIsometries
 import HotSpots.Foundations.CylinderParityEigenRestriction
 import HotSpots.Foundations.CylinderParityGapSpectrum
 import HotSpots.Foundations.ConditionalHessianBound
+import HotSpots.Foundations.ConditionalKernel
