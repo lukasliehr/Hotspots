@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **62 of 204 selected proof units (30.4%)**.
+The current checked coverage is **63 of 204 selected proof units (30.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,16 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Normalized polar integration now holds for nonnegative measurable and
+  integrable signed functions, with the exact r^(d-1) density and d*v_d
+  normalization of the actual volume.toSphere measure. Total measurable
+  coordinates allow any fixed direction at zero. The actual stdGaussian
+  has independent radius and uniform direction, radius second moment d,
+  and zero mass at the origin; the laws also transfer to arbitrary Gaussian
+  random variables. Uniform probability on the actual ball has radial
+  density d*r^(d-1)/R^d on (0,R). All sphere, ball and radial normalization
+  and probability claims are proved. This completes `lem:polar-probability`.
 
 - Standard Gaussian integration by parts is proved for C1 functions with
   polynomial growth of the function and the directional derivative. The
@@ -492,7 +502,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3932** public and private
+The current support axiom audit passed for all **4046** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;

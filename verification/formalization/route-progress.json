@@ -696,6 +696,20 @@
         "HotSpots/Foundations/GaussianRotation.lean"
       ],
       "evidence": "probability is the pinned Mathlib stdGaussian on the original Space d. norm_pow_integrable and polynomial_bound_integrable derive all polynomial-growth integrability from the existing Gaussian finite-moment theorem. rotation_map applies the centered Gaussian product rotation theorem, and rotatedFirst_map proves the exact first marginal. inner_square_integral uses the actual standard covariance and zero mean; second_moment sums the orthonormal coordinates to prove E(norm X squared)=d. product_norm_sum_pow_integrable and product_polynomial_integrable cover every polynomial in norm X plus norm Y. pi_probability_density proves equality of the product Gaussian with its product density by equality on measurable rectangles and finite-product integration. integral_density and integrable_density_iff transfer the actual stdGaussian measure through the volume-preserving Euclidean coordinate equivalence. density_eq proves the exact normalized exponential exp(-norm x squared/2), density_contDiff proves smoothness and density_fderiv proves its derivative is minus inner x v times the density. integration_by_parts_of_integrable supplies all three absolute-integrability premises of ambient integration by parts using that density. HasPolynomialGrowth.inner_mul proves the remaining position-times-function growth bound, and integration_by_parts and coordinate_integration_by_parts require exactly C1 regularity and polynomial growth of the function and the derivative in the direction used. independent_joint_map, independent_rotated_map and independent_polynomial_integrable transfer the canonical identities to arbitrary independent Gaussian random variables with the stated laws; second_moment_of_map transfers the second moment. rotatedFirst_integral supplies the marginal integral identity for measurable integrands. No boundary term or additional Gaussian identity is assumed."
+    },
+    "lem:polar-probability": {
+      "files": [
+        "HotSpots/Foundations/PushforwardDensity.lean",
+        "HotSpots/Foundations/SphereProbability.lean",
+        "HotSpots/Foundations/PolarAssembly.lean",
+        "HotSpots/Foundations/PolarCoordinates.lean",
+        "HotSpots/Foundations/PolarIntegration.lean",
+        "HotSpots/Foundations/PolarRadialDensity.lean",
+        "HotSpots/Foundations/GaussianPolar.lean",
+        "HotSpots/Foundations/UniformBallProbability.lean",
+        "HotSpots/Foundations/UniformBallPolar.lean"
+      ],
+      "evidence": "SphereProbability constructs the normalized actual volume.toSphere measure, proves its mass is one, and supplies a fixed sphere point in every positive dimension. PolarAssembly transfers the pinned generalized polar theorem to the actual map (omega,r) -> r smul omega, with the positive-radius density r^(d-1). PushforwardDensity proves density transport under measure-preserving maps. polar_lintegral and polar_integral give the full normalized formula for nonnegative measurable and integrable signed scalar functions, using actual Tonelli/Fubini and the coefficient d times unit-ball volume. Total measurable coordinates assign any prescribed sphere point at zero and are proved equal to normalization away from zero. radial_coordinates_map proves the product law of every measurable radial ambient density. GaussianPolar identifies the pinned stdGaussian with its exact exponential density and proves the actual product law, the direction and radius marginals, independence, radial second moment d, and zero mass at the origin. The product law, direction law and independence transfer to arbitrary Gaussian random variables; the preceding second_moment_of_map supplies their second moment. UniformBallProbability constructs actual normalized restricted volume, proves the ball mass is unitBallVolume times R^d, and identifies its radial ambient density. ballRadial_density and uniformBall_polar_density give exactly the radial density d*(R^d)^(-1)*r^(d-1) on (0,R). Both radial measures are proved to be probability measures. No spherical or Gaussian probability identity is assumed."
     }
   },
   "partial": {
@@ -721,7 +735,6 @@
     }
   },
   "next_dependencies": [
-    "lem:polar-probability",
     "lem:gaussian-poincare-smooth",
     "lem:gaussian-poincare-lipschitz",
     "lem:sphere-homogeneous",
