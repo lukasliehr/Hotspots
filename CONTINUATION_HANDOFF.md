@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 55.4% — 113 of 204 selected proof units verified.**
+**Progress: 55.9% — 114 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:hilbert-weak-subsequence`; previous unit is `lem:smooth-convex-potential`.
+- Latest complete unit: `prop:inner-domain-resolvent`; previous unit is `lem:hilbert-weak-subsequence`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T16:58:55.619339+00:00`.
-- `lake build HotSpots Showcase` passed (9,497 jobs).
-- All 7,678 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T17:08:30.202454+00:00`.
+- `lake build HotSpots Showcase` passed (9,506 jobs).
+- All 7,753 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -140,26 +140,42 @@ orthonormality and completeness of scalar basis times coordinate vectors.
 `WeightedAmbientWeakCompactness.ambientBasis` uses the actual scalar spectrum;
 `scaled_weak_subsequence` handles sqrt(h) gradient scaling.
 
-Continue with `prop:inner-domain-resolvent`, then `lem:smooth-convex-exhaustion`.
-No Lean source for the next unit was present at this checkpoint.
-The resolvent unit must zero-extend both components only in L2, pass compact
-weak tests using eventual support containment, restrict every actual full
-graph test, identify the full variational limit, and obtain strong convergence
-by self-testing and the just-proved weak-plus-norm lemma. Apply to every
-subsequence for full convergence; do not assume nestedness.
+The inner-domain resolvent unit is complete in nine modules listed in the
+ledger. `InnerDomain.actual_inner_resolvent_convergence` gives the actual
+restricted weight and full-sequence scalar-error squared plus h times gradient
+error squared limit. `restrictedZeroStep_*_ae` identify the literal indicators
+of the actual resolvent components. `WeightedDualTest` explicitly divides
+compact tests by the density and proves the weighted pairing. Compact supports
+are eventually inside the inner domain; the limit is an actual weak graph pair.
+Every full graph test is restricted, dominated convergence passes its equation,
+and uniqueness identifies the full Neumann resolvent. Self-testing supplies
+both the common norm bound and norm convergence. The argument is applied to
+every subsequence, without nestedness or any weak derivative of a zero extension.
 
-Useful existing APIs:
-- `BoundedWeight.restrictDomain hUD` and `measure_restrictDomain hUD hU`.
-- `WeightedSobolev.restrictTo W V hUD`, `_scalar`, `_gradient`.
-- `Variational.stepLift`, `stepLift_variational`, `stepLift_unique`,
-  `stepResolvent_norm_le`; `WeightedSobolev.variational_energy`.
-- `Sobolev.Test.functional` and `functional_apply` give the exact compact
-  gradient identity as a bounded linear functional on the unweighted ambient.
-- `BoundedWeight.toBase`, `_ae`, `fromBase`, `_ae`, `integral_density`.
-- `BoundedWeight.l2_norm_sq_integral` and `Sobolev.norm_toLp_sq`.
-- `tendsto_of_subseq_tendsto` is already used in `WingSpectralLimit`.
-- Generic L2 restriction/zero-extension can be built with MemLp.toLp;
-  `memLp_indicator_iff_restrict` and `integral_indicator` give the identities.
+Continue with `lem:smooth-convex-exhaustion`. No Lean source for the next unit
+was present at this checkpoint. Its exact required functions are gauge p,
+a_j=1/(8*(j+1)), p_j the radius r*a_j probability convolution, q_j=p_j+a_j*norm^2,
+c_j=1-2*a_j. Prove compact closed sublevels inside D, eventual compact containment,
+nonzero gradient on the level, exact closure/boundary, and smooth local graphs
+using the scalar normal derivative and explicit reciprocal inverse.
+
+Useful remotely read Mathlib APIs:
+- Analysis/Convex/Gauge.lean: `absorbent_ball_zero`, `Absorbent.mono`,
+  `gauge_nonneg`, `gauge_zero`, `gauge_add_le hc habs`,
+  `gauge_smul_of_nonneg`, `setOfPred_gauge_lt_one_eq_self_of_isOpen hc h0 ho`,
+  `Convex.lipschitzWith_gauge hc hr hball`, `mul_gauge_le_norm hball`,
+  `le_gauge_of_subset_closedBall habs hR houter`.
+  No symmetry hypothesis is needed. Prove convexity by subadditivity and
+  nonnegative homogeneity; `smooth_properties` supplies the mollification.
+- Analysis/Calculus/ImplicitContDiff.lean: `ContDiffAt.implicitFunction cdf pn hinv`,
+  `implicitFunction_apply_self`, `eventually_apply_eq_iff_implicitFunction`,
+  `eventually_apply_implicitFunction`, `contDiffAt_implicitFunction`.
+  Here hinv is `(fderiv real f u).comp (ContinuousLinearMap.inr ...).IsInvertible`.
+  Take E1 to be the gradient-orthogonal hyperplane and E2=real, with
+  f(y,z)=q(x+y+z*unitNormal); derivative in z is norm(gradient q x).
+- `contDiff_norm_sq real`; `HasFDerivAt.norm_sq`; `fderiv_norm_sq_apply`.
+- Convex/Deriv.lean has 1D slope/derivative inequalities. The supporting-gradient
+  estimate can be proved directly from positive difference quotients on a segment.
 
 ## Publication
 
@@ -167,8 +183,9 @@ The user authorized publication to `https://github.com/lukasliehr/Hotspots`
 on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
-The 113-unit checkpoint is published on main; use the checkpoint commit from
-`git log` and `git ls-remote origin refs/heads/main` to identify its SHA.
+The 113-unit checkpoint is published on main and its remote SHA was verified:
+`f9ac0862670049306f066241bfb095ae757d3bb1`. Later local checkpoints need not yet
+be published until the threshold below.
 The next publication threshold is **124/204 (60.8%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -181,8 +198,7 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:inner-domain-resolvent`
-2. `lem:smooth-convex-exhaustion`
+1. `lem:smooth-convex-exhaustion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

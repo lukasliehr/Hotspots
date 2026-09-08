@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **113 of 204 selected proof units (55.4%)**.
+The current checked coverage is **114 of 204 selected proof units (55.9%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual positive-step Neumann resolvents now converge strongly under inner
+  exhaustion in both value and gradient L2 norms. Separate zero extensions,
+  inverse-density compact tests, every full-domain graph test, self-testing
+  and uniqueness prove the full sequence limit without nestedness. This
+  completes `prop:inner-domain-resolvent`.
 
 - Weak subsequences now exist in the actual scalar/vector weighted L2 space.
   Finite rational basis combinations establish separability; Riesz and one

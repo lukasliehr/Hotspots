@@ -1380,11 +1380,24 @@
         "HotSpots/Foundations/WeightedAmbientWeakCompactness.lean"
       ],
       "evidence": "HilbertWeak.rational_span_dense and rational_span_countable establish separability through finite rational combinations of the countable Hilbert basis. The rational span closure is proved to be a real submodule by density of rational scalars and continuity; the real basis dense span makes it all of H. exists_weak_subsequence sends the bounded sequence by the norm-preserving Riesz equivalence into one fixed closed dual ball, applies sequential weak-star compactness under the constructed separability, and identifies the pointwise functional limit by inverse Riesz. weak_norm_bounded supplies the bounds needed for real liminf; norm_le_liminf tests against the limit vector and treats zero separately. tendsto_of_weak_and_norm uses the squared-distance identity and square-root continuity. L2Coordinates.basis explicitly multiplies the scalar Hilbert basis by each finite Euclidean coordinate vector; exact lift/projection pairings prove orthonormality and coordinatewise completeness. productBasis takes their union in the orthogonal scalar/vector factors. WeightedSobolev.ambientBasis uses the actual convex Neumann scalar spectrum, and scaled_weak_subsequence handles the actual fixed weighted ambient space with the positive sqrt(h) gradient scaling. All 7678 support declarations passed the full pinned remote audit at 2026-09-08T16:58:55.619339+00:00; original definitions and final theorem type are unchanged."
+    },
+    "prop:inner-domain-resolvent": {
+      "files": [
+        "HotSpots/Foundations/HilbertWeakMaps.lean",
+        "HotSpots/Foundations/L2RestrictedMeasure.lean",
+        "HotSpots/Foundations/WeightedDualTest.lean",
+        "HotSpots/Foundations/WeightedAmbientScale.lean",
+        "HotSpots/Foundations/InnerDomainGraphLimit.lean",
+        "HotSpots/Foundations/InnerDomainIntegralLimit.lean",
+        "HotSpots/Foundations/InnerDomainResolventBasic.lean",
+        "HotSpots/Foundations/InnerDomainResolventLimit.lean",
+        "HotSpots/Foundations/InnerDomainResolvent.lean"
+      ],
+      "evidence": "InnerDomain.actual_inner_resolvent_convergence proves the full-sequence sum of squared scalar L2 error and h times squared gradient L2 error tends to zero for actual positive-step full Neumann resolvents and actual restrictions of a fixed bounded positive weight. L2RestrictedMeasure constructs restriction and separate scalar/vector zero extensions with exact norms and pairings. WeightedDualTest explicitly divides unweighted L2 tests by the density, proves their weighted L2 membership from the positive lower bound, and proves the exact pairing identity. InnerDomainGraphLimit passes compact interior gradient tests using eventual support containment and identifies the weak limit as an actual graph member without asserting any zero extension is a weak pair. InnerDomainResolventBasic uses actual self-testing for the common fixed Hilbert norm bound, and restricts every full-domain graph test through restrictTo in the full resolvent identity. InnerDomainIntegralLimit applies dominated convergence from eventual singleton containment without nestedness. weak_step_identify retains every actual graph test and uses variational uniqueness. strong_step_of_weak obtains norm convergence from self-testing and uses the audited weak-plus-norm theorem. exists_strong_step_subsequence performs the actual weak extraction; inner_resolvent_scaled_tendsto applies it to every subsequence and proves whole-sequence convergence. restrictedZeroStep_scalar_ae and restrictedZeroStep_gradient_ae identify the literal indicators of the actual restricted resolvent components. All 7753 support declarations passed the full pinned remote audit at 2026-09-08T17:08:30.202454+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "prop:inner-domain-resolvent",
     "lem:smooth-convex-exhaustion"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
