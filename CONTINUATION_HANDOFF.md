@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 57.8% — 118 of 204 selected proof units verified.**
+**Progress: 58.3% — 119 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:uniform-euler-heat`; previous unit is `lem:smooth-neumann-bernstein`.
+- Latest complete unit: `lem:weight-resolvent-bound`; previous unit is `lem:uniform-euler-heat`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T18:06:27.847950+00:00`.
-- `lake build HotSpots Showcase` passed (9,551 jobs).
-- All 8,118 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T18:12:51.133860+00:00`.
+- `lake build HotSpots Showcase` passed (9,560 jobs).
+- All 8,186 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -208,14 +208,30 @@ diagonal Parseval bound; `stepResolvent_uniform_euler` handles literal
 positive N. `neumannHeat_uniform_euler` instantiates the actual weighted
 Neumann spectrum. Every bound uses the same domain-independent scalar error.
 
-Continue with `lem:weight-resolvent-bound`, then `thm:actual-heat-stability`.
-No unverified Lean experiment is pending at this checkpoint. Existing APIs:
-`WeightRelativeDensity` gives the exact relative measure and graph a.e.
-identifications. `WeightedGraphChange.changeWeight` preserves the actual weak
-graph. `DensityPerturbation.integral_error` and `L2Estimates.integral_norm_mul_le`
-give the needed pairing bounds. `InnerDomain.neumannStep_scaled_norm_le`
-is the already-proved self-testing estimate for the actual scaled graph.
-`WeightedAmbientScale` supplies its norm-square and inner identities.
+The changing-weight resolvent unit is complete in nine modules listed in
+the ledger. `weight_resolvent_bound` gives the exact 2*delta/(1-delta)
+square-root integral estimate. `changedStep_residual_integral` retains
+exactly (w_prime-w)*((f-u)*e-h*inner(gradient u,gradient e)). The actual
+variational identities, self-testing and weighted product Cauchy-Schwarz
+are proved, including zero-norm division handling. `changedStep` is the
+actual primed resolvent transported to the base L2 space; `changedStepLift`
+is its actual base weak graph. `changedStep_difference_opNorm` gives the
+single-step operator error. `changedStep_iterate` identifies every power
+with conjugation of the primed power. `weight_resolvent_power_bound` proves
+the common sqrt((1+delta)/(1-delta)) operator bound for all powers.
+`BoundedWeight.changeL2` has inverse, representative, pairing and squared
+norm comparisons. `relativeDensity_close_iff` converts the original ratio.
+
+Continue with `thm:actual-heat-stability`, then `cor:gradient-smooth-reduction`.
+No unverified Lean experiment is pending. For heat stability, first prove
+the noncommutative telescoping identity and fixed-power convergence. The
+existing `L2Restriction.restrict`/`extend` are functions with norm bounds;
+linear-map wrappers and restrict-after-extend cancellation remain to add.
+`actual_inner_resolvent_convergence` gives scalar+gradient squared errors;
+extract scalar strong convergence and use uniform Euler at fixed N before
+letting N grow. For weight convergence, use `changedStep_difference_opNorm`,
+the common power bound, and converted primed Euler error. Preserve the
+separate strong domain limit and operator-norm weight limit.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -261,10 +277,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:weight-resolvent-bound`
-2. `thm:actual-heat-stability`
-3. `cor:gradient-smooth-reduction`
-4. `lem:local-weak-difference-quotients`
+1. `thm:actual-heat-stability`
+2. `cor:gradient-smooth-reduction`
+3. `lem:local-weak-difference-quotients`
+4. `lem:finite-box-extension-embedding`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

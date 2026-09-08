@@ -1459,14 +1459,28 @@
         "HotSpots/Foundations/UniformNeumannEuler.lean"
       ],
       "evidence": "Spectral.eulerError is the actual real supremum of the scalar errors over x>=0 for n+1 steps. eulerError_step_count identifies the literal N-step supremum for every N>=1; eulerError_step_count_tendsto proves its limit is zero. The scalar set contains zero and is bounded by one. log_one_add_quadratic proves both logarithmic bounds by differentiating the differences, with derivatives q^2/(1+q) and q/(1+q). scalarEuler_exp and scalarEuler_log_error give the exact exponential form and exponent bounds. scalarEuler_compact_bound proves the exp(R^2/(2*N))-1 bound; scalarEuler_antitone and scalarEuler_tail_bound give the decreasing-tail bound. eulerError_tendsto first chooses R with small exponential tail, then the common N controlling both parts, giving a uniform bound for every nonnegative x including zero. Variational.eulerApprox_uniform_bound identifies the actual Euler-minus-heat vector with the diagonal coefficient error and applies its Parseval norm bound. stepResolvent_uniform_euler gives the literal N-step iterate for every N>=1. WeightedSobolev.neumannHeat_uniform_euler instantiates the actual constructed convex weighted Neumann spectrum. The same scalar supremum is independent of time, domain, weight, spectrum and multiplicities. All 8118 support declarations passed the full pinned remote audit at 2026-09-08T18:06:27.847950+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:weight-resolvent-bound": {
+      "files": [
+        "HotSpots/Foundations/DensityInnerError.lean",
+        "HotSpots/Foundations/RelativeL2Change.lean",
+        "HotSpots/Foundations/WeightedStepGeometry.lean",
+        "HotSpots/Foundations/RelativeStepComparison.lean",
+        "HotSpots/Foundations/ChangedStepResolvent.lean",
+        "HotSpots/Foundations/RelativeIntegralDifference.lean",
+        "HotSpots/Foundations/WeightResidualIntegral.lean",
+        "HotSpots/Foundations/ChangedStepPowers.lean",
+        "HotSpots/Foundations/WeightResolventBound.lean"
+      ],
+      "evidence": "WeightedSobolev.weight_resolvent_bound proves the exact square-root integral graph error <=2*delta/(1-delta)*norm(f) for every positive step, using the actual two variational Neumann lifts and their unique gradients. BoundedWeight.changeL2 and changeWeight are canonical representative-preserving equivalences. relativeDensity_close_iff converts the original a.e. density-ratio premise. DensityInnerError proves vector L2 pairing errors through integral error and Cauchy-Schwarz. stepSize is the actual scaled scalar/gradient product norm; stepSize_product_bound proves its weighted product Cauchy-Schwarz inequality. RelativeStepComparison establishes the precise lower form bound and bilinear error. changedStep_residual subtracts the actual variational equations. changedStep_residual_integral gives exactly the Lebesgue integral (w_prime-w)*((f-u)*e-h*inner(gradient u,gradient e)), with both integrability statements proved. The already-proved actual self-testing bound gives stepSize(u)<=norm(f); changedStep_graph_bound handles the zero error norm separately before division. stepSize_sqrt_integral identifies the literal integral in the conclusion. changedStep_iterate identifies every power with conjugation of the primed resolvent power. Its contraction in the primed norm and both exact relative square-norm comparisons give the common sqrt((1+delta)/(1-delta)) bound, independent of the power and step size. weight_resolvent_power_bound states the operator norm bound for all powers, and changedStep_difference_opNorm supplies the corresponding single-step difference bound. No pointwise regularity or extra domain assumptions are introduced. All 8186 support declarations passed the full pinned remote audit at 2026-09-08T18:12:51.133860+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:weight-resolvent-bound",
     "thm:actual-heat-stability",
     "cor:gradient-smooth-reduction",
-    "lem:local-weak-difference-quotients"
+    "lem:local-weak-difference-quotients",
+    "lem:finite-box-extension-embedding"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

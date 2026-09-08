@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **118 of 204 selected proof units (57.8%)**.
+The current checked coverage is **119 of 204 selected proof units (58.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Changing equivalent weights gives the exact 2*delta/(1-delta) bound
+  on the resolvent value-and-gradient error for every positive step.
+  The exact density residual, actual self-testing, weighted product
+  Cauchy-Schwarz and the zero-error case are proved. Every transported
+  resolvent power has the same sqrt((1+delta)/(1-delta)) operator bound.
+  This completes `lem:weight-resolvent-bound`.
 
 - One scalar supremum error controls every actual Neumann Euler approximation,
   independently of the domain, weight and spectrum. Logarithmic bounds on

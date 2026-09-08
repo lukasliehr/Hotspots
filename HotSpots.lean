@@ -132,3 +132,4 @@ import HotSpots.Foundations.SmoothConvexExhaustion
 import HotSpots.Foundations.ConvexParabolicComparison
 import HotSpots.Foundations.BernsteinLocalExtensions
 import HotSpots.Foundations.UniformNeumannEuler
+import HotSpots.Foundations.WeightResolventBound
