@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 47.5% — 97 of 204 selected proof units verified.**
+**Progress: 48.0% — 98 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:energy`.
-- Full remote audit: `2026-09-08T10:49:57.711116+00:00`.
-- `lake build HotSpots Showcase` passed (9,348 jobs).
-- All 6,096 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `lem:geometry`.
+- Full remote audit: `2026-09-08T10:55:07.593296+00:00`.
+- `lake build HotSpots Showcase` passed (9,351 jobs).
+- All 6,123 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +61,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 97-unit checkpoint is local.
+pushed and verified against GitHub main. This 98-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,10 +74,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:geometry`
-2. `lem:radial`
-3. `prop:spherical-projection-explicit`
-4. `lem:angular-exclusion`
+1. `lem:radial`
+2. `prop:spherical-projection-explicit`
+3. `lem:angular-exclusion`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -137,9 +136,25 @@ The barrel energy and radial-moment unit is complete in `BarrelEnergy`
 and `BarrelRadialMoments`. `Barrel.energy_decoupling` has the exact coefficient;
 `Barrel.beta p` is `Polar.ballRadialProbability p 1`, with proved density
 identities on both Ioo and Icc, mass one, first moment p/(p+1), and deficit
-moment 1/(p+1). Barrel geometry must next prove the entire closure and
-boundary, including their intersecting pieces. The radial inequality must
-retain the finite-endpoint term before the infinite limit. The separate
+moment 1/(p+1). Barrel geometry is now complete in `BarrelGeometryBasic`,
+`BarrelClosure`, and `BarrelGeometry`. The latter defines actual Euclidean
+`Barrel.coordinates k p` and `Barrel.domain p D R`; it proves all original
+bounded convex domain predicates and exact entire closure/frontier formulas.
+The product helpers use a relative continuous positive concave radius.
+
+For the radial inequality, retain the finite-endpoint term. An equivalent
+implementation of the written exponential integration-by-parts proof can
+work directly on [a,1] with H=g-g(1) and antiderivative s^p: the boundary
+term is -a^p*H(a)^2. The identity is I_a = that term minus
+2*integral(s^p*H*Hprime), giving the exact 4/p^2 bound by Cauchy-Schwarz.
+Let a decrease to zero after keeping its term nonpositive. `beta` is the
+actual measure from the preceding unit. `AbsolutelyContinuousOnInterval`
+provides `fun_mul`, `integral_mul_deriv_eq_deriv_mul`, and
+`ae_differentiableAt` (the latter is volume-a.e. with a uIcc membership
+implication). `FiniteMean.inner_toLp_eq_integral_mul` and
+`norm_toLp_sq_real` in `ProbabilityOrthogonality` give actual Cauchy-Schwarz
+in the restricted measure. This radial work has not yet been implemented.
+The separate
 spherical projection must construct the actual form projection and angular
 gap; convex smooth-density discharge is already available.
 

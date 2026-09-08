@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T10:49:57.711116+00:00",
+  "checked_at_utc": "2026-09-08T10:55:07.593296+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "34cd42f193d86d5cfa60b2d0404153719bb99f94849c66133015f78d81f89c85",
+    "HotSpots.lean": "fb5ec4f2b31a64e23dd1aebe59b58a883083fed1dd57d9e063c7b4905480aa44",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -52,7 +52,10 @@
     "HotSpots/Foundations/AffineSobolevConvergence.lean": "16730561860ce7acab6c7f28e46f14e7af84d61b99413ecbec2465bc59248d07",
     "HotSpots/Foundations/AnchoredGaussianGap.lean": "809f5724f1df3a4b8670fac102d24431dbd44db14dd5de72dc780df04991dedf",
     "HotSpots/Foundations/AxialCutoff.lean": "44a29afaa59344775c8b89a63cfdf614e97f70a662f675b137e3a18e57572e4e",
+    "HotSpots/Foundations/BarrelClosure.lean": "cd8193dc85f41e7f1a24a12d762d372c2282785e2271aa10655640a5281d7ef8",
     "HotSpots/Foundations/BarrelEnergy.lean": "94e6674b0aa0a94070145c3e672433802080b8dccff8cd0995532c65680a365e",
+    "HotSpots/Foundations/BarrelGeometry.lean": "ce167302258ec63058392232c7261b62f807bf2a08a72c288d18f9d0e1d8b105",
+    "HotSpots/Foundations/BarrelGeometryBasic.lean": "7fc7dd842fbf194ba986297696a070ea8b2655ed4f0855b0b1ecc4bddb3fc8ab",
     "HotSpots/Foundations/BarrelRadialMoments.lean": "b487fab9a24097982920a587d43ee950eb63cc2c9232bb4c8ce1c0ac0319fd3a",
     "HotSpots/Foundations/Basic.lean": "d5c64b2a52aa6ce8e6f6c7edf8f5e55e6fbdb95750d9f26e372349916548ed17",
     "HotSpots/Foundations/BoundedC1Chain.lean": "efe26627cebfb7cb357ef28a3a7cc71fff11d56772b7b80a974759bbcf2a54c8",

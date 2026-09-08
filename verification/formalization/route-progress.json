@@ -1149,11 +1149,18 @@
         "HotSpots/Foundations/BarrelRadialMoments.lean"
       ],
       "evidence": "Barrel.energy_decoupling proves the exact inequality norm(a-b*v)^2+b^2 >= (1-epsilon)*(norm(a)^2+b^2) in every real inner-product space, hence for the actual Euclidean vectors. It expands the Euclidean square, bounds the cross term by Hilbert Cauchy-Schwarz, and retains the nonnegative squared term. Barrel.beta is the actual previously constructed uniform unit-ball radial probability, not an assumed abstract probability. beta_density and beta_density_closed identify its measure exactly with p*s^(p-1) on the open and closed unit interval, respectively. beta_integral and beta_integrable_iff prove the actual weighted integration and integrability formulas. beta_mass proves mass one; beta_first_moment computes p/(p+1) by the polynomial antiderivative, with p>0 handling the exponent at zero. beta_continuous_integrable justifies subtraction and beta_deficit_moment proves the exact integral of 1-s is 1/(p+1)."
+    },
+    "lem:geometry": {
+      "files": [
+        "HotSpots/Foundations/BarrelGeometryBasic.lean",
+        "HotSpots/Foundations/BarrelClosure.lean",
+        "HotSpots/Foundations/BarrelGeometry.lean"
+      ],
+      "evidence": "Barrel.openBarrel and closedBarrel are the actual variable-radius sets over the base. openBarrel_nonempty, openBarrel_isOpen, openBarrel_bounded and openBarrel_convex prove their domain properties from a nonempty bounded open convex base and continuous positive concave radius. radius_bounds obtains the positive minimum and finite maximum by compactness of the closed base. closedBarrel_isClosed proves closedness using relative continuity; openBarrel_subset_closedBarrel gives one closure inclusion. closedBarrel_subset_closure chooses actual base points tending to each closed-base point, rescales the target fiber vector by the ratio of the positive radii and a proved contraction factor tending to one, and proves strict interior membership and convergence. openBarrel_closure identifies the entire closure. openBarrel_frontier uses openness and the closed-set identity to prove the exact union of the outer fiber spheres over the closed base and full closed fibers over the base frontier, including their intersection. coordinates is the actual Mathlib EuclideanSpace.finAddEquivProd continuous linear equivalence. domain is its pullback, preserving the original Euclidean ambient space. domain_isBoundedConvexDomain proves all original domain predicates. domain_closure and domain_frontier transport the exact complete closure and boundary formulas to these original Euclidean coordinates. The results hold for every finite fiber dimension, in particular the requested p>=1; no differentiability of the radius, smooth boundary or omitted corner set is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:geometry",
     "lem:radial",
     "prop:spherical-projection-explicit",
     "lem:angular-exclusion"
