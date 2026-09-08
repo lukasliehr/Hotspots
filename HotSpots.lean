@@ -128,3 +128,4 @@ import HotSpots.Foundations.InnerDomainLipschitzLimit
 import HotSpots.Foundations.SmoothConvexPotential
 import HotSpots.Foundations.WeightedAmbientWeakCompactness
 import HotSpots.Foundations.InnerDomainResolvent
+import HotSpots.Foundations.SmoothConvexExhaustion

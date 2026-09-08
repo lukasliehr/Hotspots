@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **114 of 204 selected proof units (55.9%)**.
+The current checked coverage is **115 of 204 selected proof units (56.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Every bounded open convex domain now has the explicit smooth convex
+  exhaustion from the proof plan. Gauge smoothing and the quadratic term
+  give compact containment and eventual compact inclusion. The boundary
+  is exactly the regular level, and explicit tangent/normal coordinates
+  and the smooth implicit function theorem give local graphs. This
+  completes `lem:smooth-convex-exhaustion`.
 
 - Actual positive-step Neumann resolvents now converge strongly under inner
   exhaustion in both value and gradient L2 norms. Separate zero extensions,

@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 55.9% — 114 of 204 selected proof units verified.**
+**Progress: 56.4% — 115 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:inner-domain-resolvent`; previous unit is `lem:hilbert-weak-subsequence`.
+- Latest complete unit: `lem:smooth-convex-exhaustion`; previous unit is `prop:inner-domain-resolvent`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T17:08:30.202454+00:00`.
-- `lake build HotSpots Showcase` passed (9,506 jobs).
-- All 7,753 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T17:21:18.266978+00:00`.
+- `lake build HotSpots Showcase` passed (9,516 jobs).
+- All 7,900 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -152,30 +152,53 @@ and uniqueness identifies the full Neumann resolvent. Self-testing supplies
 both the common norm bound and norm convergence. The argument is applied to
 every subsequence, without nestedness or any weak derivative of a zero extension.
 
-Continue with `lem:smooth-convex-exhaustion`. No Lean source for the next unit
-was present at this checkpoint. Its exact required functions are gauge p,
-a_j=1/(8*(j+1)), p_j the radius r*a_j probability convolution, q_j=p_j+a_j*norm^2,
-c_j=1-2*a_j. Prove compact closed sublevels inside D, eventual compact containment,
-nonzero gradient on the level, exact closure/boundary, and smooth local graphs
-using the scalar normal derivative and explicit reciprocal inverse.
+The smooth convex exhaustion unit is complete in ten modules listed in the
+ledger. `ConvexExhaustion.exists_canonical_smooth_exhaustion` returns the actual
+center, positive radius and `SmoothInnerExhaustion`, with its q and c equal to
+the canonical translated functions. `scale j=1/(8*(j+1))`; `smoothedGauge` uses
+radius r*scale, `defining` adds scale*norm^2 and `level=1-2*scale`. All sublevel
+geometry and eventual compact containment are proved without symmetry or
+nestedness. `supporting_gradient` uses the line secant/derivative limit.
+`NormalCoordinates.linearEquiv` is the explicit tangent-kernel times real
+coordinate equivalence; `scalarEquiv_inverse` gives the reciprocal. The normal
+partial of `joint` is gradient norm. `regular_level_graph` applies the smooth
+implicit function theorem. `SmoothInnerExhaustion.local_graph` applies at
+every boundary point. Translation back is fully proved.
+
+Continue with `lem:convex-parabolic-comparison`, then `lem:smooth-neumann-bernstein`,
+then `lem:uniform-euler-heat` and `lem:weight-resolvent-bound`.
+No Lean source for the next unit was present at this checkpoint.
+The comparison unit is a direct strict-barrier argument, not an imported
+parabolic maximum principle. Use an inner ball B(a,r) and outer R, prove
+inner(x-a,normal)>=r on the boundary via supporting_gradient. The barrier
+H-epsilon*(norm(x-a)^2+(2*d+2*K*R+1)*(time-s)) has strictly negative residual
+and outward derivative. At a boundary maximum use the inward normal curve;
+at an interior spatial maximum the gradient is zero and Laplacian nonpositive.
+Keep the nonnegative left time derivative when the maximum is at terminal T.
+Then send epsilon to zero.
 
 Useful remotely read Mathlib APIs:
-- Analysis/Convex/Gauge.lean: `absorbent_ball_zero`, `Absorbent.mono`,
-  `gauge_nonneg`, `gauge_zero`, `gauge_add_le hc habs`,
-  `gauge_smul_of_nonneg`, `setOfPred_gauge_lt_one_eq_self_of_isOpen hc h0 ho`,
-  `Convex.lipschitzWith_gauge hc hr hball`, `mul_gauge_le_norm hball`,
-  `le_gauge_of_subset_closedBall habs hR houter`.
-  No symmetry hypothesis is needed. Prove convexity by subadditivity and
-  nonnegative homogeneity; `smooth_properties` supplies the mollification.
-- Analysis/Calculus/ImplicitContDiff.lean: `ContDiffAt.implicitFunction cdf pn hinv`,
-  `implicitFunction_apply_self`, `eventually_apply_eq_iff_implicitFunction`,
-  `eventually_apply_implicitFunction`, `contDiffAt_implicitFunction`.
-  Here hinv is `(fderiv real f u).comp (ContinuousLinearMap.inr ...).IsInvertible`.
-  Take E1 to be the gradient-orthogonal hyperplane and E2=real, with
-  f(y,z)=q(x+y+z*unitNormal); derivative in z is norm(gradient q x).
-- `contDiff_norm_sq real`; `HasFDerivAt.norm_sq`; `fderiv_norm_sq_apply`.
-- Convex/Deriv.lean has 1D slope/derivative inequalities. The supporting-gradient
-  estimate can be proved directly from positive difference quotients on a segment.
+- `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
+  `IsLocalMax.fderiv_eq_zero`, `.hasFDerivAt_eq_zero`, `.deriv_eq_zero`.
+  No ready second-derivative maximum sign lemma was found yet.
+- `ConvexOn.le_slope_of_hasDerivAt` in Convex/Deriv.lean, used by our
+  supporting_gradient. It explicitly takes a right secant limit.
+- Mathlib has `InnerProductSpace.instLaplacian`, notation `Laplacian.laplacian`/Delta,
+  in Analysis/InnerProductSpace/Laplacian.lean, defined by the trace of the
+  tensor second derivative. `laplacian_eq_iteratedFDeriv_orthonormalBasis`
+  computes its coordinate sum; C2 addition, subtraction, scalar multiplication
+  and continuous-linear-map composition rules are available. No norm-square
+  or maximum sign formula was found. It may be simpler to define coordinate
+  partials and the finite sum, then prove agreement if needed by later APIs.
+- For C2 functions, a second-derivative sign at a local maximum can be proved
+  from Taylor/second differences or from a local positive-second-derivative
+  contradiction. Check Mathlib before adding helpers.
+- `NormalCoordinates.unitNormal_norm`, `inner_unitNormal`, `regular_level_graph`.
+- `fderiv_comp_sub` gives exact gradient translation; an explicit `change`
+  to the lambda is useful before rewriting partially applied definitions.
+- `Homeomorph.addRight (-a)` supports `preimage_closure`, `preimage_frontier`,
+  `isCompact_preimage`; its application is definitional, with no
+  `Homeomorph.addRight_apply` lemma. Use `change` then `sub_eq_add_neg`.
 
 ## Publication
 
@@ -198,7 +221,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:smooth-convex-exhaustion`
+1. `lem:convex-parabolic-comparison`
+2. `lem:smooth-neumann-bernstein`
+3. `lem:uniform-euler-heat`
+4. `lem:weight-resolvent-bound`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
