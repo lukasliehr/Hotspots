@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **80 of 204 selected proof units (39.2%)**.
+The current checked coverage is **81 of 204 selected proof units (39.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -20,16 +20,19 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
-- The actual measurable-drift mixed cylinder ground is at least the
-  baseline interval ground. The lifted interval profile has its explicit
-  weak gradient and zero left trace. Fiber integration by parts uses the
-  actual mixed trace and right Neumann value, and all reaction terms are
-  proved integrable. Fubini gives the exact energy identity; pairing with
-  a nonnegative, nonzero actual ground state is strictly positive and
-  yields the comparison. The interval quadratic moments, their drift
-  comparison, positive profile mass and exact baseline energy identity
-  are also proved. The upper comparison and asymptotic application remain;
-  `lem:core-mixed-explicit` is therefore partial and is not counted.
+- The actual measurable-drift mixed cylinder ground satisfies both exact
+  bounds: lambda_epsilon <= lambda_n <= lambda_epsilon/(1-p_n). The
+  lifted interval profile has its explicit weak gradient and zero left
+  trace. Fiber integration by parts uses the actual mixed trace and right
+  Neumann value, and all reaction terms are proved integrable. The positive
+  pairing with a nonnegative actual ground gives the lower bound. Exact
+  quadratic Fubini formulas, the interval energy identity and the actual
+  Gaussian plateau mass give the Rayleigh upper bound. For epsilon=D/n,
+  exponential exceptional mass gives an eventual exponential eigenvalue
+  error and convergence to the actual baseline eigenvalue. The sequence is
+  instantiated for the actual cutoff and constructed detector, with every
+  measurability, range and exceptional-mass premise discharged. This
+  completes `lem:core-mixed-explicit`.
 
 - The actual core exceptional mass is bounded by (48/7)*exp(-c*n),
   with a fixed positive rate. Failure of the actual hot plateau is contained
@@ -677,7 +680,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5134** public and private
+The current support axiom audit passed for all **5204** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -716,14 +719,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the mixed core eigenvalue comparison, using the actual interval
-   ground state, cylinder endpoint trace and completed exceptional-mass bound.
-   The lower bound is proved; the Rayleigh upper bound and asymptotic
-   conclusions remain.
-2. Establish eventual strict gap separation using the completed anisotropic
+1. Connect the mixed comparison with the normalized positive-half core
+   weight, and establish eventual strict gap separation using the completed anisotropic
    variance constants, and apply the completed general parity deduction to
    the actual core family.
-3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
+2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
 Compile and audit each completed dependency slice. A desired spectral or heat

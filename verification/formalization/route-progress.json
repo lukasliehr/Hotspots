@@ -899,6 +899,30 @@
         "HotSpots/Foundations/CoreExceptionalMass.lean"
       ],
       "evidence": "CoreMass.actual_detector_mass proves the complete exponential exceptional-mass conclusion for the actual constructed detector and its strictly positive Gaussian margin. exceptional_subset proves that failure of the actual parameter to equal 2 forces one of the three empirical deviations. The common positive deviation is min(3/4,beta/2,d_*/4); statistic_deviation rewrites centered sums as actual empirical averages, and exceptional_probability combines the three concentration estimates to give 6*exp(-c*n). ProductGaussian.probability constructs the exact finite Gaussian product transported to Space n, with coordinate laws and independence proved. gaussian_square_mean, coordinate_square_mean and norm_square_mean compute the actual second moment. Markov gives core_ball_mass>=7/8 for every n>0; conditional_event_bound proves the factor 8/7. The actual product density at variance 1/2 is pi^(-n/2)*exp(-norm(y)^2), and restrict_half plus conditional_half identify its conditioned law exactly with the existing normalized GaussianBall.probability. exceptionalMass_eq therefore identifies the original p_n. exceptionalMass_bound gives the explicit positive prefactor 48/7 and rate depending only on the fixed detector bound and Gaussian margin. exceptionalMass_tendsto and exceptionalMass_eventually_lt_one prove decay to zero and p_n<1 eventually. No stochastic-process or invariance premise is used, and both the detector and the conditioning denominator have been constructed."
+    },
+    "lem:core-mixed-explicit": {
+      "files": [
+        "HotSpots/Foundations/CylinderAxialLift.lean",
+        "HotSpots/Foundations/CylinderAxialTest.lean",
+        "HotSpots/Foundations/CylinderMixedFiberGreen.lean",
+        "HotSpots/Foundations/IntervalGroundFluxComparison.lean",
+        "HotSpots/Foundations/MeasurableConditionalWeight.lean",
+        "HotSpots/Foundations/CylinderWeightedFubini.lean",
+        "HotSpots/Foundations/CoreMixedTest.lean",
+        "HotSpots/Foundations/CoreMixedReaction.lean",
+        "HotSpots/Foundations/CoreMixedFluxIdentity.lean",
+        "HotSpots/Foundations/CoreMixedLowerBound.lean",
+        "HotSpots/Foundations/CoreMixedMoments.lean",
+        "HotSpots/Foundations/CoreMixedQuadraticFubini.lean",
+        "HotSpots/Foundations/CoreMixedPlateauMass.lean",
+        "HotSpots/Foundations/CoreMixedRayleighBounds.lean",
+        "HotSpots/Foundations/CoreMixedComparison.lean",
+        "HotSpots/Foundations/CoreMixedAsymptotics.lean",
+        "HotSpots/Foundations/CoreMixedSequence.lean",
+        "HotSpots/Foundations/CoreMixedActual.lean",
+        "HotSpots/Foundations/CoreMixedDetector.lean"
+      ],
+      "evidence": "CoreMixed.mixed_ground_ge_baseline proves the lower comparison for the actual cylinder mixed value with any bounded measurable drift in [2,b] and the actual joint density. The interval ground is lifted to the original H1 graph with its exact gradient and actual zero endpoint trace. mixed_all_fiber_green removes both boundary terms for all AC tests on a common full-measure set. flux_derivative gives the exact reaction coefficient; integrated_flux_identity uses proved reaction integrability and actual weighted Fubini. The strictly positive test pairing with a nonnegative nonzero actual mixed ground allows division. measurableJointWeight constructs the actual weight from merely measurable transverse drift. CoreMixedMoments proves the positive interval profile mass, drift comparison of quadratic moments and exact baseline energy identity. CoreMixed.ballValue_comparison now proves both exact inequalities lambda_epsilon <= lambda_n <= lambda_epsilon/(1-p_n) for the actual bounded measurable-drift weight on every positive-radius centered ball in positive dimension. The quadratic Fubini formulas identify the actual test energy and scalar norm. moment_le_baseline bounds the numerator; plateau_mass identifies the denominator contribution with the positive Gaussian normalization times 1-p_n, using null measurability rather than a hidden continuity assumption. The actual interval weak eigenfunction equation proves baseline_moment_energy, and its positive profile moment cancels from the genuine mixed Rayleigh inequality. comparison_error gives the exact eventual bound 2*lambda_epsilon*p_n. baselineSequence_tendsto uses the proved perturbed interval convergence; eigenvalue_exponential_error and eigenvalue_tendsto give the exponential error and limit. sequenceValue constructs the actual D/n mixed eigenvalue sequence on B(0,2*sqrt(n)); sequence_asymptotics proves the stated conditional asymptotic contract. core_comparison and parameterFamily_mass identify the actual cutoff and the completed exceptional mass, and detectorValue_asymptotics discharges every premise with the actual constructed detector. This completes the selected unit."
     }
   },
   "partial": {
@@ -920,28 +944,10 @@
         "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The actual detector and its full uniform mixture and Gaussian expectation bounds are now proved in Detector.quantitative_detector. The actual exceptional-mass estimate and identification of its conditioned Gaussian law are now proved in CoreExceptionalMass. The mixed-eigenvalue comparison remains to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
-    },
-    "lem:core-mixed-explicit": {
-      "files": [
-        "HotSpots/Foundations/CylinderAxialLift.lean",
-        "HotSpots/Foundations/CylinderAxialTest.lean",
-        "HotSpots/Foundations/CylinderMixedFiberGreen.lean",
-        "HotSpots/Foundations/IntervalGroundFluxComparison.lean",
-        "HotSpots/Foundations/MeasurableConditionalWeight.lean",
-        "HotSpots/Foundations/CylinderWeightedFubini.lean",
-        "HotSpots/Foundations/CoreMixedTest.lean",
-        "HotSpots/Foundations/CoreMixedReaction.lean",
-        "HotSpots/Foundations/CoreMixedFluxIdentity.lean",
-        "HotSpots/Foundations/CoreMixedLowerBound.lean",
-        "HotSpots/Foundations/CoreMixedMoments.lean"
-      ],
-      "evidence": "CoreMixed.mixed_ground_ge_baseline proves the lower comparison for the actual cylinder mixed value with any bounded measurable drift in [2,b] and the actual joint density. The interval ground is lifted to the original H1 graph with its exact gradient and actual zero endpoint trace. mixed_all_fiber_green removes both boundary terms for all AC tests on a common full-measure set. flux_derivative gives the exact reaction coefficient; integrated_flux_identity uses proved reaction integrability and actual weighted Fubini. The strictly positive test pairing with a nonnegative nonzero actual mixed ground allows division. measurableJointWeight constructs the actual weight from merely measurable transverse drift. CoreMixedMoments proves the positive interval profile mass, drift comparison of quadratic moments and exact baseline energy identity.",
-      "remaining": "Prove the cylinder Rayleigh upper bound lambda_n <= lambda_epsilon/(1-p_n), identify the exceptional mass with the actual normalized Gaussian ball measure, and prove the exponential eigenvalue error and convergence for epsilon=D/n. The partial lower comparison is not counted as a complete selected proof unit."
+      "remaining": "The unit also requires the actual core-family application. The actual variance coefficients and their limits, cutoff derivative contract, detector, exceptional mass, mixed comparison and exponential mixed-eigenvalue convergence are now proved. Connect the completed mixed comparison with the normalized positive-half core weight, instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, intersect the eventual dimension tails, and apply the general parity and simplicity results to the actual full core weight. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
