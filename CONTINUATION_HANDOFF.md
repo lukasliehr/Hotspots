@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 58.8% — 120 of 204 selected proof units verified.**
+**Progress: 59.3% — 121 of 204 selected proof units verified.**
 
-- Latest complete unit: `thm:actual-heat-stability`; previous unit is `lem:weight-resolvent-bound`.
+- Latest complete unit: `cor:gradient-smooth-reduction`; previous unit is `thm:actual-heat-stability`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T18:21:37.561436+00:00`.
-- `lake build HotSpots Showcase` passed (9,569 jobs).
-- All 8,263 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T18:33:55.197134+00:00`.
+- `lake build HotSpots Showcase` passed (9,577 jobs).
+- All 8,314 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -232,18 +232,36 @@ fixed-power convergence, converted primed Euler errors and the common scalar
 error prove the two separate limits. No matching eigenbases or pointwise
 convergence is assumed.
 
-Continue with `cor:gradient-smooth-reduction`. No unverified Lean experiment
-is pending. Define the exact finite-C4 positive-strip realization premise
-for the actual spectral heat, without assuming a value bound: derive that
-bound from actual heat contraction and closure continuity. Different finite
-extensions on each strip are allowed by `bernstein_of_local_extensions`.
-Use smooth convex exhaustion for each fixed smooth potential, then smooth
-potential approximation at fixed domain, in that order. The existing inner
-and fixed-domain Lipschitz limit lemmas retain the exact M/sqrt(2*t) constant.
-Prove the weak gradient identification with the actual spectral heat lift,
-then the eigenfunction estimate using the actual eigen heat identity and
-already proved essential bound. The premise is constructed in the later
-finite regularity units; it must remain an explicit hypothesis here.
+The conditional gradient reduction is complete in eight modules listed in
+its ledger entry. `SmoothHeatPremise` is the exact explicit hypothesis for
+finite-C4 strip realization of the actual spectral heat, with actual heat
+and Neumann equations and a.e. identification. It does not assume a value
+bound; `NeumannRealizationOn.with_bound` proves it from heat contraction.
+`finite_realization_lipschitz` applies Bernstein and convex mean value.
+`smooth_potential_heat_lipschitz` constructs the canonical inner exhaustion
+at fixed smooth potential. `convex_potential_heat_lipschitz` then constructs
+the actual smooth exponential weights and applies the fixed-domain limit.
+`ClosureLipschitz.unique` gives unique closure representatives.
+`neumannHeatLift` is the actual spectral form lift; `convex_heat_gradient_reduction`
+identifies its weak gradient and proves the exact essential norm bound.
+`actual_neumann_eigen_memLp_top` removes probability normalization from the
+Nash bound by the actual weak eigenfunction equivalence. The actual spectral
+heat identity and `eigen_gradient_coefficient` give the sharp sqrt(e*lambda)
+constant in `actual_eigen_gradient_reduction`. Zero eigenvalue is separately
+constant by `actual_neumann_zero_constant`. No smooth existence is asserted.
+
+Continue with `lem:local-weak-difference-quotients`, then the finite-box
+extension/embedding, boundary H2 and finite elliptic regularity units.
+No unverified Lean experiment is pending. The next unit requires finite
+arrays of distributional coordinate derivatives, closed test identities,
+completeness/uniqueness/commutation and the order-one graph identification;
+AC slices, difference bounds/convergence and their weak-subsequence converse;
+finite cutoff product and triangular graph chain rules; and admissible
+half-box tests meeting only the physical flat boundary. Read the exact
+acceptance conditions and proof in proof-step-plan.json before proceeding.
+Reuse `DomainSobolev.Test`, `graph_isClosed`, `L2Translation`, `L2Sections`,
+`Cylinder.weak_pair_sections`/`ac_sections`, `RealLine.exists_ac_representative`,
+and `HilbertWeak.exists_weak_subsequence` where applicable.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -289,10 +307,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `cor:gradient-smooth-reduction`
-2. `lem:local-weak-difference-quotients`
-3. `lem:finite-box-extension-embedding`
-4. Boundary H2 and finite Neumann regularity
+1. `lem:local-weak-difference-quotients`
+2. `lem:finite-box-extension-embedding`
+3. `lem:neumann-boundary-h2`
+4. `prop:neumann-elliptic-finite-regularity`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

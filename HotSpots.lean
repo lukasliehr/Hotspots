@@ -135,3 +135,4 @@ import HotSpots.Foundations.UniformNeumannEuler
 import HotSpots.Foundations.WeightResolventBound
 import HotSpots.Foundations.InnerHeatStability
 import HotSpots.Foundations.WeightHeatStability
+import HotSpots.Foundations.EigenHeatLipschitz

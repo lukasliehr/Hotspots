@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **120 of 204 selected proof units (58.8%)**.
+The current checked coverage is **121 of 204 selected proof units (59.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The exact finite-C4 smooth heat realization premise implies the sharp
+  closure Lipschitz and actual essential gradient bounds on every bounded
+  convex domain with convex Lipschitz potential. The domain limit precedes
+  the smooth-potential weight limit, and weak-gradient uniqueness identifies
+  the actual form gradient. Actual eigenfunctions satisfy the exact
+  sqrt(e*lambda) Lipschitz bound; zero eigenvalue is handled separately.
+  This completes the conditional `cor:gradient-smooth-reduction`.
+  The later regularity units still need to construct its explicit premise.
 
 - Actual Neumann heat converges strongly in L2 under inner exhaustion and
   in operator norm under uniformly converging relative weights. Exact
