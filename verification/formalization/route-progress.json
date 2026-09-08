@@ -588,6 +588,19 @@
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
       "remaining": "The unit also requires the actual core-family application. Construct and prove the specialized variance coefficients, exceptional-mass bound and mixed-eigenvalue comparison; instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. Those hypotheses are not yet discharged, so this unit is not counted complete."
+    },
+    "lem:conditional-kernel": {
+      "files": [
+        "HotSpots/Foundations/CompactParameterIntegral.lean",
+        "HotSpots/Foundations/ConditionalPartition.lean",
+        "HotSpots/Foundations/ConditionalMoments.lean",
+        "HotSpots/Foundations/ConditionalParameterGradients.lean",
+        "HotSpots/Foundations/ConditionalMarginalHessian.lean",
+        "HotSpots/Foundations/QuadraticOperatorBounds.lean",
+        "HotSpots/Foundations/ConditionalHessianBound.lean"
+      ],
+      "evidence": "HotSpots.ConditionalKernel.partition is the actual finite exponential-quadratic integral; partition_eq_mass identifies the existing interval weight mass. partition_pos, partition_lower and partition_upper prove finite positive normalization. moment_hasDerivAt differentiates every polynomial moment using an actual compact-rectangle integrable bound in compactParameterIntegral_hasDerivAt. rho_integral and probabilityDensity_eq_rho identify the existing probability kernel. mean_nonneg/mean_le and variance_nonneg/variance_le supply 0 <= mean <= A and 0 <= variance <= A^2. mean_hasDerivAt is negative variance; rho_hasDerivAt has the centered negative coefficient. gradient_log_partition, gradient_rho, gradient_mean and gradient_marginalPotential are actual parameter-gradient formulas. marginal_gradient_hasFDerivAt identifies the Hessian wherever the parameter gradient is differentiable, and marginal_hessian_dimension_lower proves the exact coefficient 2 - (A*K2 + A^2*K1^2)/n for the actual second derivative.",
+      "remaining": "Prove the conditional-mean derivative and negative covariance formula for general smooth F(y,x), with all integral dominators. Supply the almost-everywhere differentiability and Hessian conclusion for locally C1,1 parameters on the ball, rather than assuming pointwise second differentiability. Then instantiate the actual parameter families and keep constants fixed before taking the dimension limit. The unit is not counted complete."
     }
   },
   "next_dependencies": [

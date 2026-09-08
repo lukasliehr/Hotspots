@@ -20,6 +20,19 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- The actual conditional partition integral has positive lower and finite
+  upper bounds and equals the existing interval weight mass. Every polynomial
+  moment can be differentiated using a compact-rectangle integrable
+  dominator. The normalized kernel integrates to one and agrees with the
+  existing probability density. Its mean lies in [0,A], its variance lies
+  in [0,A^2], and the parameter derivative of its mean is minus its variance.
+  Actual parameter gradients give the marginal gradient and the negative
+  rank-one variance term in its Hessian. Wherever the parameter gradient is
+  differentiable, the actual marginal Hessian has the written lower bound
+  `2 - (A*K2 + A^2*K1^2)/n`. This is partial progress on
+  `lem:conditional-kernel`: the general conditional-mean covariance formula
+  and the a.e. justification for locally C1,1 inputs remain to be supplied.
+
 - The general strict half-gap deduction for a symmetric weighted cylinder.
   An actual half variance inequality with a constant strictly above the
   constructed mixed ground value identifies that value with index one of
@@ -381,7 +394,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3266** public and private
+The current support axiom audit passed for all **3351** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -420,9 +433,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the conditional kernel and weak conditional mean map, then
-   the Gaussian-ball and marginal estimates needed for the actual core
-   variance inequality.
+1. Complete the conditional-mean covariance formula and a.e. C1,1 kernel
+   conclusions, then construct the weak conditional mean map. Continue with
+   the Gaussian-ball and marginal estimates for the actual core variance
+   inequality.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.
