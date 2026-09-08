@@ -961,12 +961,21 @@
         "HotSpots/Foundations/CoreSpectralDischarge.lean"
       ],
       "evidence": "CoreParity.detector_core_spectral_discharge proves the full stated actual-core package for the constructed detector and its positive Gaussian margin, under precisely the diffusion lower bound K1^2/2<D (which itself implies D>0). The mixed sequence converges to the actual baseline eigenvalue. For every sufficiently large natural dimension its value is index one of the constructed full Neumann spectrum, the full form eigenspace has finrank one, and an actual weighted graph eigenfunction has scalar L2 norm one, is odd under the actual reflection, and has the strict a.e. signs on both halves. WeightedEigenNormalization proves scaling preserves the actual variational eigenspace and computes the norm; scalar_normalizeEigen_ae transfers the positive coefficient to the original volume measure, so no pointwise representative of an Lp class is assumed. The finite K2 dimension threshold is intersected with the established parity tail. CorePotential.core_contract then supplies the open convex neighborhood containing the closed core, and convexity and Lipschitz continuity of the actual potential there. The general core_spectral_discharge is instantiated with the actual detector smoothness, compact support, positive margin and proved negative Gaussian expectation. Closure continuity of the eigenfunction and pointwise maximum normalization remain separate obligations."
+    },
+    "lem:core-extension-explicit": {
+      "files": [
+        "HotSpots/Foundations/CompactLipschitzExtension.lean",
+        "HotSpots/Foundations/CompactConvexExtension.lean",
+        "HotSpots/Foundations/CoreConvexExtension.lean"
+      ],
+      "evidence": "CompactExtension.minimum_exists proves attainment of v(a)+L*norm(z-a) on the actual nonempty compact set; minimizer and extension construct the minimum as a real-valued function. extension_le, extension_eq and extension_lipschitz prove the exact minimization inequality, agreement on the original set and the global original Lipschitz constant. extension_convex uses actual minimizing points, the convex combination in K and the norm triangle inequality to prove global convexity. extension_isometry_le and extension_reflection prove invariance under any involutive linear isometry preserving K and v. extension_shift_bound supplies an additive constant giving the lower bound one on every prescribed bounded set. CorePotential.reflection_core_closure proves preservation of the closed actual core; potential_reflection proves exact symmetry of the actual potential. core_extension verifies compactness, nonemptiness and convexity of the closed core and restricts the proved neighborhood convexity and Lipschitz bound to it, then applies the constructed minimum extension. eventual_core_extension supplies the application in every sufficiently large natural dimension by the finite K2 threshold, for the exact K1 diffusion condition. No extension existence or regularity is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:core-extension-explicit",
-    "lem:wing-geometry-explicit"
+    "lem:wing-geometry-explicit",
+    "lem:wing-gaussian-tail",
+    "lem:wing-gaussian-gap"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
