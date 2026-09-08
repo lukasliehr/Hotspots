@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **57 of 204 selected proof units (27.9%)**.
+The current checked coverage is **58 of 204 selected proof units (28.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,20 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The truncated radial Gaussian law is constructed from its actual density
+  r^(n-1)*exp(-r^2) on (0,R), with finite positive normalization and the
+  exact weighted integral formula. The fundamental theorem proves its
+  second moment is n/2-R^n*exp(-R^2)/(2*Z), hence at most n/2, including
+  n=1. This completes `lem:gaussian-radial-moment` independently of the
+  still unproved radial variance inequality.
+  The interval curvature identity is also proved from the derivative of
+  -w*p*q^2. Together with the energy identity and the actual C2 flux
+  representative, it proves rho<=mu for every positive Neumann form
+  eigenvalue of exp(-U) on (0,A), hence for the constructed first positive
+  value. This is partial progress on `lem:interval-curvature-gap`: the
+  all-weak-pair variance conclusion and general interval translation
+  remain. The identity requires no third derivative of the eigenfunction.
 
 - Bounded local C1 multipliers preserve every actual weak pair on a bounded
   nonempty open convex domain, with the exact product gradient. Local
@@ -437,7 +451,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3705** public and private
+The current support axiom audit passed for all **3749** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -477,8 +491,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: interval curvature, radial gap and moment, polar
-   probability, Gaussian Poincare and the sphere gap. The conditional
+   prerequisites: the full interval curvature variance bound, radial gap,
+   polar probability, Gaussian Poincare and the sphere gap. The radial
+   moment is complete; the actual interval spectral curvature bound is
+   proved and still needs the all-function variance and translation steps. The conditional
    Sobolev map, local C1 multiplier and small logarithmic-gradient
    perturbation estimates are complete. Use them with the Gaussian-ball
    bound to prove the actual marginal variance constant.

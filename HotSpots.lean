@@ -60,3 +60,5 @@ import HotSpots.Foundations.ConditionalVarianceContinuity
 import HotSpots.Foundations.LocalClassicalGradient
 import HotSpots.Foundations.ConditionalSobolevMap
 import HotSpots.Foundations.SmallLogGradientGap
+import HotSpots.Foundations.RadialGaussianMoment
+import HotSpots.Foundations.IntervalPotentialCurvature

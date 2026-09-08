@@ -643,6 +643,14 @@
         "HotSpots/Foundations/SmallLogGradientGap.lean"
       ],
       "evidence": "BoundedWeight.mul and DensityChange.weight construct the actual density h*pi and prove its probability normalization and exact real integral identity. gradient_sqrt_log and the proved local C1 multiplier construct the actual square-root pair and product pair with their exact gradients. probability_orthogonal_variance_lower proves the Hilbert projection/Cauchy--Schwarz estimate for actual L2 representatives. integral_sqrt_sq, integral_sqrt_mul_sq, integral_sqrt_mul_inner and integral_sqrt_smul_norm_sq identify all norm and orthogonality terms under the changed measure. sqrt_gradient_energy_le proves delta^2/4; sqrt_product_energy_le retains the exact factors (1+s) and (1+s^(-1))*delta^2/4. ProbabilityVariance.HasVarianceBound is the original all-weak-pair variance inequality, and hasVarianceBound_iff_graph identifies it with the actual weighted graph formulation. centered_variance_change_bound applies the stated input variance bound separately to sqrt(h) and sqrt(h)*F, combines both delta terms and divides only by the stated positive denominator. small_log_gradient_gap centers F by its actual changed-measure mean and proves the full variance bound with constant C*(1+s)/(1-C*delta^2/4*(2+s^(-1))). No uniform closeness of the density ratio to one is required."
+    },
+    "lem:gaussian-radial-moment": {
+      "files": [
+        "HotSpots/Foundations/RadialGaussianMeasure.lean",
+        "HotSpots/Foundations/RadialGaussianMoment.lean"
+      ],
+      "evidence": "RadialGaussian.density is exactly r^(n-1)*exp(-r^2), and mass is its real integral over (0,R). density_integrable and mass_pos prove finite positive normalization for R>0. probability constructs the actual withDensity measure; normalizedDensity_integral proves its mass is one, and probability_integral gives the exact normalized weighted integral for every real normed-space-valued integrand. boundary_hasDerivAt differentiates r^n*exp(-r^2) for every integer n>=1, including n=1. second_moment_identity applies the fundamental theorem and the zero boundary value at r=0. second_moment proves the exact identity integral(r^2)=n/2-R^n*exp(-R^2)/(2*mass), and second_moment_le proves the upper bound n/2.",
+      "limits": "This unit uses only the normalization part of the preceding radial-gap lemma, which is constructed here. No radial variance inequality or condition at the singular endpoint is assumed or counted complete."
     }
   },
   "partial": {
@@ -665,9 +673,21 @@
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
       "remaining": "The unit also requires the actual core-family application. Construct and prove the specialized variance coefficients, exceptional-mass bound and mixed-eigenvalue comparison; instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. Those hypotheses are not yet discharged, so this unit is not counted complete."
+    },
+    "lem:interval-curvature-gap": {
+      "files": [
+        "HotSpots/Foundations/IntervalBochnerIdentity.lean",
+        "HotSpots/Foundations/IntervalCurvatureEigenvalue.lean",
+        "HotSpots/Foundations/IntervalFluxCurvature.lean",
+        "HotSpots/Foundations/IntervalPotentialCurvature.lean"
+      ],
+      "evidence": "IntervalCurvature.weighted_square_identity proves integral(w*(q-prime-p*q)^2)=integral(w*q-prime^2)+integral(w*p-prime*q^2) from the first derivatives of w,p,q and the two zero endpoint values of q. It applies the fundamental theorem to -w*p*q^2, so the proof needs no C3 upgrade of the eigenfunction. neumann_energy_identity applies it to w*u*q. classical_eigenvalue_lower_bound combines the identities with positive eigenvalue and scalar norm. ClassicalFlux.curvature_lower_bound applies the result to the actual slope flux/w of the constructed C2 representative, obtaining its derivative directly from the existing flux equation. potentialWeight constructs exp(-U); potential_eigenvalue_lower_bound proves rho<=mu for every actual positive Neumann form eigenfunction on (0,A), under the stated C2 potential and second-derivative bound. potential_first_value_lower_bound specializes to index one of the constructed interval spectrum.",
+      "remaining": "Use the actual spectral expansion/first-mode lower bound to prove the normalized variance inequality for every original weak pair, with no endpoint condition on the input. Translate the potential and arbitrary weak pairs to cover general intervals (a,b). These steps are not yet proved, so the full interval-curvature unit is not counted complete."
     }
   },
   "next_dependencies": [
+    "lem:interval-curvature-gap",
+    "lem:gaussian-radial-gap",
     "lem:lipschitz-mollifier",
     "lem:gaussian-ibp-rotation",
     "lem:polar-probability",
@@ -675,9 +695,6 @@
     "lem:gaussian-poincare-lipschitz",
     "lem:sphere-homogeneous",
     "prop:sphere-gap-explicit",
-    "lem:interval-curvature-gap",
-    "lem:gaussian-radial-gap",
-    "lem:gaussian-radial-moment",
     "prop:gaussian-ball-gap",
     "prop:core-marginal-direct",
     "prop:core-variance-explicit",
