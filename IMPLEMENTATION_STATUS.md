@@ -20,6 +20,23 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- The joint and marginal densities now define actual bounded positive
+  weights and probability measures. Exact conditional Fubini and equality
+  of the unnormalized masses justify their separate normalizations.
+  Conditional averaging is a constructed continuous linear map on scalar
+  and vector L2, with operator norm at most one. Conditional covariance
+  is a constructed scalar L2 map with norm at most A. Its squared value
+  is bounded by the coordinate variance times the conditional variance,
+  hence by A^2 times that variance. All products and integrated variances
+  are proved integrable. The integrated conditional variance equals the
+  joint squared L2 norm minus the conditional mean's squared L2 norm;
+  this proves its continuity under L2 convergence. The new local classical
+  gradient lemma proves the original weak identity from differentiability
+  inside the open domain and L2 data, without a global extension assumption.
+  These are recorded as partial progress on `prop:conditional-weak`; the
+  actual conditional Sobolev map, its weak-gradient formula and stated
+  gradient-energy inequality remain to be assembled.
+
 - The actual finite conditional kernel is constructed and differentiated.
   Its partition integral has the stated positive lower and finite upper
   bounds and equals the existing interval weight mass. The normalized kernel
@@ -399,7 +416,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3391** public and private
+The current support axiom audit passed for all **3560** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -439,8 +456,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Construct the weak conditional mean map on the actual weighted graph,
-   using the completed kernel derivative formula, smooth graph density and
-   weak-gradient closedness. Continue with the Gaussian-ball and marginal
+   using the constructed averaging and covariance L2 maps, completed kernel
+   derivative formula, local classical-to-weak lemma, smooth graph density
+   and weak-gradient closedness. Prove the stated gradient-energy bound,
+   then continue with the Gaussian-ball and marginal
    estimates for the actual core variance inequality.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity

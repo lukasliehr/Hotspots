@@ -611,6 +611,31 @@
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
       "remaining": "The unit also requires the actual core-family application. Construct and prove the specialized variance coefficients, exceptional-mass bound and mixed-eigenvalue comparison; instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. Those hypotheses are not yet discharged, so this unit is not counted complete."
+    },
+    "prop:conditional-weak": {
+      "files": [
+        "HotSpots/Foundations/RealDensityWeight.lean",
+        "HotSpots/Foundations/WeightRealIntegral.lean",
+        "HotSpots/Foundations/ConditionalDensities.lean",
+        "HotSpots/Foundations/ConditionalWeights.lean",
+        "HotSpots/Foundations/ConditionalFubini.lean",
+        "HotSpots/Foundations/NormalizedIntegrals.lean",
+        "HotSpots/Foundations/ConditionalProbabilityWeights.lean",
+        "HotSpots/Foundations/ConditionalMeasure.lean",
+        "HotSpots/Foundations/WeightedCylinderSections.lean",
+        "HotSpots/Foundations/ConditionalL2Bound.lean",
+        "HotSpots/Foundations/ConditionalAverageLinearity.lean",
+        "HotSpots/Foundations/ConditionalAverageMap.lean",
+        "HotSpots/Foundations/L2Covariance.lean",
+        "HotSpots/Foundations/ConditionalCovariance.lean",
+        "HotSpots/Foundations/ConditionalCovarianceL2.lean",
+        "HotSpots/Foundations/ConditionalCovarianceLinearity.lean",
+        "HotSpots/Foundations/ConditionalCovarianceMap.lean",
+        "HotSpots/Foundations/ConditionalVarianceContinuity.lean",
+        "HotSpots/Foundations/LocalClassicalGradient.lean"
+      ],
+      "evidence": "The actual joint density exp(-norm(y)^2)*exp(-a(y)*x-epsilon*x^2) and marginal density exp(-norm(y)^2)*partition(a(y)) define constructed bounded positive weights. Exact Fubini proves joint_integral_eq_marginal_average and equality of their masses; separate probability normalizations retain probability_integral_eq_marginal_average. conditionalMeasure is the actual finite interval law with density rho, integrates to one and has the same Lp classes as interval volume. Weighted cylinder sections and almost-everywhere transport prove scalar and vector conditional Jensen and representative independence. probabilityAverageMap is the actual conditional-integral continuous linear map on joint/marginal L2, with operator norm at most one. FiniteMean proves probability covariance centering, Cauchy--Schwarz and the variance identity for arbitrary L2 inputs. covariance_sq_le_variance_product retains the exact coordinate variance; covariance_sq_le gives A^2 times the conditional variance. probabilityCovarianceMap constructs the actual scalar conditional-covariance continuous linear map with norm at most A. All covariance products and integrated conditional variances are proved integrable; probability_integral_fiberCovariance_sq_le gives the integrated variance bound. probability_integral_conditionalVariance_lp identifies the integrated conditional variance with norm(F)^2-norm(probabilityAverageMap F)^2, and probability_integral_conditionalVariance_tendsto proves convergence under actual L2 convergence. hasH1Gradient_of_differentiableOn proves that an L2 classical pair on an open domain satisfies the original weak-gradient identity using only differentiability inside that domain.",
+      "remaining": "Construct the transverse gradient and bounded parameter-gradient correction on the actual weighted graph. Apply the proved smooth conditional derivative formula to actual ambient smooth approximants, then use the constructed L2 maps and closed weak graph to prove actual conditional H1 membership and its gradient formula for every original weak pair. Prove the stated (1+s) and (1+s^(-1))*A^2*K1^2/n gradient-energy inequality. The L2 maps and local classical-to-weak lemma are prerequisites; this unit is not yet counted complete."
     }
   },
   "next_dependencies": [

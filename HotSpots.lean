@@ -56,3 +56,5 @@ import HotSpots.Foundations.CylinderParityEigenRestriction
 import HotSpots.Foundations.CylinderParityGapSpectrum
 import HotSpots.Foundations.ConditionalHessianBound
 import HotSpots.Foundations.ConditionalKernel
+import HotSpots.Foundations.ConditionalVarianceContinuity
+import HotSpots.Foundations.LocalClassicalGradient
