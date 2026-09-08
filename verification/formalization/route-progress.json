@@ -1335,11 +1335,17 @@
         "HotSpots/Foundations/BarrelActualSpectralLimit.lean"
       ],
       "evidence": "Barrel.PolynomialBase.actual_barrel_spectral constructs ActualSpectralLimit for every fixed bounded convex positive-dimensional base with a continuous convex Lipschitz potential satisfying 0<=V<=M, simple first positive exponential-weighted eigenvalue, and 2*T*lambda<1. BaseLift constructs the actual weak lift using smooth ambient approximation, the proved marginal isometry and closedness; its gradient is (base gradient,0), and its norm, mean and energy identities are exact. baseLift_rayleigh centers the actual weak test. polynomial_variance_limit and polynomial_energy_limit prove denominator -> 1 and numerator -> lambda for the constructed changing polynomial densities, and barrel_value_upper applies the full first variational inequality. PolynomialGeometry supplies actual convex unweighted barrels, positive first spectrum, probability normalization and the exact profile marginal. SpectralTail supplies one integer threshold containing every subsequent integer fiber dimension; all density, Lipschitz and angular bounds are discharged. actual_barrel_spectral supplies eigenvalue convergence, finrank-one eventual simplicity and oriented weighted and ordinary L2 convergence through the actual radial averages. SpectralTail.every_first_radial applies to every original first Neumann eigenfunction, irrespective of multiplicity or representative. actual_first and actual_simple use the unchanged original unweighted first and a.e.-simple definitions; actual_oriented_limit handles any positively oriented unit family. All 7566 support declarations passed the full pinned remote audit at 2026-09-08T14:02:30.827193+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:interval-zero": {
+      "files": [
+        "HotSpots/Foundations/IntervalTestPrimitive.lean",
+        "HotSpots/Foundations/IntervalZeroDerivative.lean"
+      ],
+      "evidence": "RealLine.locallyIntegrable_eq_const_of_zero_derivative proves that every locally integrable real function on any open convex interval with zero distributional derivative is almost everywhere constant. compact_zero_test_primitive constructs a smooth compact primitive of every zero-integral compact test, proves it vanishes outside the compact hull of the test support, and places its entire closed support strictly inside the interval. interval_unit_test supplies a normalized interior test; locallyIntegrable_mul_test establishes integrability only after localization. The open-set fundamental lemma applies to the locally integrable difference from the resulting constant, with no global integrability assumption. All 7570 support declarations passed the full pinned remote audit at 2026-09-08T14:10:17.592978+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:interval-zero",
     "prop:bounded-gradient-representative",
     "lem:inner-lipschitz-limit"
   ],

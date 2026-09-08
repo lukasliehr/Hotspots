@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **108 of 204 selected proof units (52.9%)**.
+The current checked coverage is **109 of 204 selected proof units (53.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Every locally integrable function on an open interval with zero weak
+  derivative is a.e. constant. The zero-integral test primitive has its
+  entire closed support inside the interval; the proof uses only localized
+  integrability and the open-set fundamental lemma. This completes
+  `lem:interval-zero`.
 
 - The actual unweighted polynomial barrels now satisfy the complete spectral
   conclusion. The lifted weak test is constructed and centered, its actual

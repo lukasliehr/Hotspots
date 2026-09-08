@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 52.9% — 108 of 204 selected proof units verified.**
+**Progress: 53.4% — 109 of 204 selected proof units verified.**
 
-- Latest complete unit: `cor:actual-barrel-spectral-discharge`; previous unit is `prop:barrel-spectrum`.
+- Latest complete unit: `lem:interval-zero`; previous unit is `cor:actual-barrel-spectral-discharge`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T14:02:30.827193+00:00`.
-- `lake build HotSpots Showcase` passed (9,479 jobs).
-- All 7,566 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T14:10:17.592978+00:00`.
+- `lake build HotSpots Showcase` passed (9,481 jobs).
+- All 7,570 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -98,29 +98,21 @@ abstract weights. Avoid converting finrank between expanded constructed
 weights: this caused 800k timeouts. `Barrel.simple_of_form` applies directly
 to the abstract family weight and resolves the final simplicity bridge.
 
-Continue with `lem:interval-zero`, then
-`prop:bounded-gradient-representative`, then `lem:inner-lipschitz-limit`.
-The interval-zero acceptance requires arbitrary locally integrable functions,
-construction of a compact zero-integral test primitive whose entire closed
-support stays in the interval, and the open-set fundamental lemma. Existing
-`RealWeakDerivative.eq_const_of_zero` only handles L2 and does not suffice.
-No new source for this next unit has been written yet.
+The interval-zero unit is complete in `IntervalTestPrimitive` and
+`IntervalZeroDerivative`. `RealLine.compact_zero_test_primitive` puts the
+entire closed support of the primitive inside the interval, and
+`locallyIntegrable_eq_const_of_zero_derivative` uses arbitrary locally
+integrable data and the open-set fundamental lemma.
 
-Useful Mathlib APIs, read remotely:
-- `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero` takes
-  `LocallyIntegrableOn f U volume` and zero global integrals of g*f for every
-  smooth compact test with tsupport in U; concludes ae x, x in U -> f x=0.
-- `contDiff_infty_iff_deriv` characterizes smooth primitives using their
-  differentiability and smooth derivative.
-- `intervalIntegral.integral_hasDerivAt_right` takes interval integrability,
-  StronglyMeasurableAtFilter at the endpoint, and continuity there.
-- `intervalIntegral.integral_eq_integral_of_support_subset` uses
-  support f subset Ioc a b and identifies the interval integral with the
-  whole integral. For a compact zero-integral test, let l=sInf(tsupport),
-  r=sSup(tsupport), choose the primitive based at l-1, prove it vanishes
-  for x<l and x>r, then its closed support is inside Icc l r subset I.
-- `Convex.ordConnected`, `IsCompact.sInf_mem` and `.sSup_mem`, and
-  `Bornology.IsBounded.subset_Icc_sInf_sSup` give this compact hull.
+Continue with `prop:bounded-gradient-representative`, then
+`lem:inner-lipschitz-limit`. The first needs actual inward affine pullback,
+nonnegative convolution preserving the exact t*L gradient bound, graph
+approximation, segment integration on the closure, and a uniform Cauchy
+argument using the proved local volume lower bound. Existing relevant APIs
+are `ConvexSmoothDensity`, `DomainMollification`, `MollificationGradient`,
+`ProbabilityKernel`, `AffineMeasure`, `ConvexLocalVolume`, and
+`ClosureEssentialNorm`. Do not assume a Lipschitz scalar representative.
+No source for this next unit has yet been written.
 
 ## Publication
 
@@ -142,9 +134,8 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:interval-zero`
-2. `prop:bounded-gradient-representative`
-3. `lem:inner-lipschitz-limit`
+1. `prop:bounded-gradient-representative`
+2. `lem:inner-lipschitz-limit`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

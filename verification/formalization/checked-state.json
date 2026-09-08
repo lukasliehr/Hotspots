@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T14:02:30.827193+00:00",
+  "checked_at_utc": "2026-09-08T14:10:17.592978+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "ed36746380a193d3be8fb202f63cc77e83f1c03b234f51a90d1002017cff2b5b",
+    "HotSpots.lean": "2382c35e6c7a8ca48c8070a258d85614f6e422af1919457aeca72b21af066f64",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -534,6 +534,7 @@
     "HotSpots/Foundations/IntervalSpectralSimplicity.lean": "4bf07221e1a64c2d7719bbaa0c722a1287b135b8d0187c2f8ca5c0836d27e358",
     "HotSpots/Foundations/IntervalSpectrum.lean": "b3411b63e50f88810b0b78e9124a7295fccd27d7e18daf4085bfe72114074777",
     "HotSpots/Foundations/IntervalStrictSpectrum.lean": "7d621cb4022a48712c6daa74e1272d282fcd440a19545ad3cf71df911fa170ec",
+    "HotSpots/Foundations/IntervalTestPrimitive.lean": "be2b2e4a369f151c2ca5f63ea67b3dd2b7d839202c44c4220cffed51e76005ac",
     "HotSpots/Foundations/IntervalTraces.lean": "7a4d4ffa7937a94603e10d8397f685a2bc26a430964665c36af82cc5b0d5353b",
     "HotSpots/Foundations/IntervalTranslation.lean": "35b6288790b03992f5082fd55df6c15cceb21d124657a4c95a4964a16c874294",
     "HotSpots/Foundations/IntervalUniform.lean": "0c132eb3e5ca8f9dd0eb50e878cea47688bd7535559d13b56f6bcdffdba0e0f5",
@@ -543,6 +544,7 @@
     "HotSpots/Foundations/IntervalWeightChange.lean": "aa498f15b86631bc478d57b083923f3e962f672b29da13fca53b6ee70242e505",
     "HotSpots/Foundations/IntervalWeightMinmax.lean": "8c11ba08c14e7a737173d33d6ff42c30e666c02adabea1c4d3b401faf4def4df",
     "HotSpots/Foundations/IntervalWeightedEvaluation.lean": "ed65e50f7af58067094dc6daa1d35f7f0d76fc82af2c70e5e586ee0ef8a51baa",
+    "HotSpots/Foundations/IntervalZeroDerivative.lean": "7c85fcfe6bc4489dc351bfe711eb577debc281ab061698fd7fadf0fc78822f17",
     "HotSpots/Foundations/InvolutionMean.lean": "c35a6726d3036550cead26e65a041a367d5f97ad6367c13a53c59530204baf08",
     "HotSpots/Foundations/InvolutivePullback.lean": "6559857198173dfed56ade9ef6a1d92ac33499400eabd1484ddd9504c4996c07",
     "HotSpots/Foundations/L2Averaging.lean": "18188ec44df41ce7b66bb03b3e63fd15f13defb3e65f53f740afcb33a2dc124f",
