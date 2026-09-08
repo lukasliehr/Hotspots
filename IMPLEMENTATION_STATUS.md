@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **119 of 204 selected proof units (58.3%)**.
+The current checked coverage is **120 of 204 selected proof units (58.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual Neumann heat converges strongly in L2 under inner exhaustion and
+  in operator norm under uniformly converging relative weights. Exact
+  noncommutative telescoping and the common Euler error prove these two
+  limits, with the Euler exponent fixed before each domain or weight limit.
+  Scalar zero extensions and weight changes preserve the actual representatives.
+  This completes `thm:actual-heat-stability`.
 
 - Changing equivalent weights gives the exact 2*delta/(1-delta) bound
   on the resolvent value-and-gradient error for every positive step.

@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 58.3% — 119 of 204 selected proof units verified.**
+**Progress: 58.8% — 120 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:weight-resolvent-bound`; previous unit is `lem:uniform-euler-heat`.
+- Latest complete unit: `thm:actual-heat-stability`; previous unit is `lem:weight-resolvent-bound`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T18:12:51.133860+00:00`.
-- `lake build HotSpots Showcase` passed (9,560 jobs).
-- All 8,186 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T18:21:37.561436+00:00`.
+- `lake build HotSpots Showcase` passed (9,569 jobs).
+- All 8,263 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -222,16 +222,28 @@ the common sqrt((1+delta)/(1-delta)) operator bound for all powers.
 `BoundedWeight.changeL2` has inverse, representative, pairing and squared
 norm comparisons. `relativeDensity_close_iff` converts the original ratio.
 
-Continue with `thm:actual-heat-stability`, then `cor:gradient-smooth-reduction`.
-No unverified Lean experiment is pending. For heat stability, first prove
-the noncommutative telescoping identity and fixed-power convergence. The
-existing `L2Restriction.restrict`/`extend` are functions with norm bounds;
-linear-map wrappers and restrict-after-extend cancellation remain to add.
-`actual_inner_resolvent_convergence` gives scalar+gradient squared errors;
-extract scalar strong convergence and use uniform Euler at fixed N before
-letting N grow. For weight convergence, use `changedStep_difference_opNorm`,
-the common power bound, and converted primed Euler error. Preserve the
-separate strong domain limit and operator-norm weight limit.
+The two heat-stability statements are complete in nine modules listed in
+its ledger entry. `InnerDomain.actual_inner_heat_convergence` gives strong
+L2 convergence of the actual zero-extended inner heat; `extendedHeat_ae`
+identifies its indicator representative. `actual_weight_heat_convergence`
+gives operator norm convergence of the actual changed heat from the original
+a.e. ratio bound. Exact noncommutative telescoping, smaller-space cancellation,
+fixed-power convergence, converted primed Euler errors and the common scalar
+error prove the two separate limits. No matching eigenbases or pointwise
+convergence is assumed.
+
+Continue with `cor:gradient-smooth-reduction`. No unverified Lean experiment
+is pending. Define the exact finite-C4 positive-strip realization premise
+for the actual spectral heat, without assuming a value bound: derive that
+bound from actual heat contraction and closure continuity. Different finite
+extensions on each strip are allowed by `bernstein_of_local_extensions`.
+Use smooth convex exhaustion for each fixed smooth potential, then smooth
+potential approximation at fixed domain, in that order. The existing inner
+and fixed-domain Lipschitz limit lemmas retain the exact M/sqrt(2*t) constant.
+Prove the weak gradient identification with the actual spectral heat lift,
+then the eigenfunction estimate using the actual eigen heat identity and
+already proved essential bound. The premise is constructed in the later
+finite regularity units; it must remain an explicit hypothesis here.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -277,10 +289,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `thm:actual-heat-stability`
-2. `cor:gradient-smooth-reduction`
-3. `lem:local-weak-difference-quotients`
-4. `lem:finite-box-extension-embedding`
+1. `cor:gradient-smooth-reduction`
+2. `lem:local-weak-difference-quotients`
+3. `lem:finite-box-extension-embedding`
+4. Boundary H2 and finite Neumann regularity
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

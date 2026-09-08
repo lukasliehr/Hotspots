@@ -133,3 +133,5 @@ import HotSpots.Foundations.ConvexParabolicComparison
 import HotSpots.Foundations.BernsteinLocalExtensions
 import HotSpots.Foundations.UniformNeumannEuler
 import HotSpots.Foundations.WeightResolventBound
+import HotSpots.Foundations.InnerHeatStability
+import HotSpots.Foundations.WeightHeatStability

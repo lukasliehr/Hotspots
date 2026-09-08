@@ -1473,14 +1473,28 @@
         "HotSpots/Foundations/WeightResolventBound.lean"
       ],
       "evidence": "WeightedSobolev.weight_resolvent_bound proves the exact square-root integral graph error <=2*delta/(1-delta)*norm(f) for every positive step, using the actual two variational Neumann lifts and their unique gradients. BoundedWeight.changeL2 and changeWeight are canonical representative-preserving equivalences. relativeDensity_close_iff converts the original a.e. density-ratio premise. DensityInnerError proves vector L2 pairing errors through integral error and Cauchy-Schwarz. stepSize is the actual scaled scalar/gradient product norm; stepSize_product_bound proves its weighted product Cauchy-Schwarz inequality. RelativeStepComparison establishes the precise lower form bound and bilinear error. changedStep_residual subtracts the actual variational equations. changedStep_residual_integral gives exactly the Lebesgue integral (w_prime-w)*((f-u)*e-h*inner(gradient u,gradient e)), with both integrability statements proved. The already-proved actual self-testing bound gives stepSize(u)<=norm(f); changedStep_graph_bound handles the zero error norm separately before division. stepSize_sqrt_integral identifies the literal integral in the conclusion. changedStep_iterate identifies every power with conjugation of the primed resolvent power. Its contraction in the primed norm and both exact relative square-norm comparisons give the common sqrt((1+delta)/(1-delta)) bound, independent of the power and step size. weight_resolvent_power_bound states the operator norm bound for all powers, and changedStep_difference_opNorm supplies the corresponding single-step difference bound. No pointwise regularity or extra domain assumptions are introduced. All 8186 support declarations passed the full pinned remote audit at 2026-09-08T18:12:51.133860+00:00; original definitions and final theorem type are unchanged."
+    },
+    "thm:actual-heat-stability": {
+      "files": [
+        "HotSpots/Foundations/OperatorTelescoping.lean",
+        "HotSpots/Foundations/OperatorPowerLimits.lean",
+        "HotSpots/Foundations/L2RestrictionOperators.lean",
+        "HotSpots/Foundations/L2CompressedOperator.lean",
+        "HotSpots/Foundations/InnerHeatOperators.lean",
+        "HotSpots/Foundations/InnerHeatStability.lean",
+        "HotSpots/Foundations/RelativeOperatorChange.lean",
+        "HotSpots/Foundations/ChangedHeatOperators.lean",
+        "HotSpots/Foundations/WeightHeatStability.lean"
+      ],
+      "evidence": "InnerDomain.actual_inner_heat_convergence proves strong L2 convergence of the actual scalar restriction-heat-zero-extension operators under inner exhaustion for each positive time. extendedHeat_ae identifies the literal indicator representative. The noncommutative pow_difference identity yields fixed-power strong convergence using only fixed vectors and contraction bounds. restrict_extend is proved on the smaller L2 space; compressed_pow_positive uses exactly that cancellation and never asserts extend-after-restrict is the identity. extendedHeat_uniform_euler applies the common scalar Euler error to positive powers. OperatorLimit.tendsto_of_uniform_approximation chooses the Euler exponent first and then takes the domain limit. WeightedSobolev.actual_weight_heat_convergence proves operator norm convergence in the base L2 space from the original a.e. relative density bound tending to zero; max(delta,0) removes any need for an extra nonnegativity assumption. changedHeat is the actual primed spectral heat conjugated by representative-preserving changeL2, with changedHeat_ae identifying its representative. RelativeOperatorChange converts the primed Euler error with sqrt((1+delta)/(1-delta)). changedStep_power_difference combines exact noncommutative telescoping with the common bound for every primed power and the actual resolvent error. Fixed-power operator convergence precedes the Euler-exponent limit; the comparison constants tend to one. No eigenbasis matching, eigenfunction stability, heat kernel, pointwise convergence or derivative convergence is assumed. All 8263 support declarations passed the full pinned remote audit at 2026-09-08T18:21:37.561436+00:00; original definitions and both final conclusions are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "thm:actual-heat-stability",
     "cor:gradient-smooth-reduction",
     "lem:local-weak-difference-quotients",
-    "lem:finite-box-extension-embedding"
+    "lem:finite-box-extension-embedding",
+    "lem:boundary-h2"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
