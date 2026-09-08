@@ -102,3 +102,4 @@ import HotSpots.Foundations.WingActualCoreCompactness
 import HotSpots.Foundations.WingActualSpectralLimit
 import HotSpots.Foundations.WingActualOrientedLimit
 import HotSpots.Foundations.VaryingDensities
+import HotSpots.Foundations.BarrelRadialMoments

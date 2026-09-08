@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **96 of 204 selected proof units (47.1%)**.
+The current checked coverage is **97 of 204 selected proof units (47.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,12 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The barrel pullback energy has the exact lower coefficient one minus the
+  perturbation bound. The actual uniform-ball radial probability has density
+  p*s^(p-1), mass one and mean deficit 1/(p+1). The weighted integration and
+  integrability identities justify both moment calculations. This completes
+  `lem:energy`.
 
 - Convergence of the actual essential-supremum density error gives convergence
   of means, squared norms and pairings under the changing measures. The
@@ -824,7 +830,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **6084** public and private
+The current support axiom audit passed for all **6096** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -863,8 +869,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the barrel energy estimate, radial probability moments, geometry
-   and radial inequality, then the spherical form projection and angular gap
+1. Prove the barrel geometry and radial inequality, then the spherical
+   form projection and angular gap
    needed by the barrel spectral limit.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.

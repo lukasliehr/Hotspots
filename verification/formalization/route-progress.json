@@ -1142,11 +1142,17 @@
         "HotSpots/Foundations/WeakEnergyLowerLimit.lean"
       ],
       "evidence": "DensityPerturbation.uniformError is the actual extended L-infinity seminorm of the density minus one. uniformError_toReal_tendsto and uniformError_eventual_bound derive a finite nonnegative real error tending to zero and its actual almost-everywhere bound, with no boundedness or strict positivity assumption at early indices. uniform_strong_limits proves convergence of both means, both squared norms and pairings under the actual withDensity measures for strongly convergent fixed-measure L2 functions. L2Estimates proves the exact integral norm and product bounds via actual L2 representatives and Hilbert Cauchy-Schwarz; DensityPerturbation.mean_error and pairing_error retain the exact error times L2-norm constants. comparableWeight constructs the actual density as a bounded positive weight on the eventual tail. uniform_comparability proves the density bounds one half and three halves, the L2 membership equivalence and both quantitative squared-norm inequalities. uniform_boundedness transfers eventual changing-space squared-norm bounds to the original space with factor two. HilbertLimit.lower_energy uses the affine supporting inequality 2 inner(u,z)-norm(u)^2 <= norm(z)^2 and the factor one minus the density error. Its supporting functions converge to the limiting squared norm; monotonicity of the extended-real liminf proves weak lower semicontinuity without a finite-liminf restriction. weaklyTendsto_of_weakSpace obtains all inner-product tests from convergence in the actual Mathlib weak topology. uniform_weak_energy states the result using actual nonnegative Lebesgue energy integrals and an ENNReal lower limit, including infinity. The statements apply to arbitrary measurable nonnegative densities and general Hilbert-valued gradients; the probability hypothesis is needed only for means. No differentiability of the densities, assumed convergence of changing means or assumed energy boundedness is used."
+    },
+    "lem:energy": {
+      "files": [
+        "HotSpots/Foundations/BarrelEnergy.lean",
+        "HotSpots/Foundations/BarrelRadialMoments.lean"
+      ],
+      "evidence": "Barrel.energy_decoupling proves the exact inequality norm(a-b*v)^2+b^2 >= (1-epsilon)*(norm(a)^2+b^2) in every real inner-product space, hence for the actual Euclidean vectors. It expands the Euclidean square, bounds the cross term by Hilbert Cauchy-Schwarz, and retains the nonnegative squared term. Barrel.beta is the actual previously constructed uniform unit-ball radial probability, not an assumed abstract probability. beta_density and beta_density_closed identify its measure exactly with p*s^(p-1) on the open and closed unit interval, respectively. beta_integral and beta_integrable_iff prove the actual weighted integration and integrability formulas. beta_mass proves mass one; beta_first_moment computes p/(p+1) by the polynomial antiderivative, with p>0 handling the exponent at zero. beta_continuous_integrable justifies subtraction and beta_deficit_moment proves the exact integral of 1-s is 1/(p+1)."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:energy",
     "lem:geometry",
     "lem:radial",
     "prop:spherical-projection-explicit",
