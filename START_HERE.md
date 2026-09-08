@@ -1,5 +1,10 @@
 # HotSpots autoformalization handoff
 
+**Current continuation:** Read [CONTINUATION_HANDOFF.md](CONTINUATION_HANDOFF.md)
+first for the 8 September 2026 checkpoint, remote-only compilation instructions,
+and next proof steps. The text below describes the original preparation snapshot;
+its status and machine setup instructions are historical.
+
 This package is for implementing the prepared proof of **`HotSpots.main`** in Lean. It includes the exact target and definitions, the written mathematical proof, its selected dependency route, pinned project configuration, earlier supporting Lean lemmas, audits, source evidence, and PDFs.
 
 The requested next task is **formal implementation and kernel verification**. Older documents saying “preparation only” or “wait until formalization is authorized” describe the stage in which they were written. They are preserved as provenance and do not impose a further preparation-only restriction on this handoff. Use `AUTOFORMALIZATION_PROMPT.md` as the task prompt for the recipient or their coding agent.

@@ -1009,11 +1009,24 @@
         "HotSpots/Foundations/WingActualGaussianGap.lean"
       ],
       "evidence": "Interval.classical_mixed_ge_drift retains the positive terminal value times weight in the integration-by-parts identity and proves strict positivity of the common linear-test integral. mixed_ground_ge_drift instantiates this estimate with the constructed positive mixed ground. Wing.anchoredDensity_derivative proves the exact shifted Gaussian drift; anchored_gaussian_weak_gap applies the actual trace-kernel Rayleigh inequality to every original weak pair with zero left value. anchored_gaussian_ac_gap translates every stated AC function on [a,L], proves its zero entrance condition through uniqueness of continuous representatives, and gives both exact inequalities with ell/r and ell. No derivative condition at L is required. Cylinder.slab_zero_entrance_sections derives zero left value on almost every translated section from the actual bounded slab trace, and weightedSlab_zero_entrance_sections transfers this statement to the actual weighted graph representatives using the proved base-measure equivalence. Wing.gaussian_slab_gap proves the ell gap for every bounded positive slab weight with the exact fiber Gaussian density and every actual graph element with zero entrance trace. Weighted integrability, slab Fubini, exact translation of the section integrals, and the axial component norm bound discharge the passage from scalar to full gradient energy. pureRightWeight is the restriction of the constructed actual wing weight; pureRightWeight_density identifies its exact density. pureRight_gap substitutes the proved radial bounds and exact pure-wing formula. uniform_pureRight_gap uses the existing single stiffness-independent geometry threshold. actual_pureRight_gap instantiates the conclusion with the constructed shifted extension of the actual core potential, retaining its convexity, symmetry, core agreement and lower bound one. All hypotheses in the selected scalar and cylinder contracts are discharged; no zero-trace smooth density or terminal derivative condition on arbitrary tests is assumed."
+    },
+    "lem:cylinder-entrance-zero": {
+      "files": [
+        "HotSpots/Foundations/SlabZeroExtension.lean",
+        "HotSpots/Foundations/WeightedDomainRestriction.lean",
+        "HotSpots/Foundations/WeightedSlabSplit.lean",
+        "HotSpots/Foundations/WeightedSlabZeroExtension.lean",
+        "HotSpots/Foundations/SlabZeroExtensionEnergy.lean",
+        "HotSpots/Foundations/SlabRestrictedEigenTests.lean",
+        "HotSpots/Foundations/SlabEntranceZero.lean"
+      ],
+      "evidence": "Cylinder.zeroRightExtension is constructed by gluing the actual zero left graph to an arbitrary right graph with zero entrance trace. The existing gluing theorem supplies the original weak derivative identity, including its proved axial AC integration by parts and transverse cutoff/dominated-convergence steps. zeroRightExtension_scalar_left and gradient_left prove both extended components vanish on the added slab; the right representative identities and restrict_zeroRightExtension prove exact recovery on the smaller slab. zero_extension_of_weak_pair proves the original HasH1Gradient statement for the raw piecewise zero extension of every weak pair. WeightedSobolev.restrictTo constructs restriction between actual weighted graphs and proves the original scalar and gradient representatives on the smaller domain. leftSlabWeight and rightSlabWeight are actual restrictions of the full bounded density. weighted_slab_measure_split and weighted_slab_integral_eq_right handle the null interface and exact weighted integral reduction. weightedZeroRightExtension transports the constructed zero extension through the actual base-graph equivalences; its representatives vanish on the added slab and agree with the original weighted pair on the smaller slab. zeroExtension_scalar_pairing and zeroExtension_energy_pairing identify pairing against any full graph function with pairing against its actual restriction. For weights with the proved restricted measure, zeroExtension_scalar_norm_sq, zeroExtension_energy and zeroExtension_graph_norm give exact norm and energy preservation. restricted_eigenfunction_zero_entrance_tests applies the full eigenidentity to the constructed extension and proves the restricted identity against every zero-entrance graph test. weak_eigenfunction_restricted_tests connects the result to the original weighted weak eigenfunction definition. actual_zero_entrance_extension constructs the smaller weight from W.restrictDomain, proves its exact measure, and discharges the measure-equality premise in all norm, energy and eigenfunction test results. No boundary condition is imposed on the full eigenfunction at the interior face."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:cylinder-entrance-zero",
+    "prop:wing-comparison-explicit",
+    "lem:wing-barrier-explicit",
     "prop:wing-mass-energy"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

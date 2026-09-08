@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **87 of 204 selected proof units (42.6%)**.
+The current checked coverage is **88 of 204 selected proof units (43.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Zero extension through an interior cylinder face is constructed by the
+  actual weak gluing theorem, for every raw weak pair with zero entrance
+  trace. Both extended components vanish on the added slab and recover
+  the original components on the smaller slab. The actual restricted
+  weight is constructed and its measure identified. Weighted scalar norm,
+  graph norm and energy are preserved exactly; pairing with every full
+  graph function equals pairing with its restriction. Full weak
+  eigenfunctions therefore satisfy the restricted identity against all
+  zero-entrance tests, without an entrance condition on the eigenfunction.
+  This completes `lem:cylinder-entrance-zero`.
 
 - The anchored Gaussian interval gap now holds for every AC function with
   zero entrance value, with the exact coefficient ell/r and hence ell.
@@ -743,7 +754,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5548** public and private
+The current support axiom audit passed for all **5610** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -782,10 +793,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove zero extension through an interior cylinder face and its exact
-   weighted norm, energy and eigenfunction test identities. Combine the
-   completed Gaussian gap, mass estimate and cylinder traces to control
-   wing mass by core trace and energy.
+1. Prove mixed comparison and the weak wing barrier using the completed
+   Gaussian gap and zero-extension test identity. Combine the Gaussian
+   gap, mass estimate and cylinder traces to control wing mass by core
+   trace and energy.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
