@@ -864,6 +864,15 @@
         "HotSpots/Foundations/CenteredConcentration.lean"
       ],
       "evidence": "ExponentialMoment.constant constructs an explicit positive K depending only on a and B. integrable_of_exp_abs and mean_abs_bound derive integrability and abs(mean)<=B/a from the stated exponential absolute moment. A global Taylor estimate and square-exponential domination prove an integrable centered remainder with the uniform K bound. centered_mgf_bound proves actual exponential integrability and MGF<=1+K*t^2 throughout abs(t)<=a/2, and centered_cgf_bound proves log(MGF)<=K*t^2. centered_independent, sum_mgf_bound and both Chernoff tails apply to arbitrary finite independent families, without identical-distribution assumptions. tilt and rate are explicit functions of a,B,epsilon; rate_pos proves strict positivity. empirical_deviation gives the exact two-sided bound 2*exp(-c*n) for every positive natural n and every independent measurable family with the common moment bound. All expectations used are proved integrable; the probability and centering hypotheses are explicit."
+    },
+    "lem:gaussstats": {
+      "files": [
+        "HotSpots/Foundations/GaussianSquareExponential.lean",
+        "HotSpots/Foundations/GaussianStatisticMoments.lean",
+        "HotSpots/Foundations/GaussianExcessMean.lean",
+        "HotSpots/Foundations/GaussianStatisticConcentration.lean"
+      ],
+      "evidence": "GaussianStatistics.square_exponential_integrable, square_exponential_integral and square_exponential_bound prove the actual density computation E exp(G_v^2/4)=1/sqrt(1-v/2)<=sqrt(2). The excess is bounded by the square, and a bounded measurable detector has exponential bound exp(M/4); statistic_moments supplies a common a=1/4 and B=max(sqrt(2),exp(M/4)), independent of variance. statistic_moments_of_law and statistic_mean_of_law transfer the proved integrals to random variables with the actual Gaussian law. empirical_statistic_deviation proves the exact two-sided 2*exp(-c*n) estimate, uniformly for independent coordinates whose variances lie in [1/2,1], centered by the actual Gaussian expectations. The statistic indices here are square, excess, detector. excess_integrable proves finiteness, baselineExcess_pos proves strict positivity at variance 1/2 from a continuous nonnegative density product nonzero at 2, and scaled_baseline_law together with excess_scale_mono proves excess_mean_ge_baseline throughout the required variance range."
     }
   },
   "partial": {
@@ -885,11 +894,10 @@
         "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. The detector, Gaussian concentration, exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The detector, exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:gaussstats",
     "lem:detector",
     "lem:core-mass-explicit",
     "lem:core-mixed-explicit",

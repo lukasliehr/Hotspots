@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **77 of 204 selected proof units (37.7%)**.
+The current checked coverage is **78 of 204 selected proof units (38.2%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,16 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual Gaussian square exponential moment is 1/sqrt(1-v/2), bounded
+  by sqrt(2) for the required variance range. The excess and any bounded
+  measurable detector satisfy a common exponential absolute-moment bound.
+  Transfer through their actual Gaussian laws and the completed concentration
+  theorem gives uniform two-sided empirical deviation estimates, centered
+  by the Gaussian expectations. The baseline mean excess is proved finite
+  and strictly positive; the exact Gaussian scaling law and scalar excess
+  monotonicity prove its uniform lower bound for v in [1/2,1]. This completes
+  `lem:gaussstats`.
 
 - The exponential absolute-moment hypothesis gives an explicit positive
   constant K(a,B), an integrable centered exponential, and the uniform
@@ -632,7 +642,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4835** public and private
+The current support axiom audit passed for all **4871** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -671,9 +681,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Apply the completed uniform centered exponential-moment and concentration
-   theorem to the Gaussian statistics, and construct the detector required
-   by the actual core exceptional-mass estimate.
+1. Construct the detector required by the actual core exceptional-mass
+   estimate, using the completed clipping and Gaussian-statistic packages.
 2. Prove the exceptional-mass and mixed comparison estimates, establish
    eventual strict gap separation using the completed anisotropic variance
    constants, and apply the completed general parity deduction to the

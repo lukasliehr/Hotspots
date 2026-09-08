@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T05:45:45.556696+00:00",
+  "checked_at_utc": "2026-09-08T05:54:15.957308+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "54567c810cca2e3b7f4db8f7c9e0626cda2532d96c044b0b237e08e5f1f4ca77",
+    "HotSpots.lean": "fa59ced8bf5bd2ddcd977898d83f215c9defbf8a19fbe6eeb6c856cfa1e6ccf5",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -262,6 +262,7 @@
     "HotSpots/Foundations/GaussianCovarianceIdentity.lean": "c6973175356c5d35814478537b5775a465284d3792e3a98bff471496a7b47f4c",
     "HotSpots/Foundations/GaussianCovarianceIntegrability.lean": "410bc9181c83011454253468017607f33fc0ba168998c53b7df668da0e080260",
     "HotSpots/Foundations/GaussianDensityDerivative.lean": "10d964c391f7e54e22b11842bf63304165733b76e00970bd52026d902f3f3b87",
+    "HotSpots/Foundations/GaussianExcessMean.lean": "bb488181937e3bb3a0dd9074b2c8045f4de3f81df9c0db88a2e9ff0d0daebb93",
     "HotSpots/Foundations/GaussianHomogeneousEnergy.lean": "32fa73ae1f5113e0eb51c14e16282b2b9ea9f63f2ba9f2587ba3951575de9946",
     "HotSpots/Foundations/GaussianHomogeneousMoments.lean": "8e88bafecb2d36e9a0c334c5f9a3194cafc28fa66f822f7e00ae6704771f222e",
     "HotSpots/Foundations/GaussianIntegrationByParts.lean": "d32e1af51d7129a67061f6804b7256e00cedcef64c36879b83ed779a404da47f",
@@ -273,6 +274,9 @@
     "HotSpots/Foundations/GaussianPolar.lean": "e702c826ec914b412f376f026263fca96b492e793b300434b4e5ecfab6f3ba42",
     "HotSpots/Foundations/GaussianProductDensity.lean": "b17f75c67bd4aeec455322b38baf75dedfb42c37aba60e58787a453d9e59a70a",
     "HotSpots/Foundations/GaussianRotation.lean": "e6fcde4440a07b90e0404d9d8e021d88abb933f9bf9be1d0589f2bc1e6c6d4ac",
+    "HotSpots/Foundations/GaussianSquareExponential.lean": "92ccf3a87ce49babd9c28761e8ccde50b901e0de5e2d56ad0dc7f8fd5b396d3f",
+    "HotSpots/Foundations/GaussianStatisticConcentration.lean": "ebc5d1dc58aa0b61561855e755f6dd9107237310840ffa08d365e879a53832c3",
+    "HotSpots/Foundations/GaussianStatisticMoments.lean": "3e1a0b933fd82c6b46442c25c2df704ccc87cf320a77a1e0af125f757bb97928",
     "HotSpots/Foundations/GradientDerivativeTransport.lean": "9b9cfebaf8b304504ef7dab751198043c92fde7f5af348d26547ae32001f8d4c",
     "HotSpots/Foundations/GridAveraging.lean": "5ce5713e40d5b2874e61f8c925d4b5605d7450b726543b57db590781307d2cfc",
     "HotSpots/Foundations/GroundSimpleApplications.lean": "005c795004b509345bd0e4c38f0b20c56cde93675fe96f155f1fd2c30a89397e",
