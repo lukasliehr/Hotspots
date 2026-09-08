@@ -5,12 +5,12 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 44.6% — 91 of 204 selected proof units verified.**
+**Progress: 45.1% — 92 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:wing-mass-energy`.
-- Full remote audit: `2026-09-08T09:43:08.386826+00:00`.
-- `lake build HotSpots Showcase` passed (9,297 jobs).
-- All 5,786 support declarations passed the axiom audit, allowing only
+- Latest complete unit: `lem:wing-odd-rayleigh`.
+- Full remote audit: `2026-09-08T09:53:49.843194+00:00`.
+- `lake build HotSpots Showcase` passed (9,304 jobs).
+- All 5,830 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -60,11 +60,9 @@ The user authorized publication to `https://github.com/lukasliehr/Hotspots`
 on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
-This 91-unit checkpoint reaches the publication threshold. Its publication
-record is advanced to 91; the next threshold is **102/204 (50.0%)**. The
-checkpoint must be committed and pushed `HEAD:main`, then checked against
-`git ls-remote`. Inspect Git to distinguish a completed push from an
-interruption during that step. The verified HTTPS workaround is:
+The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
+pushed and verified against GitHub main. This 92-unit checkpoint is local.
+The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
 git -c http.version=HTTP/1.1 -c http.postBuffer=157286400 push -u origin HEAD:main
@@ -76,41 +74,44 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:wing-odd-rayleigh` (proof near line 5660)
-2. `prop:wing-core-compactness` (near line 5700)
-3. `thm:wing-spectral-l2`
+1. `prop:wing-core-compactness` (near line 5700)
+2. `thm:wing-spectral-l2`
 
-For the upper limit, approximate the actual odd core eigenfunction in its
-weighted graph by ambient smooth compact functions and apply the bounded
-odd projection. Each fixed smooth odd function is a full-wing graph test
-with zero mean. Its bounded scalar and gradient moments on the fixed
-compact wing closure vanish there with the proved geometric wing mass.
-Its Rayleigh quotient tends to the core quotient. Apply the actual
-first-positive variational bound and then pass through the core smooth
-approximation, without interchanging limits. Include eventual boundedness
-of the actual wing eigenvalues.
+The upper-limit unit is complete. Its seven new modules are
+`CylinderOddSmoothDensity`, `WingFixedMoments`, `WingSmoothRayleigh`,
+`WeightedRayleighContinuity`, `WingScaledCoreMoments`, `WingOddRayleigh`,
+and `WingActualOddRayleigh`. See the precise ledger evidence and signatures.
+`Wing.firstValue` is index one of the actual constructed full spectrum.
+`actual_wing_odd_rayleigh` gives both the upper limit and eventual bound.
 
-Useful APIs already inspected:
+For core compactness, follow the spectral-series argument in the selected
+proof. A bounded core graph sequence has a scalar L2 convergent subsequence
+by compact inclusion. Finite eigenvalue-weighted coefficient sums converge
+and are bounded by the lower limit of the energies; summability then recovers
+actual graph membership and lower semicontinuity. Finally prove unit norm,
+zero mean and orthogonality of the core limits using wing confinement and
+exact integral splitting, on a common subsequence for two families.
 
-- `ConvexSmoothDensity.lean`: `WeightedSobolev.exists_smooth_graph_approximation`
-  supplies ambient smooth compact functions and convergence in the actual
-  weighted graph. `hasH1Gradient_test` handles their full-domain weak pairs.
-- `CylinderParityProjections.lean`: `weightedOdd` is a continuous linear
-  projection; `weightedOdd_reflection` gives oddness. `Involution.odd_of_negated`
-  fixes an odd target.
-- `CylinderWeightedReflection.lean` and `WeightedOrthogonal.lean` give actual
-  scalar and gradient pullbacks and energy preservation.
-- `SpectralVariance.lean`: `first_raw_energy_of_integral_zero` and
-  `first_energy_of_integral_zero` give the exact variational bound from the
-  constructed ordered spectrum.
-- `ConvexNeumannSpectrum.lean`: actual `WeightedSobolev.convexSpectrum`, zero
-  and first-positive values. Wing domain is open, bounded, convex, nonempty.
-- `CoreSpectralDischarge.lean`: `CoreParity.core_spectral_discharge` and the
-  detector specialization give the actual unit odd core ground and eigenvalue.
-- `CoreParityWeights.lean`: actual `fullWeight`, `probability`, exact
-  `fullWeight_density = exp(-CorePotential.potential)`, and reflection symmetry.
-  The shifted extension has the same normalized core probability; prove the
-  required measure/graph transfer explicitly when connecting these packages.
+Useful APIs inspected for this next unit:
+
+- `CompactFormSpectrum`: `energy_series`, `norm_series`, `form_domain_iff`,
+  `formValue_nonneg` for the actual ordered spectrum.
+- `ConvexCompactInclusion`: `WeightedSobolev.scalarMap_isCompactOperator`.
+- Mathlib `IsCompactOperator.isCompact_closure_image_of_bounded` and
+  `IsCompact.tendsto_subseq` give subsequences of bounded graph images.
+- Mathlib `summable_of_sum_le` handles nonnegative finite sum bounds;
+  `Filter.liminf_le_liminf` and `Tendsto.liminf_eq` pass finite coefficient
+  inequalities to a lower limit. An upper energy bound supplies the needed
+  coboundedness, and coefficient sums are nonnegative.
+- `WingMassVanishing.wing_mass_vanishing` is currently stated for a family
+  indexed by the full real stiffness parameter. Add the corresponding
+  along-filter or sequence version for independent F_j at ell_j->infinity;
+  do not silently assume an injective stiffness sequence.
+- `WingScaledCoreMoments` transports moments to any actual fixed core weight
+  with a proved positive density scale. For a probability core weight that
+  scale equals `coreNormalization E` by integration of the constant one.
+- `L2Covariance`: `FiniteMean.integral_mul_sq_le` bounds wing means and cross
+  integrals using actual L2 data.
 
 ## Recent verified modules
 

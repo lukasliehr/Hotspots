@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **91 of 204 selected proof units (44.6%)**.
+The current checked coverage is **92 of 204 selected proof units (45.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual first wing eigenvalues have upper limit at most the actual
+  core odd eigenvalue, and are eventually bounded by that value plus one.
+  Ambient smooth compact odd approximants converge in the core graph.
+  Each fixed trial has zero full mean and a Rayleigh quotient converging
+  to its core quotient. The core density shift is identified exactly,
+  and the approximant and stiffness limits are taken successively.
+  The actual shifted core extension discharges all geometric premises.
+  This completes `lem:wing-odd-rayleigh`.
 
 - Wing mass is bounded by the actual core attaching traces and axial wing
   energy, with the exact constants `K=2*C+12` and `J=C^2+12*C+2`.
@@ -781,7 +790,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5786** public and private
+The current support axiom audit passed for all **5830** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
