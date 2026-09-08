@@ -776,6 +776,17 @@
         "HotSpots/Foundations/CoreMarginalGap.lean"
       ],
       "evidence": "partition_contDiff proves C1 regularity of the actual finite partition integral using its checked derivative and continuous first moment. partitionAverage is the literal expectation of that partition under the proved Gaussian ball probability. Its explicit positive lower and finite upper bounds give a positive normalization. partitionRatio has integral one, positive lower and finite upper bounds, and C1 regularity on the ball. Its logarithmic gradient is exactly the partition logarithmic gradient, hence bounded by A times the given parameter-gradient bound. partitionWeight constructs the resulting density change. Its volume integral formula is proved, and partitionWeight_measure_eq identifies it with the already constructed ConditionalKernel.marginalProbability, including its actual normalization. marginal_variance_gap applies the completed small-log-gradient theorem and Gaussian ball inequality, with every premise discharged, then transports the result through that measure equality. CoreMarginal.probability specializes to radius 2*sqrt(n), A=4 and epsilon=D/n; probability_integral gives the exact normalized exp(-norm(y)^2)*Z_n(y) density. parameter_denominator proves equality with the specified d_n for L1=16*K1^2, and variance_bound and poincare give the m_n inequality for every original weak H1 pair whenever d_n is positive. Only C1 regularity on the open ball and the first-gradient bound are used. CoreMarginalConstants proves d_n>=1/2, 1/2<=m_n<=3 and 0<=m_n-1/2<=(3+L1)/sqrt(n) under n>=4 and sqrt(n)>=L1. The eventual dimension bounds and squeeze theorem prove eventual positivity and m_n tending to one half for every fixed nonnegative L1. No Hessian bound or unproved marginal normalization is assumed."
+    },
+    "prop:core-variance-explicit": {
+      "files": [
+        "HotSpots/Foundations/IntervalConditionalGap.lean",
+        "HotSpots/Foundations/CylinderSlices.lean",
+        "HotSpots/Foundations/ConditionalVarianceGap.lean",
+        "HotSpots/Foundations/ConditionalAnisotropicGap.lean",
+        "HotSpots/Foundations/CoreVarianceConstants.lean",
+        "HotSpots/Foundations/CoreVarianceGap.lean"
+      ],
+      "evidence": "The previously constructed actual perturbed interval Neumann spectrum has lower gap exp(-epsilon*A^2)*(1+pi^2/A^2) for every a>=2 and epsilon>=0. probability_variance_bound applies the checked spectral variance theorem on the full interval graph and its probability normalization. conditional_variance_bound transports this result through the exact real-coordinate and density identities to the actual centered conditional variance of every real weak pair. Cylinder.weak_pair_sections, already proved by smooth approximation, Fubini, a convergent subsequence and closedness of the interval graph, supplies such pairs on almost every actual cylinder fiber. Equivalence of the bounded positive marginal weight transfers that statement to the marginal measure. conditional_variance_gap integrates the bound with all variance and axial-energy integrability discharged; this reuses a proved slicing result rather than assuming slicing or repeating its approximation proof. total_variance follows from the checked conditional second-moment identity and actual mean Fubini formula. anisotropic_variance_gap applies the constructed conditional weak-gradient theorem, its dimension-dependent energy estimate and the actual marginal variance bound, then substitutes the axial estimate with a proved nonnegative coefficient. CoreVariance.probability constructs the normalized actual cylinder density for A=4, radius 2*sqrt(n) and epsilon=D/n; probability_integral records its exact unnormalized density and normalization. CoreVariance.poincare proves the stated two-component inequality for every original HasH1Gradient pair whenever d_n>0. The implementation only needs C1 regularity and the first-gradient bound, and therefore includes the written locally C1,1 case. axialGap_eq and coupling_eq identify exactly g_n, Cx_n and Cy_n; their limits are baseline inverse and one half. error is the specified maximum of the coefficient differences. coefficient_errors_nonneg and error_eventually_nonneg prove nonnegativity on the explicit eventual dimension tail; error_tendsto and both coefficient-error bounds prove the remaining full conclusion."
     }
   },
   "partial": {
@@ -801,7 +812,11 @@
     }
   },
   "next_dependencies": [
-    "prop:core-variance-explicit",
+    "lem:core-cutoff-construction",
+    "lem:detector",
+    "lem:mgf",
+    "lem:gaussstats",
+    "lem:core-cutoff-bounds",
     "lem:core-mass-explicit",
     "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"

@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **69 of 204 selected proof units (33.8%)**.
+The current checked coverage is **70 of 204 selected proof units (34.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual core joint probability satisfies the full anisotropic
+  variance inequality for every original weak H1 pair, with the specified
+  axial and transverse constants. The proved interval spectral gap gives
+  the conditional variance bound; the previously proved weak slicing
+  theorem, based on smooth approximation and closedness, supplies every
+  fiber premise. Exact total variance and the constructed conditional
+  weak-gradient map combine this with the completed marginal estimate.
+  Both coefficient limits and their common nonnegative eventual error
+  tending to zero are proved. This completes `prop:core-variance-explicit`.
+  The actual joint density and its normalization are identified explicitly.
 
 - The actual core marginal density exp(-norm(y)^2)*Z_n(y) is identified
   with the proved Gaussian ball probability multiplied by the normalized
@@ -560,7 +571,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4382** public and private
+The current support axiom audit passed for all **4444** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -599,15 +610,14 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the core anisotropic variance inequality. Use the completed
-   perturbed interval Neumann gap for the conditional axial variance,
-   pass the slice estimate through weighted smooth graph approximation,
-   and combine it with the completed actual marginal bound and conditional
-   Sobolev gradient estimate. Prove the two coefficient limits and the
-   common nonnegative error on the eventual dimension tail.
-2. Construct the exceptional-mass and mixed comparison estimates, prove
-   eventual strict gap separation, and apply the completed general parity
-   deduction to the actual core family.
+1. Construct the actual statistic cutoff and detector, prove the uniform
+   centered exponential-moment and Gaussian-statistic concentration bounds,
+   and establish the cutoff derivative bounds. These are required inputs
+   to the exceptional-mass estimate for the actual core family.
+2. Prove the exceptional-mass and mixed comparison estimates, establish
+   eventual strict gap separation using the completed anisotropic variance
+   constants, and apply the completed general parity deduction to the
+   actual core family.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
