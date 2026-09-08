@@ -1449,14 +1449,24 @@
         "HotSpots/Foundations/BernsteinLocalExtensions.lean"
       ],
       "evidence": "ClassicalPDE.smooth_neumann_bernstein_on_closure proves the exact M/sqrt(2*t) gradient estimate for the supplied positive-time smooth Neumann solution on every bounded nonempty smooth convex regular sublevel with a smooth convex potential near its closure. bernstein_of_local_extensions permits a different smooth extension on each positive time strip; gradient_eq_of_closed_domain_eq identifies the terminal gradients by actual closure agreement. DirectionalCalculus proves mixed third partial commutation and actual product derivatives. CoordinateBochner derives the exact finite-coordinate Bochner identity; SpaceTimeDifferential and SpaceTimeDiffusion identify it with the original Euclidean gradient and Mathlib Laplacian. ConvexHessianSign derives Hessian nonnegativity from the centered convex second difference and the second-derivative test. TangentLevelCurve constructs the actual implicit-function tangent curve. NormalDifferential differentiates the normalized normal, and NeumannBoundaryCurvature differentiates the Neumann identity to prove the exact normal derivative formula -2*Hessian(q)(gradient f,gradient f)/norm(gradient q), hence its nonpositive sign. BernsteinAuxiliary proves cancellation for (time-s)*norm(gradient v)^2+v^2/2. BernsteinStrip supplies the compact potential-gradient bound and applies the directly proved convex comparison. Sending s down to zero and taking the nonnegative square root yields the exact constant, without time-zero compatibility or any claim of solution existence. All 8068 support declarations passed the full pinned remote audit at 2026-09-08T17:56:35.516147+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:uniform-euler-heat": {
+      "files": [
+        "HotSpots/Foundations/EulerLogBounds.lean",
+        "HotSpots/Foundations/EulerScalarBounds.lean",
+        "HotSpots/Foundations/UniformEulerError.lean",
+        "HotSpots/Foundations/UniformFormEuler.lean",
+        "HotSpots/Foundations/UniformNeumannEuler.lean"
+      ],
+      "evidence": "Spectral.eulerError is the actual real supremum of the scalar errors over x>=0 for n+1 steps. eulerError_step_count identifies the literal N-step supremum for every N>=1; eulerError_step_count_tendsto proves its limit is zero. The scalar set contains zero and is bounded by one. log_one_add_quadratic proves both logarithmic bounds by differentiating the differences, with derivatives q^2/(1+q) and q/(1+q). scalarEuler_exp and scalarEuler_log_error give the exact exponential form and exponent bounds. scalarEuler_compact_bound proves the exp(R^2/(2*N))-1 bound; scalarEuler_antitone and scalarEuler_tail_bound give the decreasing-tail bound. eulerError_tendsto first chooses R with small exponential tail, then the common N controlling both parts, giving a uniform bound for every nonnegative x including zero. Variational.eulerApprox_uniform_bound identifies the actual Euler-minus-heat vector with the diagonal coefficient error and applies its Parseval norm bound. stepResolvent_uniform_euler gives the literal N-step iterate for every N>=1. WeightedSobolev.neumannHeat_uniform_euler instantiates the actual constructed convex weighted Neumann spectrum. The same scalar supremum is independent of time, domain, weight, spectrum and multiplicities. All 8118 support declarations passed the full pinned remote audit at 2026-09-08T18:06:27.847950+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:uniform-euler-heat",
     "lem:weight-resolvent-bound",
     "thm:actual-heat-stability",
-    "cor:gradient-smooth-reduction"
+    "cor:gradient-smooth-reduction",
+    "lem:local-weak-difference-quotients"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 57.4% — 117 of 204 selected proof units verified.**
+**Progress: 57.8% — 118 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:smooth-neumann-bernstein`; previous unit is `lem:convex-parabolic-comparison`.
+- Latest complete unit: `lem:uniform-euler-heat`; previous unit is `lem:smooth-neumann-bernstein`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T17:56:35.516147+00:00`.
-- `lake build HotSpots Showcase` passed (9,546 jobs).
-- All 8,068 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T18:06:27.847950+00:00`.
+- `lake build HotSpots Showcase` passed (9,551 jobs).
+- All 8,118 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -197,12 +197,25 @@ formula and sign. The auxiliary H=(time-s)*norm(gradient v)^2+v^2/2 satisfies
 the proved comparison theorem, then s decreases to zero. The smooth solution
 is supplied; no existence or time-zero compatibility is claimed.
 
-Continue with `lem:uniform-euler-heat`, then `lem:weight-resolvent-bound`.
-No Lean source for these new units is pending. `EulerFactors` gives the
-n+1 indexed scalar factor, bounds by one and pointwise convergence;
-`FormEulerLimit` gives actual resolvent iterates and basis coefficients.
-Prove the uniform scalar supremum error using the compact/tail split, then
-apply the norm bound from `BoundedDiagonal` to the actual coefficient error.
+The uniform Euler unit is complete in five modules listed in the ledger.
+`Spectral.eulerError` is the actual supremum over x>=0, indexed by n+1
+steps. `eulerError_step_count` identifies the literal N-step supremum,
+and `eulerError_step_count_tendsto` gives its zero limit. Both logarithmic
+bounds are proved by their derivatives. The compact estimate is exactly
+exp(R^2/(2*N))-1; the monotone tail tends to 2*exp(-R). The proof chooses
+R first, then N. `Variational.eulerApprox_uniform_bound` applies the actual
+diagonal Parseval bound; `stepResolvent_uniform_euler` handles literal
+positive N. `neumannHeat_uniform_euler` instantiates the actual weighted
+Neumann spectrum. Every bound uses the same domain-independent scalar error.
+
+Continue with `lem:weight-resolvent-bound`, then `thm:actual-heat-stability`.
+No unverified Lean experiment is pending at this checkpoint. Existing APIs:
+`WeightRelativeDensity` gives the exact relative measure and graph a.e.
+identifications. `WeightedGraphChange.changeWeight` preserves the actual weak
+graph. `DensityPerturbation.integral_error` and `L2Estimates.integral_norm_mul_le`
+give the needed pairing bounds. `InnerDomain.neumannStep_scaled_norm_le`
+is the already-proved self-testing estimate for the actual scaled graph.
+`WeightedAmbientScale` supplies its norm-square and inner identities.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -248,10 +261,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:uniform-euler-heat`
-2. `lem:weight-resolvent-bound`
-3. `thm:actual-heat-stability`
-4. `cor:gradient-smooth-reduction`
+1. `lem:weight-resolvent-bound`
+2. `thm:actual-heat-stability`
+3. `cor:gradient-smooth-reduction`
+4. `lem:local-weak-difference-quotients`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

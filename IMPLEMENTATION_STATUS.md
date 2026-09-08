@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **117 of 204 selected proof units (57.4%)**.
+The current checked coverage is **118 of 204 selected proof units (57.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- One scalar supremum error controls every actual Neumann Euler approximation,
+  independently of the domain, weight and spectrum. Logarithmic bounds on
+  a compact interval and a decreasing-tail estimate prove uniform convergence
+  of that error to zero. The actual Hilbert-basis coefficients give the
+  operator bound for every positive step count, including the zero spectral
+  mode. This completes `lem:uniform-euler-heat`.
 
 - The supplied smooth Neumann solution satisfies the exact M/sqrt(2*t)
   gradient bound. Actual coordinate Bochner identities, convex Hessian
