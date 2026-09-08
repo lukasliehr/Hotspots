@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **122 of 204 selected proof units (59.8%)**.
+The current checked coverage is **123 of 204 selected proof units (60.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Actual finite-order half-box extensions follow from inward translation,
+  mollifier density, explicit Vandermonde reflection and matching weak jets.
+  Repeated coordinate FTC and compact-support Cauchy-Schwarz yield actual
+  C^k representatives and uniform derivative bounds. A finite smooth partition
+  assembles constructed chart extensions, with bounded linear maps from the
+  actual local arrays and uniqueness on the closure. Local graph equations,
+  translations and rotations supply the geometric cover. This completes
+  `lem:finite-box-extension-embedding`, audited in 76 new modules.
 
 - Finite arrays of actual distributional derivatives are complete and unique,
   commute, and agree exactly with the original H1 graph and norm at order one.

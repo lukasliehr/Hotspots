@@ -145,3 +145,4 @@ import HotSpots.Foundations.GraphShearOperator
 import HotSpots.Foundations.HalfBoxChartTest
 import HotSpots.Foundations.LocalSmoothCoefficient
 import HotSpots.Foundations.WeakArrayDistributions
+import HotSpots.Foundations.FiniteExtensionEmbedding
