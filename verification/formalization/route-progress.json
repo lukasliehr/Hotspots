@@ -1166,13 +1166,25 @@
         "HotSpots/Foundations/BarrelRadialLimit.lean"
       ],
       "evidence": "Barrel.beta_restrict_density and beta_setIntegral identify the actual radial probability restricted away from zero; beta_ae_mem and beta_restrict_self identify its full support up to null endpoints. radial_green_finite proves the exact integration-by-parts identity on every finite [a,1] for an actual AC function vanishing at one and its identified derivative. It retains the term -a^p*H(a)^2 explicitly. radial_green_beta converts both integrals to the actual radial measure with cross-term coefficient 2/p. FiniteMean.integral_mul_sq_le supplies Hilbert Cauchy-Schwarz in that restricted measure. square_bound_of_cross keeps the nonnegative endpoint square, treats zero mass separately, and derives the exact bound; radial_finite_bound gives coefficient 4/p^2. beta_truncated_integral_tendsto uses the proved dominated endpoint convergence and exact density formula. radial_anchored_bound passes the finite bounds to the full weighted integrals with no trace or boundary-term limit at zero. variance_le_anchor and radial_variance_bound subtract the value at one and restore the original probability variance. radial_derivative_variance_bound covers locally absolutely continuous functions with L2 scalar and weighted derivative data; radial_variance_of_integrable_energy states the result directly under the requested integrability of s^2*abs(deriv f)^2. radial_variance_of_representative transfers the result to original L2 data after its actual local AC representative and derivative have been identified. The proof is the written exponential integration-by-parts argument expressed directly in the original radial variable, with the same finite endpoint term and exact constant. No endpoint regularity at zero or unproved vanishing terminal term is used."
+    },
+    "lem:rayleigh-equality": {
+      "files": [
+        "HotSpots/Foundations/MeanZeroRayleigh.lean",
+        "HotSpots/Foundations/WeightedMeanZeroRayleigh.lean"
+      ],
+      "evidence": "Variational.mean_zero_rayleigh_equality varies an arbitrary symmetric bilinear form on f+t*v inside the mean-zero domain. Nonnegativity of the actual quadratic for all real t forces its linear coefficient to vanish via the discriminant inequality. rayleigh_equality_all_tests subtracts the actual mean times the constant mode and restores every form-domain test using the zero constant energy and its scalar pairing identity. No compact spectrum, spectral basis, or attainment theorem is assumed. WeightedSobolev.energyBilinear is the actual gradient inner product. mean_constantOne and scalar_inner_constantOne identify the actual probability constant and integral mean. form_eigen_of_mean_zero_rayleigh_equality applies the general criterion to the original weighted weak graph, using probability unit norm for nonzero scalar data, and the established variational_energy identity for the actual all-test weak eigenfunction conclusion."
+    },
+    "lem:limits": {
+      "files": [
+        "HotSpots/Foundations/ExtremaLimits.lean"
+      ],
+      "evidence": "HotSpots.compact_maximum_stability uses attained signed suprema of continuous functions on any nonempty compact set and compares the functions at their two maximizers. maxOn_stability specializes exactly to the unchanged original HotSpots.maxOn. quotient_error_of_half_le proves the explicit 2/B times numerator error plus 2*abs(A)/B^2 times denominator error when b>=B/2>0. positive_denominator_quotient_limit obtains that threshold from the actual positive limiting denominator, proves eventual positivity and quotient convergence, and retains the quantitative bound. It works along arbitrary filters and does not replace signed maxima with absolute maxima."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:rayleigh-equality",
     "prop:spherical-projection-explicit",
-    "lem:angular-exclusion",
+    "lem:angular-exclusion-explicit",
     "lem:weights"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."

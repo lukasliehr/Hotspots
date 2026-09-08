@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **99 of 204 selected proof units (48.5%)**.
+The current checked coverage is **101 of 204 selected proof units (49.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,21 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- Equality in a mean-zero Rayleigh bound gives the full weak eigenfunction
+  identity for a general symmetric form, without a compact-spectrum
+  assumption. The actual probability constant and mean instantiate it on
+  the weighted weak graph. This completes `lem:rayleigh-equality`.
+
+- Attained signed maxima are stable under uniform perturbations, using
+  the original maxOn. A positive limiting denominator gives eventual
+  positivity, quotient convergence and the explicit error estimate.
+  This completes `lem:limits`.
+
+- The actual two core variance coefficients have a common nonnegative
+  error bounded by C_*/sqrt(n), with the exact fixed exponential constant
+  in the written proof. This auxiliary result lies outside the selected
+  204-unit route and does not increase its completion count.
 
 - The actual radial probability satisfies the variance inequality with
   exact constant 4/p^2 for locally absolutely continuous functions and

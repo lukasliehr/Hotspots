@@ -105,3 +105,6 @@ import HotSpots.Foundations.VaryingDensities
 import HotSpots.Foundations.BarrelRadialMoments
 import HotSpots.Foundations.BarrelGeometry
 import HotSpots.Foundations.BarrelRadialLimit
+import HotSpots.Foundations.WeightedMeanZeroRayleigh
+import HotSpots.Foundations.ExtremaLimits
+import HotSpots.Foundations.CoreVarianceRate

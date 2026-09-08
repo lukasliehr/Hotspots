@@ -5,12 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 48.5% — 99 of 204 selected proof units verified.**
+**Progress: 49.5% — 101 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:radial`.
-- Full remote audit: `2026-09-08T11:00:37.408546+00:00`.
-- `lake build HotSpots Showcase` passed (9,355 jobs).
-- All 6,145 support declarations passed the axiom audit, allowing only
+- Latest complete units: `lem:rayleigh-equality` and `lem:limits`.
+  `CoreVarianceRate` is also audited, but lies outside the selected route.
+- Full remote audit: `2026-09-08T11:08:36.244103+00:00`.
+- `lake build HotSpots Showcase` passed (9,359 jobs).
+- All 6,168 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -61,7 +62,7 @@ on `main` whenever audited coverage increases by at least five percentage
 points. Local branch: `formalization`; remote: `origin`. Never force-push.
 
 The 91-unit checkpoint `e2c9034837b78d4702aaeb71ed70bbef4643fcd5` was
-pushed and verified against GitHub main. This 99-unit checkpoint is local.
+pushed and verified against GitHub main. This 101-unit checkpoint is local.
 The next publication threshold is **102/204 (50.0%)**. The verified HTTPS workaround is:
 
 ```sh
@@ -74,10 +75,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:rayleigh-equality`
-2. `prop:spherical-projection-explicit`
-3. `lem:angular-exclusion`
-4. `lem:weights`
+1. `prop:spherical-projection-explicit`
+2. `lem:angular-exclusion-explicit`
+3. `lem:weights`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -152,17 +152,26 @@ energy integrability. `radial_variance_of_representative` transfers the
 result through an actual AC representative and identified derivative.
 `RealLine.endpointSequence` and `integral_Ioo_endpoint_tendsto` were reused.
 
-Next `lem:rayleigh-equality` must work for a general symmetric form with
-zero constant mode and a mean-zero Rayleigh bound; no compact spectrum may
-be added as a hypothesis. `FormGroundState.eigenfunction_of_attains_lower_bound`
-already proves the quadratic variation argument for a global lower bound.
-Center arbitrary tests to restore their constant part. The earlier
-`FormRayleighEquality` instead uses a compact spectrum and does not by
-itself cover this general selected unit. `WeightedGraphMean.meanMap` and
-its probability integral identity are available for the actual application.
-The separate
-spherical projection must construct the actual form projection and angular
-gap; convex smooth-density discharge is already available.
+The general Rayleigh equality unit is complete in `MeanZeroRayleigh` and
+`WeightedMeanZeroRayleigh`. The symmetric bilinear form quadratic is varied
+inside the mean-zero domain, then arbitrary tests are centered. The actual
+weighted graph criterion uses the probability constant, mean and gradient
+bilinear form. No compact spectrum is assumed.
+
+`ExtremaLimits` proves compact attained signed maximum stability, its
+specialization to the unchanged maxOn, and positive-denominator quotient
+convergence with the explicit quantitative estimate. `CoreVarianceRate`
+proves the exact C_*/sqrt(n) common error for the actual anisotropic
+coefficients, using A=4 and L=16*K^2 in the core construction. The rate
+corollary is not in ready-route.json and must not increase its 204-unit count.
+
+The spherical projection must construct the actual angular average and
+its form derivative, energy orthogonality and angular gap. Start with a
+generic probability-fiber product L2 averaging operator. Existing
+`ConditionalL2Bound` and `ConditionalAverageMap` show a reusable pattern:
+fiber Jensen (`L2Translation.norm_integral_sq_le`), integrable squared norm,
+MemLp.toLp, AE linearity, and norm contraction. Actual spherical polar
+measure and convex smooth-density discharge are already available.
 
 ## Recent verified modules
 
