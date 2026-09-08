@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **51 of 204 selected proof units (25.0%)**.
+The current checked coverage is **52 of 204 selected proof units (25.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -33,8 +33,13 @@ The support library contains actual proofs of:
   extension maps the original zero-trace half kernel onto the odd full
   graph. Both are actual continuous linear equivalences, with restriction
   as inverse and exact factor-two unweighted scalar and energy pairings.
-  The remaining parity obligations are the weighted half correspondence
-  and its unnormalized and normalized pairing identities.
+  The weighted half correspondence is now constructed as well. The odd
+  half source is the existing mixed form space, and restriction inverts
+  both weighted extensions. Reflection proves that the two half measures
+  have equal mass. Scalar pairings, energies and graph squared norms
+  double for unnormalized weights. The actual separate probability
+  normalizations cancel this factor, giving linear isometric equivalences
+  onto the weighted even and odd spaces, with exact bilinear energies.
 
 - Two actual weak pairs on adjacent cylinder slabs glue precisely when their
   interface traces agree. Translation constructs the slab traces, and smooth
@@ -395,13 +400,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Transport the constructed half extension and inverse restriction maps
-   to the actual symmetric weighted graphs, identify the weighted mixed
-   trace kernel, and prove the exact weighted and normalized pairing
-   identities. The complete unweighted correspondence and the weighted
-   full-graph reflection and orthogonal splitting are already proved.
-2. Prove the full weak eigenfunction correspondence with the half-domain
-   forms and the spectral consequence of the half-core gap.
+1. Prove the full weak eigenfunction correspondence with the half-domain
+   forms, testing against every admissible full graph element using the
+   constructed parity projections and extension equivalences.
+2. Prove the spectral consequence of the half-core gap.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

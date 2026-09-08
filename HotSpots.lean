@@ -51,3 +51,4 @@ import HotSpots.Foundations.CylinderPiecewiseGluing
 import HotSpots.Foundations.SlabReflectionTrace
 import HotSpots.Foundations.CylinderParityProjections
 import HotSpots.Foundations.CylinderParityEquivalences
+import HotSpots.Foundations.CylinderNormalizedParityIsometries
