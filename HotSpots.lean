@@ -110,3 +110,6 @@ import HotSpots.Foundations.ExtremaLimits
 import HotSpots.Foundations.CoreVarianceRate
 import HotSpots.Foundations.BarrelMarginal
 import HotSpots.Foundations.BarrelAngularLipschitz
+import HotSpots.Foundations.BarrelDenseFormGap
+import HotSpots.Foundations.BarrelFormGap
+import HotSpots.Foundations.BarrelWeightNormalization

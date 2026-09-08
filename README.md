@@ -2,7 +2,7 @@
 
 Lean formalization of the HotSpots theorem.
 
-**Progress: 50.0% — 102 of 204 proof units verified.**
+**Progress: 50.5% — 103 of 204 proof units verified.**
 
 `Showcase.lean` is still unfinished. Progress counts completed proof units, not effort.
 

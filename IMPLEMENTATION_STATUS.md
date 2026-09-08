@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **102 of 204 selected proof units (50.0%)**.
+The current checked coverage is **103 of 204 selected proof units (50.5%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -20,12 +20,13 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
-- The actual barrel angular L2 projection is constructed, with orthogonality,
-  its angular-constant range, the actual physical polar measure and an
-  almost-everywhere representative formula. Angular averaging preserves
-  global Lipschitz bounds and the original function's value on the fiber axis.
-  These audited helpers are partial work on `prop:spherical-projection-explicit`;
-  derivatives, form energy and the angular gap remain, so the count is unchanged.
+- The actual spherical average is a bounded orthogonal L2 and H1 projection.
+  Its weak gradient has the exact base and radial average components, including
+  the null-axis justification. The energy contracts and splits orthogonally,
+  and the remainder has the exact (p-1)/Rstar^2 gap. The general theorem retains
+  its stated density premise; actual convex smooth density discharges it on
+  convex barrels. Positive constant scaling and actual probability normalization
+  are proved. This completes `prop:spherical-projection-explicit`.
 
 - Actual uniform barrel volume pushes forward to the normalized polynomial
   density. The exact positive finite fiber-volume factor cancels, and both

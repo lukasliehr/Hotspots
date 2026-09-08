@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 50.0% — 102 of 204 selected proof units verified.**
+**Progress: 50.5% — 103 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:weights`; previous units are `lem:rayleigh-equality` and `lem:limits`.
+- Latest complete unit: `prop:spherical-projection-explicit`; previous unit is `lem:weights`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T11:31:43.182996+00:00`.
-- `lake build HotSpots Showcase` passed (9,378 jobs).
-- All 6,367 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T11:58:47.221955+00:00`.
+- `lake build HotSpots Showcase` passed (9,401 jobs).
+- All 6,649 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -75,10 +75,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `prop:spherical-projection-explicit`
-2. `lem:angular-exclusion-explicit`
-3. `prop:radial-pullback-explicit`
-4. `lem:radial-density-estimates`
+1. `lem:angular-exclusion-explicit`
+2. `prop:radial-pullback-explicit`
+3. `lem:radial-density-estimates`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,
@@ -177,17 +176,29 @@ Euclidean block coordinates. `domain_fiber_volume` is the actual Euclidean
 ball-volume pushforward, and `uniform_radius_marginal` cancels the scale in
 actual normalized barrel volume, obtaining exactly w_p/integral(w_p).
 
-The spherical projection is partially implemented and remotely audited in
-`ProductL2Average`, `ProductL2Projection`, `LpEmbeddingEquivalence`,
-`BarrelPolarAssembly`, `BarrelPolarMeasure`, `BarrelAngularL2`,
-`BarrelCoordinateHilbert`, `BarrelSphericalSample`, `BarrelAngularFormula`,
-and `BarrelAngularLipschitz`. These construct the actual L2 orthogonal
-projection, its angular-constant range, physical polar measure, almost-everywhere
-representative formula, global Lipschitz bound and correct axis value.
-They do not complete the selected unit or increase the percentage.
-Next prove the derivative formula away from the axis, the weak gradient,
-energy contraction and orthogonality, the angular gap, and passage through
-actual convex smooth density to all H1 functions.
+The spherical projection unit is complete in 33 modules listed in the ledger.
+`angularProjection` is the actual scalar L2 projection and
+`angularVectorProjection` is the gradient-field projection. Both are
+orthogonal contractions. `angularIntegral_gradient` gives the exact base
+and radial components away from the axis; `angularIntegral_hasH1Gradient`
+and `weightedVolume_axis_null` handle the weak derivative across it.
+`angularDenseFormProjection` is the general H1 map with the stated
+`WeightedSobolev.SmoothGraphDensity` premise. `barrel_smoothGraphDensity`
+discharges that premise on actual convex barrels. `angularFormProjection`
+is a parallel convenience wrapper for actual bounded convex barrels.
+Both have energy orthogonality, exact energy splitting, contraction and
+idempotence. `angularDenseFormProjection_gap` and `angularFormProjection_gap`
+give exactly (p-1)/Rstar^2 for all H1 classes, including p=1.
+`fiberSlice_gap`, `integrated_angular_gap` and `smooth_angular_gap` implement
+the sphere Poincare, physical-radius integration and actual L2 steps.
+`BaseWeight.normalized` constructs the actual probability normalization;
+`smoothGraphDensity_transfer` transfers density between bounded positive weights.
+
+Next prove angular exclusion and commutation with all weak eigenfunction tests.
+Use the remainder as a test, and both L2 and energy orthogonality to identify
+its energy with lambda times its scalar squared norm. The strict angular
+gap forces it to vanish. Then prove the explicit threshold (p-1)/(2*T*p)
+and its eventual separation from a limiting eigenvalue with 2*T*lambda<1.
 
 ## Recent verified modules
 

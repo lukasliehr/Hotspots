@@ -1193,27 +1193,48 @@
         "HotSpots/Foundations/NormalizedRatioBounds.lean"
       ],
       "evidence": "Barrel.log_one_sub_error proves the exact 0<=-log(1-z)-z<=z^2 on [0,1/2] using the nonnegative derivative of z^2+log(1-z)+z and the logarithmic tangent bound. polynomial_log_error and polynomial_density_ratio give exp(-M^2/p)<=w_p/w<=1 with no asymptotic remainder. CompactProbabilityDensity constructs actual bounded weights, proves finite strictly positive normalizing integrals, and identifies their normalized density measures. DensityComparison.normalized_integral_ratio integrates the original comparison before dividing the positive masses; normalized_weight_ratio_bounds gives exp(-M^2/p)<=normalized ratio<=exp(M^2/p) at every point of the closed base. normalized_densities_probability proves both are probability measures, and normalized_weight_ratio_uniform proves actual TendstoUniformlyOn convergence to one, including a pointwise uniform error bound. Barrel.radius_lipschitzOn gives exactly sqrt(2*T/p)*L for the Lipschitz radius on any subset; radius_scale_quotient proves the exact scale identity. coordinates_preserving proves volume preservation of the existing original Euclidean block coordinates. openBarrel_fiber_volume integrates actual product-volume sections, with each nonempty section the Euclidean ball of radius R(x); domain_fiber_volume pulls the exact unitBallVolume(p)*R(x)^p density back to the original Euclidean barrel. radius_fiber_volume_scaled factors the actual polynomial radius, and MeasureProbability.map_normalized_of_scaled cancels the positive finite constant against the actual full volume. uniform_radius_marginal identifies the pushforward of actual uniform barrel probability with the polynomial density divided by its actual integral. All geometric openness, boundedness, nonemptiness and positivity premises are discharged from the stated base, potential and parameter bounds. No unproved marginal formula, probability normalization or uniform comparison is assumed."
-    }
-  },
-  "partial": {
+    },
     "prop:spherical-projection-explicit": {
       "files": [
-        "HotSpots/Foundations/ProductL2Average.lean",
-        "HotSpots/Foundations/ProductL2Projection.lean",
-        "HotSpots/Foundations/LpEmbeddingEquivalence.lean",
+        "HotSpots/Foundations/BarrelAngularAxis.lean",
+        "HotSpots/Foundations/BarrelAngularDerivative.lean",
+        "HotSpots/Foundations/BarrelAngularFormula.lean",
+        "HotSpots/Foundations/BarrelAngularGradient.lean",
+        "HotSpots/Foundations/BarrelAngularGraph.lean",
+        "HotSpots/Foundations/BarrelAngularL2.lean",
+        "HotSpots/Foundations/BarrelAngularLipschitz.lean",
+        "HotSpots/Foundations/BarrelAngularRepresentative.lean",
+        "HotSpots/Foundations/BarrelBaseWeight.lean",
+        "HotSpots/Foundations/BarrelCoordinateHilbert.lean",
+        "HotSpots/Foundations/BarrelDenseFormGap.lean",
+        "HotSpots/Foundations/BarrelDenseFormProjection.lean",
+        "HotSpots/Foundations/BarrelFormGap.lean",
+        "HotSpots/Foundations/BarrelFormProjection.lean",
+        "HotSpots/Foundations/BarrelGraphDensity.lean",
+        "HotSpots/Foundations/BarrelIntegratedGap.lean",
+        "HotSpots/Foundations/BarrelL2Components.lean",
         "HotSpots/Foundations/BarrelPolarAssembly.lean",
         "HotSpots/Foundations/BarrelPolarMeasure.lean",
-        "HotSpots/Foundations/BarrelAngularL2.lean",
-        "HotSpots/Foundations/BarrelCoordinateHilbert.lean",
+        "HotSpots/Foundations/BarrelSampleDerivative.lean",
+        "HotSpots/Foundations/BarrelSliceGap.lean",
+        "HotSpots/Foundations/BarrelSmoothAngularGap.lean",
+        "HotSpots/Foundations/BarrelSphereSlice.lean",
         "HotSpots/Foundations/BarrelSphericalSample.lean",
-        "HotSpots/Foundations/BarrelAngularFormula.lean",
-        "HotSpots/Foundations/BarrelAngularLipschitz.lean"
+        "HotSpots/Foundations/BarrelVectorFormula.lean",
+        "HotSpots/Foundations/BarrelVectorProjection.lean",
+        "HotSpots/Foundations/BarrelWeightNormalization.lean",
+        "HotSpots/Foundations/L2InnerMultiplier.lean",
+        "HotSpots/Foundations/LpEmbeddingEquivalence.lean",
+        "HotSpots/Foundations/ProductGradientFormula.lean",
+        "HotSpots/Foundations/ProductGradientProjection.lean",
+        "HotSpots/Foundations/ProductL2Average.lean",
+        "HotSpots/Foundations/ProductL2Projection.lean"
       ],
-      "evidence": "Actual probability-fiber L2 orthogonal projection, physical polar measure transport for the original Euclidean barrel and base weight, exact angular-constant range and AE representative formula. Spherical sampling is globally nonexpanding; angularIntegral preserves every global Lipschitz bound and has the correct axis value. Full remote audit 2026-09-08T11:31:43.182996+00:00 passed. Derivative formulas, H1 extension, energy contraction and orthogonality, and angular gap remain; this partial entry contributes zero completed units."
+      "evidence": "ProductAverage.averageMap and projection construct the actual probability-fiber L2 conditional integral via Fubini, with norm contraction, idempotence, orthogonality and exact angular-constant range. Barrel.angularProjection transports it through the proved physical polar measure for the original Euclidean barrel; angularProjection_of_representative and angularIntegral_congr justify representatives by Fubini. Spherical sampling is globally nonexpanding, angularIntegral preserves global Lipschitz constants and its original axis value, and weightedVolume_axis_null proves the axis is null. radius_hasFDerivAt, sphericalSample_hasFDerivAt, angularIntegral_hasFDerivAt and angularIntegral_gradient give the exact base-average and radial-average gradient; no derivative of the moving radius bound is taken. angularIntegral_hasH1Gradient invokes the actual Lipschitz weak-gradient theorem across the axis. ProductGradient.projection and angularVectorProjection are actual bounded orthogonal projections of gradient fields, with exact norm splitting; angularVectorProjection_gradient_ae identifies the derivative of smooth averaging. angularDenseFormProjection preserves the actual weighted graph under precisely SmoothGraphDensity and the already proved graph closedness, with scalar compatibility, idempotence, energy orthogonality, energy splitting and contraction. angularDenseFormProjection_gap gives the exact (p-1)/Rstar^2 lower bound for every graph class. fiberSlice_gradient and fiberSlice_tangential_bound identify and bound the sphere tangential derivative; fiberSlice_gap uses the actual SphereAnalysis.poincare_contDiff, integrated_angular_gap integrates over the actual moving-radius measure, and smooth_angular_gap supplies all integrability from actual L2 classes. The gap passes through compact smooth graph approximation; p=1 is handled separately. barrel_smoothGraphDensity and angularAmbient_mem_convex discharge the density premise on the actual convex barrels; the general theorem does not infer density for nonconvex domains. BaseWeight.normalized is an actual base weight whose onBarrel measure is the positive finite mass normalization, proved to be a probability measure. integral_scale proves exact constant scaling of all quadratic integrals, and smoothGraphDensity_transfer preserves density under changes of bounded positive weight. The 33 modules passed the full pinned remote build and support axiom audit at 2026-09-08T11:58:47.221955+00:00; original definitions and both final conclusions remain unchanged."
     }
   },
+  "partial": {},
   "next_dependencies": [
-    "prop:spherical-projection-explicit",
     "lem:angular-exclusion-explicit",
     "prop:radial-pullback-explicit",
     "lem:radial-density-estimates"
