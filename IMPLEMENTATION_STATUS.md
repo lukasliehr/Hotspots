@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **67 of 204 selected proof units (32.8%)**.
+The current checked coverage is **68 of 204 selected proof units (33.3%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,17 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The normalized Gaussian law on every ball has the exact polar product
+  law and a proved volume normalization. Differentiation of the radial
+  average, vector integral Cauchy–Schwarz, the radial second moment, and
+  the radial and spherical variance bounds yield n/(2*(n-1)) times the
+  energy. The proof checks all moments, Fubini identities and the
+  orthogonal energy decomposition. Weighted smooth graph approximation
+  then proves the same estimate for every original weak H1 pair. The
+  constant is uniform in the radius and is proved to converge to 1/2.
+  This completes `prop:gaussian-ball-gap`. The reusable density transfer
+  uses continuity of the actual L2 centering and gradient maps.
 
 - The actual homogeneous extension from the unit sphere is globally
   Lipschitz, including at the origin, with bound M+2*L. Norm and normalization
@@ -538,7 +549,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4206** public and private
+The current support axiom audit passed for all **4312** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -577,14 +588,12 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: polar probability, Gaussian Poincare and the sphere gap.
-   Gaussian integration by parts, rotation invariance, Lipschitz weak
-   derivatives and mollification, the full interval curvature variance bound,
-   singular radial gap and radial moment are complete. The conditional
-   Sobolev map, local C1 multiplier and small logarithmic-gradient
-   perturbation estimates are complete. Use them with the Gaussian-ball
-   bound to prove the actual marginal variance constant.
+1. Prove the actual core marginal variance constant using the completed
+   Gaussian ball estimate, finite conditional partition derivatives and
+   small logarithmic-gradient perturbation estimate. Identify its actual
+   normalized marginal measure and prove the quantitative dimension bounds.
+   Then combine it with the completed conditional Sobolev map to obtain
+   the core anisotropic variance coefficients.
 2. Construct the exceptional-mass and mixed comparison estimates, prove
    eventual strict gap separation, and apply the completed general parity
    deduction to the actual core family.

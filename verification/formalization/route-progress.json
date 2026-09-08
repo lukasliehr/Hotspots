@@ -749,6 +749,22 @@
         "HotSpots/Foundations/SpherePoincare.lean"
       ],
       "evidence": "The sphere restriction is continuous and L2 under its actual normalized probability law. tangentialGradient_measurable proves measurability of the actual projected gradient; norm_tangentialGradient_le derives its bound from the proved homogeneous gradient identity and the global Lipschitz extension. This discharges angular energy integrability without assuming an extra bound. gaussian_polar_integral and gaussian_direction_integral apply the previously checked actual Gaussian pushforward laws. homogeneous_integral and homogeneous_second_moment prove the exact mean factorization and dimension-times-angular-second-moment identity, using actual product integration and the checked radial second moment. homogeneous_gradient_norm_direction identifies the pointwise energy away from zero; gaussian_ae_ne_zero removes the actual Gaussian-null origin. homogeneous_energy proves that its Gaussian energy is the angular second moment plus tangential energy. poincare_mean_zero combines the completed Gaussian Lipschitz variance inequality with these identities and divides by d-1>0. poincare centers by the actual sphere mean, proves unchanged tangential gradient, and obtains the full variance inequality with exactly 1/(d-1). poincare_on_neighborhood supplies precisely the specified C1-neighborhood and sphere Lipschitz hypotheses. sphere_lipschitz_of_contDiff derives the Lipschitz restriction of any globally C1 ambient function by a derivative bound on the compact convex unit ball; poincare_contDiff therefore includes every smooth ambient restriction used later. No spherical Laplacian, spherical eigenbasis, or spherical Sobolev-space axiom is used."
+    },
+    "prop:gaussian-ball-gap": {
+      "files": [
+        "HotSpots/Foundations/GaussianBallMeasure.lean",
+        "HotSpots/Foundations/GaussianBallPolar.lean",
+        "HotSpots/Foundations/GaussianBallIntegration.lean",
+        "HotSpots/Foundations/GaussianBallRadialAverage.lean",
+        "HotSpots/Foundations/GaussianBallComponents.lean",
+        "HotSpots/Foundations/VectorCauchySchwarz.lean",
+        "HotSpots/Foundations/ProductVariance.lean",
+        "HotSpots/Foundations/GaussianBallRayEstimates.lean",
+        "HotSpots/Foundations/GaussianBallSmoothGap.lean",
+        "HotSpots/Foundations/VarianceSmoothDensity.lean",
+        "HotSpots/Foundations/GaussianBallGap.lean"
+      ],
+      "evidence": "The Gaussian ball weight is constructed from exp(-norm(x)^2) on the actual ball. Its polar pushforward equals the product of the normalized sphere measure and the completed truncated radial Gaussian probability; mass one and equality of the normalization with the actual volume integral follow. All ball and radial L2 conditions are derived from compact bounds and the proved support laws. The actual radial average is differentiated under an integrable uniform bound, its gradient is the integral of r times the gradient, and projection gives the exact tangential formula. Vector integral Cauchy-Schwarz is proved from the two L2 hypotheses, including Bochner integrability, by pairing with the normalized integral. The ray derivative, full radial variance bound and radial second moment n/2 give the two component estimates. Actual product variance decomposition, spherical variance and orthogonal radial/tangential energy yield the constant n/(2*(n-1)) for C1 Lipschitz functions. Compact C1 functions are proved globally Lipschitz. hasVarianceBound_of_smooth passes the estimate through the already constructed weighted smooth graph approximation, using continuity of L2 centering and gradient norms. Thus hasVarianceBound and poincare apply to every original HasH1Gradient pair, with no boundary, axis or extra regularity condition. poincare_centered identifies the centered integral. gapConstant_eq and gapConstant_tendsto prove convergence to one half. The constant is independent of R. No spherical spectral result or unproved variance premise is assumed."
     }
   },
   "partial": {
@@ -774,7 +790,6 @@
     }
   },
   "next_dependencies": [
-    "prop:gaussian-ball-gap",
     "prop:core-marginal-direct",
     "prop:core-variance-explicit",
     "lem:core-mass-explicit",
