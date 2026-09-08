@@ -2,8 +2,8 @@
   "repository": "https://github.com/lukasliehr/Hotspots",
   "remote": "origin",
   "branch": "main",
-  "last_published_completed": 113,
+  "last_published_completed": 124,
   "total_proof_units": 204,
   "minimum_percentage_point_gain": 5,
-  "next_completed_threshold": 124
+  "next_completed_threshold": 135
 }

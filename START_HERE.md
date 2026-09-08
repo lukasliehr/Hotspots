@@ -1,7 +1,7 @@
 # HotSpots autoformalization handoff
 
 **Current continuation:** Read [CONTINUATION_HANDOFF.md](CONTINUATION_HANDOFF.md)
-first for the 8 September 2026 checkpoint, remote-only compilation instructions,
+first for the 9 September 2026 checkpoint, remote-only compilation instructions,
 and next proof steps. The text below describes the original preparation snapshot;
 its status and machine setup instructions are historical.
 

@@ -146,3 +146,5 @@ import HotSpots.Foundations.HalfBoxChartTest
 import HotSpots.Foundations.LocalSmoothCoefficient
 import HotSpots.Foundations.WeakArrayDistributions
 import HotSpots.Foundations.FiniteExtensionEmbedding
+import HotSpots.Foundations.BoundaryH2Estimate
+import HotSpots.Foundations.InteriorH2Estimate

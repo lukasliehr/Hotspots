@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **123 of 204 selected proof units (60.3%)**.
+The current checked coverage is **124 of 204 selected proof units (60.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The full-test boundary H2 estimate is proved for general bounded C1 uniformly
+  elliptic coefficients and H1 vector data. Actual cutoff quotient tests,
+  discrete integration by parts and absorption construct all tangential
+  second derivatives. Distributional flux isolation and the bounded C1
+  reciprocal construct the normal derivative, including dimension one.
+  Full boxes use every quotient direction. Both conclusions produce an
+  actual order-two weak array with its original Sobolev norm estimate. This
+  completes `lem:neumann-boundary-h2`, audited in 60 new modules.
 
 - Actual finite-order half-box extensions follow from inward translation,
   mollifier density, explicit Vandermonde reflection and matching weak jets.
@@ -1012,16 +1021,16 @@ The 14 earlier statement-audit lemmas were migrated without changing their
 names into `HotSpots/Foundations/Basic.lean`. The support library never imports
 `Showcase`; there is no cycle through the unfinished main theorem.
 
-Most of the 204 selected route units remain unimplemented. The general
+Eighty of the 204 selected route units remain unimplemented. The general
 `resolvent_compact_of_inclusion` premise is now discharged for bounded open
 convex domains, and the ordered spectrum and spectral heat semigroup are
 constructed. Neumann and mixed-cylinder heat positivity are now proved
-almost everywhere. General boundary regularity and continuous boundary
-representatives still require further arguments.
+almost everywhere. Higher-order boundary regularity and continuous boundary
+heat representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **6145** public and private
+The current support axiom audit passed for all **10109** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -1060,11 +1069,11 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove mean-zero Rayleigh equality, the spherical form projection,
-   angular gap and normalized barrel weights
-   needed by the barrel spectral limit.
-2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
-   a separate obligation; it does not follow from spectral identities alone.
+1. Prove finite-order elliptic regularity for the actual smooth weighted
+   Neumann form, including local higher-order boundary estimates, chart
+   transport and finite spectral-power bounds.
+2. Construct the actual finite-smooth boundary realization of spectral heat,
+   then discharge the existing smooth heat premise and continue the route.
 
 Compile and audit each completed dependency slice. A desired spectral or heat
 record must not replace construction of its witness. Keep new mathematical
