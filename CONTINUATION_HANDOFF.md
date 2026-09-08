@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 52.5% — 107 of 204 selected proof units verified.**
+**Progress: 52.9% — 108 of 204 selected proof units verified.**
 
-- Latest complete unit: `prop:barrel-spectrum`; previous unit is `lem:radial-density-estimates`.
+- Latest complete unit: `cor:actual-barrel-spectral-discharge`; previous unit is `prop:barrel-spectrum`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T13:40:53.770558+00:00`.
-- `lake build HotSpots Showcase` passed (9,467 jobs).
-- All 7,304 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T14:02:30.827193+00:00`.
+- `lake build HotSpots Showcase` passed (9,479 jobs).
+- All 7,566 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -85,16 +85,42 @@ estimates are constructed; radiality is deduced from the angular gap.
 signed limits, common subsequences, changing pairings, and eventual nonzero
 correlation are proved without assuming their conclusions.
 
-Continue with `cor:actual-barrel-spectral-discharge`. Construct the actual
-constant unweighted probability barrel and its first positive spectral data.
-Lift a base graph function by compact smooth approximation, the actual
-base-coordinate measure-preserving marginal, and closedness of the barrel
-graph. The lift has gradient (base gradient, 0); center it by its changing
-mean. Density convergence gives denominator -> 1 and energy -> lambda,
-proving the required Rayleigh upper bound. Then restrict to a dimension tail
-where density error <= 1/2, Lip(R) < 1, and the angular gap is strict, and
-instantiate RadialSpectralFamily. Its dimension is plain Nat with p_pos;
-do not replace it with PNat (coercion diamonds caused expensive failures).
+The actual spectral discharge is complete in twelve new modules listed in
+the ledger. `PolynomialBase.actual_barrel_spectral` constructs an actual
+spectral limit from fixed convex potential data, simple base eigenspace and
+2*T*lambda<1. The actual lifted test, centered variance limit and Rayleigh
+upper bound are proved. `SpectralTail` contains every dimension start+j;
+its three tail bounds are constructed. `every_first_radial` uses arbitrary
+original first Neumann eigenfunctions. `actual_first`, `actual_simple` and
+`actual_oriented_limit` give the original unweighted conclusions and limits.
+The compact `SpectralLimitData` packages the conditional conclusions with
+abstract weights. Avoid converting finrank between expanded constructed
+weights: this caused 800k timeouts. `Barrel.simple_of_form` applies directly
+to the abstract family weight and resolves the final simplicity bridge.
+
+Continue with `lem:interval-zero`, then
+`prop:bounded-gradient-representative`, then `lem:inner-lipschitz-limit`.
+The interval-zero acceptance requires arbitrary locally integrable functions,
+construction of a compact zero-integral test primitive whose entire closed
+support stays in the interval, and the open-set fundamental lemma. Existing
+`RealWeakDerivative.eq_const_of_zero` only handles L2 and does not suffice.
+No new source for this next unit has been written yet.
+
+Useful Mathlib APIs, read remotely:
+- `IsOpen.ae_eq_zero_of_integral_contDiff_smul_eq_zero` takes
+  `LocallyIntegrableOn f U volume` and zero global integrals of g*f for every
+  smooth compact test with tsupport in U; concludes ae x, x in U -> f x=0.
+- `contDiff_infty_iff_deriv` characterizes smooth primitives using their
+  differentiability and smooth derivative.
+- `intervalIntegral.integral_hasDerivAt_right` takes interval integrability,
+  StronglyMeasurableAtFilter at the endpoint, and continuity there.
+- `intervalIntegral.integral_eq_integral_of_support_subset` uses
+  support f subset Ioc a b and identifies the interval integral with the
+  whole integral. For a compact zero-integral test, let l=sInf(tsupport),
+  r=sSup(tsupport), choose the primitive based at l-1, prove it vanishes
+  for x<l and x>r, then its closed support is inside Icc l r subset I.
+- `Convex.ordConnected`, `IsCompact.sInf_mem` and `.sSup_mem`, and
+  `Bornology.IsBounded.subset_Icc_sInf_sSup` give this compact hull.
 
 ## Publication
 
@@ -116,7 +142,9 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `cor:actual-barrel-spectral-discharge`
+1. `lem:interval-zero`
+2. `prop:bounded-gradient-representative`
+3. `lem:inner-lipschitz-limit`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

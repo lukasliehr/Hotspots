@@ -1318,11 +1318,30 @@
         "HotSpots/Foundations/BarrelSpectrum.lean"
       ],
       "evidence": "Barrel.RadialSpectralFamily.spectral_limit proves eigenvalue convergence, eventual finrank-one simplicity and existence of an oriented unit eigenfunction family whose actual radial averages converge in both fixed weighted and ordinary L2. oriented_average_tendsto proves the full limit for every positively oriented unit family. RadialSpectralFamily retains the stated geometry, probability, density, angular gap and variational upper-bound premises; radiality and all average estimates are derived from the actual barrel graph and angular projection. WeightedCompactUnitLimit constructs compact graph limits with energy lower bounds; ChangingGraphCompactness transfers changing norms, means and energies. AverageSpectralData.eigenvalues_tendsto proves the lower bound from compact limits and combines it with the supplied upper bound. signed_cluster identifies every limit using Rayleigh equality and the actual simple eigenspace. eventually_simple extracts common subsequences of an actual orthonormal pair and contradicts their signed unit limits using proved changing pairings. eventually_correlation_nonzero and exists_oriented_limit construct a consistent orientation. All 7304 support declarations passed the full pinned remote audit at 2026-09-08T13:40:53.770558+00:00; original definitions and final theorem type are unchanged. Actual polynomial family and lifted Rayleigh upper bound are reserved for the following discharge corollary."
+    },
+    "cor:actual-barrel-spectral-discharge": {
+      "files": [
+        "HotSpots/Foundations/BarrelBaseLift.lean",
+        "HotSpots/Foundations/BarrelUniformWeight.lean",
+        "HotSpots/Foundations/WeightRelativeDensity.lean",
+        "HotSpots/Foundations/BarrelLiftRayleigh.lean",
+        "HotSpots/Foundations/BarrelPolynomialBase.lean",
+        "HotSpots/Foundations/BarrelPolynomialGeometry.lean",
+        "HotSpots/Foundations/BarrelPolynomialRayleigh.lean",
+        "HotSpots/Foundations/BarrelPolynomialFamily.lean",
+        "HotSpots/Foundations/BarrelPolynomialTail.lean",
+        "HotSpots/Foundations/BarrelUnweightedSpectrum.lean",
+        "HotSpots/Foundations/BarrelSpectralData.lean",
+        "HotSpots/Foundations/BarrelActualSpectralLimit.lean"
+      ],
+      "evidence": "Barrel.PolynomialBase.actual_barrel_spectral constructs ActualSpectralLimit for every fixed bounded convex positive-dimensional base with a continuous convex Lipschitz potential satisfying 0<=V<=M, simple first positive exponential-weighted eigenvalue, and 2*T*lambda<1. BaseLift constructs the actual weak lift using smooth ambient approximation, the proved marginal isometry and closedness; its gradient is (base gradient,0), and its norm, mean and energy identities are exact. baseLift_rayleigh centers the actual weak test. polynomial_variance_limit and polynomial_energy_limit prove denominator -> 1 and numerator -> lambda for the constructed changing polynomial densities, and barrel_value_upper applies the full first variational inequality. PolynomialGeometry supplies actual convex unweighted barrels, positive first spectrum, probability normalization and the exact profile marginal. SpectralTail supplies one integer threshold containing every subsequent integer fiber dimension; all density, Lipschitz and angular bounds are discharged. actual_barrel_spectral supplies eigenvalue convergence, finrank-one eventual simplicity and oriented weighted and ordinary L2 convergence through the actual radial averages. SpectralTail.every_first_radial applies to every original first Neumann eigenfunction, irrespective of multiplicity or representative. actual_first and actual_simple use the unchanged original unweighted first and a.e.-simple definitions; actual_oriented_limit handles any positively oriented unit family. All 7566 support declarations passed the full pinned remote audit at 2026-09-08T14:02:30.827193+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "cor:actual-barrel-spectral-discharge"
+    "lem:interval-zero",
+    "prop:bounded-gradient-representative",
+    "lem:inner-lipschitz-limit"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

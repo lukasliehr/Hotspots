@@ -121,3 +121,4 @@ import HotSpots.Foundations.BarrelRadialPullback
 import HotSpots.Foundations.BarrelProfileNormalization
 import HotSpots.Foundations.BarrelRadialDensityEstimates
 import HotSpots.Foundations.BarrelSpectrum
+import HotSpots.Foundations.BarrelActualSpectralLimit
