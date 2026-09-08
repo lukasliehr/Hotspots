@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-09-08T04:45:26.059186+00:00",
+  "checked_at_utc": "2026-09-08T04:49:53.288914+00:00",
   "server": "lukas@lemma.farm",
   "directory": "/home/lukas/HotSpots",
   "original_commit": "fcc72de",
@@ -41,7 +41,7 @@
   ],
   "source_sha256": {
     "Showcase.lean": "d7f7a38a0e5c5c0d81d7b7ad7cede7021bb2b1ae16e171351a7a6668cbbffe7e",
-    "HotSpots.lean": "71d61e876403c961494136cce76bd100b462311c885c404c287c098b823166a3",
+    "HotSpots.lean": "147de843ad35a8237cd3dbcac668203b24d85c7ce65196abc7db3e03a128c128",
     "lakefile.toml": "76559a3dad9ec2ec175b7f21695981e02e87c8035179978c690bd97d3e0e30c4",
     "HotSpots/Definitions.lean": "014ab0bf5e5fe54fd0c1180ac44b771c42074af8608a71a99b7633b6c42f68ee",
     "HotSpots/Foundations/AbsoluteGraphEnergy.lean": "bba3fc2cd37b37589bd3f92d6feb7119cbe2e5a028540775a0b0630bd8bbfe13",
@@ -385,6 +385,7 @@
     "HotSpots/Foundations/RealLine.lean": "2c6138b313e6d883fcd0c3c199f9db3be81469658c199c48276532df05ff84b3",
     "HotSpots/Foundations/RealWeakDerivative.lean": "eb1a7c0a4becccb31cbfae2734fb8f66f72ad52a62d39c9d9caa7a0f7a81806b",
     "HotSpots/Foundations/RealWeakDerivativeLimit.lean": "46870ecb3072d13070441783b6cba618700082be80973b04a6ce6783ac3c2864",
+    "HotSpots/Foundations/ScalarClipping.lean": "d3f4604a2ee007e893b9851177ec7d66f8394c03538243d0e6dbaf6b0085b006",
     "HotSpots/Foundations/ScaledMollifier.lean": "b97d2e1e55a6961bc03f797676c9067fb5d9267591c0daf5e96e56b273c508b2",
     "HotSpots/Foundations/SecondOrderSystem.lean": "a3e4d39e57193e843555c264b99bcb32a4f444df27ee116266a41bbc7bd54f08",
     "HotSpots/Foundations/SegmentEnergy.lean": "1805b6cf1f579f5ee2b8753fdcf13e22b681606da4de905dd6f31801132e6952",
@@ -441,6 +442,7 @@
     "HotSpots/Foundations/VariationalExtensionTransport.lean": "3ffbed0031db6064af49a864a4884eba704256203ab2eafeaf66793099f693b7",
     "HotSpots/Foundations/VariationalResolvent.lean": "58538d4e995e4038a2c00c303e6c07ab916d2b8c7a49a177f07b752204da9a25",
     "HotSpots/Foundations/VectorCauchySchwarz.lean": "f4d6e6c851bc6b8de371bc57fdf60c7d3622cc8ac52c929606861ea437bdd8f0",
+    "HotSpots/Foundations/VectorClipping.lean": "2e9153796eac169e70d7d8ecbb144641ccf94aa69a151bddaa6ed52f12e12e77",
     "HotSpots/Foundations/VoronoiGeometry.lean": "79a7090a3cf6c344d483b70a73b041cbb395f3cf8ba0e595b0bab78ee392043a",
     "HotSpots/Foundations/WeakAbsoluteValue.lean": "b10fe1fdf6d3a85928d207deea29989e662363a2bfea1d718e6efa9cc1934ffc",
     "HotSpots/Foundations/WeakAffinePullback.lean": "adc0ad8f612d85a71911d678e948bebe0d6a073a28260388acf866fa0611ef76",

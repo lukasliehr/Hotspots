@@ -796,6 +796,19 @@
         "HotSpots/Foundations/CoreCutoff.lean"
       ],
       "evidence": "CoreCutoff.theta constructs the actual three-statistic function from Real.smoothTransition and the specified affine scales. The affine expressions are 4*m-5, 2*z/beta+1 and -4*r/d+3, exactly the written scales. SmoothTransition.first_support proves that its first derivative is supported in [0,1] by local equality with constants outside that interval. Compact support and continuity bound the first two derivatives, yielding global Lipschitz bounds for the transition and its derivative. lipschitz_smul_of_bounded proves the explicit bounded-product estimate. BoundedC2 proves closure under constants, subtraction and multiplication using actual Frechet derivative formulas, and constructs affine transition profiles with a globally Lipschitz derivative map. Its derivative_bounds bounds both actual Frechet derivatives. CoreCutoff.contDiff, boundedC2, derivative_bounds and mem_Icc establish global smoothness, bounded first and second derivatives, and range [0,1]. zero and one give all exact hot and cold plateau inequalities. radius is exactly one half of min(1/2,c/2,d/6), with proved positivity and coordinate bounds. one_on_coordinate_box proves the uniform plateau neighborhood, and one_on_max_norm_ball states it with the genuine maximum norm on Fin 3 -> Real, not the Euclidean norm of Space 3. exists_cutoff combines every conclusion for all positive beta and d. The construction uses a checked smooth transition directly instead of reconstructing the alternative bump primitive from the written proof."
+    },
+    "lem:clipping": {
+      "files": [
+        "HotSpots/Foundations/ScalarClipping.lean"
+      ],
+      "evidence": "Clipping.scalar is affine interpolation between the identity and max(-1,min(r,1)); scalar_left, scalar_middle, scalar_right and scalar_piecewise identify it exactly with the original three-piece definition, including both breakpoints. excess is the literal max(abs(r)-1,0)^2. scalar_zero, abs_scalar and abs_bounds prove every stated pointwise identity and bound. lipschitz is proved with constant one from the max/min clipping contraction and the nonnegative interpolation coefficients; abs_sub_le gives the exact scalar distance inequality. excess_scalar proves h(c_a(r))=a^2*h(r) for every nonnegative a. scalar_comp proves c_a(c_b(r))=c_(a*b)(r) for every real a and nonnegative b, hence in particular for the specified a,b in [0,1]. The closed outer-region formulas include b=0 and the exact breakpoints, so the semigroup identity has no excluded endpoint."
+    },
+    "lem:vector": {
+      "files": [
+        "HotSpots/Foundations/ScalarClipping.lean",
+        "HotSpots/Foundations/VectorClipping.lean"
+      ],
+      "evidence": "Clipping.vector is the actual coordinatewise scalar map in the original Euclidean Space n. Squaring and summing the scalar inequalities proves norm_sub_le and both inequalities in norm_bounds; vector_lipschitz records the dimension-independent contraction. preserves_closedBall applies this norm bound to every centered closed ball. excess_nonneg and excess_le_sq prove 0<=h(r)<=r^2. excessAverage is the literal finite sum divided by n. excessAverage_vector proves its exact a^2 scaling and excessAverage_le bounds it by norm(y)^2/n. terminal_excess_bound gives the strict d/3 bound from norm(y)^2/n<=4 and 4*a^2<d/3. The results include all n>=1 from the statement; the norm and ball statements also cover n=0, and the totalized average statements happen to remain valid in that dimension."
     }
   },
   "partial": {
@@ -821,7 +834,6 @@
     }
   },
   "next_dependencies": [
-    "lem:clipping",
     "lem:hcalc",
     "lem:core-cutoff-bounds",
     "lem:detector",

@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **71 of 204 selected proof units (34.8%)**.
+The current checked coverage is **73 of 204 selected proof units (35.8%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,14 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The scalar clipping map is identified exactly with the three-piece
+  definition. Its absolute-value formula, two-sided bounds, contraction,
+  excess scaling and composition law are proved, including endpoint cases.
+  The actual coordinatewise Euclidean map satisfies the corresponding norm
+  bounds and preserves every centered closed ball. Its empirical excess
+  scales exactly by a^2 and satisfies the stated terminal strict bound.
+  These complete `lem:clipping` and `lem:vector`.
 
 - The actual smooth three-statistic cutoff is constructed from the checked
   smooth transition, with range [0,1], all specified zero and one plateau
@@ -580,7 +588,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4496** public and private
+The current support axiom audit passed for all **4526** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -619,8 +627,8 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the clipping identities and the scalar and empirical statistic
-   derivative estimates, then apply the completed smooth cutoff construction
+1. Prove the scalar and empirical statistic derivative estimates, then
+   apply the completed clipping estimates and smooth cutoff construction
    to obtain the core parameter derivative bounds. Construct the detector
    and prove the uniform centered exponential-moment and Gaussian-statistic
    concentration bounds required by the actual core exceptional-mass estimate.
