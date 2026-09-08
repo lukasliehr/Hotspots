@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **52 of 204 selected proof units (25.5%)**.
+The current checked coverage is **53 of 204 selected proof units (26.0%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The actual half/full eigenfunction correspondence for both cylinder
+  parities, in both directions and with both normalized and unnormalized
+  weights. Every full test splits into a half extension of matching parity
+  and a component with zero scalar and energy pairing. The mixed half test
+  has the actual zero trace. The common pairing factor preserves the
+  eigenvalue and the nonzero condition. Conversely, restricting any full
+  eigenfunction of the given parity yields the corresponding half-form
+  eigenfunction, against every admissible half test.
 
 - Orthogonal changes of variables preserve actual weak pairs and Sobolev
   graphs, with the exact transformed gradient, norm and energy. Axial
@@ -400,10 +409,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the full weak eigenfunction correspondence with the half-domain
-   forms, testing against every admissible full graph element using the
-   constructed parity projections and extension equivalences.
-2. Prove the spectral consequence of the half-core gap.
+1. Prove the spectral consequence of the half-core gap, using the actual
+   mixed ground state and the completed parity eigenfunction correspondence.
+2. Construct and discharge the specialized core variance and comparison
+   hypotheses needed for the actual core family.
 3. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 
