@@ -686,6 +686,16 @@
         "HotSpots/Foundations/InteriorLipschitzMollifier.lean"
       ],
       "evidence": "hasFDerivAt_integral_translate differentiates the integral of translates using Rademacher and an integrable Lipschitz bound. Comparing its derivative with the derivative of the reflected smooth compact convolution factor proves integral_mul_fderiv. Scalar Lipschitz extension gives setIntegral_mul_fderiv on every open domain with compact interior tests; no global L2 assumption is made. ae_differentiableAt_on identifies the almost-everywhere classical derivative, norm_gradient_le_on bounds its Euclidean norm by the original Lipschitz constant, and measurable_gradient proves measurability. hasH1Gradient_of_lipschitzOn_bounded and hasH1Gradient_on_bounded_subdomain derive all original weak-pair and L2 conditions on bounded open subdomains. regularize_contDiff, regularize_gradient and regularize_error prove smoothness, the exact vector convolution derivative and the uniform L*delta error bound for global Lipschitz functions. norm_regularize_gradient_le retains the gradient bound. scaledKernel is the actual delta^(-d)*rho(delta^(-1) smul x); scaledKernel_integral proves mass one by the Haar dilation Jacobian, and scaledKernel_support and scaledKernel_contDiff prove its support and smoothness. scaledProbabilityKernel constructs the resulting probability kernel. kernelInterior is the complement of the closed delta-thickening of the domain complement, with the exact extended-distance characterization, openness and closed-ball buffer. regularize_eqOn proves independence of extensions there. lipschitz_mollifier proves all smoothness, uniform-error and exact-gradient conclusions for the actual scaled kernel on that interior, with no boundedness or global L2 hypothesis on the original open domain or Lipschitz function. The weak derivative identity is proved here rather than assumed from a nonexistent general Lipschitz integration-by-parts API."
+    },
+    "lem:gaussian-ibp-rotation": {
+      "files": [
+        "HotSpots/Foundations/StandardGaussianMoments.lean",
+        "HotSpots/Foundations/GaussianProductDensity.lean",
+        "HotSpots/Foundations/GaussianDensityDerivative.lean",
+        "HotSpots/Foundations/GaussianIntegrationByParts.lean",
+        "HotSpots/Foundations/GaussianRotation.lean"
+      ],
+      "evidence": "probability is the pinned Mathlib stdGaussian on the original Space d. norm_pow_integrable and polynomial_bound_integrable derive all polynomial-growth integrability from the existing Gaussian finite-moment theorem. rotation_map applies the centered Gaussian product rotation theorem, and rotatedFirst_map proves the exact first marginal. inner_square_integral uses the actual standard covariance and zero mean; second_moment sums the orthonormal coordinates to prove E(norm X squared)=d. product_norm_sum_pow_integrable and product_polynomial_integrable cover every polynomial in norm X plus norm Y. pi_probability_density proves equality of the product Gaussian with its product density by equality on measurable rectangles and finite-product integration. integral_density and integrable_density_iff transfer the actual stdGaussian measure through the volume-preserving Euclidean coordinate equivalence. density_eq proves the exact normalized exponential exp(-norm x squared/2), density_contDiff proves smoothness and density_fderiv proves its derivative is minus inner x v times the density. integration_by_parts_of_integrable supplies all three absolute-integrability premises of ambient integration by parts using that density. HasPolynomialGrowth.inner_mul proves the remaining position-times-function growth bound, and integration_by_parts and coordinate_integration_by_parts require exactly C1 regularity and polynomial growth of the function and the derivative in the direction used. independent_joint_map, independent_rotated_map and independent_polynomial_integrable transfer the canonical identities to arbitrary independent Gaussian random variables with the stated laws; second_moment_of_map transfers the second moment. rotatedFirst_integral supplies the marginal integral identity for measurable integrands. No boundary term or additional Gaussian identity is assumed."
     }
   },
   "partial": {
@@ -711,7 +721,6 @@
     }
   },
   "next_dependencies": [
-    "lem:gaussian-ibp-rotation",
     "lem:polar-probability",
     "lem:gaussian-poincare-smooth",
     "lem:gaussian-poincare-lipschitz",

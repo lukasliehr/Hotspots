@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **61 of 204 selected proof units (29.9%)**.
+The current checked coverage is **62 of 204 selected proof units (30.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -20,6 +20,16 @@ The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
 
+- Standard Gaussian integration by parts is proved for C1 functions with
+  polynomial growth of the function and the directional derivative. The
+  product-density identity, Euclidean change of variables and exact Gaussian
+  density derivative discharge every integrability requirement of ambient
+  integration by parts. The Gaussian is the actual pinned stdGaussian law.
+  Its product rotation has the same law, the first rotated marginal is
+  standard Gaussian, every polynomial in the sum of the two norms is
+  integrable, and its squared-norm moment equals the dimension. These results
+  also transfer to arbitrary independent random variables with the specified
+  Gaussian laws. This completes `lem:gaussian-ibp-rotation`.
 - Scalar Lipschitz functions have the actual classical gradient as their weak
   gradient on every open domain. Rademacher and differentiation under the
   integral with an integrable Lipschitz bound prove a global integration by
@@ -482,7 +492,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3894** public and private
+The current support axiom audit passed for all **3932** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -522,10 +532,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: polar probability, Gaussian integration by parts and Poincare,
-   and the sphere gap. Lipschitz weak derivatives and mollification, the full
-   interval curvature variance bound, singular radial gap and radial moment
-   are complete. The conditional
+   prerequisites: polar probability, Gaussian Poincare and the sphere gap.
+   Gaussian integration by parts, rotation invariance, Lipschitz weak
+   derivatives and mollification, the full interval curvature variance bound,
+   singular radial gap and radial moment are complete. The conditional
    Sobolev map, local C1 multiplier and small logarithmic-gradient
    perturbation estimates are complete. Use them with the Gaussian-ball
    bound to prove the actual marginal variance constant.
