@@ -888,6 +888,17 @@
         "HotSpots/Foundations/Detector.lean"
       ],
       "evidence": "Detector.quantitative_detector proves the full original detector obligation for the actual OU mixtures. ouMeans is exp(-t/4)*y_i and ouVariance_eq identifies the variance as 4*(1-exp(-t/2)); ouMeans_energy and ouVariance_bounds discharge all uniform mixture hypotheses for norm(y)^2=4*n and t in [delta,1/2]. A proved exponential tangent inequality and the mean-energy bound give mixtureFloor=exp(-5/vmin)/sqrt(8*pi)>0. Actual Gaussian and mixture derivatives exist everywhere and satisfy the explicit uniform slopeBound=9/(vmin*sqrt(2*pi*vmin)); the corresponding Lipschitz bound is proved. The constructed normalized nonnegative smooth bump has integral one and topological support in [a/4,3*a/4]. Its reflected difference is nonzero, smooth, compactly supported strictly inside (1-a,1+a). Exact pointwise clipping identities, affine changes of variables and proved integrability yield the clipped expectation >= mixtureFloor/6 with the explicit small positive radius. For every variance in [1/2,1], the Gaussian reflection identity gives a uniform positive density gap throughout the bump support; gaussianMargin=exp(-(1+3*a/4)^2)*a/(2*sqrt(2*pi)) is strictly positive and bounds the actual expectation above by its negative. This direct uniform bound replaces the written compactness argument without changing any conclusion. testFunction and all constants are explicit and available for the core-family application."
+    },
+    "lem:core-mass-explicit": {
+      "files": [
+        "HotSpots/Foundations/CoreExceptionalEvents.lean",
+        "HotSpots/Foundations/GaussianEmpiricalConcentration.lean",
+        "HotSpots/Foundations/ProductGaussian.lean",
+        "HotSpots/Foundations/ProductGaussianBallMass.lean",
+        "HotSpots/Foundations/GaussianBallConditioning.lean",
+        "HotSpots/Foundations/CoreExceptionalMass.lean"
+      ],
+      "evidence": "CoreMass.actual_detector_mass proves the complete exponential exceptional-mass conclusion for the actual constructed detector and its strictly positive Gaussian margin. exceptional_subset proves that failure of the actual parameter to equal 2 forces one of the three empirical deviations. The common positive deviation is min(3/4,beta/2,d_*/4); statistic_deviation rewrites centered sums as actual empirical averages, and exceptional_probability combines the three concentration estimates to give 6*exp(-c*n). ProductGaussian.probability constructs the exact finite Gaussian product transported to Space n, with coordinate laws and independence proved. gaussian_square_mean, coordinate_square_mean and norm_square_mean compute the actual second moment. Markov gives core_ball_mass>=7/8 for every n>0; conditional_event_bound proves the factor 8/7. The actual product density at variance 1/2 is pi^(-n/2)*exp(-norm(y)^2), and restrict_half plus conditional_half identify its conditioned law exactly with the existing normalized GaussianBall.probability. exceptionalMass_eq therefore identifies the original p_n. exceptionalMass_bound gives the explicit positive prefactor 48/7 and rate depending only on the fixed detector bound and Gaussian margin. exceptionalMass_tendsto and exceptionalMass_eventually_lt_one prove decay to zero and p_n<1 eventually. No stochastic-process or invariance premise is used, and both the detector and the conditioning denominator have been constructed."
     }
   },
   "partial": {
@@ -909,11 +920,10 @@
         "HotSpots/Foundations/CylinderParityGapSpectrum.lean"
       ],
       "evidence": "The general implication from the actual normalized half variance inequality and a strict gap above the actual mixed ground value is proved. HotSpots.Cylinder.normalized_full_first_value_eq identifies index one of the constructed full spectrum; normalized_ground_odd excludes the entire even component at that value; normalized_ground_proportional and normalized_ground_finrank prove simplicity. normalized_odd_ground_exists constructs an actual eigenfunction strictly positive a.e. on the positive half and negative a.e. on the negative half. normalizedEvenExtension_mean and normalized_full_rayleigh_mixture use actual mean, restriction, extension, scalar and energy identities.",
-      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The actual detector and its full uniform mixture and Gaussian expectation bounds are now proved in Detector.quantitative_detector. The exceptional-mass bound and mixed-eigenvalue comparison remain to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
+      "remaining": "The unit also requires the actual core-family application. The specialized anisotropic variance coefficients and their limits are proved in CoreVarianceGap and CoreVarianceConstants. The actual parameter and its complete derivative contract are now proved in CoreCutoffBounds. Uniform Gaussian-statistic concentration is now proved. The actual detector and its full uniform mixture and Gaussian expectation bounds are now proved in Detector.quantitative_detector. The actual exceptional-mass estimate and identification of its conditioned Gaussian law are now proved in CoreExceptionalMass. The mixed-eigenvalue comparison remains to be constructed. Instantiate gamma_n = 1 / max(Cx_n,Cy_n), prove its limit is strictly above the baseline mixed value, and intersect the eventual dimension tails. These remaining hypotheses are not yet discharged, so this unit is not counted complete."
     }
   },
   "next_dependencies": [
-    "lem:core-mass-explicit",
     "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"
   ],
