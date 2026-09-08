@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **76 of 204 selected proof units (37.3%)**.
+The current checked coverage is **77 of 204 selected proof units (37.7%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The exponential absolute-moment hypothesis gives an explicit positive
+  constant K(a,B), an integrable centered exponential, and the uniform
+  log-MGF bound K*t^2 for abs(t)<=a/2. Mean integrability, abs(mean)<=B/a,
+  and the uniform integrable Taylor remainder are proved directly. The
+  independent-sum MGF identity and both Chernoff tails give the exact
+  two-sided empirical deviation bound 2*exp(-c*n), with an explicit positive
+  c(a,B,epsilon). Identical distributions are not assumed. This completes
+  `lem:mgf`.
 
 - The actual core potential a_n(y)*abs(x)+(D/n)*x^2+norm(y)^2 is even
   in x, convex and Lipschitz on (-5,5) times B(0,3*sqrt(n)), which is proved
@@ -623,7 +632,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **4800** public and private
+The current support axiom audit passed for all **4835** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -662,8 +671,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Construct the detector and prove the uniform centered exponential-moment and Gaussian-statistic
-   concentration bounds required by the actual core exceptional-mass estimate.
+1. Apply the completed uniform centered exponential-moment and concentration
+   theorem to the Gaussian statistics, and construct the detector required
+   by the actual core exceptional-mass estimate.
 2. Prove the exceptional-mass and mixed comparison estimates, establish
    eventual strict gap separation using the completed anisotropic variance
    constants, and apply the completed general parity deduction to the

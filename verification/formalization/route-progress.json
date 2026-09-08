@@ -854,6 +854,16 @@
         "HotSpots/Foundations/CorePotentialRegularity.lean"
       ],
       "evidence": "CorePotential.core_contract proves the full actual-potential conclusion on the original Euclidean coordinates: axial evenness, convexity, Lipschitz continuity, and an open convex neighborhood (-5,5) x B(0,3*sqrt(n)) containing the closure of the actual core (-4,4) x B(0,2*sqrt(n)). The hypotheses are n>0, D>K1^2/2, n>=5*K2 and the fixed smooth compactly supported detector; K1 and K2 are the exact finite suprema from CoreCutoffBounds. Both signed branches epsilon*a(y)*x+D/n*x^2+norm(y)^2, for abs(epsilon)<=1, are proved convex by exact line derivatives, the complete cutoff line estimates, square completion, and a proved finite-exception monotonicity lemma. The actual potential is their maximum for epsilon=+1,-1 because a>=2, which handles the axial corner and all constant-break lines without invoking ambient almost-everywhere Hessians. Each branch is C1 on the compact convex closed neighborhood, hence Lipschitz there; the maximum and coordinate map give the asserted Lipschitz bound. This proves the original conclusions by an equivalent two-branch argument."
+    },
+    "lem:mgf": {
+      "files": [
+        "HotSpots/Foundations/ExponentialMomentAlgebra.lean",
+        "HotSpots/Foundations/ExponentialMomentCentering.lean",
+        "HotSpots/Foundations/CenteredMomentBound.lean",
+        "HotSpots/Foundations/IndependentCenteredMoments.lean",
+        "HotSpots/Foundations/CenteredConcentration.lean"
+      ],
+      "evidence": "ExponentialMoment.constant constructs an explicit positive K depending only on a and B. integrable_of_exp_abs and mean_abs_bound derive integrability and abs(mean)<=B/a from the stated exponential absolute moment. A global Taylor estimate and square-exponential domination prove an integrable centered remainder with the uniform K bound. centered_mgf_bound proves actual exponential integrability and MGF<=1+K*t^2 throughout abs(t)<=a/2, and centered_cgf_bound proves log(MGF)<=K*t^2. centered_independent, sum_mgf_bound and both Chernoff tails apply to arbitrary finite independent families, without identical-distribution assumptions. tilt and rate are explicit functions of a,B,epsilon; rate_pos proves strict positivity. empirical_deviation gives the exact two-sided bound 2*exp(-c*n) for every positive natural n and every independent measurable family with the common moment bound. All expectations used are proved integrable; the probability and centering hypotheses are explicit."
     }
   },
   "partial": {
@@ -879,9 +889,8 @@
     }
   },
   "next_dependencies": [
-    "lem:detector",
-    "lem:mgf",
     "lem:gaussstats",
+    "lem:detector",
     "lem:core-mass-explicit",
     "lem:core-mixed-explicit",
     "cor:core-parity-gap-explicit"

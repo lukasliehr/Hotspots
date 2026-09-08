@@ -79,3 +79,4 @@ import HotSpots.Foundations.VectorClipping
 import HotSpots.Foundations.EmpiricalStatistics
 import HotSpots.Foundations.CoreCutoffBounds
 import HotSpots.Foundations.CorePotentialRegularity
+import HotSpots.Foundations.CenteredConcentration
