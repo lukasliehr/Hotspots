@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **89 of 204 selected proof units (43.6%)**.
+The current checked coverage is **90 of 204 selected proof units (44.1%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,15 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The weak affine barrier holds on both actual pure wings, with the exact
+  positive coefficient bound two. Actual fiber integration by parts retains
+  the nonnegative terminal trace term. Zero extension supplies all restricted
+  eigenfunction tests; mixed comparison bounds both signs. The constructed
+  reflection preserves the full weighted graph and eigenidentity and supplies
+  the left wing. Every continuous full-domain representative satisfies both
+  bounds on the wing closures. The actual core extension and a threshold
+  independent of ell are constructed. This completes `lem:wing-barrier-explicit`.
 
 - Mixed comparison is proved on the actual pure Gaussian wing. Continuous
   scalar compositions commute with the arbitrary-slab and weighted traces.
@@ -762,7 +771,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5620** public and private
+The current support axiom audit passed for all **5697** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -801,10 +810,9 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the weak wing barrier using the completed mixed comparison,
-   Gaussian gap and zero-extension test identity. Combine the Gaussian
-   gap, mass estimate and cylinder traces to control wing mass by core
-   trace and energy.
+1. Prove wing mass-energy confinement with the exact K and J constants,
+   the attaching core trace estimate, and the vanishing normalized wing norm.
+   Then continue the odd smooth Rayleigh upper limit and core compactness.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

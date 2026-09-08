@@ -1029,13 +1029,28 @@
         "HotSpots/Foundations/WingMixedComparison.lean"
       ],
       "evidence": "Cylinder.slabTrace_comp transports actual scalar compositions through the isometric translation to the canonical cylinder; weightedSlabTrace_comp transfers through the actual weighted graph equivalence. weightedSlabTrace_negativePart_zero proves that nonnegative entrance data makes the actual negative part an admissible zero-entrance test. slab_mixed_comparison applies the exact negative-part energy and scalar identities and the strict spectral inequality to force the squared scalar norm to zero, then transfers nonnegativity to the original volume measure. Wing.gaussian_slab_comparison discharges the gap with the proved actual Gaussian density theorem. pureRight_comparison instantiates the actual restricted wing weight and the proved radial gap; uniform_pureRight_comparison supplies one geometry threshold independent of ell. actual_pureRight_comparison constructs the shifted global core extension and retains its convexity, symmetry, exact core agreement and lower bound one. No additional boundary regularity, divergence theorem, or gap premise remains in the actual pure-wing result."
+    },
+    "lem:wing-barrier-explicit": {
+      "files": [
+        "HotSpots/Foundations/WeightedSlabFiberGreen.lean",
+        "HotSpots/Foundations/SlabAffine.lean",
+        "HotSpots/Foundations/GaussianSlabGreen.lean",
+        "HotSpots/Foundations/SlabBarrierComparison.lean",
+        "HotSpots/Foundations/GaussianAffineBarrier.lean",
+        "HotSpots/Foundations/WingBarrierCoefficient.lean",
+        "HotSpots/Foundations/WingRightBarrier.lean",
+        "HotSpots/Foundations/WingReflection.lean",
+        "HotSpots/Foundations/WingBarrier.lean",
+        "HotSpots/Foundations/WingActualBarrier.lean"
+      ],
+      "evidence": "Cylinder.weightedSlabTrace_all_fiber_green transfers the actual base-graph integration identity to the original weighted scalar and gradient representatives on a common full-measure set of fibers. affineSlabGraph constructs the smooth axial barrier in the actual graph and identifies its gradient and trace. Wing.gaussianSlab_green proves the Gaussian integration identity with both actual endpoint terms and all coefficient and trace integrability. gaussian_affine_residual retains the terminal term, proves it nonnegative using actual trace order, and compares the interior integrals. barrier_coefficient proves the exact lower bound two under the stated beta, C, L and stiffness conditions. Cylinder.slab_barrier_upper and slab_barrier_abs apply the proved mixed comparison to H times the actual barrier minus and plus the restricted eigenfunction. pureRight_barrier uses the original full eigenidentity through the constructed zero-extension test theorem, with no entrance condition on F. rightEntranceTrace is the trace of the actual graph restriction; rightEntranceTrace_of_continuous_rep identifies the actual entrance values. Wing.reflectGraph is constructed from the actual Euclidean reflection and the exact symmetry of the bounded density. It is involutive, preserves scalar pairing and energy, and transports the full weak eigenfunction equation. pureLeft_barrier applies the right theorem to that reflected full graph and transports its a.e. bound to the actual left wing. StatementAudit.closure_le_of_ae and wing_barrier_closure prove both closure bounds for every continuous full-domain representative. uniform_wing_barrier fixes one geometry threshold before ell varies and packages both wings and their closure conclusions. actual_wing_barrier supplies the constructed shifted core extension, retaining its convexity, symmetry, exact core agreement and positive shift. No boundary normal, classical eigenfunction derivative, or divergence theorem is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:wing-barrier-explicit",
     "prop:wing-mass-energy",
-    "lem:wing-odd-rayleigh"
+    "lem:wing-odd-rayleigh",
+    "prop:wing-core-compactness"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }
