@@ -5,13 +5,13 @@ is verified. This checkpoint records ongoing work; it is not a stop request.
 
 ## Verified checkpoint
 
-**Progress: 56.9% — 116 of 204 selected proof units verified.**
+**Progress: 57.4% — 117 of 204 selected proof units verified.**
 
-- Latest complete unit: `lem:convex-parabolic-comparison`; previous unit is `lem:smooth-convex-exhaustion`.
+- Latest complete unit: `lem:smooth-neumann-bernstein`; previous unit is `lem:convex-parabolic-comparison`.
   `CoreVarianceRate` is also audited, but lies outside the selected route.
-- Full remote audit: `2026-09-08T17:35:07.807322+00:00`.
-- `lake build HotSpots Showcase` passed (9,524 jobs).
-- All 7,950 support declarations passed the axiom audit, allowing only
+- Full remote audit: `2026-09-08T17:56:35.516147+00:00`.
+- `lake build HotSpots Showcase` passed (9,546 jobs).
+- All 8,068 support declarations passed the axiom audit, allowing only
   `propext`, `Classical.choice`, and `Quot.sound`.
 - Original definitions and the exact type of `HotSpots.main` are unchanged.
 - **`Showcase.lean` still contains the original `sorry`; its audit reports
@@ -184,14 +184,25 @@ and epsilon limit are complete. `ConvexSublevelGeometry` generalizes closure
 and frontier identities to an arbitrary interior point, and the final wrapper
 constructs the needed balls. No parabolic maximum principle is imported.
 
-Continue with `lem:smooth-neumann-bernstein`, then `lem:uniform-euler-heat`
-and `lem:weight-resolvent-bound`. No Lean source for Bernstein was present at
-this checkpoint. Its exact acceptance conditions are in proof-step-plan.json.
-Derive coordinate product identities and mixed-partial commutation, convex
-Hessian nonnegativity from the centered second difference, the Neumann
-boundary sign from a tangent level curve and differentiated unit normal,
-then use H=(time-s)*norm(gradient v)^2+v^2/2 and let s decrease to zero.
-The smooth solution is explicitly supplied; do not claim its existence.
+The smooth Neumann Bernstein unit is complete in 22 modules listed in the
+ledger. `smooth_neumann_bernstein_on_closure` gives exactly M/sqrt(2*t).
+`bernstein_of_local_extensions` allows different smooth extensions on each
+positive strip; actual terminal gradients agree by closure equality and
+unique differentiability of a nonempty open convex domain. Coordinate
+third-partial commutation and product identities yield the exact Bochner
+identity and identify actual gradient/Laplacian. Centered convex differences
+give Hessian nonnegativity. The implicit-function tangent curve and the
+actual derivative of the normalized normal give the exact Neumann boundary
+formula and sign. The auxiliary H=(time-s)*norm(gradient v)^2+v^2/2 satisfies
+the proved comparison theorem, then s decreases to zero. The smooth solution
+is supplied; no existence or time-zero compatibility is claimed.
+
+Continue with `lem:uniform-euler-heat`, then `lem:weight-resolvent-bound`.
+No Lean source for these new units is pending. `EulerFactors` gives the
+n+1 indexed scalar factor, bounds by one and pointwise convergence;
+`FormEulerLimit` gives actual resolvent iterates and basis coefficients.
+Prove the uniform scalar supremum error using the compact/tail split, then
+apply the norm bound from `BoundedDiagonal` to the actual coefficient error.
 
 Useful remotely read Mathlib APIs:
 - `IsLocalMaxOn.hasFDerivWithinAt_nonpos` with posTangentConeAt;
@@ -237,10 +248,10 @@ completion even if the final interval is below five percentage points.
 
 ## Next selected units
 
-1. `lem:smooth-neumann-bernstein`
-2. `lem:uniform-euler-heat`
-3. `lem:weight-resolvent-bound`
-4. `thm:actual-heat-stability`
+1. `lem:uniform-euler-heat`
+2. `lem:weight-resolvent-bound`
+3. `thm:actual-heat-stability`
+4. `cor:gradient-smooth-reduction`
 
 Core compactness is complete. See the ledger for exact semantic evidence.
 New modules: `FormEnergyLowerSemicontinuity`, `CompactFormSubsequence`,

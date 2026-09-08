@@ -130,3 +130,4 @@ import HotSpots.Foundations.WeightedAmbientWeakCompactness
 import HotSpots.Foundations.InnerDomainResolvent
 import HotSpots.Foundations.SmoothConvexExhaustion
 import HotSpots.Foundations.ConvexParabolicComparison
+import HotSpots.Foundations.BernsteinLocalExtensions

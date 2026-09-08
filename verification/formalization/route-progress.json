@@ -1422,14 +1422,41 @@
         "HotSpots/Foundations/ConvexParabolicComparison.lean"
       ],
       "evidence": "ClassicalPDE.convex_parabolic_comparison proves H<=B on the full closed cylinder of every bounded nonempty smooth convex regular sublevel, using the actual Mathlib Euclidean Laplacian and the original gradient. CylinderRegularity allows time derivatives within the closed interval, so endpoint derivatives are one-sided. normal_support and normal_inner_ball prove the supporting halfspace and exact inner-ball normal lower bound; closure of the ball supplies the limiting radial point. inward_normal_derivative and inward_normal_inside construct the inward curve, and boundary_max_normal_nonneg derives its first-derivative sign. ScalarExtremum proves the one-sided secant tests and the second-derivative maximum sign by secant limits and the mean value theorem; SpatialExtremum applies every coordinate line and sums the actual Hessian trace. strict_parabolic_comparison uses compact attainment, excludes the initial time, and retains the nonnegative left time derivative at the terminal time. radiusSquare and barrier have exact gradient, Hessian, Laplacian and time derivatives. strictify subtracts epsilon*(norm(x-a)^2+(2*d+2*K*R+1)*(t-s)); strictify_residual proves residual<=-epsilon and strictify_normal proves strictly negative outward derivative. comparison_with_inner_ball excludes every excessive compact maximum and passes epsilon down to zero. ConvexSublevelGeometry identifies arbitrary-centered closure and frontier, and the final theorem constructs inner/outer balls. No imported parabolic maximum principle, existence assumption, or new mathematical premise is used. All 7950 support declarations passed the full pinned remote audit at 2026-09-08T17:35:07.807322+00:00; original definitions and final theorem type are unchanged."
+    },
+    "lem:smooth-neumann-bernstein": {
+      "files": [
+        "HotSpots/Foundations/DirectionalCalculus.lean",
+        "HotSpots/Foundations/GradientDifferential.lean",
+        "HotSpots/Foundations/ConvexHessianSign.lean",
+        "HotSpots/Foundations/TangentLevelCurve.lean",
+        "HotSpots/Foundations/NormalDifferential.lean",
+        "HotSpots/Foundations/NeumannBoundaryCurvature.lean",
+        "HotSpots/Foundations/DirectionalSquare.lean",
+        "HotSpots/Foundations/FiniteDiffusionCalculus.lean",
+        "HotSpots/Foundations/DifferentiatedDiffusion.lean",
+        "HotSpots/Foundations/DiffusionSums.lean",
+        "HotSpots/Foundations/CoordinateBochner.lean",
+        "HotSpots/Foundations/SpaceTimeDifferential.lean",
+        "HotSpots/Foundations/DirectionalProduct.lean",
+        "HotSpots/Foundations/DiffusionProduct.lean",
+        "HotSpots/Foundations/SpaceTimeDiffusion.lean",
+        "HotSpots/Foundations/ResidualLinear.lean",
+        "HotSpots/Foundations/BernsteinAuxiliary.lean",
+        "HotSpots/Foundations/BernsteinBoundary.lean",
+        "HotSpots/Foundations/SmoothNeumannData.lean",
+        "HotSpots/Foundations/BernsteinStrip.lean",
+        "HotSpots/Foundations/SmoothNeumannBernstein.lean",
+        "HotSpots/Foundations/BernsteinLocalExtensions.lean"
+      ],
+      "evidence": "ClassicalPDE.smooth_neumann_bernstein_on_closure proves the exact M/sqrt(2*t) gradient estimate for the supplied positive-time smooth Neumann solution on every bounded nonempty smooth convex regular sublevel with a smooth convex potential near its closure. bernstein_of_local_extensions permits a different smooth extension on each positive time strip; gradient_eq_of_closed_domain_eq identifies the terminal gradients by actual closure agreement. DirectionalCalculus proves mixed third partial commutation and actual product derivatives. CoordinateBochner derives the exact finite-coordinate Bochner identity; SpaceTimeDifferential and SpaceTimeDiffusion identify it with the original Euclidean gradient and Mathlib Laplacian. ConvexHessianSign derives Hessian nonnegativity from the centered convex second difference and the second-derivative test. TangentLevelCurve constructs the actual implicit-function tangent curve. NormalDifferential differentiates the normalized normal, and NeumannBoundaryCurvature differentiates the Neumann identity to prove the exact normal derivative formula -2*Hessian(q)(gradient f,gradient f)/norm(gradient q), hence its nonpositive sign. BernsteinAuxiliary proves cancellation for (time-s)*norm(gradient v)^2+v^2/2. BernsteinStrip supplies the compact potential-gradient bound and applies the directly proved convex comparison. Sending s down to zero and taking the nonnegative square root yields the exact constant, without time-zero compatibility or any claim of solution existence. All 8068 support declarations passed the full pinned remote audit at 2026-09-08T17:56:35.516147+00:00; original definitions and final theorem type are unchanged."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:smooth-neumann-bernstein",
     "lem:uniform-euler-heat",
     "lem:weight-resolvent-bound",
-    "thm:actual-heat-stability"
+    "thm:actual-heat-stability",
+    "cor:gradient-smooth-reduction"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
 }

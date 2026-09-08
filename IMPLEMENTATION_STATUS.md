@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **116 of 204 selected proof units (56.9%)**.
+The current checked coverage is **117 of 204 selected proof units (57.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,13 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The supplied smooth Neumann solution satisfies the exact M/sqrt(2*t)
+  gradient bound. Actual coordinate Bochner identities, convex Hessian
+  nonnegativity, the differentiated boundary normal and Neumann condition,
+  and the explicit comparison theorem prove the Bernstein estimate. Different
+  smooth extensions on each positive time strip are allowed, and no solution
+  existence is asserted. This completes `lem:smooth-neumann-bernstein`.
 
 - The convex Neumann parabolic comparison is proved directly by the explicit
   quadratic strict barrier and compact maxima. Inward normal curves exclude
