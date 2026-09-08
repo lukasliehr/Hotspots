@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **59 of 204 selected proof units (28.9%)**.
+The current checked coverage is **60 of 204 selected proof units (29.4%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -39,9 +39,16 @@ The support library contains actual proofs of:
   For the radial potential r^2-(n-1)*log(r), the two actual derivatives give
   curvature 2+(n-1)/r^2>=2 on each positive truncated interval. The constructed
   normalized radial law on (epsilon,R) therefore satisfies the variance
-  bound with constant 1/2 for all its ordinary weak pairs. The local-AC
-  bridge and passage to the singular endpoint remain, so
-  `lem:gaussian-radial-gap` is recorded only as partial progress.
+  bound with constant 1/2 for all its ordinary weak pairs. The actual
+  restriction of the full radial probability is a bounded positive weight
+  on every positive truncated interval, so full weighted L2 data and local
+  absolute continuity give those ordinary weak pairs. Dominated convergence
+  proves convergence of all unnormalized moments, including the first
+  moment and normalization. Their positive normalized limits yield the
+  full radial variance bound with the exact constant 1/2. The final theorem
+  derives measurability and both L2 conditions from local absolute continuity
+  and integrability of f^2+(deriv f)^2. This completes
+  `lem:gaussian-radial-gap`, without any boundary value or regularity at zero.
 
 - Bounded local C1 multipliers preserve every actual weak pair on a bounded
   nonempty open convex domain, with the exact product gradient. Local
@@ -460,7 +467,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **3811** public and private
+The current support axiom audit passed for all **3841** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -500,11 +507,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 ## Next dependency checkpoints
 
 1. Prove the Gaussian-ball variance estimate through its remaining
-   prerequisites: the singular radial gap, polar probability, Gaussian
-   Poincare and the sphere gap. The full interval curvature variance bound
-   and radial moment are complete. The actual truncated radial variance
-   bound is proved; next pass its normalized moments to the zero endpoint
-   under the stated local-AC and weighted L2 assumptions. The conditional
+   prerequisites: Lipschitz weak derivatives and mollification, polar
+   probability, Gaussian integration by parts and Poincare, and the sphere
+   gap. The full interval curvature variance bound, singular radial gap
+   and radial moment are complete. The conditional
    Sobolev map, local C1 multiplier and small logarithmic-gradient
    perturbation estimates are complete. Use them with the Gaussian-ball
    bound to prove the actual marginal variance constant.
