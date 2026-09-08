@@ -10,7 +10,7 @@ theorem type. **Its final proof is still the original `sorry`.**
 
 ## Implemented foundations
 
-The current checked coverage is **86 of 204 selected proof units (42.2%)**.
+The current checked coverage is **87 of 204 selected proof units (42.6%)**.
 This counts complete required conclusions, not helper declarations, time, or
 proof difficulty. The semantic mapping is recorded in
 `verification/formalization/route-progress.json`; unlisted units are not yet
@@ -19,6 +19,18 @@ count after verifying that the saved remote audit matches the current sources.
 The script checks the bookkeeping; it does not prove the semantic mapping.
 
 The support library contains actual proofs of:
+
+- The anchored Gaussian interval gap now holds for every AC function with
+  zero entrance value, with the exact coefficient ell/r and hence ell.
+  The actual positive mixed ground, its linear weak test, strict positive
+  pairing and retained positive terminal term prove the spectral bound.
+  The variational inequality and exact interval translation cover all
+  admissible functions. Actual slab traces give zero entrance values on
+  almost every section; weighted Fubini and the axial component bound
+  give the full cylinder energy inequality. The result is instantiated
+  for the restricted actual pure-wing weight and the constructed core
+  extension, with one threshold independent of ell. This completes
+  `lem:wing-gaussian-gap`.
 
 - The actual Gaussian wing densities have positive finite normalizers and
   satisfy 0<=Z_ell-Z_0<=6*volume(B_n)/sqrt(ell), with Z_ell tending to Z_0.
@@ -731,7 +743,7 @@ representatives still require further arguments.
 
 ## Remote verification
 
-The current support axiom audit passed for all **5516** public and private
+The current support axiom audit passed for all **5548** public and private
 support declarations, including definitions and generated declarations. The
 combined build passed with only the expected warning for the unchanged main
 placeholder. The earlier foundation checkpoint is preserved in commit `6eb628a`;
@@ -770,10 +782,10 @@ python3 verification/remote_check.py lean verification/formalization/CheckFounda
 
 ## Next dependency checkpoints
 
-1. Prove the anchored Gaussian mixed gap for the actual pure-wing
-   interval and cylinder forms. Then combine it with the completed
-   Gaussian mass estimate and cylinder traces to control wing mass
-   by core trace and energy.
+1. Prove zero extension through an interior cylinder face and its exact
+   weighted norm, energy and eigenfunction test identities. Combine the
+   completed Gaussian gap, mass estimate and cylinder traces to control
+   wing mass by core trace and energy.
 2. Continue the core, wings and barrel dependencies. General domain/boundary regularity remains
    a separate obligation; it does not follow from spectral identities alone.
 

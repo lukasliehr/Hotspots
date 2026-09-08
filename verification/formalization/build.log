@@ -1,5 +1,10 @@
 lukas@lemma.farm:/home/lukas/HotSpots$ /home/lukas/.elan/bin/lake build HotSpots Showcase
-✔ [9250/9253] Built HotSpots (2.6s)
-⚠ [9252/9253] Built Showcase (2.7s)
+✔ [9251/9259] Built HotSpots.Foundations.IntervalMixedDriftGap (3.2s)
+✔ [9252/9259] Built HotSpots.Foundations.AnchoredGaussianGap (3.0s)
+✔ [9253/9259] Built HotSpots.Foundations.GaussianSlabGap (3.9s)
+✔ [9254/9259] Built HotSpots.Foundations.WingGaussianGap (4.5s)
+✔ [9255/9259] Built HotSpots.Foundations.WingActualGaussianGap (4.0s)
+✔ [9256/9259] Built HotSpots (2.6s)
+⚠ [9258/9259] Built Showcase (2.8s)
 warning: Showcase.lean:21:8: declaration uses `sorry`
-Build completed successfully (9253 jobs).
+Build completed successfully (9259 jobs).

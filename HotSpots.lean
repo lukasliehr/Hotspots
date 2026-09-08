@@ -92,3 +92,4 @@ import HotSpots.Foundations.CoreSpectralDischarge
 import HotSpots.Foundations.CoreConvexExtension
 import HotSpots.Foundations.WingGeometry
 import HotSpots.Foundations.WingMass
+import HotSpots.Foundations.WingActualGaussianGap

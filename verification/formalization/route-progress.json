@@ -998,11 +998,22 @@
         "HotSpots/Foundations/WingMass.lean"
       ],
       "evidence": "Wing.gaussian_tail_bound proves the stated scalar estimate on every finite interval (a,L): the shifted-square comparison retains exp(-ell*a^2/(2*r)), and the shifted full Gaussian integral is bounded by 3/sqrt(ell) using the actual Gaussian integral and pi<4. Integrability and the translation identity are proved; this direct argument gives the same constant without the written split at one. CompactPositiveWeight constructs actual bounded positive weights from positive densities continuous on compact closures. Wing.density is exactly exp(-Wing.potential), coreDensity is exp(-E), and their domain integrability and positive normalizers are proved. weight_density identifies the constructed weight with the exact real density and weight_mass identifies its total measure with normalization. The existing SlabMeasureSplit theorem is reused to handle the null attaching interfaces. integral_domain_split proves the exact three-part integral; density_core identifies the core contribution and leftMass_eq_right uses the actual volume-preserving reflection. normalization_sub_core_eq_twice therefore proves Z_ell-Z_0=2 times the actual right wing mass. density_right_gaussian and the established slab Fubini formula give rightMass_bound<=3*volume(B_n)/sqrt(ell), using actual almost-everywhere integrable fibers. normalization_error proves 0<=Z_ell-Z_0<=6*volume(B_n)/sqrt(ell) for every ell>0, and normalization_tendsto proves convergence to Z_0 along the full real stiffness parameter. actual_mass instantiates these results with the constructed shifted core extension, retains its exact shifted core values and symmetry, and proves Z_0>0 and Z_ell>0. All positivity, integrability, symmetry and core-agreement premises are discharged."
+    },
+    "lem:wing-gaussian-gap": {
+      "files": [
+        "HotSpots/Foundations/IntervalMixedDriftGap.lean",
+        "HotSpots/Foundations/AnchoredGaussianGap.lean",
+        "HotSpots/Foundations/SlabZeroEntranceSections.lean",
+        "HotSpots/Foundations/GaussianSlabGap.lean",
+        "HotSpots/Foundations/WingGaussianGap.lean",
+        "HotSpots/Foundations/WingActualGaussianGap.lean"
+      ],
+      "evidence": "Interval.classical_mixed_ge_drift retains the positive terminal value times weight in the integration-by-parts identity and proves strict positivity of the common linear-test integral. mixed_ground_ge_drift instantiates this estimate with the constructed positive mixed ground. Wing.anchoredDensity_derivative proves the exact shifted Gaussian drift; anchored_gaussian_weak_gap applies the actual trace-kernel Rayleigh inequality to every original weak pair with zero left value. anchored_gaussian_ac_gap translates every stated AC function on [a,L], proves its zero entrance condition through uniqueness of continuous representatives, and gives both exact inequalities with ell/r and ell. No derivative condition at L is required. Cylinder.slab_zero_entrance_sections derives zero left value on almost every translated section from the actual bounded slab trace, and weightedSlab_zero_entrance_sections transfers this statement to the actual weighted graph representatives using the proved base-measure equivalence. Wing.gaussian_slab_gap proves the ell gap for every bounded positive slab weight with the exact fiber Gaussian density and every actual graph element with zero entrance trace. Weighted integrability, slab Fubini, exact translation of the section integrals, and the axial component norm bound discharge the passage from scalar to full gradient energy. pureRightWeight is the restriction of the constructed actual wing weight; pureRightWeight_density identifies its exact density. pureRight_gap substitutes the proved radial bounds and exact pure-wing formula. uniform_pureRight_gap uses the existing single stiffness-independent geometry threshold. actual_pureRight_gap instantiates the conclusion with the constructed shifted extension of the actual core potential, retaining its convexity, symmetry, core agreement and lower bound one. All hypotheses in the selected scalar and cylinder contracts are discharged; no zero-trace smooth density or terminal derivative condition on arbitrary tests is assumed."
     }
   },
   "partial": {},
   "next_dependencies": [
-    "lem:wing-gaussian-gap",
+    "lem:cylinder-entrance-zero",
     "prop:wing-mass-energy"
   ],
   "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
