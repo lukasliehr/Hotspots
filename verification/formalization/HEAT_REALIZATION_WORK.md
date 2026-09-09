@@ -7,7 +7,9 @@ proof work when asked by the user. No check session is active.
 **Verified checkpoint: 125/204 (61.3%)**, local commit
 `28c4275511066b2b3b37602e121b3837d86f6467`. Full audit:
 2026-09-08T22:34:36.078137+00:00, 10,661 declarations, 9,841 jobs.
-Published checkpoint is 124 (`0c86cac`), next publication threshold 135.
+The user subsequently requested publication of all latest work and the handoff.
+This published snapshot includes audited checkpoint 125 plus unaudited unit-126
+WIP; the next automatic publication threshold is 136. Proof work stays paused.
 Everything below is unfinished unit 126 and adds no verified percentage.
 
 ## Required result

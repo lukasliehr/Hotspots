@@ -1,8 +1,9 @@
 # Paused handoff — 9 September 2026
 
-The user's latest instruction was: **“lets make a clean pause and a handoff
-for the next agent”**. Work is paused. This supersedes older active-continuation
-instructions. Resume proof work when the user asks the next agent to continue.
+The user requested a clean pause and handoff, then explicitly requested:
+**“push the latest work including the newest handoff to GH”**. Proof work
+remains paused. The publication request includes the unfinished work below;
+it does not complete another proof unit. Resume proof work when asked.
 
 **Verified progress: 61.3% — 125/204 selected proof units.**
 
@@ -13,7 +14,7 @@ instructions. Resume proof work when the user asks the next agent to continue.
    The work notes contain the exact errors, module map, remaining mathematical
    obligations, useful APIs and Lean pitfalls.
 2. Inspect `git status --short` and `git log -3 --oneline`. Local branch:
-   `formalization`. The local pause commit is an **unaudited WIP snapshot**,
+   `formalization`. Pause commit `aae8553` is an **unaudited WIP snapshot**,
    distinct from the audited checkpoint below.
 3. Next selected unit: **126**, `thm:actual-neumann-finite-smooth-realization`,
    canonical proof `blueprint/proofs/detailed_proofs.tex:9087–9168`. Then
@@ -48,7 +49,7 @@ instructions. Resume proof work when the user asks the next agent to continue.
 ## Unfinished work preserved
 
 There are **23 new Lean modules, 1,288 source lines**, for unit 126, saved in
-this local pause snapshot and listed in
+the published pause snapshot and listed in
 `verification/formalization/heat-pause-inventory.json`. None is imported by
 `HotSpots.lean` yet. Targeted builds passed for 21 of these modules, directly
 or as dependencies. This is **not** a completed unit or full audit. Earlier
@@ -111,14 +112,19 @@ minimal README and implementation status together.
 Repository: <https://github.com/lukasliehr/Hotspots>. Publication branch is
 `main`; local branch is `formalization`.
 
-- Last published checkpoint: **124**, commit
-  `0c86cacbb305b25b78533b3b4959eef70af2002a`; GitHub main was verified to match
-  at publication. No push or fresh GitHub check was made during this pause.
-- `verification/formalization/publication.json`: next threshold **135/204
-  (66.2%)**. Neither checkpoint 125 nor this WIP pause reaches it.
-- All pause work is **local only**. A GitHub clone alone misses checkpoint
-  125 and this unfinished work. Use this same folder with the other Codex
-  account, or transfer the whole folder including `.git`.
+- This publication includes audited checkpoint **125**, commit
+  `28c4275511066b2b3b37602e121b3837d86f6467`, unfinished pause snapshot
+  `aae8553`, and this updated handoff. It follows the user's explicit request
+  to publish now, before the usual five-percentage-point threshold.
+- The previous GitHub main was `0c86cacbb305b25b78533b3b4959eef70af2002a`
+  (checkpoint 124). Read the latest main commit with `git ls-remote origin
+  refs/heads/main`; the publication procedure verifies it against local HEAD.
+- `verification/formalization/publication.json` records **125** completed
+  units published and the next automatic threshold **136/204 (66.7%)**.
+  The unit-126 WIP does not increase verified coverage.
+- The next account can use this folder or clone GitHub `main` to obtain the
+  pause snapshot and newest handoff. Remote compilation still requires the
+  authorized SSH access described above.
 - At the threshold, commit the audited checkpoint, advance the publication
   record, push `HEAD:main`, and verify the remote SHA. Existing authorization
   covers this; never force-push or change Git identity. Push the final
