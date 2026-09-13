@@ -20,6 +20,9 @@ variable {n : ℕ} {c m : ℝ} (hc : 0 ≤ c) (hm : 0 < m)
 
 /-- The zero-extension distance is the norm in the actual varying probability L2 space. -/
 structure OrientedLimit (u : graph V) (F : ∀ ell : ℝ, graph (weight hc hm hM hn hE ell)) : Prop where
+  eigenvalues_bounded : ∃ L : ℝ, 0 ≤ L ∧
+    ∀ᶠ ell : ℝ in atTop, firstValue hc hm hM hn hE ell ≤ L
+  core_unit : ‖scalarMap V u‖ = 1
   eigen : ∀ ell, IsFormEigenfunction (weight hc hm hM hn hE ell) (firstValue hc hm hM hn hE ell) (F ell)
   unit : ∀ ell, (∫ z, scalarMap (weight hc hm hM hn hE ell) (F ell) z ^ 2 ∂probability hc hm hM hn hE ell) = 1
   simple_odd : ∀ᶠ ell : ℝ in atTop,
@@ -58,7 +61,12 @@ theorem exists_oriented_limit [IsProbabilityMeasure V.measure] {a : ℝ} (ha : 0
     filter_upwards [hs.eigenvalues.eventually (gt_mem_nhds (by linarith : lam < lam + 1))] with ell hell
     rw [hunit ell, first_eigen_probability_energy hc hm hM hn hE ell (hF ell) (hunit ell)]
     exact ⟨le_max_left _ _, hell.le.trans (le_max_right _ _)⟩
-  refine ⟨F, ⟨hF, hunit, hSO, hsign, ?_, hcore,
+  have hvalues : ∃ L : ℝ, 0 ≤ L ∧
+      ∀ᶠ ell : ℝ in atTop, firstValue hc hm hM hn hE ell ≤ L := by
+    refine ⟨max 1 (lam + 1), (by positivity), ?_⟩
+    exact (hs.eigenvalues.eventually (Iio_mem_nhds (by linarith : lam < lam + 1))).mono
+      fun _ h => h.le.trans (le_max_right _ _)
+  refine ⟨F, ⟨hvalues, hnu, hF, hunit, hSO, hsign, ?_, hcore,
     zeroExtensionDistance_tendsto hc hm hM hn hE V hscale hEV he hP F (scalarMap V u) hcore hbound⟩⟩
   filter_upwards [hSO, hsign] with ell hsimple hsigns
   intro G hG hGunit hGp

@@ -27,6 +27,6 @@ theorem main :
           ContinuousOn u (closure K) ∧
           HS K u > Real.sqrt (Real.exp 1) - η) ∧
     Tendsto C_cvx atTop (𝓝 (Real.sqrt (Real.exp 1))) := by
-  sorry
+  exact ⟨analytic_lower_conclusion, GaussianUpper.limit_of_lower_conclusion analytic_lower_conclusion⟩
 
 end HotSpots

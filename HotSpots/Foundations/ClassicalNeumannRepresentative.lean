@@ -1,5 +1,5 @@
-import HotSpots.Foundations.LocalWeightEllipticRegularity
-import HotSpots.Foundations.SlabAffine
+import HotSpots.Foundations.WeightedNeumannEquation
+import HotSpots.Foundations.ClassicalH1Gradient
 
 /-! A classical C1 representative inherits the actual full weak Neumann
 equation by uniqueness of distributional gradients. -/
@@ -10,12 +10,6 @@ open scoped ContDiff
 
 namespace HotSpots
 variable {d : ℕ} {D : Set (Space d)} {w F v : Space d → ℝ}
-
-theorem bounded_contDiff_hasH1Gradient (hD : IsOpen D) (hb : Bornology.IsBounded D)
-    (hv : ContDiff ℝ 1 v) : HasH1Gradient D v (gradient v) :=
-  hasH1Gradient_of_contDiff hv
-    (memLp_of_continuousOn_closure hD hb hv.continuous.continuousOn)
-    (memLp_of_continuousOn_closure hD hb (continuous_gradient hv).continuousOn)
 
 theorem NeumannEquation.contDiff_representative (hD : IsOpen D) (hb : Bornology.IsBounded D)
     (u : Sobolev.graph D) (hv : ContDiff ℝ 1 v)

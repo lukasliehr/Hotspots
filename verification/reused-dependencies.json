@@ -1,0 +1,11 @@
+{
+  "mathlib": "/home/lukas/TsirelsonNew/.lake/packages/mathlib",
+  "plausible": "/home/lukas/TsirelsonNew/.lake/packages/plausible",
+  "LeanSearchClient": "/home/lukas/TsirelsonNew/.lake/packages/LeanSearchClient",
+  "importGraph": "/home/lukas/TsirelsonNew/.lake/packages/importGraph",
+  "proofwidgets": "/home/lukas/TsirelsonNew/.lake/packages/proofwidgets",
+  "aesop": "/home/lukas/TsirelsonNew/.lake/packages/aesop",
+  "Qq": "/home/lukas/TsirelsonNew/.lake/packages/Qq",
+  "batteries": "/home/lukas/TsirelsonNew/.lake/packages/batteries",
+  "Cli": "/home/lukas/TsirelsonNew/.lake/packages/Cli"
+}

@@ -1,6 +1,5 @@
-import HotSpots.Foundations.ClassicalNeumannRepresentative
+import HotSpots.Foundations.ClassicalH1Gradient
 import HotSpots.Foundations.ContinuousTestSeparation
-import HotSpots.Foundations.BoundaryFluxEquation
 
 /-! Rectangular coordinate weak identities identify the continuous
 classical divergence on the open domain. -/
@@ -16,6 +15,23 @@ variable {d : ℕ} {D : Set (Space d)} {V : Space d → Space d}
 def coordinateDivergence (V : Space d → Space d) (x : Space d) : ℝ :=
   ∑ i : Fin d, fderiv ℝ (fun y => V y i) x (EuclideanSpace.single i 1)
 
+theorem coordinate_gradient_pairing (w : Space d) (φ : Space d → ℝ) (x : Space d) :
+    (∑ i : Fin d, inner ℝ (EuclideanSpace.single i 1) w *
+      fderiv ℝ φ x (EuclideanSpace.single i 1)) = inner ℝ w (gradient φ x) := by
+  let e := EuclideanSpace.basisFun (Fin d) ℝ
+  calc
+    _ = ∑ i, inner ℝ w (inner ℝ (e i) (gradient φ x) • e i) := by
+      apply Finset.sum_congr rfl
+      intro i _
+      simp only [e, EuclideanSpace.basisFun_apply]
+      have hd : inner ℝ (EuclideanSpace.single i 1) (gradient φ x) =
+          fderiv ℝ φ x (EuclideanSpace.single i 1) := by
+        rw [real_inner_comm, inner_gradient_left]
+      rw [real_inner_smul_right, hd, real_inner_comm w (EuclideanSpace.single i 1)]
+      ring
+    _ = inner ℝ w (∑ i, inner ℝ (e i) (gradient φ x) • e i) := (inner_sum _ _ _).symm
+    _ = _ := by rw [e.sum_repr']
+
 theorem coordinate_component_contDiff (hV : ContDiff ℝ 1 V) (i : Fin d) :
     ContDiff ℝ 1 (fun y => V y i) :=
   (PiLp.proj (𝕜 := ℝ) 2 (fun _ : Fin d => ℝ) i).contDiff.comp hV
@@ -28,7 +44,7 @@ theorem coordinateDivergence_continuous (hV : ContDiff ℝ 1 V) : Continuous (co
 theorem coordinateDivergence_test (hD : IsOpen D) (hb : Bornology.IsBounded D)
     (hV : ContDiff ℝ 1 V) (φ : Sobolev.Test D) :
     (∫ x in D, coordinateDivergence V x * φ x) = -(∫ x in D, inner ℝ (V x) (gradient φ x)) := by
-  let e := fun i : Fin d => EuclideanSpace.single i 1
+  let e : Fin d → Space d := fun i => EuclideanSpace.single i 1
   let g := fun (i : Fin d) x => fderiv ℝ (fun y => V y i) x (e i)
   have hv (i : Fin d) := bounded_contDiff_hasH1Gradient hD hb (coordinate_component_contDiff hV i)
   have hg (i : Fin d) : MemLp (g i) 2 (volume.restrict D) := by
@@ -46,8 +62,8 @@ theorem coordinateDivergence_test (hD : IsOpen D) (hb : Bornology.IsBounded D)
       _ = ∫ x in D, ∑ i : Fin d, V x i * fderiv ℝ φ x (e i) := by
         apply integral_congr_ae
         exact Eventually.of_forall fun x => by
-          simpa only [EuclideanSpace.inner_single_left, one_mul, e] using
-            (BoundaryPDE.coordinate_gradient_sum (V x) φ x).symm
+          simpa only [EuclideanSpace.inner_single_left, map_one, one_mul, e] using
+            (coordinate_gradient_pairing (V x) φ x).symm
       _ = _ := integral_finsetSum Finset.univ (fun i _ =>
         (hv i).1.integrable_mul (test_fderiv_memLp φ.smooth φ.compact (e i)))
   rw [hinner]
@@ -59,15 +75,19 @@ theorem coordinateDivergence_eq_neg (hD : IsOpen D) (hb : Bornology.IsBounded D)
     (he : ∀ φ : Sobolev.Test D, (∫ x in D, inner ℝ (V x) (gradient φ x)) = ∫ x in D, f x * φ x) :
     ∀ x ∈ D, coordinateDivergence V x = -f x := by
   have hdiv := coordinateDivergence_continuous hV
-  have hdm := memLp_of_continuousOn_closure hD hb hdiv.continuousOn
-  have hfm := memLp_of_continuousOn_closure hD hb hf.continuousOn
+  have hdm := bounded_continuous_memLp hD hb hdiv.continuousOn
+  have hfm := bounded_continuous_memLp hD hb hf.continuousOn
   have hz : EqOn (fun x => coordinateDivergence V x + f x) (fun _ => 0) D := by
     apply continuous_zero_of_test_integrals hD (hdm.add hfm) (hdiv.add hf).continuousOn
     intro φ
     have hφ := test_memLp (K := D) φ.smooth φ.compact
+    change (∫ x in D, (coordinateDivergence V x + f x) * φ x) = 0
     simp only [add_mul]
-    rw [integral_add (hdm.integrable_mul hφ) (hfm.integrable_mul hφ),
-      coordinateDivergence_test hD hb hV φ, he φ]
+    have hsumEq : (∫ x in D, coordinateDivergence V x * φ x + f x * φ x) =
+        (∫ x in D, coordinateDivergence V x * φ x) + (∫ x in D, f x * φ x) := by
+      simpa only [Pi.mul_apply] using!
+        (integral_add (hdm.integrable_mul hφ) (hfm.integrable_mul hφ))
+    rw [hsumEq, coordinateDivergence_test hD hb hV φ, he φ]
     ring
   intro x hx
   exact eq_neg_of_add_eq_zero_left (hz hx)

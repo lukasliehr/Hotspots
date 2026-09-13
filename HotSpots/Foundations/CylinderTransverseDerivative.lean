@@ -25,6 +25,11 @@ theorem inner_transverseLift (n : ℕ) (z : Space (n + 1)) (v : Space n) :
   change inner ℝ z (point n (0, v)) = inner ℝ (coordinate n z).2 v
   simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ]
 
+theorem inner_split (n : ℕ) (z v : Space (n + 1)) :
+    inner ℝ z v = axial n z * axial n v + inner ℝ (transverse n z) (transverse n v) := by
+  simp [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_succ,
+    axial, transverse, mul_comm]
+
 theorem point_transverse_hasFDerivAt (n : ℕ) (x : ℝ) (y : Space n) :
     HasFDerivAt (fun z => point n (x, z)) (transverseLift n) y := by
   exact (point n).hasFDerivAt.comp y (hasFDerivAt_prodMk_right (𝕜 := ℝ) x y)

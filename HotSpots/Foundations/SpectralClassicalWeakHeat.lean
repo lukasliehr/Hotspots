@@ -38,7 +38,7 @@ theorem spaceTimeJet_neumann (hD : IsOpen D) (hbD : Bornology.IsBounded D)
   have h := heq.contDiff_representative hD hbD _ hv he
   have hs : WeakArray.scalarMap D (2 * r) (-A.heatLimit (k + 1) t f) =ᵐ[volume.restrict D]
       (fun x => -E.value (A.heatLimit (k + 1) t f) x) := by
-    simpa only [map_neg, Pi.neg_apply] using (E.agreement (-A.heatLimit (k + 1) t f)).symm
+    simpa only [map_neg, Pi.neg_apply] using! (E.agreement (-A.heatLimit (k + 1) t f)).symm
   exact h.congr EventuallyEq.rfl hs
 
 end HotSpots.WeightedSobolev

@@ -1784,12 +1784,963 @@
         "HotSpots/Foundations/WeightedNeumannEquation.lean"
       ],
       "evidence": "LocalWeightEllipticRegularity.local_weight_neumann_finite_estimate constructs the actual H^(m+2) weak array for every full-test weighted Neumann H1 solution with actual Hm source, with its original norm estimate. The weight is smooth and positive only on an open neighborhood of the closure: PositiveSmoothWeightExtension extends its logarithm and exponentiates, preserving the actual equation and measure. BoundaryFluxDifferentiation and BoundaryTangentEquation derive the full H1 tangential equation by actual admissible shifted tests, discrete integration by parts and strong quotient limits. RawWeakOrderAlgebra supplies actual derivative recursion, products and restrictions. BoundaryNormalHigherOrder recovers the pure normal derivative from the original flux equation, including dimension one; BoundaryFiniteRegularity and InteriorFiniteRegularity induct on every finite order on smaller boxes. Closed graph arguments on closed actual PDE data spaces yield quantitative local and global bounds. SmoothLocalInverse proves infinity regularity on one open inverse neighborhood; RegularSublevelChart derives the correctly oriented half-box from the implicit graph and scalar monotonicity. RegularSublevelAtlas constructs a finite nested cover by compactness. ChartJacobian and ChartEllipticBounds derive the actual transformed matrix w(Tx) B B*, its smooth coefficients and compact uniform ellipticity. ChartNeumannTransport pushes every admissible H1 test and zero extends at artificial edges to derive the transformed original equation. FiniteChartWeakOrder assembles actual global arrays with a finite smooth partition and constructed chart extensions. WeightedNeumannEquation identifies the actual weighted form equation with this PDE. FiniteSpectralPowers builds finite powers from the actual form eigenvectors, proves their exact weak equation and graph norm bound. FiniteSpectralRegularity inducts on r to construct H^(2r) with norm bounded by the sum of the original weighted L2 norms of A^j v for j=0,...,r. local_weight_finite_spectral_estimate retains the local weight hypothesis. All 67 modules are root imported. Full pinned remote audit at 2026-09-08T22:34:36.078137+00:00 passed for all 10661 support declarations; the root build completed 9841 jobs. Original definitions and both conclusions of HotSpots.main are unchanged; main still has its original unfinished proof."
+    },
+    "thm:actual-neumann-finite-smooth-realization": {
+      "files": [
+        "HotSpots/Foundations/ClassicalDivergence.lean",
+        "HotSpots/Foundations/ClassicalH1Gradient.lean",
+        "HotSpots/Foundations/ClassicalWeightedDivergence.lean",
+        "HotSpots/Foundations/SpectralClassicalWeakHeat.lean",
+        "HotSpots/Foundations/SpectralClassicalHeat.lean",
+        "HotSpots/Foundations/ClassicalSlabGreen.lean",
+        "HotSpots/Foundations/ClassicalRectangleGreen.lean",
+        "HotSpots/Foundations/ClassicalHalfBoxGreen.lean",
+        "HotSpots/Foundations/HalfBoxFaceTest.lean",
+        "HotSpots/Foundations/ClassicalHalfBoxFlux.lean",
+        "HotSpots/Foundations/ClassicalChartFlux.lean",
+        "HotSpots/Foundations/ClassicalChartNormal.lean",
+        "HotSpots/Foundations/ClassicalSublevelNeumann.lean",
+        "HotSpots/Foundations/SpectralFiniteClassicalRealization.lean",
+        "HotSpots/Foundations/LocalWeightHeatCompatibility.lean",
+        "HotSpots/Foundations/LocalPotentialExtension.lean",
+        "HotSpots/Foundations/LocalPotentialClassicalRealization.lean",
+        "HotSpots/Foundations/PositiveHeatJetCompatibility.lean",
+        "HotSpots/Foundations/RegularSublevelTruncation.lean",
+        "HotSpots/Foundations/RegularSublevelStepOrder.lean",
+        "HotSpots/Foundations/RegularSublevelHeatOrder.lean",
+        "HotSpots/Foundations/SpectralCompatibleClassicalHeat.lean",
+        "HotSpots/Foundations/RegularSublevelCompactInclusion.lean",
+        "HotSpots/Foundations/RegularSublevelClassicalHeat.lean",
+        "HotSpots/Foundations/ActualNeumannFiniteRealization.lean"
+      ],
+      "evidence": "regular_sublevel_classical_heat constructs the actual full variational Neumann spectral heat on bounded nonempty smooth regular sublevels, including nonconvex domains, from the proved compact inclusion. spectral_finite_classical_realization and local_potential_finite_classical_realization construct every finite joint order, while spectral_compatible_classical_heat and exists_compatible_positive_jets give one compatible closure representative and its common finite jets, continuous and bounded on positive compact strips, with a C^K extension for every finite K. The classical heat PDE and zero physical normal derivative are proved from the original all-H1-tests equation using rectangular Green identities and arbitrary flat-face tests. positive_heat_representative_unique proves uniqueness; regular_sublevel_heat_norm_le, the closure-continuity argument, and positive_heat_essential_bound give the exact essential-input bound at every positive time, including the frontier. Smooth potentials defined on a neighborhood of the closure are extended without changing their values or interior gradients. actual_neumann_compatible_realization specializes to the unchanged neumannHeat; smoothHeatPremise also supplies the C4 premise used by the gradient reduction. Input is arbitrary L2; no initial boundary compatibility, assumed spectrum, or assumed analytic regularity is required."
+    },
+    "cor:actual-neumann-gradient-discharge": {
+      "files": [
+        "HotSpots/Foundations/ActualNeumannGradient.lean",
+        "HotSpots/Foundations/ActualNeumannFiniteRealization.lean"
+      ],
+      "evidence": "actual_neumann_heat_gradient and actual_neumann_eigen_gradient discharge the existing convex-domain reductions using the constructed smoothHeatPremise. They retain every bounded nonempty open convex domain and convex Lipschitz potential, prove the actual heat closure Lipschitz constant ||f||ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â Ãƒâ€¦Ã‚Â¾/sqrt(2t) and positive-eigenvalue constant sqrt(exp(1)*ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â½)||u||ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â Ãƒâ€¦Ã‚Â¾, and bound the corresponding actual weak gradients by the same constants. Essential boundedness of eigenfunctions, uniqueness of closure representatives, and the actual eigenheat identity are supplied by the previously proved reductions."
+    },
+    "lem:radial-anchored-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelAnchoredTraceBound.lean"
+      ],
+      "evidence": "radial_anchored_trace_bound proves both the exact 4/p^2 anchored beta-weighted L2 inequality and endpoint square bound 2 integral(f^2) + 8/p^2 integral(s^2 g^2), assuming only local absolute continuity on (0,1], scalar L2, and finite weighted derivative energy. radial_anchored_trace_of_integrable_energy states the required conclusion with the actual derivative and absolute squares. The preceding proved finite-interval inequality and integrable endpoint limit impose no trace or vanishing endpoint term at zero."
+    },
+    "lem:positive-part-square-derivative": {
+      "files": [
+        "HotSpots/Foundations/L2PositivePartSquare.lean"
+      ],
+      "evidence": "OrderL2.posPartSquare_hasFDerivAt proves Frechet differentiability of ||q_+||_2^2 on every real L2 space, with derivative 2 inner(q_+,ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·), from the pointwise quadratic remainder and its integrated norm-square bound. posPartSquare_hasDerivAt gives exactly the required time-chain-rule formula for arbitrary L2-differentiable curves, and posPartSquare_continuous proves norm continuity. No spatial derivative, finite-measure assumption, or regularity of a moving level set is used."
+    },
+    "lem:barrel-ray-slices": {
+      "files": [
+        "HotSpots/Foundations/BarrelRayAssembly.lean",
+        "HotSpots/Foundations/IntervalLocalRepresentative.lean",
+        "HotSpots/Foundations/BarrelRayL2.lean",
+        "HotSpots/Foundations/IntervalEndpointGeneral.lean",
+        "HotSpots/Foundations/L2DominatedErrors.lean",
+        "HotSpots/Foundations/BarrelSmoothRays.lean",
+        "HotSpots/Foundations/BarrelRayWeakLimit.lean",
+        "HotSpots/Foundations/BarrelGraphRays.lean",
+        "HotSpots/Foundations/BarrelRayEndpoint.lean",
+        "HotSpots/Foundations/BarrelRayEndpointBound.lean",
+        "HotSpots/Foundations/BarrelRaySlices.lean"
+      ],
+      "evidence": "The literal unaveraged ray map transports beta times base-angle measure to the original barrel measure. The actual full convex graph density gives ordinary weak pairs on countably many positive slabs. A single anchored primitive glues their AC representatives on (0,1], with actual derivative R times the fiber-gradient pairing, scalar and derivative L2 bounds, explicit measurable endpoint formula, and endpoint independence under a.e. changes of scalar representatives. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "prop:barrel-outer-trace-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelRayEndpointLinearity.lean",
+        "HotSpots/Foundations/BarrelGraphRayTrace.lean",
+        "HotSpots/Foundations/BarrelRayBoundaryGeometry.lean",
+        "HotSpots/Foundations/BarrelGraphRayTraceComposition.lean",
+        "HotSpots/Foundations/BarrelGraphRayTraceBoundary.lean",
+        "HotSpots/Foundations/BarrelOuterTrace.lean",
+        "HotSpots/Foundations/BarrelOuterTraceTruncation.lean",
+        "HotSpots/Foundations/BarrelRayEndpointBound.lean"
+      ],
+      "evidence": "The actual endpoint operator is linear and bounded on the full graph with the exact scalar coefficient 2 and fiber-energy coefficient 8 CÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²/pÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â². It preserves a.e. nonnegativity, commutes with positive, negative, absolute and every real shifted positive part, vanishes on all compactly supported H1 pairs, and equals the continuous closure representative at the moving outer endpoint. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "cor:barrel-mixed-realization-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelOuterMixedSpace.lean",
+        "HotSpots/Foundations/BarrelOuterMixedGap.lean",
+        "HotSpots/Foundations/BarrelOuterMixedSpectrum.lean"
+      ],
+      "evidence": "The kernel of the constructed outer trace is closed, scalar-dense, compactly included, and stable under positive and negative parts. The actual anchored ray estimate proves the pÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²/(4CÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²) gap and paper specialization p/(8T). The actual compact resolvent constructs the ordered spectrum and form domain, with attained a.e. strictly positive simple ground eigenfunction; no vertical zero trace is imposed. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "lem:barrel-radial-green-explicit": {
+      "files": [
+        "HotSpots/Foundations/RadialFluxGreen.lean",
+        "HotSpots/Foundations/AmbientRadialCalculus.lean",
+        "HotSpots/Foundations/BarrelRadialFunction.lean",
+        "HotSpots/Foundations/BarrelSmoothRayGreen.lean",
+        "HotSpots/Foundations/BarrelRadialGraphPairings.lean",
+        "HotSpots/Foundations/BarrelRadialBoundaryPairing.lean",
+        "HotSpots/Foundations/BarrelRadialGreenSmooth.lean",
+        "HotSpots/Foundations/BarrelRadialGreenActual.lean"
+      ],
+      "evidence": "Actual ambient C2 radial data determine a smooth canonical profile, B'(0)=0 and the finite-dimensional radial Laplacian. Integration by parts on each smooth ray, the actual product-measure transport, bounded coefficient pairings and full graph density prove the exact energy identity with parameter-trace coefficient p B'(R)/R, for every original weak pair. It handles p=1 and the axis using ambient regularity; the original profile derivative is identified at positive radii without an added global profile hypothesis. The mixed-kernel boundary integral is zero. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "prop:barrel-comparison-explicit": {
+      "files": [
+        "HotSpots/Foundations/ClosureOrderBounds.lean",
+        "HotSpots/Foundations/BarrelOuterMixedComparison.lean"
+      ],
+      "evidence": "The negative part of an actual graph element with nonnegative outer trace belongs to the constructed mixed kernel. Exact truncation energy and the proved gap force it to vanish for every lambda below pÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²/(4CÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â²). A.e. nonnegativity extends to every supplied continuous closure representative. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "prop:barrel-barrier-control-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelExponentialCalculus.lean",
+        "HotSpots/Foundations/BarrelExponentialBounds.lean",
+        "HotSpots/Foundations/BarrelExponentialWeak.lean",
+        "HotSpots/Foundations/BarrelOuterBarrierComparison.lean",
+        "HotSpots/Foundations/BarrelExponentialComparison.lean",
+        "HotSpots/Foundations/BarrelExponentialEssential.lean"
+      ],
+      "evidence": "The original exponential radial barrier is an actual graph element with its exact gradient and Laplacian, closure bounds 1 and exp(cT), and all-nonnegative-mixed-tests supersolution inequality under the stated paper constants. Actual full Neumann eigenfunctions satisfy the essential norm bound exp(cT) times their trace essential norm; nonzero eigenfunctions have strictly positive trace norm. The bounds extend to supplied continuous closure representatives. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "cor:barrel-residual-comparison-explicit": {
+      "files": [
+        "HotSpots/Foundations/BarrelOuterBarrierComparison.lean",
+        "HotSpots/Foundations/BarrelExponentialComparison.lean",
+        "HotSpots/Foundations/BarrelExponentialEssential.lean"
+      ],
+      "evidence": "The actual mixed comparison applied to (delta+eta)b plus and minus z proves the exact exp(cT)(delta+eta) essential norm bound from the full weak residual and trace assumptions, for all delta,etaÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥0 including both zero. A supplied continuous closure representative obeys the same bound pointwise. All supporting modules passed the frozen full native Windows audit at 2026-09-09T16:07:03.998354+00:00: 9,927 build jobs, 11,476 support declarations, and unchanged original definitions and main type. Semantic coverage reviewed against the selected written statements before adding this unit."
+    },
+    "lem:neumann-quadratic-moment": {
+      "files": [
+        "HotSpots/Foundations/NeumannHeatSupersolution.lean",
+        "HotSpots/Foundations/ConvexNonnegativeDensity.lean",
+        "HotSpots/Foundations/CompactSupportedParameterIntegral.lean",
+        "HotSpots/Foundations/WeightedHomothetyBound.lean",
+        "HotSpots/Foundations/QuadraticWeakSupersolution.lean",
+        "HotSpots/Foundations/NeumannQuadraticMoment.lean"
+      ],
+      "evidence": "actual_neumann_quadratic_moment proves 0 <= S_t q_a(x) <= |x-a|^2 + (2d+2LR)t for every closure center, every nonnegative time, and every point of the closed original bounded open convex domain, with the actual variational Neumann heat and convex Lipschitz potential. The weak quadratic supersolution is derived directly on the original domain: the actual inward homothety and its Jacobian, the almost-everywhere exponential density and its Lipschitz comparison, and differentiation of the compactly supported measure integral yield the inequality for globally nonnegative smooth tests. The constructed nonnegative full-graph approximation extends it to every nonnegative H1 test. Center continuity extends it to closure centers. The actual resolvent comparison, preservation of constants, iteration and spectral Euler limit give the heat inequality; positivity gives its lower bound. The proved actual gradient discharge supplies the unique continuous closure representative at positive time; time zero is the original quadratic. No boundary normal, smooth-domain replacement, assumed PDE estimate or initial compatibility premise is added. All six modules passed the frozen full native Windows audit at 2026-09-09T16:22:30.736764+00:00, with 9,933 build jobs and 11,518 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "cor:neumann-continuous-heat-discharge": {
+      "files": [
+        "HotSpots/Foundations/SpectralL2HeatJets.lean",
+        "HotSpots/Foundations/NeumannHeatJets.lean",
+        "HotSpots/Foundations/NeumannHeatScaling.lean",
+        "HotSpots/Foundations/ActualNeumannSmoothing.lean",
+        "HotSpots/Foundations/ClosureContinuousL2.lean",
+        "HotSpots/Foundations/NeumannContinuousHeat.lean",
+        "HotSpots/Foundations/NeumannContinuousInitial.lean",
+        "HotSpots/Foundations/NeumannContinuousJoint.lean",
+        "HotSpots/Foundations/NeumannContinuousJets.lean",
+        "HotSpots/Foundations/NeumannContinuousJetBounds.lean",
+        "HotSpots/Foundations/NeumannContinuousDischarge.lean"
+      ],
+      "evidence": "actual_continuous_neumann_realization constructs the restriction of the actual full variational Neumann heat to positive order-preserving, constant-preserving linear contractions on C(closure D), with its semigroup law, exact L2 inclusion, strong continuity at zero and joint continuity on all nonnegative times and the domain closure. Boundedness of the original open convex domain supplies both CompactSpace and finite-measure instances inside the final theorem. No probability normalization is assumed: changeL2_scale_inner, actual step uniqueness and the Euler limit prove invariance under constant measure scaling and discharge normalization in the L2-to-L-infinity bound. Combining the actual Nash smoothing bound with the already audited actual gradient theorem gives a bounded L2-to-C(closure D) map with spatial Lipschitz bounds. The actual quadratic moment and a uniform continuous quadratic modulus prove the sup-norm initial limit. Spectral finite coefficient tails construct all L2 time derivatives without eigenvalue counting or uniform eigenfunction-series summability. A fixed positive heat step transports these derivatives to C(closure D); continuousHeatJet_iteratedDeriv identifies every order, positive-strip norm and Lipschitz bounds are uniform, and actual_neumann_positive_time_derivatives proves the full actual H1 test identities for every derivative. No smooth-boundary assumption, initial compatibility condition, analytic premise, weakened conclusion or new axiom is used. All eleven modules passed the frozen full native Windows audit at 2026-09-09T16:42:35.522776+00:00, with 9,944 build jobs and 11,676 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "lem:compact-interior-approximation": {
+      "files": [
+        "HotSpots/Foundations/InteriorGlobalMollification.lean",
+        "HotSpots/Foundations/CompactInteriorApproximation.lean",
+        "HotSpots/Foundations/CompactInteriorWeightedApproximation.lean"
+      ],
+      "evidence": "compact_interior_weighted_approximation proves the full conclusion for every actual weak pair on a bounded open D whose scalar is zero almost everywhere off a compact F contained in D. Scalar support forces the gradient to vanish there as well; extend_of_scalar_support constructs the actual global zero extension. Positive normalized ambient mollifiers give smooth compact approximations of both scalar and gradient components, and a smooth compact cutoff equal to one near F places every approximant's support inside D. The actual product rule and fixed-multiplier L2 limits preserve ambient convergence of both components. Nonnegative input yields everywhere nonnegative approximants. The same sequence converges in every equivalent bounded positive weighted graph by the constructed graph equivalence. No convexity, nonempty-support assumption, trace condition or assumed density result is imposed. All three modules passed the frozen full native Windows audit at 2026-09-09T16:47:56.593019+00:00, with 9,947 build jobs and 11,680 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "lem:barrel-outer-zero-extension": {
+      "files": [
+        "HotSpots/Foundations/IntervalZeroEndpointCollar.lean",
+        "HotSpots/Foundations/BoundedWeakMultiplier.lean",
+        "HotSpots/Foundations/BetaZeroEndpointCollar.lean",
+        "HotSpots/Foundations/RelativeSupportExtension.lean",
+        "HotSpots/Foundations/BarrelCollarSupport.lean",
+        "HotSpots/Foundations/LipschitzPositiveReciprocal.lean",
+        "HotSpots/Foundations/BarrelNormalizedRadius.lean",
+        "HotSpots/Foundations/CollarCutoff.lean",
+        "HotSpots/Foundations/BarrelRadialCutoff.lean",
+        "HotSpots/Foundations/RayZeroEndpointCollar.lean",
+        "HotSpots/Foundations/ShrinkingCollarIntegral.lean",
+        "HotSpots/Foundations/BarrelZeroTraceRays.lean",
+        "HotSpots/Foundations/BarrelRayRadius.lean",
+        "HotSpots/Foundations/L2ZeroExtensionLimit.lean",
+        "HotSpots/Foundations/RayCutoffMultiplierBound.lean",
+        "HotSpots/Foundations/BarrelCutoffMultiplierBound.lean",
+        "HotSpots/Foundations/CollarCutoffLimit.lean",
+        "HotSpots/Foundations/BarrelRadialCutoffLimit.lean",
+        "HotSpots/Foundations/BarrelOuterZeroExtension.lean"
+      ],
+      "evidence": "actual_outer_zero_extension proves that every actual H1 pair on the original barrel with zero actual outer parameter trace extends by zero to the full base cylinder, with the entire ambient weak gradient extended by zero. The hypotheses are the original bounded open convex base, positive concave Lipschitz radius with positive lower and finite upper bounds, and the already constructed trace; no zero condition is imposed on the vertical boundary. The proof uses raw unaveraged ray AC sections whose endpoint is the actual trace. An explicit beta-weighted zero-endpoint collar estimate controls the extra cutoff gradient by the original ray derivative energy on shrinking collars. The normalized radial Lipschitz cutoff has a constructed weak gradient, and the actual bounded H1 multiplier rule supplies both terms of the product gradient. CollarCutoff.width tends to zero, dominated convergence gives scalar and main-gradient convergence, and shrinking_upper_collar_integral plus radialCutoff_multiplier_energy_bound makes the extra gradient vanish. Weighted L2 control transfers back to volume. For each cutoff, a compact support avoiding the artificial outer interface gives a genuine zero extension by the actual supported weak identity; the support may meet the physical base boundary. The closed original weak graph passes the full scalar/gradient limits to the zero extension. Constants need not be uniform in the fixed fiber dimension, as in the written unit. No assumed trace theorem, assumed extension result, smooth-radius condition or analytic premise is added. All nineteen modules passed the frozen full native Windows audit at 2026-09-09T17:07:13.965208+00:00, with 9,966 build jobs and 11,805 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "prop:barrel-heat-residual-weak": {
+      "files": [
+        "HotSpots/Foundations/ActualBarrelHeatResidual.lean",
+        "HotSpots/Foundations/BarrelCylinderZeroTests.lean",
+        "HotSpots/Foundations/BarrelHeatResidualTransfer.lean",
+        "HotSpots/Foundations/BarrelRadialTime.lean",
+        "HotSpots/Foundations/CompactH1Test.lean",
+        "HotSpots/Foundations/CompactWeakDivergence.lean",
+        "HotSpots/Foundations/ContinuousCylinderTimeLift.lean",
+        "HotSpots/Foundations/ExponentialHeatJets.lean",
+        "HotSpots/Foundations/LipschitzCylinderTimeLift.lean",
+        "HotSpots/Foundations/OrdinaryNeumannHeatLift.lean",
+        "HotSpots/Foundations/PolynomialBarrelHeatGeometry.lean",
+        "HotSpots/Foundations/PolynomialBarrelHeatResidual.lean",
+        "HotSpots/Foundations/ProductCylinderFiberSections.lean",
+        "HotSpots/Foundations/ProductCylinderGeometry.lean",
+        "HotSpots/Foundations/ProductCylinderGreenAssembly.lean",
+        "HotSpots/Foundations/ProductCylinderSections.lean",
+        "HotSpots/Foundations/RadialResidualBound.lean",
+        "HotSpots/Foundations/RadialTimeFlux.lean",
+        "HotSpots/Foundations/RadialTimeWeakFlux.lean",
+        "HotSpots/Foundations/RegularizedCylinderLift.lean",
+        "HotSpots/Foundations/RegularizedCylinderResidual.lean",
+        "HotSpots/Foundations/RegularizedCylinderSections.lean",
+        "HotSpots/Foundations/RegularizedHeatBounds.lean",
+        "HotSpots/Foundations/RegularizedHeatRawWeak.lean",
+        "HotSpots/Foundations/RegularizedHeatScalarSlices.lean",
+        "HotSpots/Foundations/RegularizedHeatSpatial.lean",
+        "HotSpots/Foundations/RegularizedNeumannHeat.lean",
+        "HotSpots/Foundations/SobolevProductSections.lean",
+        "HotSpots/Foundations/TimeLiftFiberGradient.lean"
+      ],
+      "evidence": "PolynomialBase.heat_residual instantiates the original selected polynomial radius, its actual normalized unweighted barrel graph and actual outer trace. For arbitrary continuous closure input and every positive regularization shift, it constructs the full original HasH1Gradient pair, a Lipschitz closure representative, its exact continuous outer trace, and the exact weak heat residual for EVERY actual outer-zero raw H1 test. OrdinaryNeumann.weight is explicitly BoundedWeight.one; heat is the constructed continuous zero jet of the actual ordinary Neumann semigroup applied to the continuous input. value_formula identifies exp(lambda*t) P_(t+epsilon). The two time derivatives are the proved Banach derivatives of this same family, with compact-strip bounds and spatial Lipschitz regularity. A slightly larger product cylinder keeps shifted times positive. The Lipschitz time lift has its actual full ambient weak gradient. Full-dimensional base and fiber H1 sections are proved by smooth graph approximation, Fubini L2 subsequences and closedness, so no uncountable selection of gradient representatives is assumed. The base heat equation holds for arbitrary full base H1 tests. On fiber sections the actual weak gradient is -w H_t/p; the exact flux divergence is norm(w)^2 H_tt/p^2-H_t, including w=0. CompactH1Test and CompactWeakDivergence extend this genuine weak flux identity to the required fiber H1 tests. Unit 140 extends each actual zero-trace test and its entire gradient by zero, and its fibers have compact support strictly inside the larger ball. ProductCylinderGreenAssembly uses the exact Euclidean block inner product and measure-preserving coordinates to add the base and fiber equations; H_t cancels. Indicator pairing identities transfer all integrals back to the original barrel. The original physical base boundary receives no zero trace or classical normal-derivative assumption. OrdinaryNeumann.residual_uniform_bound proves a constant independent of p and lambda_p bounding the displayed residual by C_epsilon *(abs(lambda_p-lambda)+1/p). actual_barrel_heat_residual_bound applies it on the entire closure; radius_closure_lipschitz, radius_closure_lower and radius_le_scale discharge all polynomial geometry. No eigenfunction equation for the continuous input, assumed analytic result, weakened test class, or unproved heat/trace interface is used. All twenty-nine modules passed the frozen full native Windows audit at 2026-09-10T11:20:03.186038+00:00, with 9,995 build jobs and 12,085 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "prop:heatlift": {
+      "files": [
+        "HotSpots/Foundations/TwoStageUniformLimit.lean",
+        "HotSpots/Foundations/DetailedHeatLift.lean"
+      ],
+      "evidence": "HeatLiftComparisonData.detailed_heat_lift proves the complete conditional heat-lift deduction on the fixed full radial pullback. For every fixed positive regularization index, the actual mixed comparison remainder may depend arbitrarily on that index but must vanish only as the barrel index tends to infinity. tendsto_zero_of_two_stage then sends the barrel index to infinity before removing the heat shift, without any uniform derivative or remainder bound in the regularization index. The resulting liftError is exactly the supremum of the absolute difference between the oriented eigenfunction pullback and its unregularized heat lift. The independently vanishing pullback-time geometry error gives uniform convergence to the fixed heat profile. Compact maximum stability proves the signed full, outer and vertical maximum limits; the exact outer/vertical frontier decomposition is represented by boundaryMaximum as their maximum. A positive point of the normalized base profile proves positivity of the limiting boundary maximum, after which positive_denominator_quotient_limit gives eventual denominator positivity and the finite weighted-base ratio limit. Uniform lift convergence, all maxima limits, positivity and quotient convergence are outputs, not data fields. Later application must supply the actual trace, residual, comparison, strong-continuity and pullback geometry estimates. Both modules passed the frozen full native Windows audit at 2026-09-10T11:33:21.695537+00:00, with 9,997 build jobs and 12,174 support declarations under only the permitted axioms. Both original main conclusions and definitions remain unchanged; main is unfinished."
+    },
+    "lem:bounded-flow-construction": {
+      "files": [
+        "HotSpots/Foundations/WeakTransport.lean"
+      ],
+      "evidence": "WeakTransport.trajectory_dist_le proves the exponential stability estimate for globally Lipschitz trajectories by a squared-distance Gronwall argument. isPicardLindelof_on_Icc and exists_trajectories_on_Icc construct solutions on every finite interval from global Lipschitz and boundedness hypotheses. BoundedFiniteFlow packages the selected trajectories with the initial condition, derivative and integral equations, composition law, sharp exponential dependence on initial data, and time and joint Lipschitz bounds. linear_eq_of_initial supplies the finite-interval uniqueness needed for the linear transport specialization. The module passed the frozen full native Windows audit at 2026-09-10T15:14:36.646684+00:00, with 10,010 build jobs and 12,451 support declarations under only the permitted axioms."
+    },
+    "lem:interval-first-cosine": {
+      "files": [
+        "HotSpots/Foundations/IntervalFirstCosine.lean"
+      ],
+      "evidence": "Interval.firstValueOne_eq identifies the first positive Neumann form value on (0,A) as pi^2/A^2 by combining the explicit cosine mode with weak ODE classification. first_eigenfunction_cosine_rep gives the unique continuous representative C cos(pi t/A) with C nonzero. first_eigenfunction_signed_extrema proves the exact signed extrema on the closure and frontier, including both endpoint signs and ratio one. sharp_uniform_variance_bound and sharp_variance_zero_interval prove the sharp probability and original-coordinate Poincare variance constants A^2/pi^2. Translation helpers retain the formula on arbitrary intervals. The module passed the frozen full native Windows audit at 2026-09-10T15:14:36.646684+00:00, with 10,010 build jobs and 12,451 support declarations under only the permitted axioms."
+    },
+    "cor:barrel-uniform-heat-discharge": {
+      "files": [
+        "HotSpots/Foundations/PolynomialBarrelUniformTrace.lean",
+        "HotSpots/Foundations/PolynomialBarrelFixedPullback.lean",
+        "HotSpots/Foundations/PolynomialBarrelHeatPullback.lean",
+        "HotSpots/Foundations/PolynomialBarrelHeatResidual.lean",
+        "HotSpots/Foundations/PolynomialBarrelUniformHeat.lean",
+        "HotSpots/Foundations/DetailedHeatLift.lean"
+      ],
+      "evidence": "PolynomialBase.actual_regularized_comparison applies the exact normalized weak residual and mixed-barrier comparison to the actual oriented barrel eigenfunctions. actualHeatLiftData supplies every HeatLiftComparisonData field: continuous actual, regularized, unregularized and limiting pullbacks; vanishing heat-shift, comparison-remainder and pullback-geometry errors; and exact outer and vertical boundary maps. actual_uniform_heat_lift constructs the spectral and uniform-trace data and proves uniform full heat-lift convergence, signed full/outer/vertical and boundary maximum convergence, eventual positive boundary denominator, and quotient convergence. actualPullback_image_full, actualPullback_image_frontier and actual_maxima_identification prove that the fixed radial pullback loses no values and that these maxima are exactly the full physical barrel and frontier maxima. The frozen full native Windows audit passed at 2026-09-10T16:32:24.433375+00:00 with 10,010 build jobs and 12,529 support declarations under only the permitted axioms."
+    },
+    "lem:representatives": {
+      "files": [
+        "HotSpots/Foundations/Basic.lean",
+        "HotSpots/Foundations/EigenfunctionBoundaryRepresentatives.lean"
+      ],
+      "evidence": "StatementAudit.representative_extrema proves that the closure and frontier signed maxima are attained and are exactly the least upper bounds used by maxOn. Basic.lean proves compactness and nonemptiness of the closure and frontier and proves that continuous closure representatives agreeing volume-a.e. on the open domain agree everywhere on the closure. StatementAudit.first_eigenfunction_ratio_congr makes HS representative-independent, and first_eigenfunction_ratio_mem supplies the original domain, eigenvalue, eigenfunction, continuity, and ratio witnesses required by convexHotSpotsRatios. The frozen full native Windows audit passed at 2026-09-10T21:39:40.656967+00:00 with 10,013 build jobs and 12,561 support declarations under only the permitted axioms."
+    },
+    "lem:neumann-two-point-contraction": {
+      "files": [
+        "HotSpots/Foundations/TwoPointCalculus.lean",
+        "HotSpots/Foundations/TwoPointBarrier.lean",
+        "HotSpots/Foundations/TwoPointMaximum.lean",
+        "HotSpots/Foundations/GradientMonotoneConvex.lean",
+        "HotSpots/Foundations/ActualNeumannTwoPoint.lean"
+      ],
+      "evidence": "ClassicalPDE.strict_twoPointBarrier_nonpos proves the compact space-time two-point maximum argument with the strict quadratic barrier. It excludes both boundary variables using the supporting-normal and interior-ball inequalities, excludes the diagonal, uses the simultaneous-translation Laplacian test, substitutes the actual drift heat equation, and obtains the strict epsilon contradiction. twoPoint_contraction_of_local_realizations sends epsilon down to zero. WeightedSobolev.actual_neumann_twoPoint_contraction_global transfers every positive-time finite classical realization to the actual continuous Neumann heat by uniqueness of continuous representatives and proves the exact LipschitzWith bound with decayingSlope rho L t = L*exp(-rho*t). GradientMonotoneConvex derives convexity from the monotone-gradient condition. WeightedSobolev.actual_neumann_twoPoint_contraction uses local_potential_extension to require U only smooth on a neighborhood of the closure, preserves its values and gradients on the domain, derives every continuous-semigroup hypothesis internally, and identifies the Lipschitz representative with the actual variational neumannHeat. No initial derivative or Neumann compatibility is assumed for f. The frozen full native Windows audit passed at 2026-09-10T22:12:36.289078+00:00 with 10,016 build jobs and 12,589 support declarations under only the permitted axioms."
+    },
+    "cor:actual-transverse-ou-mixing": {
+      "files": [
+        "HotSpots/Foundations/ProbabilityLipschitzOscillation.lean",
+        "HotSpots/Foundations/GaussianBallGeometry.lean",
+        "HotSpots/Foundations/TwoPointDomainTransfer.lean",
+        "HotSpots/Foundations/GaussianBallOUMixing.lean"
+      ],
+      "evidence": "GaussianBall.actual_transverse_ou_mixing covers every positive dimension written k+1, every t ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥ 1, and every bounded measurable ScalarL2 input. The potential ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“yÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â² + log Z has exactly the normalized Gaussian-ball density and gradient 2y, so the strong monotonicity coefficient is 2. The actual time-one Neumann gradient estimate gives Lipschitz coefficient ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“fÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â Ãƒâ€¦Ã‚Â¾/sqrt 2; the actual semigroup law and two-point contraction contribute exp(-2(t-1)); self-adjoint mass preservation identifies the invariant mean; and the probability-space Lipschitz oscillation bound with ball diameter 4*sqrt(k+1) gives exactly 2*sqrt 2*exp 2*sqrt(k+1)*exp(-2*t)*ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“fÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â Ãƒâ€¦Ã‚Â¾. The continuous representative is identified with the actual variational Neumann heat. No stochastic or reflected-path realization is used. The root-integrated frozen local audit passed at 2026-09-10T22:32:20.882921+00:00 with 10,020 build jobs and 12,618 support declarations."
+    },
+    "lem:finite": {
+      "files": [
+        "HotSpots/Assembly/Arithmetic.lean"
+      ],
+      "evidence": "Assembly.three_thirds_error proves that three strict losses of ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â·/3 retain the strict lower bound L-ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â·. Assembly.remaining_dimension proves from k+pÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤d that p=d-k satisfies pÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¥pÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ and k+p=d, with natural subtraction used only after the required inequality. Both exact conclusions are root-integrated and passed the frozen full local audit at 2026-09-10T22:39:25.916309+00:00."
+    },
+    "lem:times": {
+      "files": [
+        "HotSpots/Assembly/Arithmetic.lean"
+      ],
+      "evidence": "Assembly.exists_assembly_times proves that for 1<ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬<2 and ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â·>0 there are 1/4<T<1/(2ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬) and 0<ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â´<min(T,1/4) with exp(ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬(T-ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â´))>sqrt(exp 1)-ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â·/3. The construction chooses a positive q below all geometric and exponential margins, sets T=1/(2ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬)-q and ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â´=q, and uses 1-x<exp(-x) together with Real.exp_half. The root-integrated frozen local audit passed at 2026-09-10T22:39:25.916309+00:00 with 10,021 build jobs and 12,622 support declarations."
+    },
+    "lem:spectral-heat-time-derivative": {
+      "files": [
+        "HotSpots/Foundations/SpectralL2HeatJets.lean",
+        "HotSpots/Foundations/NeumannHeatJets.lean",
+        "HotSpots/Foundations/SpectralHeatTimeDerivative.lean"
+      ],
+      "evidence": "For every constructed compact form, Spectral.generatorOutput is the Hilbert-basis sum with coefficients ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»_j*exp(-ÃƒÆ’Ã…Â½Ãƒâ€šÃ‚Â»_j*t)*<f,e_j>. Spectral.heatOutput_hasDerivAt proves the strong derivative of the positive-time heat curve is minus this generator, and generatorOutput_continuousOn gives continuous differentiability on t>0. The sharp scalar maximum r*exp(-tr)ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤1/(e*t) yields generatorOutput_norm_le with the exact (exp 1*t)^-1 constant. Variational.l2HeatJet_zero_eq_heatOperator identifies the curve with the actual heat; heatOutput_derivative_weak pairs its derivative with every actual form test as minus energy; heatOutput_lift_eq_actual identifies the unique form lift. The frozen root-integrated local audit passed at 2026-09-10T22:46:49.120549+00:00 with 10,022 build jobs and 12,632 support declarations."
+    },
+    "lem:fixed-domain-uniform-upgrade": {
+      "files": [
+        "HotSpots/Foundations/FixedDomainUniformUpgrade.lean"
+      ],
+      "evidence": "ConvexDomain.fixed_domain_weighted_pointwise_bound proves the exact two-regime estimate on the fixed normalized weighted convex domain with beta = m*c0/Z and s = R+r. ConvexDomain.exists_max_fixed_domain_weighted_bound supplies compact attainment of the closure maximum. The first regime is exactly 2*beta^(-1/2)*s^(-d/2)*Q; the second is exactly (2^(d+2)*(L+1)^d/beta)^(1/(d+2))*Q^(2/(d+2)). ConvexDomain.fixed_domain_weighted_uniform_upgrade proves that any sequence with a common finite Lipschitz bound and a scalar L2 limit converges uniformly on the closure to the unique continuous representative. The frozen root-integrated local audit passed at 2026-09-10T23:08:17.450672+00:00 with 10,023 build jobs and 12,643 support declarations."
+    },
+    "lem:isometry": {
+      "files": [
+        "HotSpots/Foundations/WeakOrthogonalPullback.lean",
+        "HotSpots/Foundations/SobolevOrthogonal.lean",
+        "HotSpots/Foundations/BarrelCoordinateHilbert.lean",
+        "HotSpots/Foundations/EuclideanIsometryTransport.lean"
+      ],
+      "evidence": "IsometryTransport proves equivalence of the original HasH1Gradient predicate under an orthogonal Euclidean pullback and image, using actual restricted-Lebesgue change of variables. It proves equivalence of IsNeumannEigenfunction, IsFirstNeumannEigenfunction, and IsSimpleFirstNeumannEigenfunction, including transport of the a.e. scalar-multiple conclusion. It also preserves IsBoundedConvexDomain, closure continuity, both signed maxOn values, and HS exactly. The standard block coordinate concatenation is packaged as a surjective LinearIsometryEquiv; its coordinate maps preserve Lebesgue volume and Euclidean inner products. The frozen root-integrated local audit passed at 2026-09-10T23:19:40.130716+00:00 with 10,024 build jobs and 12,674 support declarations."
+    },
+    "lem:projection-explicit": {
+      "files": [
+        "HotSpots/Foundations/ProductProjectionExplicit.lean"
+      ],
+      "evidence": "ProductProjection.reaction_projection_identity proves the exact three-term bounded-operator identity with exp(delta*t) multiplying both remainder terms and no uncancelled ground-reaction factor. rankOneProjection_apply and rankOneProjection_comp_apply identify the two projection integrals and their scalar coefficient; rankOneProjection_norm_le gives the uniform L-infinity bound from a positive lower bound for the normalization denominator. product_projection_explicit derives the transverse projected error from the raw Markov mixing and average contractions, retains the exponentially small eigenvalue error, sets t_n=K*log(n), and constructs an error bounded by C'*(n^(-gamma*K)+n^(1/2-2*K)+log(n)*exp(-c*n)). projectionRate_tendsto proves that explicit error tends to zero for K>1. The frozen root-integrated local audit passed at 2026-09-10T23:46:59.660230+00:00 with 10,025 build jobs and 12,695 support declarations."
+    },
+    "lem:cube-variance-explicit": {
+      "files": [
+        "HotSpots/Foundations/CubeVariance.lean"
+      ],
+      "evidence": "Cube.domain is identified exactly with the coordinatewise open unit cube, has volume one, and is a bounded convex domain. Interval.sharp_uniform_variance_bound is transferred to raw unit-interval volume with sharp constant pi^(-2). ProductCylinder.average_hasH1Gradient proves that averaging actual weak base sections preserves the full weak-gradient identity, and Cube.product_variance_bound tensorizes equal variance bounds over actual product weak pairs using product variance decomposition, Jensen's inequality, exact product measure, and the Euclidean block norm identity. Cube.sharp_variance_standard gives the exact conclusion on the coordinatewise cube. The frozen full native Windows audit passed at 2026-09-11T00:10:41.821513+00:00 with 10,026 build jobs and 12,752 support declarations under only the permitted axioms."
+    },
+    "prop:cube-ratio-one": {
+      "files": [
+        "HotSpots/Foundations/CubeRatioOne.lean"
+      ],
+      "evidence": "Cube.fiberCosine is the smooth final-coordinate state cos(pi*x) on the recursively split unit cube. fiberCosine_neumann proves its nonzero actual weak Neumann identity at pi^2 against every HasH1Gradient test by combining the exact interval cosine identity, weak-gradient uniqueness, genuine full-dimensional fiber sections, and product Fubini transport. fiberCosine_first uses the competing eigenfunction's zero mean, self-testing energy identity, and the sharp cube variance bound to prove pi^2 is minimal among all positive Neumann eigenvalues without a simplicity assumption. A concrete final-coordinate endpoint is proved to lie on the cube frontier, both signed maxOn values are exactly one, and ratio_one_mem supplies all witnesses to the unchanged convexHotSpotsRatios definition in every positive dimension. The frozen full native Windows audit passed at 2026-09-11T00:26:57.499334+00:00 with 10,027 build jobs and 12,764 support declarations under only the permitted axioms."
+    },
+    "lem:volume-inertia-bound": {
+      "files": [
+        "HotSpots/Foundations/VolumeInertiaBound.lean"
+      ],
+      "evidence": "VolumeInertia.equalVolumeRadius constructs the unique positive radius R satisfying |D| = omega_d*R^d. origin_ball_inertia and centered_ball_inertia prove the exact polar formula integral_B ||x-b||^2 = d/(d+2)*omega_d*R^(d+2). inertia_ge_centered_ball proves the equal-volume rearrangement inequality directly from the two set differences. The coordinatewise centroid has zero-mean test functions with actual weak gradients equal to the Euclidean basis vectors; summing their Rayleigh bounds yields firstNeumann_mul_inertia_le. volume_inertia_bound combines these checked results for the actual first Neumann value to prove mu_N(D)*R^2 <= d+2. The root-integrated frozen native Windows audit passed at 2026-09-11T01:02:19.598572+00:00 with 10,028 build jobs and 12,823 support declarations under only the permitted axioms."
+    },
+    "lem:analytic-product-heat": {
+      "files": [
+        "HotSpots/Foundations/CylinderMixedHeatEigen.lean",
+        "HotSpots/Foundations/ProductCylinderEigenidentity.lean",
+        "HotSpots/Foundations/ProductCylinderEigenbasis.lean",
+        "HotSpots/Foundations/ProductCylinderHeat.lean",
+        "HotSpots/Foundations/NeumannHeatEigen.lean",
+        "HotSpots/Foundations/GaussianBallSpectralGap.lean",
+        "HotSpots/Foundations/ProductCylinderSpectralGap.lean",
+        "HotSpots/Foundations/ProductCylinderProjection.lean"
+      ],
+      "evidence": "The exact weak product eigenidentities and complete orthonormal product basis identify the actual mixed cylinder heat with the composition of the commuting interval and transverse fiber heats. Actual mixed-heat order preservation and the essential-supremum bound prove positivity and L-infinity contraction. GaussianBall.transverseValue_ge_two uses the actual OU mixing estimate to exclude every nonconstant transverse eigenvalue below 2. Combining this with the uniform interval gap proves that the actual product ground eigenspace is the span of the interval ground state and that the next eigenvalue has the dimension-uniform gap min(gamma,2). The interval fiber projection is represented by an actual L2 fiber integral; the actual ground projection is rank one, the rescaled actual heat obeys the exponential L2 projection estimate, and the exact three-term reaction-factor identity holds for the actual fiber operators. The root-integrated frozen native Windows audit passed at 2026-09-11T11:37:44.367923+00:00 with 10,044 build jobs and 13,080 support declarations under only the permitted axioms."
+    },
+    "lem:analytic-gaussian-pairing": {
+      "files": [
+        "HotSpots/Foundations/GaussianHeatPairing.lean"
+      ],
+      "evidence": "GaussianPairing.gaussian_neumannHeat_pairing proves the unnormalized restricted-Gaussian inequality for the actual reflecting OU heat and every nonnegative L2 input, uniformly for variance v in [1/2,1] and nonnegative time. The proof differentiates the exact density ratio, verifies its OU heat equation, proves nonnegative outward normal derivative, applies the actual finite positive-time realization and convex parabolic comparison, and passes the zero-time endpoint by L2 continuity. The variance-uniform three-statistic concentration estimate centers each statistic at its actual Gaussian mean. The actual compactly supported detector then gives C=6 and c>0 for the heat-evolved exceptional-set indicator, uniformly in variance and time, without any path-staying assertion. The root-integrated frozen native Windows audit passed at 2026-09-11T16:17:03.681337+00:00 with 10,045 build jobs and 13,141 support declarations under only the permitted axioms."
+    },
+    "lem:finite-plane-wave-independence": {
+      "files": [
+        "HotSpots/Foundations/PlaneWaveIndependence.lean"
+      ],
+      "evidence": "PlaneWave.character packages every complex plane wave as an additive Euclidean character and character_injective separates distinct frequencies by an explicit pi phase. Dedekind character independence gives global independence; real-analytic unique continuation from any nonempty open domain gives pointwise restricted independence. Measure.eqOn_open_of_ae_eq upgrades an a.e. relation on the open domain to the pointwise result. cosine_memLp and sine_memLp place the bounded real waves in the actual restricted-volume L2 spaces on every bounded domain, and realPairLp_linearIndependent proves the stated real-pair independence in L2(D) x L2(D). The root-integrated frozen native Windows audit passed at 2026-09-11T16:39:40.659165+00:00 with 10,046 build jobs and 13,172 support declarations under only the permitted axioms."
+    },
+    "lem:transport-commutator": {
+      "files": [
+        "HotSpots/Foundations/TransportCommutator.lean"
+      ],
+      "evidence": "WeakTransport.transport_commutator_bound proves the exact interior estimate |a(x)ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·ÃƒÆ’Ã‚Â¢Ãƒâ€¹Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¡F_delta(x)| ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â°Ãƒâ€šÃ‚Â¤ La*LF*delta for every smooth compact probability kernel supported in the closed delta-ball. It translates the restricted-volume almost-everywhere transport identity before convolution, subtracts its zero integral, and combines the two Lipschitz bounds without restricting an a.e. statement to a curve. constant_on_integral_curve takes the compact image of an arbitrary C1 integral-curve segment inside the open domain, obtains a uniform closed-ball buffer by compact thickening, applies the classical chain rule to shrinking smooth mollifications, includes both endpoint approximation errors, and sends the kernel radius to zero. The frozen root-integrated native Windows audit passed at 2026-09-11T16:56:56.694414+00:00 with 10,047 build jobs and 13,178 support declarations under only the permitted axioms."
+    },
+    "prop:wing-bound": {
+      "files": [
+        "HotSpots/Foundations/WingSupAbsorption.lean"
+      ],
+      "evidence": "Wing.wing_bound_explicit proves the canonical conditional wing estimate for every actual weak eigenfunction family with 0 <= lambda_ell <= L and the uniform relative Lipschitz bound Lip(F_ell) <= CL*||F_ell||_infinity. It constructs the transition width a=C/sqrt(ell), derives both entrance trace bounds from the continuous graph representatives, invokes the actual two-sided weak wing barrier, and covers the full compact wing closure. The attained global absolute maximum satisfies M <= B_ell*(Mc+CL*a*M); absorb_maximum yields M <= B_ell/(1-theta_ell)*Mc. wingAbsorptionError is exactly this coefficient minus one and is proved to tend to zero as ell tends to infinity. The frozen root-integrated native Windows audit passed at 2026-09-11T17:19:27.523597+00:00 with 10,048 build jobs and 13,194 support declarations under only the permitted axioms."
+    },
+    "prop:characteristics-explicit": {
+      "files": [
+        "HotSpots/Foundations/BallCharacteristics.lean"
+      ],
+      "evidence": "WeakTransport.ballProjection is the explicit radial nearest-point projection and ballProjection_lipschitz proves it is nonexpansive. ballExtend is globally Lipschitz and bounded; ballBackwardFlow constructs its finite-time Picard flow, proves radial norm monotonicity, preserves the open and closed ball, and agrees there with the original field -b. The BoundedFiniteFlow estimates provide initial-point, time, and joint Lipschitz dependence. characteristicProfile is Lipschitz on the whole closed cylinder and has the exact formula q(G_(z^2/(2m^2)) y). The backward characteristic remains compactly inside the open cylinder, so the audited transport commutator gives uniqueness from the entrance trace without restricting an a.e. equality to a curve. Characteristic constancy plus Rademacher proves the spacetime PDE almost everywhere; the canonical HasH1Gradient construction and weak-gradient uniqueness prove the distributional formulation. The frozen root-integrated native Windows audit passed at 2026-09-11T18:06:52.089230+00:00 with 10,049 build jobs and 13,283 support declarations under only the permitted axioms."
+    },
+    "lem:weighted-local-green": {
+      "files": [
+        "HotSpots/Foundations/WeightedLocalGreen.lean"
+      ],
+      "evidence": "weighted_local_green chooses the measurable Euclidean gradient of the Lipschitz potential, proves its sharp a.e. norm bound, constructs the actual H1 pair for U, and uses a compactly supported smooth scalar cutoff to apply the audited bounded-C1 chain rule to exp(-U). compact_weighted_green differentiates the weak density pair coordinatewise after multiplication by the smooth components of the ambient gradient. compact_weak_divergence supplies the full compact-support H1 testing step; the finite coordinate sum is identified exactly with the ordinary Euclidean Laplacian and drift pairing. The frozen root-integrated native Windows audit passed at 2026-09-11T18:47:14.559646+00:00 with 10,050 build jobs and 13,311 support declarations under only the permitted axioms."
+    },
+    "lem:exponential-ball-barrier": {
+      "files": [
+        "HotSpots/Foundations/WeightedLocalGreen.lean"
+      ],
+      "evidence": "centeredExponential_gradient and centeredExponential_laplacian prove the exact ambient Euclidean derivatives after translation. exponentialBallBarrier_drift gives the exact weighted operator formula. ballBarrierRate is the stated positive rate (d+K*R+1)/(2*r^2); exponential_ball_barrier proves the explicit profile formula, psi<delta globally, positivity on B(a,R), nonpositivity off that ball, and the strict a.e. annulus estimate from the audited drift bound and Cauchy-Schwarz. The frozen root-integrated native Windows audit passed at 2026-09-11T18:47:14.559646+00:00 with 10,050 build jobs and 13,311 support declarations under only the permitted axioms."
+    },
+    "prop:positive-ball-propagation": {
+      "files": [
+        "HotSpots/Foundations/PositiveBallPropagation.lean"
+      ],
+      "evidence": "lipschitz_exponential_weight constructs the genuine bounded positive Sobolev weight exp(-U) and identifies its density almost everywhere. smooth_supersolution_compact_test extends the ambient smooth compact-test supersolution inequality to every nonnegative actual weighted graph pair with compact support by compact-interior weighted approximation. positive_ball_propagation applies the exact positive-part gradient, compact weighted Green identity, and exponential ball barrier to force zero weighted energy; the audited zero-gradient theorem and continuity upgrade the resulting almost-everywhere comparison to every point, yielding u >= psi on D and u > 0 throughout B(a,R). The frozen root-integrated native Windows audit passed at 2026-09-11T19:12:45.269903+00:00 with 10,051 build jobs and 13,319 support declarations under only the permitted axioms."
+    },
+    "thm:continuous-weak-strong-minimum": {
+      "files": [
+        "HotSpots/Foundations/ContinuousWeakStrongMinimum.lean"
+      ],
+      "evidence": "continuous_weak_strong_minimum proves the exact zero-or-strictly-positive dichotomy for a continuous actual weak supersolution that is nonnegative almost everywhere. Continuity and positivity of volume on nonempty open sets first give pointwise nonnegativity. The positive set is ambient open; at every relative closure point, a nested-ball construction supplies a nearby positive center and invokes positive_ball_propagation. It is therefore relatively closed, and preconnectedness of the convex domain forces it to be empty or the whole domain. The frozen root-integrated native Windows audit passed at 2026-09-11T19:21:03.178722+00:00 with 10,052 build jobs and 13,321 support declarations under only the permitted axioms."
+    },
+    "cor:ground-pointwise-bridge": {
+      "files": [
+        "HotSpots/Foundations/GroundPointwiseBridge.lean"
+      ],
+      "evidence": "scalar_ae_ne_zero_of_pair_ne converts nonzeroness of an actual Sobolev pair into nonzeroness of its scalar class by injectivity of the scalar map. weighted_weak_identity_smul preserves an arbitrary supplied weighted weak test identity under scalar multiplication, so it applies to compact, full, and mixed actual test spaces. continuous_ground_positive derives the supersolution inequality from a nonnegative eigenvalue and invokes the audited strong minimum theorem to obtain strict interior positivity. bounded_gradient_ground_bridge constructs the unique Lipschitz closure representative from the essential gradient bound, proves strict positivity in the domain and nonnegativity on its closure, obtains a strictly positive attained closure maximum, normalizes that maximum to one, and preserves both the actual weak gradient pair and the same eigenidentity. The frozen root-integrated native Windows audit passed at 2026-09-11T19:30:50.368603+00:00 with 10,053 build jobs and 13,325 support declarations under only the permitted axioms."
+    },
+    "cor:odd-eigenfunction-normalization": {
+      "files": [
+        "HotSpots/Foundations/OddEigenfunctionNormalization.lean"
+      ],
+      "evidence": "reflection_maps_closure_symmetric_slab and continuous_odd_on_closure transport the a.e. reflection identity through the measure-preserving coordinate reflection and uniqueness of continuous closure representatives, giving pointwise oddness on the whole closed cylinder. ae_ne_zero_on_positive_of_odd proves that vanishing on the positive half would force vanishing on both open halves and hence on the full cylinder. odd_eigenfunction_normalization restricts the full actual weak equation to compact tests in the positive half, applies the audited ground-state bridge for strict positivity, proves zero values on the middle face, and identifies the positive signed closure maximum with the absolute closure maximum and the weighted essential norm. Division by this positive maximum gives maximum one and positive orientation, preserves the full actual weak gradient identity, returns a genuine Weighted.IsEigenfunction for the symmetric exponential weight, and preserves the original firstness and a.e.-simplicity predicates whenever supplied. The frozen root-integrated native Windows audit passed at 2026-09-11T19:47:29.480687+00:00 with 10,054 build jobs and 13,339 support declarations under only the permitted axioms."
+    },
+    "prop:transport": {
+      "files": [
+        "HotSpots/Foundations/TransportLimit.lean",
+        "HotSpots/Foundations/WingTransportLimit.lean"
+      ],
+      "evidence": "weak_gradient_pairing_eq_neg_divergence passes compact smooth gradient pairings through uniform scalar convergence using the actual distributional gradient identity. exponential_test_cancellation_c1 constructs the exact exp(ell Psi) H1 test for a locally C1 potential and cancels the stiff weight. weak_gradient_limit_of_uniform extracts and identifies every weak L2 gradient limit, and transport_of_stiff_weak_equations_c1 divides the exact cancellation only after composing with the positive stiffness subsequence, proving grad Psi dot grad F = 0 almost everywhere. rightStiffPotential_contDiffOn and rightStiffPotential_pairing compute the actual positive-wing potential ((z-4)^2/2)/r_m and its full axial/transverse derivative. actual_right_transport derives the compact-wing bounds automatically and concludes the required almost-everywhere equation partial_z F + ((z-4)/m^2) (grad g_n/r_m) dot grad_y F = 0. The frozen root-integrated native Windows audit passed at 2026-09-11T20:30:08.569840+00:00 with 10,056 build jobs and 13,375 support declarations under only the permitted axioms."
+    },
+    "lem:wing-flow-explicit": {
+      "files": [
+        "HotSpots/Foundations/WingFlowExplicit.lean"
+      ],
+      "evidence": "The exact gradient of g=c*sum_i h(y_i) is computed coordinatewise, including the clipping junctions, and the clipping path is proved to solve the unperturbed ODE. On the fixed closed ball, radial lies in [1/2,1], the actual field (grad g)/radial has the required nonnegative radial sign and the common Lipschitz constant 12c, and its uniform difference from grad g is at most E_m=8c^2 R^3/m^2. actual_wingFlow_explicit applies the audited bounded ball characteristic flow and the approximate-trajectory Gronwall estimate to prove dist(G_{m,s}(y), C_{exp(-2cs)}(y)) <= E_m*s*exp(12c*s). clippingFactor_eq_rpow identifies exp(-2cs) with alpha_*^s for c=-log(alpha_*)/2, and wingFlowError_tendsto proves E_m tends to zero. The frozen root-integrated native Windows audit passed at 2026-09-11T21:00:39.231144+00:00 with 10,057 build jobs and 13,429 support declarations under only the permitted axioms."
+    },
+    "cor:core-wing-pointwise-discharge": {
+      "files": [
+        "HotSpots/Foundations/RelativeLipschitzCoreBound.lean",
+        "HotSpots/Foundations/FilterLipschitzL2Uniform.lean",
+        "HotSpots/Foundations/WingSupAbsorption.lean",
+        "HotSpots/Foundations/WingOrientedLimit.lean",
+        "HotSpots/Foundations/WingPointwiseDischarge.lean"
+      ],
+      "evidence": "Actual Neumann gradient representatives are constructed for the core and wings. The actual core density normalization is converted to the exact exponential weight. Oddness, strict positivity on the positive half, and signed maximum-one normalization hold for the core and eventually for the simple wing modes. A fixed-weight Lipschitz L2-to-uniform theorem upgrades the spectral limit; core and full maxima converge to the same positive limit before rescaling, and the normalized restrictions converge uniformly to the normalized core. Absorption plus the local volume estimate gives common full-cylinder supremum and Lipschitz bounds, exactly the hypotheses for compact-cylinder ArzelÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œAscoli precompactness. Frozen Windows audit 2026-09-11T22:51:54.140953+00:00 passed 10,060 build jobs and checked 13,464 support declarations."
+    },
+    "cor:actual-wing-profile": {
+      "files": [
+        "HotSpots/Foundations/LipschitzTransportLimit.lean",
+        "HotSpots/Foundations/ActualWingTransport.lean",
+        "HotSpots/Foundations/ActualWingTransportGlobal.lean",
+        "HotSpots/Foundations/WingProfileIdentification.lean",
+        "HotSpots/Foundations/CompactProfileLimit.lean",
+        "HotSpots/Foundations/WingProfileUniqueness.lean",
+        "HotSpots/Foundations/ActualWingSubsequenceProfile.lean",
+        "HotSpots/Foundations/ActualWingUniformProfile.lean",
+        "HotSpots/Foundations/OrientedWingProfile.lean",
+        "HotSpots/Foundations/WingProfileClipping.lean",
+        "HotSpots/Foundations/WingProfileHeat.lean",
+        "HotSpots/Foundations/WingProfileFixedCore.lean",
+        "HotSpots/Foundations/ActualWingProfileAssembly.lean",
+        "HotSpots/Foundations/WingFixedCoreFamilies.lean"
+      ],
+      "evidence": "Actual compact pure-wing equations give the coordinate transport identity on a separated exhaustion. Characteristic uniqueness identifies every uniform subsequential limit, including the closed attaching and terminal faces; compactness and uniqueness give full real-indexed uniform convergence of the actual oriented maximum-one eigenfunctions. HasProfile.unique and HasProfile.negative_eq give uniqueness on the entire closed cylinder and the negative-wing formula. actual_fixed_core_wing_families chooses the actual oriented core eigenfunction before c and m; exists_fixed_core_lipschitz supplies its fixed continuous representative and entrance Lipschitz constant. oriented_profile_fixed_core aligns every later family to that same representative by almost-everywhere uniqueness and equality of core maxima. actual_fixed_core_wing_profile assembles the actual limit, both explicit clipping bounds Q*(8*c^2*R^3/m^2)*exp(12*c), and ordinary fixed-domain heat convergence with the eigenvalue exponential, uniformly on every compact time interval including zero. profile_clipping_error_tendsto_real proves the error tends to zero for fixed n and core; clippingFactor_eq_rpow identifies the required alpha power. The frozen native Windows audit passed at 2026-09-12T09:17:48.680240+00:00 with 10,078 build jobs and 13,541 support declarations under only the permitted axioms."
+    },
+    "lem:analytic-ball-moments": {
+      "files": [
+        "HotSpots/Foundations/PositiveHeatVariance.lean",
+        "HotSpots/Foundations/ClassicalHeatVariance.lean",
+        "HotSpots/Foundations/NeumannRealizationContinuous.lean",
+        "HotSpots/Foundations/ActualHeatVariance.lean",
+        "HotSpots/Foundations/BallHeatVariance.lean",
+        "HotSpots/Foundations/NeumannContinuousMass.lean",
+        "HotSpots/Foundations/BallRadialMean.lean",
+        "HotSpots/Foundations/FormHeatIsometry.lean",
+        "HotSpots/Foundations/BallHeatOrthogonal.lean",
+        "HotSpots/Foundations/BallHeatRadial.lean",
+        "HotSpots/Foundations/LevelHeatComparison.lean",
+        "HotSpots/Foundations/ActualLevelHeatMonotonicity.lean",
+        "HotSpots/Foundations/BallHeatMonotonicity.lean"
+      ],
+      "evidence": "Both required estimates are fully proved for the actual ordinary Neumann ball heat. OrdinaryBallHeat.variance proves 0 <= P_t(f^2)-(P_t f)^2 <= 2*t*L^2 for every positive dimension, positive radius, Lipschitz closed-ball datum, nonnegative time and closure point. OrdinaryBallHeat.boundary_radial_deficit and scaled_boundary_radial_deficit prove P_t(R^2-normSquare)(y) <= 2*R^2/(n+2) <= 8 for every boundary point when R=2*sqrt(n), including time zero. Orthogonal changes are actual surjective weak-graph isometries; FormHeatIsometry intertwines the constructed resolvent/Euler heat, and closureInput injectivity gives pointwise heat symmetry. Reflection identifies equal-radius points. level_heat_comparison uses a compact two-point maximum over ordered levels, an explicit quadratic strict barrier, the actual interior PDE and zero normal derivative; it requires no derivative convergence at time zero. ActualLevelHeatMonotonicity passes positive-strip realizations to time zero by uniform continuous heat convergence. This gives the actual norm-square boundary maximum, and the proved invariant polar volume mean yields the sharp deficit. All thirteen modules are root-integrated. Frozen full Windows audit 2026-09-12T10:49:55.783455+00:00 passed 10,091 build jobs and 13,620 support declarations with only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "lem:dirichlet-graph-explicit": {
+      "files": [
+        "HotSpots/Foundations/DirichletSpace.lean",
+        "HotSpots/Foundations/CompactTestCoercivity.lean",
+        "HotSpots/Foundations/DirichletCoercivity.lean"
+      ],
+      "evidence": "The actual compact-test Dirichlet space is the closed span of actual testPair values. compactPairs_le_space and space_eq_compactPairs_closure prove membership of every actual pair supported on a compact subset of the domain by interior weighted mollification. The space is complete and stable under absolute, positive and negative parts; its scalar inclusion is injective, dense and compact. compact_test_coercivity proves the exact 4*R^2 slab estimate by compact integration by parts and a pointwise square inequality. coercivity_slab and coercivity_box pass it to the full closure by graph convergence, and eq_zero_of_zero_energy excludes every nonzero constant pair. Frozen full native Windows audit 2026-09-12T11:22:14.688897+00:00 passed 10,100 build jobs and 13,732 support declarations, using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "lem:continuous-zero-dirichlet": {
+      "files": [
+        "HotSpots/Foundations/ContinuousZeroDirichlet.lean"
+      ],
+      "evidence": "continuous_zero_boundary_mem_of_bounded proves that every actual weak pair with a continuous closure representative vanishing on the entire frontier lies in the actual Dirichlet space. trim delta u is positivePart(u-delta)-positivePart(-u-delta); its scalar is supported on the compact interior set where abs(f) >= delta. Joint shift/truncation continuity gives graph convergence to u as delta tends to zero. The wrapper supplies finite measure from boundedness; no trace theorem or stronger regularity premise is assumed. Frozen full native Windows audit 2026-09-12T11:22:14.688897+00:00 passed 10,100 build jobs and 13,732 support declarations, using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "lem:dirichlet-order-ideal": {
+      "files": [
+        "HotSpots/Foundations/DirichletOrderIdeal.lean"
+      ],
+      "evidence": "order_ideal proves for actual full graph pairs that u in the Dirichlet space and 0 <= v <= u almost everywhere imply v is in that space. Compact graph approximants u_j are clipped by v-positivePart(v-absolute(u_j)), whose scalar is min(v,abs(u_j)); these are compactly supported and converge to v. positive_sub_mem_space proves the stated consequence for positivePart(f-z) whenever positivePart(f) is in the space and z is nonnegative, even without needing z itself to have zero boundary values. Frozen full native Windows audit 2026-09-12T11:22:14.688897+00:00 passed 10,100 build jobs and 13,732 support declarations, using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "prop:dirichlet-first-explicit": {
+      "files": [
+        "HotSpots/Foundations/DirichletSpectrum.lean"
+      ],
+      "evidence": "The actual compact scalar inclusion constructs spectrum, value and vector. vector_eigen and ground_lower_bound give an attained global Rayleigh minimum. Absolute-value energy and norm preservation construct a nonnegative actual ground eigenstate in the full compact-test closure. exists_nonnegative_ground_positive_mean proves its strictly positive integral from actual scalar nonzeroness. ordinary_ground_positive excludes zero energy by the proved box coercivity. ordinary_first_variational_state assembles positivity, the all-vector lower bound and the nonnegative nonzero state with the all-Dirichlet-test weak identity and positive mean. Frozen full native Windows audit 2026-09-12T11:22:14.688897+00:00 passed 10,100 build jobs and 13,732 support declarations, using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "lem:plane-wave-green": {
+      "files": [
+        "HotSpots/Foundations/PlaneWaveCalculus.lean",
+        "HotSpots/Foundations/PlaneWaveGreen.lean"
+      ],
+      "evidence": "The actual smoothPair, cosinePair and sinePair are built from bounded-domain classical H1 identification. Ambient gradient and Laplacian formulas are proved by Frechet calculus. smooth_eigen_green proves the actual Green identity first for compactly supported graph pairs using compact_weighted_green at density one and then on the full Dirichlet closure by continuity of the two bilinear pairings. cosine_green and sine_green specialize it to kappa=norm(xi)^2. pair_quadratic_sum proves the exact cancellation Q_kappa(c,c)+Q_kappa(s,s)=0 by integrating the pointwise sine/cosine square and gradient-square identities. No Neumann boundary condition is assumed for either wave. Frozen full native Windows audit 2026-09-12T11:22:14.688897+00:00 passed 10,100 build jobs and 13,732 support declarations, using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "thm:first-neumann-strict-dirichlet": {
+      "files": [
+        "HotSpots/Foundations/FormMeanZeroAttainment.lean",
+        "HotSpots/Foundations/ShiftedGraphForm.lean",
+        "HotSpots/Foundations/PlaneWaveGraphIndependence.lean",
+        "HotSpots/Foundations/PlaneWaveFrequencies.lean",
+        "HotSpots/Foundations/DirichletNeumannComparison.lean"
+      ],
+      "evidence": "first_neumann_dirichlet_bounds proves 0 < the actual first Neumann value < the actual first Dirichlet value on every bounded nonempty open convex domain in dimension at least two. Mean correction by a nonnegative Dirichlet ground state with positive integral preserves plane-wave quadratic values. The paired Green cancellation forces both corrected waves into the actual finite-dimensional eigenspace, contradicting the proved independence of infinitely many distinct sphere frequencies in the product graph. No boundary regularity or simplicity is assumed. Frozen full native Windows audit 2026-09-12T11:45:34.081254+00:00 passed all root-reachable support modules and 13,837 declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "thm:first-frontier-signs": {
+      "files": [
+        "HotSpots/Foundations/PositiveGraphEnergy.lean",
+        "HotSpots/Foundations/OrdinaryFirstSpectrum.lean",
+        "HotSpots/Foundations/FirstFrontierSigns.lean"
+      ],
+      "evidence": "first_frontier_pos_neg and first_frontier_extrema prove both strict frontier signs, positive signed frontier maximum, negative frontier minimum and comparison with the closure maximum for every original first Neumann eigenfunction with a continuous closure representative in dimension at least two. PositiveGraphEnergy provides exact positive-part scalar and energy pairings and nonzeroness under zero mean. A nonpositive frontier would put the continuous positive part in the actual Dirichlet space and contradict the strict spectral gap. OrdinaryFirstSpectrum identifies the exact original source predicate with the constructed first spectrum. Frozen full native Windows audit 2026-09-12T11:45:34.081254+00:00 passed all root-reachable support modules and 13,837 declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "cor:ratio-basics-discharge": {
+      "files": [
+        "HotSpots/Foundations/TranslationEigen.lean",
+        "HotSpots/Foundations/RealConvexInterval.lean",
+        "HotSpots/Foundations/IntervalSourceSigns.lean",
+        "HotSpots/Foundations/RatioBasics.lean",
+        "HotSpots/Foundations/CubeRatioOne.lean"
+      ],
+      "evidence": "source_ratio_basics proves the strictly positive signed frontier denominator, ratio at least one, and attainment of both finite real maxima for every witness of the unchanged source class in every positive dimension. The one-dimensional case classifies the bounded open connected real image as an interval, translates the exact weak source predicate, identifies its first value, and uses uniqueness of the closed-interval cosine representative. one_mem_convexHotSpotsRatios and convexHotSpotsRatios_nonempty provide the cube witness. No boundedness of the entire ratio set is inferred from mere membership. Frozen full native Windows audit 2026-09-12T11:45:34.081254+00:00 passed all root-reachable support modules and 13,837 declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "lem:dirichlet-heat-order": {
+      "files": [
+        "HotSpots/Foundations/DirichletStep.lean",
+        "HotSpots/Foundations/DirichletStepBounds.lean",
+        "HotSpots/Foundations/DirichletHeatOrder.lean",
+        "HotSpots/Foundations/DirichletHeatSpectrum.lean"
+      ],
+      "evidence": "The actual compact-test inclusion constructs Dirichlet.stepLift, step and heat. Negative and shifted-positive truncation tests are admitted using the proved closure and order ideal. Positivity, order, preservation of [0,1] and essential L-infinity contraction pass through the strong Euler limit. heat_hasSum, heat_continuous, heat_selfAdjoint, heat_add and heat_mem_range prove the exact spectral expansion, strong continuity, symmetry, semigroup law and positive-time membership in the actual Dirichlet space. heat_norm_le_ground and ordinary_value_positive give the positive ground-rate L2 decay. Constant one is used only as an L2 input. Frozen full native Windows audit 2026-09-12T11:45:34.081254+00:00 passed all root-reachable support modules and 13,837 declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "lem:dirichlet-heat-block-bound": {
+      "files": [
+        "HotSpots/Foundations/DirichletHeatBlocks.lean"
+      ],
+      "evidence": "heat_one_block_bound and heat_one_block_remainder_bound prove 0 <= H_(n*T+s)1 <= delta^n almost everywhere from the actual one-time bound H_T1 <= delta. They hold for every nonnegative delta and all nonnegative T,s, so cover the required positive T, delta<1 and 0<=s<=T, including n=0 and delta=0. The proof uses only order, linearity, the constructed semigroup and its one-input bound. Frozen full native Windows audit 2026-09-12T11:45:34.081254+00:00 passed all root-reachable support modules and 13,837 declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions are unchanged."
+    },
+    "prop:dirichlet-poisson-inverse": {
+      "files": [
+        "HotSpots/Foundations/SubcriticalForm.lean",
+        "HotSpots/Foundations/SubspaceInverse.lean",
+        "HotSpots/Foundations/DirichletInverse.lean",
+        "HotSpots/Foundations/DirichletPoisson.lean"
+      ],
+      "evidence": "ordinary_poisson_exists_unique constructs the unique actual compact-test-closure solution for every ordinary L2 input. poissonLift and poisson are continuous real linear maps, with poisson_variational, poisson_unique, poisson_nonnegative and poisson_order. poisson_norm_le and poisson_energy_sqrt_le give the exact inverse-ground-value scalar norm and inverse-square-root-ground-value energy bounds. The generic coercive shifted form is proved by Lax-Milgram, specialized through checked graph energy identities; no analytic inverse is assumed. Frozen full native Windows audit 2026-09-12T12:33:54.889870+00:00 passed all 14,008 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "prop:subcritical-dirichlet-solution": {
+      "files": [
+        "HotSpots/Foundations/DirichletSubcritical.lean",
+        "HotSpots/Foundations/DirichletPoissonIteration.lean"
+      ],
+      "evidence": "solutionZ and solution construct the actual affine graph pair 1+z for every nonnegative parameter below the Dirichlet ground value. solution_variational, solutionZ_unique and solution_ge_one prove its exact weak identity, affine uniqueness and lower bound. solution_poisson_fixed, poissonIterate_ge_one, poissonIterate_le_succ, poissonIterate_error, poissonIterate_tendsto and solution_parameter_le prove the prescribed monotone iteration, sharp geometric L2 error, convergence and parameter monotonicity, including parameter zero and zeroth powers. Frozen full native Windows audit 2026-09-12T12:33:54.889870+00:00 passed all 14,008 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "prop:neumann-dirichlet-majorant": {
+      "files": [
+        "HotSpots/Foundations/DirichletSubcriticalComparison.lean",
+        "HotSpots/Foundations/NeumannDirichletMajorant.lean"
+      ],
+      "evidence": "source_first_dirichlet_gap proves the strict actual gap for every original first Neumann witness in dimension at least two. source_subcritical_majorant normalizes its exact continuous representative by the positive signed frontier maximum and compares it almost everywhere with the constructed solution. Positive-part order-ideal membership supplies the actual test. source_ratio_le_of_subcritical_bound transfers every essential upper bound to the unchanged HS ratio, using continuous closure order and attained maxima. Frozen full native Windows audit 2026-09-12T12:33:54.889870+00:00 passed all 14,008 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "prop:dirichlet-heat-resolvent-integral": {
+      "files": [
+        "HotSpots/Foundations/SpectralHeatIntegral.lean",
+        "HotSpots/Foundations/DirichletHeatIntegral.lean",
+        "HotSpots/Foundations/ExponentialApproximation.lean"
+      ],
+      "evidence": "heatIntegral is the actual finite Bochner integral of exp(mu*t) H_t f. heatIntegral_inner proves commutation with every scalar product. inverse_coefficient and inverse_heatIntegral_remainder identify its exact spectral resolvent remainder. solution_heatIntegral_error and solution_heatIntegral_error_measure give the prescribed mu/(ground-mu) times exp(-(ground-mu)*L) times square-root measure bound. solution_heatIntegral_tendsto proves the L2 limit, including mu=0. The ordinary weight has exactly restricted volume. Frozen full native Windows audit 2026-09-12T12:33:54.889870+00:00 passed all 14,008 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "prop:subcritical-bound-from-heat": {
+      "files": [
+        "HotSpots/Foundations/LpIntegralOrder.lean",
+        "HotSpots/Foundations/ExponentialBlockSum.lean",
+        "HotSpots/Foundations/DirichletHeatMajorant.lean"
+      ],
+      "evidence": "finite_heat_majorant integrates actual per-time heat block bounds in L2 order and sums their exact exponential integrals. It does not assume a common exceptional set over time. solution_bound_from_heat passes the finite-time bound through the proved L2 limit to obtain exp(mu*T)*(1-delta)/(1-delta*exp(mu*T)); solution_ge_one supplies the lower bound one. solution_bound_from_heat_weaken gives E/(1-delta*E) whenever E>=exp(mu*T) and delta*E<1. All proofs include mu=0 and the empty finite sum. Frozen full native Windows audit 2026-09-12T12:33:54.889870+00:00 passed all 14,008 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "lem:gaussian-domain-integral": {
+      "files": [
+        "HotSpots/Foundations/EuclideanHeatKernel.lean",
+        "HotSpots/Foundations/EuclideanHeatKernelCalculus.lean",
+        "HotSpots/Foundations/CompactSupportedSmoothIntegral.lean",
+        "HotSpots/Foundations/CompactFunctionDerivative.lean",
+        "HotSpots/Foundations/CompactConvolutionCalculus.lean",
+        "HotSpots/Foundations/GaussianDomainIntegral.lean",
+        "HotSpots/Foundations/GaussianDomainHeat.lean",
+        "HotSpots/Foundations/GaussianDomainL2.lean",
+        "HotSpots/Foundations/GaussianInitialLimit.lean"
+      ],
+      "evidence": "kernel_pos, kernel_mass and tilted_kernel_mass establish the exact Gaussian normalization and tilted integral. kernel_gradient, kernel_laplacian and kernel_heat_equation give the actual derivatives. domainIntegral_joint_contDiffAt and domainIntegral_contDiff prove positive-time and ambient spatial smoothness including the frontier; domainIntegral_nonneg/le_one and domainIntegral_heat_equation give its order and PDE. domainPair and domainPair_scalar give the actual graph pair. domainL2_hasDerivAt, domainL2TimeDerivative_continuousAt and domainL2TimeDerivative_ae identify the strong continuous L2 derivative with the Laplacian. kernel_double_time, translated_tail_bound and domainIntegral_initial_error prove the explicit tail estimate, then domainIntegral_tendsto_one and domainL2_tendsto_one prove both initial limits. CompactFunction.hasDerivAt uses the Banach-valued fundamental theorem in the uniform norm. Frozen full native Windows audit 2026-09-12T13:16:31.509667+00:00 passed 14,161 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "prop:dirichlet-gaussian-domination": {
+      "files": [
+        "HotSpots/Foundations/DirichletSmoothGreen.lean",
+        "HotSpots/Foundations/L2OrderEvolution.lean",
+        "HotSpots/Foundations/FormHeatJetNonnegative.lean",
+        "HotSpots/Foundations/DirichletHeatDerivative.lean",
+        "HotSpots/Foundations/DirichletGaussianDomination.lean"
+      ],
+      "evidence": "gaussian_domination proves 0 <= H_t 1 <= integral_D G_t(x-y) almost everywhere for the actual compact-test Dirichlet heat at every positive time. smooth_green extends the compact Green identity to every actual Dirichlet graph test. heatCurveLift_scalar, heatCurve_hasDerivAt, heatCurveDerivative_weak and heatCurve_tendsto_initial identify the actual evolution and weak energy. The order ideal supplies the positive-part difference test; positivePart_energy_pairing and evolution_nonpositive prove the comparison from the established Gaussian initial limit. No unknown boundary trace, common time-dependent exceptional set, or assumed analytic comparison is used. Frozen full native Windows audit 2026-09-12T13:16:31.509667+00:00 passed 14,161 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "lem:gaussian-volume-concentration": {
+      "files": [
+        "HotSpots/Foundations/EqualVolumeIntegral.lean",
+        "HotSpots/Foundations/GaussianVolumeBound.lean",
+        "HotSpots/Foundations/DirichletGaussianConcentration.lean"
+      ],
+      "evidence": "equal_volume_integral_le compares the two set differences at an explicit threshold. domainIntegral_le_centered_ball and centered_ball_kernel_integral prove the radial equal-volume comparison. ball_kernel_chernoff and chernoff_optimal establish the exponential tilt bound with T=c*R^2/(2*d). concentrationRate_pos proves kappa(c)>0; concentrationDelta_bounds gives 0<delta<1. gaussian_concentration specializes the result and gaussian_domination to the actual heat input one at the actual equalVolumeRadius of every bounded convex domain in positive dimension. Frozen full native Windows audit 2026-09-12T13:16:31.509667+00:00 passed 14,161 support declarations using only propext, Classical.choice and Quot.sound. Original definitions and both main conclusions remain unchanged."
+    },
+    "thm:convex-upper-gaussian": {
+      "files": [
+        "HotSpots/Foundations/GaussianUpperBound.lean"
+      ],
+      "evidence": "source_ratio_le bounds every unchanged signed-ratio witness, in all multiplicities, by exponential/(1-delta*exponential) whenever d>=2 and delta*exponential<1. eigenvalue_time_le uses the actual equal-volume inertia estimate and source first-value bridge. ratio_set_bddAbove, supremum_bounds and eventually_supremum_bounds establish boundedness of the exact ratio set and 1<=C_cvx<=bound. eventually_admissible proves a common dimension tail from delta_tendsto and exponential_tendsto. Full frozen Windows audit 2026-09-12T13:32:58.439523+00:00: 14,216 support declarations, only propext, Classical.choice and Quot.sound."
+    },
+    "cor:upper-gaussian-discharge": {
+      "files": [
+        "HotSpots/Foundations/GaussianUpperBound.lean",
+        "HotSpots/Foundations/GaussianUpperLimit.lean"
+      ],
+      "evidence": "bound_tendsto proves the exact limit exp(c/2). accuracy_parameter constructs c=1+2log(1+eta/(2sqrt(exp1)))>1 with exp(c/2)=sqrt(exp1)+eta/2. eventually_upper gives the required strict upper estimate; eventually_nonempty_bddAbove supplies a fixed bounded nonempty tail. limit_of_lower_conclusion derives exactly the second original main conjunct from exactly its first conjunct, using the actual source witness as a member of the unchanged ratio set. This does not prove the first conjunct. Full frozen Windows audit 2026-09-12T13:32:58.439523+00:00: 14,216 support declarations, only propext, Classical.choice and Quot.sound."
+    },
+    "lem:analytic-mixed-comparison": {
+      "files": [
+        "HotSpots/Foundations/GraphEvolutionComparison.lean",
+        "HotSpots/Foundations/SubspaceHeatDomination.lean",
+        "HotSpots/Foundations/CylinderTraceOrder.lean",
+        "HotSpots/Foundations/CylinderNeumannDomination.lean",
+        "HotSpots/Foundations/DirichletNeumannDomination.lean",
+        "HotSpots/Foundations/SpectralDuhamel.lean",
+        "HotSpots/Foundations/ScalarDuhamel.lean",
+        "HotSpots/Foundations/SpectralHeatConvolution.lean",
+        "HotSpots/Foundations/ScalarForcedEvolution.lean",
+        "HotSpots/Foundations/SpectralForcedEvolution.lean",
+        "HotSpots/Foundations/SpectralForcingContinuity.lean",
+        "HotSpots/Foundations/FormForcedEvolution.lean",
+        "HotSpots/Foundations/SubspaceDuhamel.lean",
+        "HotSpots/Foundations/ActualMixedDuhamel.lean",
+        "HotSpots/Foundations/FiniteTimeComparison.lean",
+        "HotSpots/Foundations/DirichletFiniteComparison.lean"
+      ],
+      "evidence": "Actual cylinder and Dirichlet heat domination by full Neumann heat and positive-part weak parabolic comparison are proved on the constructed trace spaces. The stationary identity includes resonance. Scalar absolutely continuous integrating factors identify the Bochner heat convolution for arbitrary L1-in-time L2 forcing. The constructed forced evolution has its initial value, continuity, coefficient ODE, uniqueness and L1 stability bound. SubspaceDuhamel transports the actual weighted energy and scalar inclusion to these identities; ActualMixedDuhamel instantiates both identities on the actual cylinder and compact-test Dirichlet operators. FiniteTimeComparison and DirichletFiniteComparison give finite-horizon comparison from L2 initial order and actual positive-part boundary admissibility. Full frozen Windows audit 2026-09-12T14:20:48.856287+00:00: 14,419 support declarations, only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "lem:analytic-interior-gaussian": {
+      "files": [
+        "HotSpots/Foundations/L2ConcentratedAveraging.lean",
+        "HotSpots/Foundations/GaussianProbability.lean",
+        "HotSpots/Foundations/GaussianMeasureIntegral.lean",
+        "HotSpots/Foundations/GaussianMeasureL2.lean",
+        "HotSpots/Foundations/BoundedGaussianData.lean",
+        "HotSpots/Foundations/BoundedGaussianInitial.lean",
+        "HotSpots/Foundations/GaussianInteriorBarrier.lean",
+        "HotSpots/Foundations/GaussianBarrierLog.lean",
+        "HotSpots/Foundations/GaussianBarrierL2.lean",
+        "HotSpots/Foundations/FiniteTimeComparison.lean",
+        "HotSpots/Foundations/DirichletFiniteComparison.lean",
+        "HotSpots/Foundations/GaussianDirichletLower.lean",
+        "HotSpots/Foundations/GaussianProductKernel.lean",
+        "HotSpots/Foundations/OrdinaryBallGaussianLower.lean",
+        "HotSpots/Foundations/OrdinaryBallGaussianBridge.lean"
+      ],
+      "evidence": "Bounded measurable 0<=q<=1 data has its actual Gaussian smoothing and L2 initial limit. gaussian_minus_barrier_le_dirichlet proves the finite-time comparison using the explicit barrier PDE, nonpositive boundary test and initial order. gaussian_lower_bound transfers Dirichlet/full domination to the actual continuous L2 Neumann heat at the center and proves exactly the product-Gaussian integral minus exp(-n*(1/(2*T)-log(2)/2)), for every positive T and R^2=4n. gaussian_lower_continuous identifies this with the existing OrdinaryBallHeat.heat on continuous inputs; gaussianBall_radius_squared gives the actual chosen ball radius. Full frozen Windows audit 2026-09-12T14:33:28.319668+00:00: 14,446 support declarations, only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "lem:analytic-interval-survival": {
+      "files": [
+        "HotSpots/Foundations/AnalyticIntervalSurvival.lean",
+        "HotSpots/Foundations/CylinderHeatEqualMeasure.lean",
+        "HotSpots/Foundations/CylinderOddHeat.lean",
+        "HotSpots/Foundations/CylinderOddHeatLipschitz.lean",
+        "HotSpots/Foundations/CylinderOddL2Extension.lean",
+        "HotSpots/Foundations/IntervalCylinderHeat.lean",
+        "HotSpots/Foundations/IntervalCylinderLipschitz.lean",
+        "HotSpots/Foundations/IntervalCylinderTrace.lean",
+        "HotSpots/Foundations/IntervalExponentialProfile.lean",
+        "HotSpots/Foundations/IntervalExponentialSurvival.lean",
+        "HotSpots/Foundations/IntervalHeatBarrier.lean",
+        "HotSpots/Foundations/IntervalHeatDerivative.lean",
+        "HotSpots/Foundations/IntervalInhomogeneousFlux.lean",
+        "HotSpots/Foundations/IntervalMixedHeatOrder.lean",
+        "HotSpots/Foundations/IntervalMixedStep.lean",
+        "HotSpots/Foundations/IntervalMixedStepBounds.lean",
+        "HotSpots/Foundations/IntervalMixedTruncation.lean",
+        "HotSpots/Foundations/IntervalSmoothBarrier.lean",
+        "HotSpots/Foundations/IntervalSourceFlux.lean",
+        "HotSpots/Foundations/IntervalSurvivalDerivative.lean",
+        "HotSpots/Foundations/IntervalSurvivalLipschitz.lean",
+        "HotSpots/Foundations/IntervalSurvivalMonotone.lean",
+        "HotSpots/Foundations/IntervalSurvivalRawUniform.lean",
+        "HotSpots/Foundations/IntervalSurvivalSharp.lean",
+        "HotSpots/Foundations/IntervalSurvivalTime.lean",
+        "HotSpots/Foundations/IntervalSurvivalUniform.lean",
+        "HotSpots/Foundations/IntervalSymmetricPotential.lean",
+        "HotSpots/Foundations/IntervalWeightedEndpoint.lean",
+        "HotSpots/Foundations/SpectralHeatIntertwining.lean",
+        "HotSpots/Foundations/WeightedDomainEquality.lean",
+        "HotSpots/Foundations/WeightedEqualMeasure.lean"
+      ],
+      "evidence": "actual_interval_survival proves all pointwise conclusions for the actual mixed heat: values in [0,1], spatial monotonicity, a continuous nonnegative derivative bounded by 1/sqrt(2t), zero reflecting derivative, and exp(a*A/2-a^2*t/4) upper bound. Actual backward-Euler order and time monotonicity give the inhomogeneous flux sign; odd extension and isometric interval/cylinder transport give the sharp derivative estimate. The exponential supersolution is discharged by its explicit weak flux calculation. actual_interval_survival_uniform proves the exact raw-density uniform exponential survival norm bound, with no analytic premise. Full frozen Windows audit 2026-09-12T15:25:46.897306+00:00: 14,699 support declarations, only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "prop:analytic-cold-bound": {
+      "files": [
+        "HotSpots/Foundations/AnalyticColdBound.lean",
+        "HotSpots/Foundations/AnalyticColdRealization.lean",
+        "HotSpots/Foundations/CoreColdBarrier.lean",
+        "HotSpots/Foundations/CoreColdExistence.lean",
+        "HotSpots/Foundations/CoreColdGeometry.lean",
+        "HotSpots/Foundations/CoreColdPotentialBounds.lean",
+        "HotSpots/Foundations/CoreColdTailBounds.lean",
+        "HotSpots/Foundations/CylinderAxialDrift.lean",
+        "HotSpots/Foundations/CylinderEllipticBarrier.lean",
+        "HotSpots/Foundations/CylinderMixedEqualMeasure.lean",
+        "HotSpots/Foundations/CylinderMixedNormalizedGround.lean",
+        "HotSpots/Foundations/CylinderPositiveFiberFlux.lean",
+        "HotSpots/Foundations/CylinderQuadraticDriftBarrier.lean"
+      ],
+      "evidence": "detector_cold_realization supplies actual parameter choices with positive time, b>2 and D>K1^2/2, existence of continuous normalized actual core mixed eigenfunctions, and the uniform cold bound <1/10 on the eventual dimension tail. The shorter elliptic proof uses the actual statistic plateau gap, positive axial reflecting flux and a quadratic weak barrier; the eventual potential Lipschitz bound makes all quadratic constants independent of the fixed parameter choice. Ground-state normalization and equal-measure transport discharge the existence premise. Full frozen Windows audit 2026-09-12T16:01:38.844637+00:00: 14,815 support declarations, only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "lem:analytic-boundary-detector": {
+      "files": [
+        "HotSpots/Foundations/AnalyticBoundaryDetector.lean",
+        "HotSpots/Foundations/BallDuhamelBoundaryBound.lean",
+        "HotSpots/Foundations/BallHeatChebyshev.lean",
+        "HotSpots/Foundations/BallInteriorCutoff.lean",
+        "HotSpots/Foundations/BallTangentialGreen.lean",
+        "HotSpots/Foundations/BallTangentialOperator.lean",
+        "HotSpots/Foundations/BoundaryCutoffDeficit.lean",
+        "HotSpots/Foundations/BoundaryCutoffDerivatives.lean",
+        "HotSpots/Foundations/BoundaryCutoffLaplacian.lean",
+        "HotSpots/Foundations/BoundaryExtensionBounds.lean",
+        "HotSpots/Foundations/BoundaryExtensionDuhamel.lean",
+        "HotSpots/Foundations/BoundaryExtensionEvolution.lean",
+        "HotSpots/Foundations/BoundaryExtensionInitial.lean",
+        "HotSpots/Foundations/BoundaryExtensionResidual.lean",
+        "HotSpots/Foundations/BoundaryOUComparison.lean",
+        "HotSpots/Foundations/BoundaryRadialCutoff.lean",
+        "HotSpots/Foundations/CompactPositiveEvolution.lean",
+        "HotSpots/Foundations/DetectorClippedSmooth.lean",
+        "HotSpots/Foundations/DetectorUniformSmoothBounds.lean",
+        "HotSpots/Foundations/EmpiricalEvolution.lean",
+        "HotSpots/Foundations/EmpiricalOU.lean",
+        "HotSpots/Foundations/EmpiricalOUContinuity.lean",
+        "HotSpots/Foundations/EmpiricalRadialResidual.lean",
+        "HotSpots/Foundations/LaplacianProduct.lean",
+        "HotSpots/Foundations/NeumannContinuousForcing.lean",
+        "HotSpots/Foundations/ParametricRadialExtension.lean",
+        "HotSpots/Foundations/RadialProjectionGradient.lean",
+        "HotSpots/Foundations/RadialProjectionHessian.lean",
+        "HotSpots/Foundations/RadialProjectionLaplacian.lean",
+        "HotSpots/Foundations/RadialResidualArithmetic.lean",
+        "HotSpots/Foundations/ScalarGaussianAffine.lean",
+        "HotSpots/Foundations/ScalarGaussianCalculus.lean",
+        "HotSpots/Foundations/ScalarGaussianSecondDerivative.lean",
+        "HotSpots/Foundations/ScalarGaussianSpatialRegularity.lean",
+        "HotSpots/Foundations/ScalarOUCoefficients.lean",
+        "HotSpots/Foundations/ScalarOUEquation.lean",
+        "HotSpots/Foundations/ScalarOUMixture.lean",
+        "HotSpots/Foundations/TangentialTrace.lean"
+      ],
+      "evidence": "AnalyticBoundaryDetector.comparison proves the actual ordinary ball heat versus empirical Gaussian OU comparison with uniform error K/n at the boundary. sublevel_decay proves the required eventual uniform sublevel-indicator heat bound K/n for every alpha in the prescribed interval and every delta <= t <= 1/2. Actual scalar Gaussian calculus, the cutoff radial extension, full weak Neumann Green identity, time-dependent Duhamel, ball deficit bound and heat variance discharge all analytic premises. Full frozen Windows audit 2026-09-12T17:09:28.273116+00:00: 15,186 support declarations, only propext, Classical.choice and Quot.sound; original definitions and both main conclusions unchanged."
+    },
+    "prop:analytic-core-normalization": {
+      "files": [
+        "HotSpots/Foundations/AnalyticCoreNormalization.lean",
+        "HotSpots/Foundations/CoreGaussianDuhamelRate.lean",
+        "HotSpots/Foundations/CoreGaussianHeatComparison.lean",
+        "HotSpots/Foundations/CoreGaussianHeatMixing.lean",
+        "HotSpots/Foundations/CoreHeatCorrection.lean",
+        "HotSpots/Foundations/CoreMixedProfileHeat.lean",
+        "HotSpots/Foundations/CoreNormalizationCoefficient.lean",
+        "HotSpots/Foundations/CoreNormalizationCoefficientBounds.lean",
+        "HotSpots/Foundations/CoreNormalizationConvergence.lean",
+        "HotSpots/Foundations/CoreNormalizationDeficit.lean",
+        "HotSpots/Foundations/CoreNormalizationEnergy.lean",
+        "HotSpots/Foundations/CoreNormalizationFaceBound.lean",
+        "HotSpots/Foundations/CoreNormalizationFiber.lean",
+        "HotSpots/Foundations/CoreNormalizationFiberTail.lean",
+        "HotSpots/Foundations/CoreNormalizationGaussianDuhamel.lean",
+        "HotSpots/Foundations/CoreNormalizationGaussianError.lean",
+        "HotSpots/Foundations/CoreNormalizationGaussianFace.lean",
+        "HotSpots/Foundations/CoreNormalizationGaussianMean.lean",
+        "HotSpots/Foundations/CoreNormalizationGaussianRemainder.lean",
+        "HotSpots/Foundations/CoreNormalizationHeatBounds.lean",
+        "HotSpots/Foundations/CoreNormalizationHeatData.lean",
+        "HotSpots/Foundations/CoreNormalizationPointwiseError.lean",
+        "HotSpots/Foundations/CoreNormalizationProjection.lean",
+        "HotSpots/Foundations/CoreNormalizationRate.lean",
+        "HotSpots/Foundations/CoreNormalizationRemainder.lean",
+        "HotSpots/Foundations/CoreNormalizationResidual.lean",
+        "HotSpots/Foundations/CoreNormalizationResidualBounds.lean",
+        "HotSpots/Foundations/CoreNormalizationUniformFiber.lean",
+        "HotSpots/Foundations/CoreNormalizationUniformUpper.lean",
+        "HotSpots/Foundations/CoreNormalizedBounds.lean",
+        "HotSpots/Foundations/CoreNormalizedTail.lean",
+        "HotSpots/Foundations/CoreProductDensity.lean",
+        "HotSpots/Foundations/CoreProductDriftLower.lean",
+        "HotSpots/Foundations/CoreProductEnergy.lean",
+        "HotSpots/Foundations/CoreProductForwardRatio.lean",
+        "HotSpots/Foundations/CoreProductGap.lean",
+        "HotSpots/Foundations/CoreProductGround.lean",
+        "HotSpots/Foundations/CoreProductHeatDefect.lean",
+        "HotSpots/Foundations/CoreProductHeatDrift.lean",
+        "HotSpots/Foundations/CoreProductInverseRatio.lean",
+        "HotSpots/Foundations/CoreProductLogarithmicGradient.lean",
+        "HotSpots/Foundations/CoreProductMass.lean",
+        "HotSpots/Foundations/CoreProductSurvivalGradient.lean",
+        "HotSpots/Foundations/CoreProductSurvivalHeat.lean",
+        "HotSpots/Foundations/CylinderC1Multiplier.lean",
+        "HotSpots/Foundations/CylinderChangedHeat.lean",
+        "HotSpots/Foundations/CylinderDuhamelPairing.lean",
+        "HotSpots/Foundations/CylinderEigenHeatBound.lean",
+        "HotSpots/Foundations/CylinderEigenRemainder.lean",
+        "HotSpots/Foundations/CylinderEnergyConcentration.lean",
+        "HotSpots/Foundations/CylinderFiberEnergy.lean",
+        "HotSpots/Foundations/CylinderFiberSupremum.lean",
+        "HotSpots/Foundations/CylinderGroundProjection.lean",
+        "HotSpots/Foundations/CylinderHeatCorrection.lean",
+        "HotSpots/Foundations/CylinderHeatDerivative.lean",
+        "HotSpots/Foundations/CylinderHeatEigenRescaled.lean",
+        "HotSpots/Foundations/CylinderHeatPairingRemainder.lean",
+        "HotSpots/Foundations/CylinderHeatSuperEigen.lean",
+        "HotSpots/Foundations/CylinderHeatSupersolution.lean",
+        "HotSpots/Foundations/CylinderMixedEigenLipschitz.lean",
+        "HotSpots/Foundations/CylinderNormalizedBounds.lean",
+        "HotSpots/Foundations/CylinderWeightDrift.lean",
+        "HotSpots/Foundations/CylinderWeightSourceDrift.lean",
+        "HotSpots/Foundations/DensityEnergyDefect.lean",
+        "HotSpots/Foundations/FormEigenRemainder.lean",
+        "HotSpots/Foundations/FormEnergyConcentration.lean",
+        "HotSpots/Foundations/GaussianBallLipschitzMixing.lean",
+        "HotSpots/Foundations/GaussianBallOUGradient.lean",
+        "HotSpots/Foundations/GaussianBallOULipschitz.lean",
+        "HotSpots/Foundations/GaussianCylinderDensity.lean",
+        "HotSpots/Foundations/GaussianCylinderEndpoint.lean",
+        "HotSpots/Foundations/GaussianCylinderHeatMixing.lean",
+        "HotSpots/Foundations/GaussianCylinderMass.lean",
+        "HotSpots/Foundations/GaussianCylinderMeanIntegrable.lean",
+        "HotSpots/Foundations/GaussianDensityL2.lean",
+        "HotSpots/Foundations/GaussianDensityMass.lean",
+        "HotSpots/Foundations/GaussianLipschitzPairing.lean",
+        "HotSpots/Foundations/HilbertRemainderEnergy.lean",
+        "HotSpots/Foundations/IntervalContinuousSobolev.lean",
+        "HotSpots/Foundations/IntervalEndpointMean.lean",
+        "HotSpots/Foundations/IntervalGroundBounds.lean",
+        "HotSpots/Foundations/IntervalGroundClassicalFlux.lean",
+        "HotSpots/Foundations/IntervalProbabilityEndpoint.lean",
+        "HotSpots/Foundations/IntervalProbabilityRegularity.lean",
+        "HotSpots/Foundations/IntervalProbabilitySurvival.lean",
+        "HotSpots/Foundations/IntervalSurvivalPointwise.lean",
+        "HotSpots/Foundations/IntervalWeightedSobolev.lean",
+        "HotSpots/Foundations/L2PositivePairing.lean",
+        "HotSpots/Foundations/L2ProductBilinear.lean",
+        "HotSpots/Foundations/NeumannHeatLiftConstants.lean",
+        "HotSpots/Foundations/ProductCylinderHeatGradient.lean",
+        "HotSpots/Foundations/ProductCylinderHeatPairing.lean",
+        "HotSpots/Foundations/ProductCylinderSeparatedGraph.lean",
+        "HotSpots/Foundations/ProductCylinderSeparatedHeat.lean",
+        "HotSpots/Foundations/ProductGaussianBallTail.lean",
+        "HotSpots/Foundations/ProductGaussianSetIntegral.lean",
+        "HotSpots/Foundations/WeightRatioIntegral.lean"
+      ],
+      "evidence": "CoreNormalization.normalization proves all three required conclusions for every actual NormalizedCore: the stipulated projection coefficient tends uniformly to one, the closed half-core value is at most the interval ground profile plus a vanishing uniform error, and the actual Gaussian face average tends uniformly to one for every variance in [1/2,1]. coefficient_integral identifies the exact normalization. The actual energy defect, product gap, H1 fiber bound, mixed heat comparison and logarithmic OU mixing prove the coefficient and pointwise bounds. The actual reference residual and stationary Duhamel bound, Gaussian density pairing and positive endpoint-mean estimate prove the Gaussian face limit; the ball tail is exponentially small. No analytic premise is assumed. Full frozen Windows audit 2026-09-12T19:38:01.516970+00:00: 15,685 support declarations, only propext, Classical.choice and Quot.sound; 10,357 build jobs with unchanged oleans reused. Original definitions and both exact main conclusions unchanged."
+    },
+    "cor:analytic-transverse-estimates": {
+      "files": [
+        "HotSpots/Foundations/CoreTransverseData.lean",
+        "HotSpots/Foundations/BallTransverseDomination.lean",
+        "HotSpots/Foundations/CoreTransverseGeometry.lean",
+        "HotSpots/Foundations/CoreTransverseColdHeat.lean",
+        "HotSpots/Foundations/CoreTransverseDetectorHeat.lean",
+        "HotSpots/Foundations/CoreTransverseInteriorHeat.lean",
+        "HotSpots/Foundations/UniformVanishingMajorant.lean",
+        "HotSpots/Foundations/CoreTransverseInteriorRate.lean",
+        "HotSpots/Foundations/AnalyticTransverseEstimates.lean"
+      ],
+      "evidence": "CoreTransverse.actual_transverse_estimates constructs all four estimates for every actual normalized core under one fixed detector and parameter choice, with one nonnegative error tending to zero. The hot-point lower bound uses the actual Gaussian face limit and ordinary Neumann comparison. The clipped boundary bound is uniform for all alpha in [astar,1], hence includes astar^s by clipping_power_range. The deterministic terminal bound and fiber-maximum boundary bound hold on their entire closed sets. exists_small_clipping_scale and exists_transverse_estimates discharge the parameter existence. The permitted paper times form a subset of the proved time range since 1 < lambda0. Full frozen Windows audit 2026-09-12T19:57:52.619411+00:00: 15,761 support declarations, only propext, Classical.choice and Quot.sound; 10,366 jobs with unchanged oleans reused. Original definitions and exact main conclusions unchanged."
+    },
+    "prop:analytic-wing-heat": {
+      "files": [
+        "HotSpots/Foundations/ActualWingClippedProfile.lean",
+        "HotSpots/Foundations/AnalyticWingHeat.lean",
+        "HotSpots/Foundations/BallSublevelRamp.lean",
+        "HotSpots/Foundations/BoundaryDetectorMargin.lean",
+        "HotSpots/Foundations/ClippingParameter.lean",
+        "HotSpots/Foundations/CoreCommonEnvelope.lean",
+        "HotSpots/Foundations/CoreFullEnvelope.lean",
+        "HotSpots/Foundations/CoreFullNormalization.lean",
+        "HotSpots/Foundations/CoreFullRestriction.lean",
+        "HotSpots/Foundations/CoreHalfMaximum.lean",
+        "HotSpots/Foundations/CylinderMixedScalingEigen.lean",
+        "HotSpots/Foundations/DetectorCommonCutoff.lean",
+        "HotSpots/Foundations/EmpiricalClippingParameter.lean",
+        "HotSpots/Foundations/NormalizedProfileBound.lean",
+        "HotSpots/Foundations/OrdinaryHeatLocalization.lean",
+        "HotSpots/Foundations/SlabContinuousTransverseHeat.lean",
+        "HotSpots/Foundations/SlabTransverseEigen.lean",
+        "HotSpots/Foundations/SlabTransverseHeat.lean",
+        "HotSpots/Foundations/SlabTransverseMeasure.lean",
+        "HotSpots/Foundations/SlabTransverseSections.lean",
+        "HotSpots/Foundations/WingBoundaryHeatBound.lean",
+        "HotSpots/Foundations/WingClippedCoreProfile.lean",
+        "HotSpots/Foundations/WingClippingDrift.lean",
+        "HotSpots/Foundations/WingCoreEnvelope.lean",
+        "HotSpots/Foundations/WingHeatGeometry.lean",
+        "HotSpots/Foundations/WingHeatOperator.lean",
+        "HotSpots/Foundations/WingHeatRates.lean",
+        "HotSpots/Foundations/WingInteriorHeatBound.lean",
+        "HotSpots/Foundations/WingInteriorHeatLimit.lean",
+        "HotSpots/Foundations/WingLocalizationGeometry.lean",
+        "HotSpots/Foundations/WingProfileEnvelope.lean",
+        "HotSpots/Foundations/WingProfileLocalBounds.lean",
+        "HotSpots/Foundations/WingTerminalHeatBound.lean"
+      ],
+      "evidence": "Wing.actual_core_wing_heat proves the actual full-wing hot-point comparison and the uniform absolute boundary heat bound for every actual clipped core profile, with one nonnegative dimension error tending to zero. Wing.interior_profile_heat_tendsto proves the hot-point limit for every growing admissible length sequence; the quantitative interior estimate holds for all real lengths at least one. Wing.heatError_tendsto proves the explicit length error vanishes. Both terminal faces, the entire lateral surface, and their intersections are covered by frontier_cases and boundary_heat_bound. SlabTransverse.heat_closureLift proves exact actual full-Neumann heat intertwining for constant axial data via Fubini and the spectral basis. The actual quadratic moment gives interior and terminal localization. Detector.common_cutoff and CoreTransverse.exists_common_envelope give a single continuous lateral majorant with actual ball heat bounded by 1/10+K/n. CoreCold.full_core_normalization identifies the exact fixed full-core representative with the actual NormalizedCore; actual_fixed_core_clipped_profile constructs the required data from the original oriented finite eigenfunction family, and normalized_limit_abs_le_one proves its bound. exists_clipping_drift discharges the fixed positive drift. No analytic result is assumed. Full frozen Windows audit 2026-09-12T20:41:16.141752+00:00: 16,000 support declarations, only propext, Classical.choice and Quot.sound; 10,399 build jobs, unchanged oleans reused. Original definitions and both exact main conclusions unchanged."
+    },
+    "thm:analytic-finite-base": {
+      "files": [
+        "HotSpots/Foundations/ActualFiniteBaseSelection.lean",
+        "HotSpots/Foundations/ActualFiniteWingFamily.lean",
+        "HotSpots/Foundations/ActualNormalizedWingCore.lean",
+        "HotSpots/Foundations/AnalyticFiniteBase.lean",
+        "HotSpots/Foundations/CompactMaximumScaling.lean",
+        "HotSpots/Foundations/FiniteBaseHeatScaling.lean",
+        "HotSpots/Foundations/FiniteBaseNormalization.lean",
+        "HotSpots/Foundations/FiniteBaseParameterSelection.lean",
+        "HotSpots/Foundations/FiniteWeightedBase.lean",
+        "HotSpots/Foundations/HeatRatioBounds.lean",
+        "HotSpots/Foundations/RadialTimeImage.lean",
+        "HotSpots/Foundations/WeightedSpectralTransport.lean",
+        "HotSpots/Foundations/WingBarrelBase.lean",
+        "HotSpots/Foundations/WingBarrelEigen.lean",
+        "HotSpots/Foundations/WingFiniteHeatBounds.lean",
+        "HotSpots/Foundations/WingFiniteHeatRatio.lean"
+      ],
+      "evidence": "Wing.analytic_finite_base constructs an actual FiniteWeightedBase for every admissible T, delta and positive epsilon, with eigenvalue within epsilon of IntervalBaseline.eigenvalue and heat ratio strictly above exp(lambda0*(T-delta))-epsilon. ActualNormalizedWingCore fixes the actual normalized core and its Lipschitz trace before the wing length. ActualFiniteWingFamily retains the actual probability-unit eigenfunctions, uniform rescaled ordinary heat limit, simplicity and signed maximum normalization. FiniteBaseParameterSelection selects n, then m; ActualFiniteBaseSelection selects finite stiffness using the actual uniform heat limit and eigenvalue convergence. WingFiniteHeatBounds proves the early-time order bound and stability of strict late-time and hot-point bounds. WingFiniteHeatRatio proves the exact compact space-time ratio bound. WingBarrelBase identifies the actual normalized exponential weight and first value; WingBarrelEigen preserves eigenfunction, probability unit norm and simplicity. FiniteWeightedBase retains neighborhood convexity/Lipschitz regularity and nonnegative potential. FiniteBaseNormalization proves that the actual normalized raw weak first eigenfunction is continuous, has signed maximum and absolute maximum exactly one. FiniteBaseHeatScaling and RadialTimeImage prepare the final barrel ratio identification. No analytic premise is assumed. Full frozen Windows audit 2026-09-12T21:04:22.570023+00:00: 16,153 support declarations, only propext, Classical.choice and Quot.sound; 10,415 build jobs, unchanged oleans reused. Original definitions and both exact main conclusions unchanged."
+    },
+    "thm:analytic-main-assembly": {
+      "files": [
+        "HotSpots/Foundations/BarrelLimitRatio.lean",
+        "HotSpots/Foundations/BarrelFiniteWitness.lean",
+        "HotSpots/Foundations/AnalyticMainAssembly.lean",
+        "Showcase.lean"
+      ],
+      "evidence": "FiniteWeightedBase.actual_limit_ratio identifies the actual barrel limit ratio with the exact normalized finite-base heat ratio, using radial-time image surjectivity and positive maximum scaling. eventual_barrel_witness combines actual uniform heat-lift convergence, original signed maxima identification, actual first-eigenvalue simplicity, and continuous representative transfer. The spectral family contains every subsequent integer fiber dimension; integer subtraction proves coverage in every sufficiently large full dimension. analytic_lower_conclusion proves the exact original first conjunct using the actual finite base and explicit admissible time choices. Showcase.main pairs this with GaussianUpper.limit_of_lower_conclusion, proving the exact original second conjunct. Full frozen check_foundations.py --final succeeded at 2026-09-12T21:10:23.289120+00:00; Showcase compiles without sorry. All 16,165 support declarations and HotSpots.main use only propext, Classical.choice and Quot.sound. Original definitions and the exact type of both main conclusions are unchanged. The build used 10,418 jobs and reused unchanged oleans."
     }
   },
   "partial": {},
-  "next_dependencies": [
-    "thm:actual-neumann-finite-smooth-realization",
-    "cor:actual-neumann-gradient-discharge"
-  ],
-  "main_theorem": "The original HotSpots.main still contains its original sorry. Both final conjuncts remain to be proved."
+  "next_dependencies": [],
+  "main_theorem": "Both exact original HotSpots.main conclusions are proved. Showcase compiles without sorry; the full final audit confirms only propext, Classical.choice and Quot.sound on the proof path."
 }
