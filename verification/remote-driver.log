@@ -1,9 +1,0 @@
-START build lake --no-cache build Showcase
-FINISH build 0
-START checked-compile lake --no-cache env lean -DwarningAsError=true -o /home/lukas/HotSpotsVerification/.lake/build/lib/lean/Showcase_Checked.olean Showcase_Checked.lean
-FINISH checked-compile 0
-START checked-axioms lake --no-cache env lean -DwarningAsError=true verification/CheckShowcase.lean
-FINISH checked-axioms 0
-START original-statement-audit lake --no-cache env lean verification/StatementAudit.lean
-FINISH original-statement-audit 0
-VERIFICATION COMPLETE

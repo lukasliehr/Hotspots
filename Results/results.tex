@@ -1,0 +1,167 @@
+\documentclass[reqno,a4paper,12pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem,xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Convex domains and the asymptotic hot spots ratio -- Formalized results}
+}
+\setlist[enumerate,1]{label=(\roman*),leftmargin=2.2em,itemsep=4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ccvx}{C_d^{\mathrm{cvx}}}
+
+% The blue names link to the public Lean declarations.
+\newcommand{\lean}[2]{%
+  \href{https://github.com/lukasliehr/Hotspots/blob/main/Showcase.lean\#L#1}%
+       {\textcolor{blue}{\normalfont\small\texttt{[\detokenize{#2}]}}}}
+\newtheoremstyle{result}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{}%
+  {\bfseries}{.}{.45em}{\thmname{#1}\thmnumber{ #2}\thmnote{ #3}}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\begin{document}
+
+\title[Convex domains and the asymptotic hot spots ratio]%
+  {Convex domains and the asymptotic hot spots ratio\\ Formalized results}
+
+\begin{abstract}
+We state the results on the hot spots ratio of bounded convex domains that are
+formalized in Lean. The supremum of this ratio over the bounded convex domains
+in $\R^d$ tends to $\sqrt e$ as $d\to\infty$. The name in blue after a
+definition or a statement number links to the corresponding declaration in
+\texttt{Showcase.lean}.
+\end{abstract}
+
+\maketitle
+\section{Main results}
+
+\subsection*{Convex domains and weak gradients}
+Let $d\ge1$. We use Lebesgue measure on $\R^d$ and write $x\cdot y$ for the
+Euclidean inner product of $x,y\in\R^d$. A nonempty bounded open convex set
+$K\subseteq\R^d$ is called a \emph{bounded convex domain}
+\lean{51}{IsBoundedConvexDomain}. Nothing is assumed about the regularity of
+its boundary $\partial K$.
+
+A function $f\in L^2(K)$ belongs to the Sobolev space $H^1(K)$ if there is a
+vector field $G\in L^2(K;\R^d)$ such that
+\[
+  \int_K f\,\partial_v\varphi\,dx=-\int_K (G\cdot v)\,\varphi\,dx
+  \qquad\text{for all }\varphi\in C_c^\infty(K)\text{ and }v\in\R^d,
+\]
+where $\partial_v\varphi$ is the derivative of $\varphi$ in the direction $v$.
+In this case $G$ is the \emph{weak gradient} \lean{57}{HasH1Gradient} of $f$,
+and we write $\nabla f=G$.
+
+\subsection*{Neumann eigenfunctions}
+Let $K\subseteq\R^d$ be a bounded convex domain and let $\mu\in\R$. A function
+$u\in H^1(K)$ that does not vanish almost everywhere in $K$ is called a
+\emph{Neumann eigenfunction} \lean{70}{IsNeumannEigenfunction} of $K$ with
+eigenvalue $\mu$ if
+\[
+  \int_K\nabla u\cdot\nabla v\,dx=\mu\int_K u\,v\,dx
+  \qquad\text{for all }v\in H^1(K).
+\]
+This is the weak formulation of the problem $-\Delta u=\mu u$ in $K$ with
+$\partial u/\partial\nu=0$ on $\partial K$. We write $\mu_1(K)$ for the
+smallest positive eigenvalue of $K$, which is called the \emph{first nonzero
+Neumann eigenvalue} \lean{82}{IsFirstNeumannEigenfunction}. It is said to be
+\emph{simple} \lean{90}{IsSimpleFirstNeumannEigenfunction} if any two
+eigenfunctions for $\mu_1(K)$ are proportional almost everywhere in $K$.
+
+\subsection*{The hot spots ratio}
+Let $u$ be an eigenfunction for $\mu_1(K)$ that is continuous on the closure
+$\overline K$. The \emph{hot spots ratio} \lean{105}{HS} of the pair $(K,u)$ is
+\[
+  \HS(K,u)=\frac{\max_{\overline K}u}{\max_{\partial K}u}.
+\]
+Both maxima are those of $u$ itself and not of $|u|$. The function $-u$ is an
+eigenfunction as well, and $\HS(K,-u)$ compares the two minima of $u$ in the
+same way.
+
+The hot spots conjecture of Rauch asserts that $u$ attains its maximum over
+$\overline K$ on the boundary $\partial K$, which means that $\HS(K,u)=1$. The
+following lemma shows that the hot spots ratio is well defined and that it
+measures the failure of this assertion.
+
+\begin{lemma}[\lean{129}{ratio_well_defined}]\label{lem:ratio}
+Let $d\ge1$, let $K\subseteq\R^d$ be a bounded convex domain, and let $u$ be an
+eigenfunction for $\mu_1(K)$ that is continuous on $\overline K$. Then $u$
+attains its maximum over $\overline K$ and its maximum over $\partial K$.
+Moreover, we have $\max_{\partial K}u>0$ and $\HS(K,u)\ge1$.
+\end{lemma}
+
+\subsection*{The hot spots constant of convex domains}
+The \emph{hot spots constant} \lean{120}{C_cvx} of convex domains in
+dimension $d\ge1$ is
+\[
+  \Ccvx=\sup_{K,u}\,\HS(K,u),
+\]
+where the supremum is taken over the set \lean{111}{convexHotSpotsRatios} of
+all hot spots ratios in dimension $d$. Here $K$ ranges over the bounded convex
+domains in $\R^d$ and $u$ over the eigenfunctions for $\mu_1(K)$ that are
+continuous on $\overline K$. The eigenvalue $\mu_1(K)$ is not required to be
+simple.
+
+De Dios Pont \cite{DDP} showed that the hot spots conjecture fails for convex
+domains in every sufficiently high dimension. De Dios Pont, Hsu and Taylor
+\cite{DDHT} determined the supremum of the hot spots ratio over the connected
+Lipschitz domains in $\R^d$ and showed that it tends to $\sqrt e$ as
+$d\to\infty$. The following results show that the hot spots ratios of convex
+domains have the same asymptotic supremum.
+
+\begin{theorem}[\lean{140}{ratio_lower_bound}]\label{thm:lower}
+Let $\eta>0$. Then there exists $d_0\in\N$ such that for every $d\ge d_0$ there
+are a bounded convex domain $K\subseteq\R^d$ whose first nonzero Neumann
+eigenvalue $\mu_1(K)$ is simple and an eigenfunction $u$ for $\mu_1(K)$ that is
+continuous on $\overline K$ and satisfies
+\[
+  \HS(K,u)>\sqrt e-\eta.
+\]
+\end{theorem}
+
+\begin{theorem}[\lean{150}{ratio_upper_bound}]\label{thm:upper}
+Let $\eta>0$. Then there exists $d_0\in\N$ such that
+\[
+  \HS(K,u)<\sqrt e+\eta
+\]
+for every $d\ge d_0$, every bounded convex domain $K\subseteq\R^d$ and every
+eigenfunction $u$ for $\mu_1(K)$ that is continuous on $\overline K$.
+\end{theorem}
+
+Theorem~\ref{thm:upper} is a consequence of the results of \cite{DDHT}, which
+apply to all connected Lipschitz domains. The formalization contains a complete
+proof of it for convex domains.
+
+By Theorems~\ref{thm:lower} and~\ref{thm:upper}, the set of hot spots ratios in
+dimension $d$ is nonempty and bounded above for every sufficiently large $d$,
+so that $\Ccvx$ is finite for these $d$.
+
+\begin{corollary}[\lean{159}{constant_limit}]\label{cor:limit}
+We have
+\[
+  \lim_{d\to\infty}\Ccvx=\sqrt e.
+\]
+\end{corollary}
+
+\begin{thebibliography}{9}
+
+\bibitem{DDP}
+J.~de Dios Pont, \emph{Convex sets can have interior hot spots},
+\href{https://arxiv.org/abs/2412.06344}{arXiv:2412.06344}.
+
+\bibitem{DDHT}
+J.~de Dios Pont, A.~W.~Hsu and M.~A.~Taylor, \emph{Sharp bounds on the failure
+of the hot spots conjecture},
+\href{https://arxiv.org/abs/2508.16321}{arXiv:2508.16321}.
+
+\end{thebibliography}
+
+\end{document}

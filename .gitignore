@@ -1,6 +1,8 @@
-.lake/
 .DS_Store
-__pycache__/
-verification/formalization/scratch/
-
-transfer/history.bundle
+.lake/
+*.olean
+*.ilean
+Results/*.aux
+Results/*.log
+Results/*.out
+Results/*.synctex.gz

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Showcase",
+  "solution_module": "Showcase_WithProofs",
+  "theorem_names": [
+    "HotSpots.ratio_well_defined",
+    "HotSpots.ratio_lower_bound",
+    "HotSpots.ratio_upper_bound",
+    "HotSpots.constant_limit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
